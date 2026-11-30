@@ -29,7 +29,6 @@ import org.primefaces.component.columngroup.ColumnGroup;
 import org.primefaces.component.columns.Columns;
 import org.primefaces.component.patch.UIDataPatch;
 import org.primefaces.model.LazyDataModel;
-import org.primefaces.util.ComponentUtils;
 import org.primefaces.util.ELUtils;
 
 import java.io.IOException;
@@ -261,12 +260,6 @@ public abstract class PrimeUIData extends UIDataPatch {
     }
 
     @Override
-    protected void setRowIndexWithoutRowStatePreserved(int rowIndex) {
-        saveDescendantState();
-        setRowModel(rowIndex);
-        restoreDescendantState();
-    }
-
     public void setRowModel(int rowIndex) {
         //update rowIndex
         getStateHelper().put(UIDataPatch.PropertyKeys.rowIndex, rowIndex);
@@ -308,42 +301,6 @@ public abstract class PrimeUIData extends UIDataPatch {
                     requestMap.put(var, oldVar);
                     oldVar = null;
                 }
-            }
-        }
-    }
-
-    @Override
-    protected void saveDescendantState() {
-        FacesContext context = getFacesContext();
-
-        if (getChildCount() > 0) {
-            for (int i = 0; i < getChildCount(); i++) {
-                UIComponent kid = getChildren().get(i);
-                saveDescendantState(kid, context);
-            }
-        }
-
-        if (getFacetCount() > 0) {
-            for (UIComponent facet : getFacets().values()) {
-                saveDescendantState(facet, context);
-            }
-        }
-    }
-
-    @Override
-    protected void restoreDescendantState() {
-        FacesContext context = getFacesContext();
-
-        if (getChildCount() > 0) {
-            for (int i = 0; i < getChildCount(); i++) {
-                UIComponent kid = getChildren().get(i);
-                restoreDescendantState(kid, context);
-            }
-        }
-
-        if (getFacetCount() > 0) {
-            for (UIComponent facet : getFacets().values()) {
-                restoreDescendantState(facet, context);
             }
         }
     }
@@ -553,15 +510,6 @@ public abstract class PrimeUIData extends UIDataPatch {
 
     protected List<UIComponent> getIterableChildren() {
         return getChildren();
-    }
-
-    @Override
-    protected Boolean isNestedWithinIterator() {
-        if (isNested == null) {
-            isNested = ComponentUtils.isNestedWithinIterator(this);
-        }
-
-        return isNested;
     }
 
     // #9171

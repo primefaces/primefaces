@@ -26,10 +26,13 @@ package org.primefaces.component.patch;
 import java.util.HashMap;
 
 import jakarta.faces.component.UIOutput;
+import jakarta.faces.component.visit.VisitCallback;
+import jakarta.faces.component.visit.VisitContext;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.event.AbortProcessingException;
 import jakarta.faces.event.ActionEvent;
 import jakarta.faces.event.FacesEvent;
+import jakarta.faces.event.PhaseId;
 
 import org.junit.jupiter.api.Test;
 
@@ -79,6 +82,25 @@ class UIDataPatchTest {
         @Override
         public void setRowIndex(int rowIndex) {
             this.rowIndex = rowIndex;
+        }
+
+        @Override
+        public void setRowModel(int rowIndex) {
+            this.rowIndex = rowIndex;
+        }
+
+        @Override
+        protected void iterate(FacesContext context, PhaseId phaseId) {
+        }
+
+        @Override
+        protected boolean visitColumnsAndColumnFacets(VisitContext context, VisitCallback callback, boolean visitRows) {
+            return false;
+        }
+
+        @Override
+        protected boolean visitRows(VisitContext context, VisitCallback callback, boolean visitRows) {
+            return false;
         }
 
         @Override
