@@ -301,11 +301,12 @@ export class Paginator<Cfg extends PaginatorCfg = PaginatorCfg> extends PrimeFac
             return;
         }
         PrimeFaces.interactions.swipe(owner, {
+            // like TabView and Carousel: swiping left moves forward
             swipeLeft: () => {
-                this.prev();
+                this.next();
             },
             swipeRight: () => {
-                this.next();
+                this.prev();
             },
             excludedElements: PrimeFaces.utils.excludedSwipeElements()
         });
