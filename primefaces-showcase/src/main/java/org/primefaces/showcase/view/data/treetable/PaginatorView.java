@@ -29,6 +29,7 @@ import org.primefaces.showcase.domain.Document;
 
 import java.io.Serializable;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.TimeUnit;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.view.ViewScoped;
@@ -57,5 +58,12 @@ public class PaginatorView implements Serializable {
 
     public TreeNode getRoot() {
         return root;
+    }
+
+    /**
+     * Simulates the latency of a real datasource, so the loading bar of the table is visible.
+     */
+    public void onPage() throws InterruptedException {
+        TimeUnit.MILLISECONDS.sleep(1500);
     }
 }

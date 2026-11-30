@@ -29,6 +29,8 @@ Look into [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../
     * Added `outlined` property to display the tag with an outlined style.
 * TreeTable
     * Added `stripedRows` property to display striped rows, like DataTable.
+* DataTable, TreeTable, DataView
+    * A loading bar is shown at the top and the rows fade while paging, sorting or filtering (DataView: paging and layout change) takes longer than 250 ms. The component gets `p-state-loading` and `aria-busy="true"` while the request runs; paging is ignored until it is done.
 * AutoComplete, SelectOneMenu, SelectOneListbox, SelectManyMenu
     * Row variants `p-rows-striped` (list and table mode), `p-rows-gridlines`, `p-rows-sm` and `p-rows-lg` (table mode with `p:column` children), set with `panelStyleClass` (AutoComplete, SelectOneMenu) or `styleClass` (SelectOneListbox, SelectManyMenu).
 * SelectManyMenu

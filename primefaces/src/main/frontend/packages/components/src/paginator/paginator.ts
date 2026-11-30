@@ -453,6 +453,10 @@ export class Paginator<Cfg extends PaginatorCfg = PaginatorCfg> extends PrimeFac
      * @param silent `true` to not invoke any event listeners, `false` otherwise.
      */
     setPage(p: number, silent?: boolean): void {
+        // the page changes when the request is done: a second swipe or click would load the same page again
+        if (!silent && this.isLoading()) {
+            return;
+        }
         if(p >= 0 && p < (this.cfg.pageCount as number) && this.cfg.page != p){
             const newState: PaginationState = {
                 first: (this.cfg.rows as number) * p,
@@ -475,6 +479,10 @@ export class Paginator<Cfg extends PaginatorCfg = PaginatorCfg> extends PrimeFac
      * @param rpp Number of rows per page to set, `*` to show all rows.
      */
     setRowsPerPage(rpp: number | string): void {
+        if (this.isLoading()) {
+            this.rppSelect.val(this.rppSelect.find('option[selected]').val() ?? '');
+            return;
+        }
         this.rppSelect.find('option').removeAttr('selected');
         this.cfg.rpp = rpp;
         if (rpp === '*') {
@@ -503,6 +511,11 @@ export class Paginator<Cfg extends PaginatorCfg = PaginatorCfg> extends PrimeFac
             this.setPage(page);
         }
         this.rppSelect.find('option[value="'+rpp+'"]').attr('selected', 'selected');
+    }
+
+    /** Whether the owner (e.g. the DataTable) is loading a page, see `PrimeFaces.utils.registerAjaxLoadingHandler`. */
+    private isLoading(): boolean {
+        return this.jq.closest('.p-state-loading').length > 0;
     }
 
     /**

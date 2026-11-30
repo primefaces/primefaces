@@ -221,6 +221,8 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
         this.cfg.propagateSelectionUp = (this.cfg.propagateSelectionUp === undefined) ? true : this.cfg.propagateSelectionUp;
         this.cfg.propagateSelectionDown = (this.cfg.propagateSelectionDown === undefined) ? true : this.cfg.propagateSelectionDown;
 
+        PrimeFaces.utils.registerAjaxLoadingHandler(this, ['_pagination', '_sorting', '_filtering']);
+
         this.renderDeferred();
     }
 

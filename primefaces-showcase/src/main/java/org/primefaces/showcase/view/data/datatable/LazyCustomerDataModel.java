@@ -37,6 +37,7 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import jakarta.faces.context.FacesContext;
@@ -81,6 +82,14 @@ public class LazyCustomerDataModel extends LazyDataModel<Customer> {
 
     @Override
     public List<Customer> load(int offset, int pageSize, Map<String, SortMeta> sortBy, Map<String, FilterMeta> filterBy) {
+        // simulates the latency of a real datasource, so the loading bar of the table is visible
+        try {
+            TimeUnit.MILLISECONDS.sleep(1500);
+        }
+        catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
         // apply offset & filters
         List<Customer> customers = datasource.stream()
                 .filter(o -> filter(FacesContext.getCurrentInstance(), filterBy.values(), o))

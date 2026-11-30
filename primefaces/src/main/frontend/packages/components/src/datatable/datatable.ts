@@ -399,6 +399,8 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
         this.tbody = this.getTbody();
         this.tfoot = this.getTfoot();
 
+        PrimeFaces.utils.registerAjaxLoadingHandler(this, ['_pagination', '_sorting', '_filtering']);
+
         if(this.cfg.paginator) {
             this.bindPaginator();
         }

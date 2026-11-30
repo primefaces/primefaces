@@ -475,6 +475,45 @@ export class Utils {
     }
 
     /**
+     * Marks the component as loading (`p-state-loading`, `aria-busy`) while one of its own global AJAX requests with
+     * one of the given parameters runs, e.g. paging or sorting; the CSS of the component shows the indicator. Removed
+     * when the component is destroyed or refreshed.
+     * @param component The component, the source of the requests.
+     * @param params Suffixes of the request parameters, appended to the component ID, e.g. `_pagination`.
+     * @returns Object that can be used to remove the handler.
+     */
+    registerAjaxLoadingHandler(component: BaseComponent, params: string[]): PrimeFaces.Unbindable {
+        const names = params.map(param => component.id + param);
+        const namespace = '.' + component.id + '_loading';
+        let count = 0;
+        const matches = (settings: JQuery.AjaxSettings): boolean => {
+            const data: unknown = settings.data;
+            const query = data instanceof FormData ? data : typeof data === 'string' ? new URLSearchParams(data) : null;
+            return !!query && ajax.Utils.isXhrSource(component, settings) && names.some(name => query.has(name));
+        };
+
+        $(document).off(namespace)
+            .on('pfAjaxSend' + namespace, (_e, _xhr, settings: JQuery.AjaxSettings) => {
+                if (matches(settings) && count++ === 0) {
+                    component.jq.addClass('p-state-loading').attr('aria-busy', 'true');
+                }
+            })
+            .on('pfAjaxComplete' + namespace, (_e, _xhr, settings: JQuery.AjaxSettings) => {
+                // a full update replaced the component: the new one never saw the start
+                if (count > 0 && matches(settings) && --count === 0) {
+                    component.jq.removeClass('p-state-loading').removeAttr('aria-busy');
+                }
+            });
+
+        const unbind = () => {
+            $(document).off(namespace);
+        };
+        component.addDestroyListener(unbind);
+        component.addRefreshListener(unbind);
+        return { unbind };
+    }
+
+    /**
      * Registers a MutationObserver and ResizeObserver to watch for DOM changes
      * that may affect element's position and dimensions.
      * @param component The component instance to register the observer for

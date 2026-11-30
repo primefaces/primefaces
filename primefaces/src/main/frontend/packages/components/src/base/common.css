@@ -207,3 +207,56 @@
         opacity: 1;
     }
 }
+
+/*
+ * loading state of dataTable, treeTable and dataView (p-state-loading, set by the core while their paging, sorting or
+ * filtering request runs): an indeterminate bar at the top edge like p-ajaxstatus-bar (its tokens), over the content
+ * without moving it, and the rows / items that are about to be replaced fade. Both after a delay, so fast responses do
+ * not flicker; reduced motion: a static bar.
+ */
+:is(.p-datatable, .p-treetable, .p-dataview).p-state-loading {
+    &::before {
+        content: "";
+        display: block;
+        position: relative;
+        z-index: 2;
+        height: var(--p-ajaxstatus-bar-height);
+        margin-block-end: calc(-1 * var(--p-ajaxstatus-bar-height));
+        background: linear-gradient(var(--p-ajaxstatus-bar-value-background) 0 0) no-repeat;
+        background-size: 40% 100%;
+        opacity: 0;
+        animation: fade-in 0s 0.25s forwards, p-loading-bar var(--p-ajaxstatus-bar-animation-duration) 0.25s linear infinite;
+
+        @media (prefers-reduced-motion: reduce) {
+            background-size: 100% 100%;
+            animation: fade-in 0s 0.25s forwards;
+        }
+    }
+
+    /* the cells, not the tbody: an (even delayed) opacity animation makes the tbody a stacking context, whose row
+       backgrounds then cover the collapsed row borders the table paints (Firefox) */
+    :is(:is(.p-datatable-data, .p-treetable-data) > tr > :is(td, th), .p-dataview-content) {
+        animation: p-loading-fade var(--p-transition-duration) 0.25s forwards;
+
+        /* a nested component does not fade again */
+        & :is(:is(.p-datatable-data, .p-treetable-data) > tr > :is(td, th), .p-dataview-content) {
+            animation: none;
+        }
+    }
+}
+
+@keyframes p-loading-bar {
+    from {
+        background-position: -70% 0;
+    }
+
+    to {
+        background-position: 170% 0;
+    }
+}
+
+@keyframes p-loading-fade {
+    to {
+        opacity: 0.6;
+    }
+}
