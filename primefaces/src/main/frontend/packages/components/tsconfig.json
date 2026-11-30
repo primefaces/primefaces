@@ -7,7 +7,6 @@
 		"types": [
 			"../types/dist",
 			"../jquery/jquery/dist",
-			"../touch/touchswipe/dist",
 			"../core/dist"
 		],
 	},
@@ -15,7 +14,6 @@
 	"references": [
 		{ "path": "../types" },
 		{ "path": "../jquery/jquery" },
-		{ "path": "../touch/touchswipe" },
 		{ "path": "../core" }
 	]
 }

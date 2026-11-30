@@ -101,7 +101,7 @@ export class ContextMenu<Cfg extends ContextMenuCfg = ContextMenuCfg> extends Ti
             });
 
             if (PrimeFaces.env.isTouchable(this.cfg)) {
-                $(document).swipe({
+                PrimeFaces.interactions.swipe($(document.documentElement), {
                     longTap: (e) => {
                        this.show(e);
                     }
@@ -165,7 +165,7 @@ export class ContextMenu<Cfg extends ContextMenuCfg = ContextMenuCfg> extends Ti
             var event = 'contextmenu.' + this.id + '_contextmenu';
             $(document).off(event);
             if (PrimeFaces.env.isTouchable(this.cfg)) {
-                $(document).swipe('destroy');
+                PrimeFaces.interactions.destroy($(document.documentElement), 'swipe');
             }
         }
         else {
@@ -174,7 +174,7 @@ export class ContextMenu<Cfg extends ContextMenuCfg = ContextMenuCfg> extends Ti
             // that when this.cfg.target is not undefined, we set this.jqTargetId to a string. 
             $(document).off(eventCustom, this.jqTargetId as string);
             if (PrimeFaces.env.isTouchable(this.cfg)) {
-                this.jqTarget.swipe('destroy');
+                PrimeFaces.interactions.destroy(this.jqTarget, 'swipe');
             }
         }
     }
@@ -225,7 +225,7 @@ export class ContextMenu<Cfg extends ContextMenuCfg = ContextMenuCfg> extends Ti
                 $(document.body).addClass('p-touch-selection-disabled');
              }
 
-             this.jqTarget.swipe({
+             PrimeFaces.interactions.swipe(this.jqTarget, {
                  longTap: (e) => {
                       this.show(e);
                  }

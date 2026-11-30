@@ -209,7 +209,7 @@ export class Carousel<Cfg extends CarouselCfg = CarouselCfg> extends PrimeFaces.
         });
         if (PrimeFaces.env.isTouchable(this.cfg)) {
             if (this.isVertical) {
-                this.itemsContent.swipe({
+                PrimeFaces.interactions.swipe(this.itemsContent, {
                     swipeUp: (e) => {
                         this.navForward(e);
                     },
@@ -220,7 +220,7 @@ export class Carousel<Cfg extends CarouselCfg = CarouselCfg> extends PrimeFaces.
                 });
             }
             else {
-                this.itemsContent.swipe({
+                PrimeFaces.interactions.swipe(this.itemsContent, {
                     swipeLeft: (e) => {
                         this.navForward(e);
                     },

@@ -300,7 +300,7 @@ export class Paginator<Cfg extends PaginatorCfg = PaginatorCfg> extends PrimeFac
         if (!PrimeFaces.env.isTouchable(ownerConfig)) {
             return;
         }
-        owner.swipe({
+        PrimeFaces.interactions.swipe(owner, {
             swipeLeft: () => {
                 this.prev();
             },

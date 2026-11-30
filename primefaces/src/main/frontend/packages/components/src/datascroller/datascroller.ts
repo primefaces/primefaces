@@ -82,10 +82,11 @@ export class DataScroller<Cfg extends DataScrollerCfg = DataScrollerCfg> extends
     private bindScrollListener(): void {
         if (this.cfg.mode === 'document') {
             PrimeFaces.utils.registerScrollHandler(this, 'scroll.' + this.id + '_align', () => {
-                if (($(window).scrollTop() ?? 0) >= ((($(document).height() ?? 0) * (this.cfg.buffer as number)) - ($(window).height() ?? 0)) && this.shouldLoad()) {
+                if (this.shouldLoad() && this.isNearEnd()) {
                     this.load();
                 }
             });
+            this.loadUntilFilled();
         }
         else {
             this.itemHeight = 0;
@@ -149,18 +150,14 @@ export class DataScroller<Cfg extends DataScrollerCfg = DataScrollerCfg> extends
                         }
                     }, 200);
                 }
-                else {
-                    const scrollTop = scrollContent.scrollTop;
-                    const scrollHeight = scrollContent.scrollHeight;
-                    const viewportHeight = scrollContent.clientHeight;
-                    const shouldLoad = this.shouldLoad() && (this.cfg.startAtBottom
-                        ? (scrollTop <= (scrollHeight - (scrollHeight * (this.cfg.buffer as number)))) && ((this.cfg.totalSize as number) > (this.cfg.chunkSize as number))
-                        : (scrollTop >= ((scrollHeight * (this.cfg.buffer as number)) - viewportHeight)));
-                    if (shouldLoad) {
-                        this.load();
-                    }
+                else if (this.shouldLoad() && this.isNearEnd()) {
+                    this.load();
                 }
             });
+
+            if (!this.cfg.virtualScroll) {
+                this.loadUntilFilled();
+            }
         }
     }
 
@@ -281,6 +278,9 @@ export class DataScroller<Cfg extends DataScrollerCfg = DataScrollerCfg> extends
                 if (this.loadTrigger && !this.allLoaded) {
                     this.loadTrigger.show();
                 }
+                else if (this.cfg.loadEvent === 'scroll') {
+                    this.loadUntilFilled();
+                }
             }
         };
 
@@ -289,6 +289,37 @@ export class DataScroller<Cfg extends DataScrollerCfg = DataScrollerCfg> extends
         }
         else {
             PrimeFaces.ajax.Request.handle(options);
+        }
+    }
+
+    /**
+     * @returns `true` if the scroll position is within the buffer before the end of the items (not for virtual scroll).
+     */
+    private isNearEnd(): boolean {
+        const buffer = this.cfg.buffer as number;
+        if (this.cfg.mode === 'document') {
+            return ($(window).scrollTop() ?? 0) >= ((($(document).height() ?? 0) * buffer) - ($(window).height() ?? 0));
+        }
+        const content = this.content[0]!;
+        return this.cfg.startAtBottom
+            ? (content.scrollTop <= (content.scrollHeight - (content.scrollHeight * buffer))) && ((this.cfg.totalSize as number) > (this.cfg.chunkSize as number))
+            : (content.scrollTop >= ((content.scrollHeight * buffer) - content.clientHeight));
+    }
+
+    /**
+     * Loads the next chunk while the items do not fill the viewport, as there is no scroll event to trigger it then.
+     */
+    private loadUntilFilled(): void {
+        if (this.cfg.virtualScroll || !this.shouldLoad() || this.jq.is(':hidden')) {
+            return;
+        }
+        // all items rendered already, the scroll handler would only send an empty request
+        if (!this.cfg.startAtBottom && (this.cfg.totalSize as number) <= (this.cfg.offset as number) + (this.cfg.chunkSize as number)) {
+            return;
+        }
+        const scroller = this.cfg.mode === 'document' ? document.documentElement : this.content[0];
+        if (scroller && scroller.scrollHeight <= scroller.clientHeight && this.isNearEnd()) {
+            this.load();
         }
     }
 

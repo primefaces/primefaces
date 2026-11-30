@@ -53,7 +53,6 @@
         { "path": "./packages/theme" },
         { "path": "./packages/themeconfigurator/themeconfigurator" },
         { "path": "./packages/timeline/timeline" },
-        { "path": "./packages/touch/touchswipe" },
         { "path": "./packages/tristatemanycheckbox/tristatemanycheckbox" },
         { "path": "./packages/types" }
     ]

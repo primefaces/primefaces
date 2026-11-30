@@ -40,7 +40,6 @@ import jakarta.faces.event.FacesEvent;
 @ResourceDependency(library = "primefaces", name = "jquery/jquery.js")
 @ResourceDependency(library = "primefaces", name = "core.js")
 @ResourceDependency(library = "primefaces", name = "components.js")
-@ResourceDependency(library = "primefaces", name = "touch/touchswipe.js")
 public class Carousel extends CarouselBaseImpl {
 
     public static final String COMPONENT_TYPE = "org.primefaces.component.Carousel";

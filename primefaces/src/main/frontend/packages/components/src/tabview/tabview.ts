@@ -137,13 +137,14 @@ export class TabView<Cfg extends TabViewCfg = TabViewCfg> extends PrimeFaces.com
             PrimeFaces.utils.registerResizeHandler(this, 'resize.' + this.id + '_align', this.jq, () => {
                 this.initScrolling();
             });
+            PrimeFaces.utils.registerWidthChangeHandler(this, this.jq, () => this.initScrolling());
         }
     }
 
     override destroy(): void {
         super.destroy();
         if (PrimeFaces.env.isTouchable(this.cfg)) {
-            this.jq.swipe('destroy');
+            PrimeFaces.interactions.destroy(this.jq, 'swipe');
         }
     }
 
@@ -253,7 +254,7 @@ export class TabView<Cfg extends TabViewCfg = TabViewCfg> extends PrimeFaces.com
         if (!PrimeFaces.env.isTouchable(this.cfg)) {
             return;
         }
-        this.jq.swipe({
+        PrimeFaces.interactions.swipe(this.jq, {
             swipeLeft: () => {
                 const activeIndex = this.getActiveIndex();
                 if (activeIndex < this.getLength() - 1) {

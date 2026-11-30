@@ -215,6 +215,14 @@ export class FrozenDataTable<Cfg extends FrozenDataTableCfg = FrozenDataTableCfg
                 }
             }, 150);
         });
+
+        // wrapping text changes the row heights when the container width changes without a window resize
+        PrimeFaces.utils.registerWidthChangeHandler(this, this.jq.parent(), () => {
+            this.fixRowHeightsAll();
+            if (this.percentageScrollWidth) {
+                this.adjustScrollWidth();
+            }
+        });
     }
 
     override cloneHead(): void {

@@ -25,6 +25,8 @@ package org.primefaces.integrationtests.datascroller;
 
 import org.primefaces.selenium.AbstractPrimePage;
 import org.primefaces.selenium.AbstractPrimePageTest;
+import org.primefaces.selenium.PrimeExpectedConditions;
+import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.DataScroller;
 
 import org.junit.jupiter.api.DisplayName;
@@ -76,7 +78,30 @@ class DataScroller001Test extends AbstractPrimePageTest {
         assertNoJavascriptErrors();
     }
 
+    @Test
+    @Order(3)
+    @DisplayName("DataScroller: loads more chunks until the items fill the viewport, without scrolling")
+    void fillViewport(Page page) {
+        // Arrange
+        DataScroller scroller = page.fill;
+
+        // Assert: the first chunk of 3 items does not fill the 400px content, so the next chunks are loaded
+        PrimeSelenium.waitGui().until(d -> scroller.getItems().size() > 3 && isOverflowing(scroller));
+        PrimeSelenium.waitGui().until(PrimeExpectedConditions.ajaxQueueEmpty());
+        assertTrue(scroller.getItems().size() < scroller.getTotalSize());
+        assertNoJavascriptErrors();
+    }
+
+    private static boolean isOverflowing(DataScroller scroller) {
+        return PrimeSelenium.executeScript(
+                "var c = arguments[0].querySelector('.p-datascroller-content'); return c.scrollHeight > c.clientHeight;",
+                scroller.getRoot());
+    }
+
     public static class Page extends AbstractPrimePage {
+
+        @FindBy(id = "form:fill")
+        DataScroller fill;
 
         @FindBy(id = "form:inline")
         DataScroller inline;

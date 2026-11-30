@@ -16,6 +16,10 @@
                 <div style="height: 40px">#{item}</div>
             </p:dataScroller>
 
+            <p:dataScroller id="fill" value="#{dataScroller001.items}" var="item" chunkSize="3" mode="inline" scrollHeight="400">
+                <div style="height: 40px">#{item}</div>
+            </p:dataScroller>
+
             <p:dataScroller id="manual" value="#{dataScroller001.items}" var="item" chunkSize="10">
                 <div>#{item}</div>
                 <f:facet name="loader">

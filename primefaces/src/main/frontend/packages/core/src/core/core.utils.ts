@@ -438,6 +438,43 @@ export class Utils {
     }
 
     /**
+     * Calls the callback when the width of the element changes, e.g. when a sidebar collapses, a splitter moves or the
+     * window is resized; not while the element is hidden. Removed when the component is destroyed or refreshed.
+     * @param component The component the handler belongs to.
+     * @param element The element to observe, usually the container whose width the component depends on.
+     * @param callback Called after the width changed, at most once per animation frame.
+     * @returns Object that can be used to remove the handler.
+     */
+    registerWidthChangeHandler(component: BaseComponent, element: JQuery | undefined | null, callback: () => void): PrimeFaces.Unbindable {
+        const el = element?.[0];
+        if (!el) {
+            return { unbind: () => {} };
+        }
+
+        let width = el.getBoundingClientRect().width;
+        let frame: number | undefined;
+        const observer = new ResizeObserver(() => {
+            const newWidth = el.getBoundingClientRect().width;
+            // the first notification and hidden elements report the width they had or 0
+            if (newWidth === width || newWidth === 0) {
+                return;
+            }
+            width = newWidth;
+            window.cancelAnimationFrame(frame ?? 0);
+            frame = window.requestAnimationFrame(callback);
+        });
+        observer.observe(el);
+
+        const unbind = () => {
+            window.cancelAnimationFrame(frame ?? 0);
+            observer.disconnect();
+        };
+        component.addDestroyListener(unbind);
+        component.addRefreshListener(unbind);
+        return { unbind };
+    }
+
+    /**
      * Registers a MutationObserver and ResizeObserver to watch for DOM changes
      * that may affect element's position and dimensions.
      * @param component The component instance to register the observer for

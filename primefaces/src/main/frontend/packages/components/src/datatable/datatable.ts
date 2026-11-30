@@ -2035,6 +2035,11 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             }
         });
 
+        // the container width also changes without a window resize, e.g. when a sidebar collapses
+        if (this.percentageScrollWidth) {
+            PrimeFaces.utils.registerWidthChangeHandler(this, this.jq.parent(), () => this.adjustScrollWidth());
+        }
+
         // Add or remove CSS classes based on scroll overflow direction
         const el = this.scrollBody && this.scrollBody[0];
         if (el) {

@@ -3,9 +3,10 @@ import { DragDropManager, Droppable, type DroppableOptions } from "../interactio
 import { dataKey } from "../interaction/interaction.js";
 import { Resizable, type ResizableOptions } from "../interaction/resizable.js";
 import { Sortable, type SortableOptions } from "../interaction/sortable.js";
+import { Swipe, type SwipeOptions } from "../interaction/swipe.js";
 
 /** The name of an interaction, e.g. `draggable`. */
-export type InteractionType = "draggable" | "droppable" | "sortable" | "resizable";
+export type InteractionType = "draggable" | "droppable" | "sortable" | "resizable" | "swipe";
 
 /** The class of each {@link InteractionType}. */
 interface InteractionInstances {
@@ -17,6 +18,8 @@ interface InteractionInstances {
     sortable: Sortable;
     /** The class of the resizables. */
     resizable: Resizable;
+    /** The class of the swipes. */
+    swipe: Swipe;
 }
 
 /** The constructor of an interaction. */
@@ -87,6 +90,18 @@ export class Interactions {
      */
     resizable<T extends JQuery<any>>(element: T, options?: Partial<ResizableOptions>): T {
         return this.create(element, "resizable", Resizable, options);
+    }
+
+    /**
+     * Adds swipe and long tap gestures of touch and pen pointers to the elements, or updates their options.
+     * @typeParam T Type of the elements.
+     * @param element The elements.
+     * @param options The callbacks `swipeLeft`, `swipeRight`, `swipeUp`, `swipeDown`, `longTap` and options like
+     * `threshold` or `excludedElements`.
+     * @returns The given elements, for chaining.
+     */
+    swipe<T extends JQuery<any>>(element: T, options?: Partial<SwipeOptions>): T {
+        return this.create(element, "swipe", Swipe, options);
     }
 
     /**
@@ -209,5 +224,9 @@ declare global {
         export type Sortable = import("../interaction/sortable.js").Sortable;
         /** A resizable. */
         export type Resizable = import("../interaction/resizable.js").Resizable;
+        /** The options of a swipe, see {@link Interactions.swipe}. */
+        export type SwipeOptions = import("../interaction/swipe.js").SwipeOptions;
+        /** A swipe. */
+        export type Swipe = import("../interaction/swipe.js").Swipe;
     }
 }

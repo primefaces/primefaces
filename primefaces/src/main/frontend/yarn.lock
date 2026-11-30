@@ -317,7 +317,6 @@ __metadata:
     "@types/inputmask": "npm:5.0.7"
     "@types/jquery": "npm:4.0.1"
     "@types/jquery-cropper": "npm:1.0.4"
-    "@types/jquery-touchswipe": "npm:1.6.0"
     "@types/js-cookie": "npm:3.0.6"
     "@types/moment-jdateformatparser": "npm:1.2.0"
     "@types/node": "npm:26.6.6"
@@ -343,7 +342,6 @@ __metadata:
     inputmask: "npm:5.0.10"
     jquery: "npm:4.1.0"
     jquery-cropper: "npm:1.0.2"
-    jquery-touchswipe: "npm:1.6.19"
     js-cookie: "npm:3.0.8"
     jsplumb: "npm:2.15.6"
     keycharm: "npm:0.4.0"
@@ -408,15 +406,6 @@ __metadata:
   dependencies:
     "@types/jquery": "npm:*"
   checksum: 10c0/303e049df1b2bfdff54752a92d9f4f07e7f440a42ec0103c4e634f47af3cd93c85ecea0b71112385df380f911e75e2cffee396015bf8649e5c87d677bc5e9d20
-  languageName: node
-  linkType: hard
-
-"@types/jquery-touchswipe@npm:1.6.0":
-  version: 1.6.0
-  resolution: "@types/jquery-touchswipe@npm:1.6.0"
-  peerDependencies:
-    "@types/jquery": "*"
-  checksum: 10c0/6c58874ad73d77e3d4a95c3a6fd9a2810ed1c74388403d463b8c6ce9939dc5e2a1d4a38bf63bbda720a7d5aaf33f07e88d751de018cd060ff59d1c7f6f4abea4
   languageName: node
   linkType: hard
 
@@ -797,13 +786,6 @@ __metadata:
     cropperjs: ">=1.0.0 <2.0.0"
     jquery: ">=1.9.1"
   checksum: 10c0/9028c98aa970f4e350303ccd8d7e11b2d70a0c225f1011b9b105fad1a71d8a7faf89110683977a0e09eca8be3490dc2fe4b2b67ebfe359da24974f4ef780884f
-  languageName: node
-  linkType: hard
-
-"jquery-touchswipe@npm:1.6.19":
-  version: 1.6.19
-  resolution: "jquery-touchswipe@npm:1.6.19"
-  checksum: 10c0/0971402f8206629f3fc8a2d19c7514ccefe1441ea3f633daafe189ba43b74cc0c0dc8ed3df6e85a5655f7fe2d482adf5994f0c87d430a5e6ce39848db8fb32c7
   languageName: node
   linkType: hard
 

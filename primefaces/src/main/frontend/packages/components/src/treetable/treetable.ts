@@ -1695,6 +1695,11 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
                 this.adjustScrollWidth();
             }
         });
+
+        // the container width also changes without a window resize, e.g. when a sidebar collapses
+        if (this.percentageScrollWidth) {
+            PrimeFaces.utils.registerWidthChangeHandler(this, this.jq.parent(), () => this.adjustScrollWidth());
+        }
     }
 
     /**
