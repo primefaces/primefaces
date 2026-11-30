@@ -54,22 +54,23 @@ public class TriStateCheckbox extends TriStateCheckboxBaseImpl {
         }
 
         Object submittedValue = getSubmittedValue();
-        if (!EMPTY_SUBMITTED_VALUE.equals(submittedValue)) {
-            // null means nothing was decoded (e.g. TreeTable expand/collapse) -> UIInput skips it and keeps the model value
-            super.validate(context);
+        if (EMPTY_SUBMITTED_VALUE.equals(submittedValue)) {
+            // explicitly submitted empty state -> set the model to null
+            Boolean newValue = null;
+
+            validateValue(context, newValue);
+
+            Object previousValue = getValue();
+            setValue(newValue);
+            setSubmittedValue(null);
+            if (compareValues(previousValue, newValue)) {
+                queueEvent(new ValueChangeEvent(this, previousValue, newValue));
+            }
             return;
         }
 
-        // special handling for the explicitly submitted empty state
-        Boolean newValue = null;
-
-        validateValue(context, newValue);
-
-        Object previousValue = getValue();
-        setValue(newValue);
-        setSubmittedValue(null);
-        if (compareValues(previousValue, newValue)) {
-            queueEvent(new ValueChangeEvent(this, previousValue, newValue));
-        }
+        // Boolean.TRUE / Boolean.FALSE -> default UIInput validation and model update
+        // null -> input was not decoded (e.g. TreeTable expand/collapse) -> UIInput skips it and keeps the model value
+        super.validate(context);
     }
 }
