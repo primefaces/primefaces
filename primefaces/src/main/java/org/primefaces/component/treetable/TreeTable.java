@@ -269,6 +269,12 @@ public class TreeTable extends TreeTableBaseImpl {
         }
     }
 
+    @Override
+    public void processUpdates(FacesContext context) {
+        super.processUpdates(context);
+        updateFilterValueBindings(context);
+    }
+
     private boolean isToggleRequest(FacesContext context) {
         Map<String, String> params = context.getExternalContext().getRequestParameterMap();
         String clientId = getClientId(context);

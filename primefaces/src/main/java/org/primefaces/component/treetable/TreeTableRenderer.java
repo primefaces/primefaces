@@ -101,6 +101,7 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
         if (component.isMultiViewState()) {
             component.restoreMultiViewState();
         }
+        component.refreshFilterValuesFromBindings(context);
 
         // apply the filters again, as the model might have changed since they were applied during this request,
         // and expand the ancestors of the matches when the filters come with the view (filterValue, multiViewState)

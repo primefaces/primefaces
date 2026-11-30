@@ -50,9 +50,11 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import jakarta.el.ELContext;
 import jakarta.el.MethodExpression;
 import jakarta.el.ValueExpression;
 import jakarta.faces.FacesException;
@@ -121,6 +123,66 @@ public interface UITable<T extends UITableState> extends ColumnAware, MultiViewS
                         context, (UIComponent) this, GLOBAL_FILTER_COMPONENT_ID);
                 if (globalFilterComponent instanceof ValueHolder holder) {
                     holder.setValue(entry.getValue().getFilterValue());
+                }
+            }
+        }
+    }
+
+    /**
+     * Writes the filter values into the writable {@code filterValue} bindings of the columns (#8992).
+     *
+     * @param context the {@link FacesContext}
+     */
+    default void updateFilterValueBindings(FacesContext context) {
+        ELContext elContext = context.getELContext();
+        forEachFilterValueBinding(elContext, (filter, ve) -> ve.setValue(elContext, filter.getFilterValue()));
+    }
+
+    /**
+     * Reads the filter values from the writable {@code filterValue} bindings of the columns (#9990).
+     * Like the value of an input, a writable binding is the source of truth, as the model behind it might have changed
+     * since the filter was applied. Skipped for a filter request of this table, as the value entered by the user wins there.
+     *
+     * @param context the {@link FacesContext}
+     * @return {@code true} if a filter value changed
+     */
+    default boolean refreshFilterValuesFromBindings(FacesContext context) {
+        String clientId = getClientId(context);
+        if (context.getExternalContext().getRequestParameterMap().containsKey(clientId + "_filtering")) {
+            return false;
+        }
+
+        ELContext elContext = context.getELContext();
+        AtomicBoolean changed = new AtomicBoolean();
+        forEachFilterValueBinding(elContext, (filter, ve) -> {
+            Object oldValue = filter.getFilterValue();
+            filter.setFilterValue(ve.getValue(elContext));
+            if (!Objects.equals(oldValue, filter.getFilterValue())) {
+                changed.set(true);
+            }
+        });
+        return changed.get();
+    }
+
+    private void forEachFilterValueBinding(ELContext elContext, BiConsumer<FilterMeta, ValueExpression> callback) {
+        for (FilterMeta filter : getFilterByAsMap().values()) {
+            UIColumn column = findColumn(filter.getColumnKey());
+            ValueExpression ve = column == null ? null : column.getValueExpression(Column.PropertyKeys.filterValue.toString());
+            if (ve == null) {
+                continue;
+            }
+            DynamicColumn dynamicColumn = column instanceof DynamicColumn dc ? dc : null;
+            if (dynamicColumn != null) {
+                dynamicColumn.applyStatelessModel();
+            }
+            try {
+                if (!ve.isReadOnly(elContext)) {
+                    callback.accept(filter, ve);
+                }
+            }
+            finally {
+                if (dynamicColumn != null) {
+                    dynamicColumn.cleanStatelessModel();
                 }
             }
         }

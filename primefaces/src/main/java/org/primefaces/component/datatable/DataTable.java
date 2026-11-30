@@ -77,7 +77,6 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import jakarta.el.ELContext;
 import jakarta.el.ValueExpression;
 import jakarta.faces.FacesException;
 import jakarta.faces.application.ResourceDependency;
@@ -332,29 +331,7 @@ public class DataTable extends DataTableBaseImpl {
     @Override
     public void processUpdates(FacesContext context) {
         super.processUpdates(context);
-
-        // GitHub #8992: Must set mutate the filter value
-        Map<String, FilterMeta> filterBy = getFilterByAsMap();
-        ELContext elContext = context.getELContext();
-        for (FilterMeta filter : filterBy.values()) {
-            UIColumn column = findColumn(filter.getColumnKey());
-            if (column == null) {
-                continue;
-            }
-            ValueExpression columnFilterValueVE = column.getValueExpression(Column.PropertyKeys.filterValue.toString());
-            if (columnFilterValueVE == null || columnFilterValueVE.isReadOnly(elContext)) {
-                continue;
-            }
-            if (column.isDynamic()) {
-                DynamicColumn dynamicColumn = (DynamicColumn) column;
-                dynamicColumn.applyStatelessModel();
-                columnFilterValueVE.setValue(elContext, filter.getFilterValue());
-                dynamicColumn.cleanStatelessModel();
-            }
-            else {
-                columnFilterValueVE.setValue(elContext, filter.getFilterValue());
-            }
-        }
+        updateFilterValueBindings(context);
     }
 
     @Override

@@ -133,6 +133,10 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
         if (component.isMultiViewState()) {
             component.restoreMultiViewState();
         }
+        if (component.refreshFilterValuesFromBindings(context) && !component.isLazy()) {
+            // drop the rows filtered with the previous filter values, see DataTable#processEvent
+            component.setValue(null);
+        }
 
         if (component.isLiveScroll()) {
             component.setScrollOffset(0);
@@ -970,7 +974,12 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
             filterValue = component.getFilterValue(column);
             if (filterValue == null) {
                 Map<String, String> params = context.getExternalContext().getRequestParameterMap();
-                if (params.containsKey(filterId)) {
+                ValueExpression filterValueVE = column.getValueExpression(Column.PropertyKeys.filterValue.toString());
+                if (filterValueVE != null && !filterValueVE.isReadOnly(context.getELContext())) {
+                    // #9990 the binding is the source of truth, not a submitted value of a previous filter
+                    filterValue = Constants.EMPTY_STRING;
+                }
+                else if (params.containsKey(filterId)) {
                     filterValue = params.get(filterId);
                 }
                 else {

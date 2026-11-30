@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+
+        <h:form id="form">
+            <p:commandButton id="asset1" value="Asset 1" process="@this" update="right" action="#{dataTable068.select(0)}"/>
+            <p:commandButton id="asset2" value="Asset 2" process="@this" update="right" action="#{dataTable068.select(1)}"/>
+
+            <h:panelGroup id="right" layout="block">
+                <h:outputText id="filters" value="#{dataTable068.assets[0].filter}|#{dataTable068.assets[1].filter}"/>
+
+                <p:dataTable id="datatable" widgetVar="dtComponent" value="#{dataTable068.current.languages}" var="lang">
+                    <p:ajax event="filter" update=":form:filters"/>
+
+                    <p:column headerText="Name" filterBy="#{lang}" filterMatchMode="contains"
+                              filterValue="#{dataTable068.current.filter}">
+                        <h:outputText value="#{lang}"/>
+                    </p:column>
+                </p:dataTable>
+            </h:panelGroup>
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>
