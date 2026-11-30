@@ -456,6 +456,14 @@ public abstract class PrimeUIData extends UIDataPatch {
         return false;
     }
 
+    protected int getFirstRowToVisit() {
+        return getFirst();
+    }
+
+    protected int getRowsToVisit() {
+        return getRows();
+    }
+
     @Override
     protected boolean visitRows(VisitContext context, VisitCallback callback, boolean visitRows) {
         if (!(context instanceof VisitContextImpl)) {
@@ -467,8 +475,8 @@ public abstract class PrimeUIData extends UIDataPatch {
         int rowIndex = 0;
         int rows = 0;
         if (visitRows) {
-            rowIndex = getFirst() - 1;
-            rows = getRows();
+            rowIndex = getFirstRowToVisit() - 1;
+            rows = getRowsToVisit();
         }
 
         while (true) {

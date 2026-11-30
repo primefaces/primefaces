@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+
+        <h:form id="form">
+            <h:outputText id="selected" value="#{dataTable067.selected}"/>
+            <h:outputText id="loads" value="#{dataTable067.tracker.fullHistoryString}"/>
+            <p:remoteCommand name="resetLoads" process="@this" action="#{dataTable067.tracker.reset}"/>
+
+            <p:dataTable id="datatable" widgetVar="dtComponent" value="#{dataTable067.lazyDataModel}" var="lang"
+                         lazy="true" scrollable="true" liveScroll="true" scrollRows="5" scrollHeight="150">
+
+                <p:column headerText="Name">
+                    <h:outputText value="#{lang.name}"/>
+                </p:column>
+
+                <p:column headerText="Actions">
+                    <p:commandButton id="btnThis" value="@this" process="@this" update=":form:selected :form:loads"
+                                     action="#{dataTable067.select(lang)}"/>
+                    <p:commandButton id="btnForm" value="@form" process="@form" update=":form:selected :form:loads"
+                                     action="#{dataTable067.select(lang)}"/>
+                    <p:menuButton id="menu" value="Options">
+                        <p:menuitem id="item" value="Select" update=":form:selected :form:loads" action="#{dataTable067.select(lang)}"/>
+                    </p:menuButton>
+                </p:column>
+
+            </p:dataTable>
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>

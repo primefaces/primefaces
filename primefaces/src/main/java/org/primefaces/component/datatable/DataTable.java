@@ -83,6 +83,7 @@ import jakarta.faces.FacesException;
 import jakarta.faces.application.ResourceDependency;
 import jakarta.faces.component.FacesComponent;
 import jakarta.faces.component.UIComponent;
+import jakarta.faces.component.UINamingContainer;
 import jakarta.faces.component.visit.VisitCallback;
 import jakarta.faces.component.visit.VisitContext;
 import jakarta.faces.context.FacesContext;
@@ -203,7 +204,8 @@ public class DataTable extends DataTableBaseImpl {
         selectAll,
         expandedRowKeys,
         columnMeta,
-        width;
+        width,
+        liveScrollLoadedOffset;
     }
 
     public boolean shouldEncodeFeature(FacesContext context) {
@@ -546,9 +548,83 @@ public class DataTable extends DataTableBaseImpl {
         // set empty list if model returns null; this avoids multiple calls while visiting the component+rows
         model.setWrappedData(data != null ? data : Collections.emptyList());
 
+        if (isLiveScroll()) {
+            getStateHelper().put(InternalPropertyKeys.liveScrollLoadedOffset, offset);
+        }
+
         //Update paginator/livescroller for callback
         if (ComponentUtils.isRequestSource(this, getFacesContext()) && (isPaginator() || isLiveScroll() || isVirtualScroll())) {
             PrimeFaces.current().ajax().addCallbackParam("totalRecords", model.getRowCount());
+        }
+    }
+
+    /**
+     * Whether the data of the given row is loaded. Always true, except for lazy liveScroll where only a chunk is kept.
+     *
+     * @param rowIndex the row index
+     * @return false if the row must be loaded first
+     */
+    protected boolean isLiveScrollRowLoaded(int rowIndex) {
+        if (!isLiveScroll() || getRows() > 0) {
+            return true;
+        }
+
+        LazyDataModel<?> model = getLazyDataModel();
+        if (model == null || model.getWrappedData() == null || rowIndex >= model.getRowCount()) {
+            return true;
+        }
+
+        int offset = getLiveScrollLoadedOffset();
+        return rowIndex >= offset && rowIndex < offset + model.getPageSize();
+    }
+
+    protected int getLiveScrollLoadedOffset() {
+        return (Integer) getStateHelper().eval(InternalPropertyKeys.liveScrollLoadedOffset, 0);
+    }
+
+    /**
+     * #13882 lazy liveScroll only keeps one chunk in memory and loading all scrolled rows would defeat its purpose.
+     * A postback therefore only processes a single chunk: the one of the row which triggered the request
+     * (e.g. a button inside a row), otherwise the currently loaded one.
+     *
+     * @return the first row of the chunk to process, or -1 if this is not a postback of a lazy liveScroll table
+     */
+    protected int getLiveScrollChunkToProcess() {
+        FacesContext context = getFacesContext();
+        if (!isLiveScroll() || getRows() > 0 || !context.isPostback() || getLazyDataModel() == null) {
+            return -1;
+        }
+
+        int scrollRows = getScrollRows();
+        int rowIndex = getSourceRowIndex(context);
+        int chunk = rowIndex >= 0 && rowIndex < getScrollOffset() + scrollRows
+                ? rowIndex - (rowIndex % scrollRows)
+                : getLiveScrollLoadedOffset();
+
+        if (!isLiveScrollRowLoaded(chunk)) {
+            loadLazyScrollData(chunk, scrollRows);
+        }
+
+        return chunk;
+    }
+
+    /**
+     * @return the row index of the request source (e.g. 5 for "form:table:5:button"), or -1 if the source is not inside a row
+     */
+    protected int getSourceRowIndex(FacesContext context) {
+        String source = context.getExternalContext().getRequestParameterMap().get(Constants.RequestParams.PARTIAL_SOURCE_PARAM);
+        char separator = UINamingContainer.getSeparatorChar(context);
+        String prefix = getClientId(context) + separator;
+        if (source == null || !source.startsWith(prefix)) {
+            return -1;
+        }
+
+        int end = source.indexOf(separator, prefix.length());
+        try {
+            return Integer.parseInt(end == -1 ? source.substring(prefix.length()) : source.substring(prefix.length(), end));
+        }
+        catch (NumberFormatException e) {
+            return -1;
         }
     }
 
@@ -871,6 +947,17 @@ public class DataTable extends DataTableBaseImpl {
     }
 
     @Override
+    protected int getFirstRowToVisit() {
+        int chunk = getLiveScrollChunkToProcess();
+        return chunk == -1 ? super.getFirstRowToVisit() : chunk;
+    }
+
+    @Override
+    protected int getRowsToVisit() {
+        return getLiveScrollChunkToProcess() == -1 ? super.getRowsToVisit() : getScrollRows();
+    }
+
+    @Override
     protected void processChildren(FacesContext context, PhaseId phaseId) {
         if (getFacesContext().isPostback()) {
             loadLazyDataIfRequired();
@@ -883,7 +970,14 @@ public class DataTable extends DataTableBaseImpl {
 
         if (rows == 0) {
             if (isLiveScroll()) {
-                last = getScrollRows() + getScrollOffset();
+                int chunk = getLiveScrollChunkToProcess();
+                if (chunk == -1) {
+                    last = getScrollRows() + getScrollOffset();
+                }
+                else {
+                    first = chunk;
+                    last = chunk + getScrollRows();
+                }
             }
             else if (isVirtualScroll()) {
                 last = first + (getScrollRows() * 2);
