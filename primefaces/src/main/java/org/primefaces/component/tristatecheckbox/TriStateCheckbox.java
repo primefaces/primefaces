@@ -37,6 +37,11 @@ public class TriStateCheckbox extends TriStateCheckboxBase {
     public static final String COMPONENT_TYPE = "org.primefaces.component.TriStateCheckbox";
     public static final String UI_ICON = "ui-icon ";
 
+    /**
+     * Submitted value marking the empty (null) state, to distinguish it from a request where the input was not decoded.
+     */
+    public static final String EMPTY_SUBMITTED_VALUE = "";
+
     @Override
     public String getDefaultEventName() {
         return "valueChange";
@@ -49,21 +54,23 @@ public class TriStateCheckbox extends TriStateCheckboxBase {
         }
 
         Object submittedValue = getSubmittedValue();
-        if (submittedValue != null) {
-            super.validate(context);
+        if (EMPTY_SUBMITTED_VALUE.equals(submittedValue)) {
+            // explicitly submitted empty state -> set the model to null
+            Boolean newValue = null;
+
+            validateValue(context, newValue);
+
+            Object previousValue = getValue();
+            setValue(newValue);
+            setSubmittedValue(null);
+            if (compareValues(previousValue, newValue)) {
+                queueEvent(new ValueChangeEvent(this, previousValue, newValue));
+            }
             return;
         }
 
-        // special handling for allowed null value
-        Boolean newValue = null;
-
-        validateValue(context, newValue);
-
-        Object previousValue = getValue();
-        setValue(newValue);
-        setSubmittedValue(null);
-        if (compareValues(previousValue, newValue)) {
-            queueEvent(new ValueChangeEvent(this, previousValue, newValue));
-        }
+        // Boolean.TRUE / Boolean.FALSE -> default UIInput validation and model update
+        // null -> input was not decoded (e.g. TreeTable expand/collapse) -> UIInput skips it and keeps the model value
+        super.validate(context);
     }
 }
