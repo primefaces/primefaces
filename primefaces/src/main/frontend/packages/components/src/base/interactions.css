@@ -4,6 +4,23 @@
  * under the MIT license.
  */
 
+/*
+ * Swipe (PrimeFaces.interactions.swipe): the browser only pans in the directions without a swipe callback. Set on the
+ * descendants too, since touch-action stops at the nearest scroll container (e.g. the DataTable wrapper).
+ */
+.p-swipe-x,
+:where(.p-swipe-x) * {
+    touch-action: pan-y pinch-zoom;
+}
+.p-swipe-y,
+:where(.p-swipe-y) * {
+    touch-action: pan-x pinch-zoom;
+}
+.p-swipe-xy,
+:where(.p-swipe-xy) * {
+    touch-action: pinch-zoom;
+}
+
 .p-draggable-handle {
     touch-action: none;
 }

@@ -38,17 +38,19 @@ const DEFAULTS: SwipeOptions = {
 /** Maximum movement in pixels of a long tap. */
 const TAP_DISTANCE = 10;
 
+/** Classes setting `touch-action` on the element and its descendants, see base/interactions.css. */
+const TOUCH_CLASSES = ['p-swipe-x', 'p-swipe-y', 'p-swipe-xy'];
+
 /**
  * Swipe and long tap gestures of touch and pen pointers, replacing the jQuery TouchSwipe plugin. Sets `touch-action`
- * on the element, so the browser keeps scrolling in the directions without a swipe callback.
+ * on the element and its descendants (e.g. the scrollable wrapper of a DataTable, which would otherwise take the pan),
+ * so the browser keeps scrolling only in the directions without a swipe callback.
  */
 export class Swipe extends Interaction<SwipeOptions> {
     private start: { x: number; y: number; time: number; id: number } | null = null;
-    private readonly storedTouchAction: string;
 
     constructor(element: HTMLElement, options?: Partial<SwipeOptions>) {
         super(element, 'swipe', 'swipe', DEFAULTS, options);
-        this.storedTouchAction = element.style.touchAction;
         this.updateTouchAction();
 
         this.element.on('pointerdown' + this.namespace, (e) => this.onDown(e))
@@ -58,7 +60,7 @@ export class Swipe extends Interaction<SwipeOptions> {
 
     override destroy(): void {
         super.destroy();
-        this.element[0]!.style.touchAction = this.storedTouchAction;
+        this.element.removeClass(TOUCH_CLASSES);
     }
 
     protected override setOption(key: string, value: unknown): void {
@@ -109,10 +111,13 @@ export class Swipe extends Interaction<SwipeOptions> {
         const o = this.options;
         const horizontal = !!(o.swipeLeft || o.swipeRight);
         const vertical = !!(o.swipeUp || o.swipeDown);
-        const value = o.disabled || (!horizontal && !vertical) ? this.storedTouchAction
-            : horizontal && vertical ? 'pinch-zoom'
-            : horizontal ? 'pan-y pinch-zoom' : 'pan-x pinch-zoom';
-        this.element[0]!.style.touchAction = value;
+        const value = o.disabled || (!horizontal && !vertical) ? null
+            : horizontal && vertical ? 'p-swipe-xy'
+            : horizontal ? 'p-swipe-x' : 'p-swipe-y';
+        this.element.removeClass(TOUCH_CLASSES);
+        if (value) {
+            this.element.addClass(value);
+        }
     }
 }
 
