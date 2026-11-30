@@ -70,6 +70,7 @@ public class RequestStatsFilter implements Filter {
     private static final AtomicLong BOT_POSTBACKS = new AtomicLong();
 
     private static final Map<String, AtomicLong> BY_AGENT = new ConcurrentHashMap<>();
+    private static final Map<String, AtomicLong> BY_AGENT_COOKIELESS = new ConcurrentHashMap<>();
     private static final Map<String, AtomicLong> BY_BOT = new ConcurrentHashMap<>();
     private static final Map<String, AtomicLong> BY_PATH = new ConcurrentHashMap<>();
 
@@ -80,7 +81,9 @@ public class RequestStatsFilter implements Filter {
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain)
             throws IOException, ServletException {
 
-        if (request instanceof HttpServletRequest) {
+        // health probes are frequent and say nothing about the visitors
+        if (request instanceof HttpServletRequest
+                && !HealthServlet.PATH.equals(((HttpServletRequest) request).getServletPath())) {
             count((HttpServletRequest) request);
         }
 
@@ -91,9 +94,12 @@ public class RequestStatsFilter implements Filter {
         TOTAL.incrementAndGet();
         countInWindow();
 
+        String userAgent = request.getHeader("User-Agent");
+
         // bots do not send the JSESSIONID cookie back, so these are the requests which allocate a new session
         if (request.getRequestedSessionId() == null) {
             COOKIELESS.incrementAndGet();
+            track(BY_AGENT_COOKIELESS, userAgent);
         }
 
         if (request.getHeader("Faces-Request") != null) {
@@ -108,7 +114,6 @@ public class RequestStatsFilter implements Filter {
             track(BY_PATH, path);
         }
 
-        String userAgent = request.getHeader("User-Agent");
         track(BY_AGENT, userAgent);
 
         String bot = Bots.detect(userAgent);
@@ -199,6 +204,15 @@ public class RequestStatsFilter implements Filter {
      */
     public static Map<String, Long> getTopAgents(int limit) {
         return top(BY_AGENT, limit);
+    }
+
+    /**
+     * @param limit maximum amount of user agents to return.
+     * @return the user agents with the most requests without session cookie, highest first - so the agents which
+     *         allocate the most sessions, recognized as crawler or not.
+     */
+    public static Map<String, Long> getTopCookielessAgents(int limit) {
+        return top(BY_AGENT_COOKIELESS, limit);
     }
 
     /**

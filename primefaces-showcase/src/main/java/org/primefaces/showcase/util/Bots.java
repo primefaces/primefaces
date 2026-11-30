@@ -55,7 +55,10 @@ public final class Bots {
         "headlesschrome", "chrome-lighthouse",
         // scraper faking a browser: this exact Chrome 124 build (May 2024), on Windows and Mac alike, never sends
         // the session cookie back and so allocates a new session per request
-        "chrome/124.0.6367.207"
+        "chrome/124.0.6367.207",
+        // scraper faking Chrome 142 on Mac (Nov 2026, ~270 requests/min, a sixth of all traffic); real Mac users still
+        // on 142 share its budget
+        "mac os x 10_15_7) applewebkit/537.36 (khtml, like gecko) chrome/142.0.0.0"
     };
 
     private Bots() {

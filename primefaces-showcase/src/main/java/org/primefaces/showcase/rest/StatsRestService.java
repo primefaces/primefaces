@@ -132,6 +132,7 @@ public class StatsRestService {
 
         private final Map<String, Long> topBots;
         private final Map<String, Long> topAgents;
+        private final Map<String, Long> topCookielessAgents;
         private final Map<String, Long> topPaths;
         private final long total;
         private final long bots;
@@ -147,6 +148,7 @@ public class StatsRestService {
         public RequestStats(int limit) {
             topBots = RequestStatsFilter.getTopBots(limit);
             topAgents = RequestStatsFilter.getTopAgents(limit);
+            topCookielessAgents = RequestStatsFilter.getTopCookielessAgents(limit);
             topPaths = RequestStatsFilter.getTopPaths(limit);
             total = RequestStatsFilter.getTotal();
             bots = RequestStatsFilter.getBots();
@@ -235,6 +237,10 @@ public class StatsRestService {
 
         public Map<String, Long> getTopAgents() {
             return topAgents;
+        }
+
+        public Map<String, Long> getTopCookielessAgents() {
+            return topCookielessAgents;
         }
 
         public Map<String, Long> getTopPaths() {

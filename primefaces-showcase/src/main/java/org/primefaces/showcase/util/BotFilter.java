@@ -88,7 +88,8 @@ public class BotFilter implements Filter {
             HttpServletResponse httpResponse = (HttpServletResponse) response;
             String bot = Bots.detect(httpRequest.getHeader("User-Agent"));
 
-            if (bot != null && !NEVER_LIMITED.contains(bot)) {
+            // health probes often come from curl, which counts as a crawler
+            if (bot != null && !NEVER_LIMITED.contains(bot) && !HealthServlet.PATH.equals(httpRequest.getServletPath())) {
                 // a crawler has no reason to submit a form, so this only cuts the demos, never the content
                 if ("POST".equals(httpRequest.getMethod())) {
                     DENIED.incrementAndGet();
@@ -96,8 +97,9 @@ public class BotFilter implements Filter {
                     return;
                 }
 
-                // over budget: ask it to come back later instead of turning it away for good
-                if (REQUESTS_PER_MINUTE > 0 && isOverBudget(bot)) {
+                // over budget: ask it to come back later instead of turning it away for good. Resources are left out,
+                // as one page view alone loads 20-30 of them
+                if (REQUESTS_PER_MINUTE > 0 && !isResource(httpRequest) && isOverBudget(bot)) {
                     THROTTLED.incrementAndGet();
                     httpResponse.setHeader("Retry-After", "60");
                     httpResponse.sendError(429);
@@ -107,6 +109,11 @@ public class BotFilter implements Filter {
         }
 
         chain.doFilter(request, response);
+    }
+
+    private static boolean isResource(HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return path != null && path.contains("jakarta.faces.resource");
     }
 
     /**
