@@ -97,14 +97,21 @@
         }
     }
 
-    /* loading (dynamic): the spinner is prepended to the trigger and shown in front of it */
-    .p-icon-loading {
-        position: absolute;
-        top: 50%;
-        inset-inline-end: 100%;
-        margin-top: calc(-1 * var(--p-icon-size) / 2);
-        margin-inline: 0;
+    /* loading (dynamic): the spinner (added by the widget to the trigger) replaces the dropdown icon while the panel
+       loads (p-state-loading, set by PrimeFaces.utils.trackLoading), at once: the click expects feedback */
+    .p-selectonemenu-trigger > .p-icon-loading {
+        display: none;
         color: var(--p-select-dropdown-color);
+    }
+
+    &.p-state-loading .p-selectonemenu-trigger {
+        > .p-icon-loading {
+            display: inline-block;
+        }
+
+        > .p-selectonemenu-dropdown-icon {
+            display: none;
+        }
     }
 
     &.p-state-hover,

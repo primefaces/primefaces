@@ -812,6 +812,45 @@
     overflow: auto;
 }
 
+/*
+ * live / virtual scroll loads rows (p-state-loading on the scroll body, set by PrimeFaces.utils.trackLoading): the bar
+ * of the table loading state sticks to the bottom edge of the visible area. Live scroll appends, its rows stay; virtual
+ * scroll replaces the rendered rows, they fade like the table loading state
+ */
+.p-datatable-scrollable-body.p-state-loading::after {
+    content: "";
+    display: block;
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    height: var(--p-ajaxstatus-bar-height);
+    margin-block-start: calc(-1 * var(--p-ajaxstatus-bar-height));
+    background: linear-gradient(var(--p-ajaxstatus-bar-value-background) 0 0) no-repeat;
+    background-size: 40% 100%;
+    opacity: 0;
+    animation: fade-in 0s 0.25s forwards, p-loading-bar var(--p-ajaxstatus-bar-animation-duration) 0.25s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        background-size: 100% 100%;
+        animation: fade-in 0s 0.25s forwards;
+    }
+}
+
+/* the cells, not the tbody: see the table loading state in base/common.css */
+.p-datatable-scrollable-body.p-state-loading .p-datatable-virtualscroll-table > .p-datatable-data > tr > td {
+    animation: p-loading-fade var(--p-transition-duration) 0.25s forwards;
+}
+
+/* row expansion loads its content (p-state-loading on the row): the toggler becomes the spinner, after the same delay
+   as the table loading state; reduced motion stops the rotation (base/document.css) */
+.p-datatable-data > tr.p-state-loading > td > .p-row-toggler.p-icon {
+    animation: p-spin var(--p-ajaxstatus-loading-icon-animation-duration) 0.25s linear infinite;
+}
+
+.p-datatable-data > tr.p-state-loading > td > .p-row-toggler.p-icon::before {
+    animation: p-loading-icon 0s 0.25s forwards;
+}
+
 .p-datatable-scrollable-header,
 .p-datatable-scrollable-footer {
     overflow: hidden;

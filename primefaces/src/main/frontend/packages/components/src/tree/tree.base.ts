@@ -243,6 +243,8 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
                 }
             };
 
+            PrimeFaces.utils.trackLoading(this, options, node);
+
             if (this.hasBehavior('expand')) {
                 this.callBehavior('expand', options);
             }

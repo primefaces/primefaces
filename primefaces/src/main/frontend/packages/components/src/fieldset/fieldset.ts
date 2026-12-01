@@ -131,6 +131,7 @@ export class Fieldset<Cfg extends FieldsetCfg = FieldsetCfg> extends PrimeFaces.
             }
         };
 
+        PrimeFaces.utils.trackLoading(this, options, this.legend);
         PrimeFaces.ajax.Request.handle(options);
     }
 }

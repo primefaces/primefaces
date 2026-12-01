@@ -226,6 +226,9 @@
         > td .p-treetable-toggler {
             margin: 0;
             margin-inline-end: var(--p-treetable-body-cell-gap);
+            /* the button is taller than the text line: without negative block margins it grows the line box, which
+               sits higher in the cell than the text of the other cells (vertical-align: middle keeps the center) */
+            margin-block: -0.5em;
             width: var(--p-treetable-node-toggle-button-size);
             height: var(--p-treetable-node-toggle-button-size);
             background: transparent;
@@ -598,6 +601,16 @@
             border-top: 0 none;
         }
     }
+}
+
+/* node expansion: the row loads its children (p-state-loading on the row, set by the widget), the toggler becomes
+   the spinner after the same delay as the table loading state; reduced motion stops the rotation (base/document.css) */
+.p-treetable-data > tr.p-state-loading > td > .p-treetable-toggler {
+    animation: p-spin var(--p-ajaxstatus-loading-icon-animation-duration) 0.25s linear infinite;
+}
+
+.p-treetable-data > tr.p-state-loading > td > .p-treetable-toggler::before {
+    animation: p-loading-icon 0s 0.25s forwards;
 }
 
 .p-treetable-scrollable-body {

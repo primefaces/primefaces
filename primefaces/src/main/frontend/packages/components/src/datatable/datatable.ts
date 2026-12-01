@@ -399,8 +399,6 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
         this.tbody = this.getTbody();
         this.tfoot = this.getTfoot();
 
-        PrimeFaces.utils.registerAjaxLoadingHandler(this, ['_pagination', '_sorting', '_filtering']);
-
         if(this.cfg.paginator) {
             this.bindPaginator();
         }
@@ -2509,6 +2507,9 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             }
         };
 
+        // the bar at the bottom of the scroll body, the loaded rows stay
+        PrimeFaces.utils.trackLoading(this, options, this.scrollBody);
+
         if (this.hasBehavior('liveScroll')) {
             this.callBehavior('liveScroll', options);
         } else {
@@ -2560,6 +2561,9 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
                 this.originRowMeta = null;
             }
         };
+
+        PrimeFaces.utils.trackLoading(this, options, this.scrollBody);
+
         if (this.hasBehavior('virtualScroll')) {
             this.callBehavior('virtualScroll', options);
         } else {
@@ -2637,7 +2641,9 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             };
         }
 
-        if(this.hasBehavior('page')) {
+        PrimeFaces.utils.trackLoading(this, options);
+
+        if (this.hasBehavior('page')) {
             this.callBehavior('page', options);
         }
         else {
@@ -2848,6 +2854,8 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             }
         }
 
+        PrimeFaces.utils.trackLoading(this, options);
+
         if (this.hasBehavior('sort')) {
             this.callBehavior('sort', options);
         }
@@ -2999,7 +3007,9 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             }
         }
 
-        if(this.hasBehavior('filter')) {
+        PrimeFaces.utils.trackLoading(this, options);
+
+        if (this.hasBehavior('filter')) {
             this.callBehavior('filter', options);
         }
         else {
@@ -3726,6 +3736,8 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             this.loadedExpansionRows!.push(rowMeta.key!);
             this.writeRowExpansions();
         }
+
+        PrimeFaces.utils.trackLoading(this, options, row);
 
         if(this.hasBehavior('rowToggle')) {
             this.callBehavior('rowToggle', options);

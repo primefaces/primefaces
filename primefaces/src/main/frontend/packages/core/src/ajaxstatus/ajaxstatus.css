@@ -10,9 +10,10 @@
  *                      an element in the start facet (<f:facet name="start"><div class="p-ajaxstatus-bar"/></f:facet>)
  *                      or as styleClass of p:ajaxStatus itself, which then needs a start facet (its content is hidden).
  *
- * Inline ajax status: buttons (from the core), p:autoComplete and p:selectOneMenu get a spinner
+ * Inline ajax status: buttons (from the core) get a spinner
  * <span class="p-icon-loading p-icon p-loading-icon p-ajaxstatus-loading-icon"> while their request runs (the
- * --p-ajaxstatus-loading-icon token, rotated by the p-spin animation below).
+ * --p-ajaxstatus-loading-icon token, rotated by the p-spin animation below); p:autoComplete and p:selectOneMenu add it
+ * once and show it with CSS while they are p-state-loading.
  */
 
 /* the rotation of every spinner of the theme (blockUI, commandLink, dataScroller, deferred, outputPanel, inline ajax status);

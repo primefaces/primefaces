@@ -221,8 +221,6 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
         this.cfg.propagateSelectionUp = (this.cfg.propagateSelectionUp === undefined) ? true : this.cfg.propagateSelectionUp;
         this.cfg.propagateSelectionDown = (this.cfg.propagateSelectionDown === undefined) ? true : this.cfg.propagateSelectionDown;
 
-        PrimeFaces.utils.registerAjaxLoadingHandler(this, ['_pagination', '_sorting', '_filtering']);
-
         this.renderDeferred();
     }
 
@@ -491,6 +489,8 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             }
         };
 
+        PrimeFaces.utils.trackLoading(this, options);
+
         if (this.hasBehavior('filter')) {
             this.callBehavior('filter', options);
         }
@@ -529,6 +529,8 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
                 this.paginator!.updateUI();
             }
         };
+
+        PrimeFaces.utils.trackLoading(this, options);
 
         if (this.hasBehavior('page')) {
             this.callBehavior('page', options);
@@ -949,6 +951,8 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
         options.params!.push({ name: this.id + '_sortKey', value: this.joinSortMetaOption('col') });
         options.params!.push({ name: this.id + '_sortDir', value: this.joinSortMetaOption('order') });
 
+        PrimeFaces.utils.trackLoading(this, options);
+
         if (this.hasBehavior('sort')) {
             this.callBehavior('sort', options);
         }
@@ -996,6 +1000,8 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
                     this.updateVerticalScroll();
                 }
             };
+
+        PrimeFaces.utils.trackLoading(this, options, node);
 
         if (this.hasBehavior('expand')) {
             this.callBehavior('expand', options);

@@ -686,6 +686,9 @@ export class TabView<Cfg extends TabViewCfg = TabViewCfg> extends PrimeFaces.com
             }
         };
 
+        // the header of the loading tab, the content of the current tab stays until the new one is shown
+        PrimeFaces.utils.trackLoading(this, options, this.headerContainer.filter('[data-index="' + tabIndex + '"]'));
+
         if(this.hasBehavior('tabChange')) {
             this.callBehavior('tabChange', options);
         }

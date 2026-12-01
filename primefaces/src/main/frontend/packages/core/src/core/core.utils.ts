@@ -6,6 +6,9 @@ import { position } from "./core.position.js";
 import type { BaseComponent, DynamicOverlayComponent } from "./core.component.js";
 import { scrollParent as closestScrollParent } from "../interaction/interaction.js";
 
+/** Running requests per component or loading part (element), see `Utils.trackLoading`. */
+const loadingCounts = new WeakMap<object, number>();
+
 /**
  * The class with various utilities needed by PrimeFaces.
  */
@@ -475,42 +478,52 @@ export class Utils {
     }
 
     /**
-     * Marks the component as loading (`p-state-loading`, `aria-busy`) while one of its own global AJAX requests with
-     * one of the given parameters runs, e.g. paging or sorting; the CSS of the component shows the indicator. Removed
-     * when the component is destroyed or refreshed.
-     * @param component The component, the source of the requests.
-     * @param params Suffixes of the request parameters, appended to the component ID, e.g. `_pagination`.
-     * @returns Object that can be used to remove the handler.
+     * Marks the component, or a part of it, as loading (`p-state-loading`, `aria-busy`) while the request of the given
+     * options runs, e.g. paging or expanding a row; the CSS of the component shows the indicator. It starts with
+     * `onstart` (a request that is cancelled or still queued does not count) and ends with `oncomplete`, after the last
+     * of overlapping requests. Call it on the final options, right before passing them to
+     * `PrimeFaces.ajax.Request.handle` or `callBehavior`.
+     * @param component The component that loads.
+     * @param options The AJAX options or behavior extender, its `onstart` and `oncomplete` are wrapped.
+     * @param target The loading part, e.g. a row; the component itself by default.
+     * @param busy Whether to set `aria-busy`: not on an input the user types in, screen readers may hold back its output.
+     * @returns The given options.
      */
-    registerAjaxLoadingHandler(component: BaseComponent, params: string[]): PrimeFaces.Unbindable {
-        const names = params.map(param => component.id + param);
-        const namespace = '.' + component.id + '_loading';
-        let count = 0;
-        const matches = (settings: JQuery.AjaxSettings): boolean => {
-            const data: unknown = settings.data;
-            const query = data instanceof FormData ? data : typeof data === 'string' ? new URLSearchParams(data) : null;
-            return !!query && ajax.Utils.isXhrSource(component, settings) && names.some(name => query.has(name));
+    trackLoading<T extends Pick<PrimeFaces.ajax.Configuration, 'onstart' | 'oncomplete'>>(
+        component: BaseComponent, options: T, target?: JQuery, busy = true): T {
+        const { onstart, oncomplete } = options;
+        // the component is resolved late: a full update may have replaced its element while another request was running
+        const key: object = target?.[0] ?? component;
+        const element = (): JQuery => target ?? component.jq;
+        let started = false;
+
+        options.onstart = function(cfg) {
+            if (onstart?.call(this, cfg) === false) {
+                return false;
+            }
+            started = true;
+            loadingCounts.set(key, (loadingCounts.get(key) ?? 0) + 1);
+            element().addClass('p-state-loading').attr('aria-busy', busy ? 'true' : null);
+            return true;
         };
 
-        $(document).off(namespace)
-            .on('pfAjaxSend' + namespace, (_e, _xhr, settings: JQuery.AjaxSettings) => {
-                if (matches(settings) && count++ === 0) {
-                    component.jq.addClass('p-state-loading').attr('aria-busy', 'true');
+        options.oncomplete = function(...args) {
+            try {
+                oncomplete?.apply(this, args);
+            }
+            finally {
+                if (started) {
+                    started = false;
+                    const count = (loadingCounts.get(key) ?? 1) - 1;
+                    loadingCounts.set(key, count);
+                    if (count === 0) {
+                        element().removeClass('p-state-loading').attr('aria-busy', null);
+                    }
                 }
-            })
-            .on('pfAjaxComplete' + namespace, (_e, _xhr, settings: JQuery.AjaxSettings) => {
-                // a full update replaced the component: the new one never saw the start
-                if (count > 0 && matches(settings) && --count === 0) {
-                    component.jq.removeClass('p-state-loading').removeAttr('aria-busy');
-                }
-            });
-
-        const unbind = () => {
-            $(document).off(namespace);
+            }
         };
-        component.addDestroyListener(unbind);
-        component.addRefreshListener(unbind);
-        return { unbind };
+
+        return options;
     }
 
     /**

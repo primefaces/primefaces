@@ -342,6 +342,36 @@
     }
 }
 
+/*
+ * dynamic tab loads its content (p-state-loading on the header, set by PrimeFaces.utils.trackLoading): its active bar
+ * runs as the indeterminate bar of the table loading state, after the same delay; the current tab stays active until
+ * the content is shown. Left / right: the bar runs vertically; reduced motion: a static bar
+ */
+.p-tabs > :is(.p-tabs-nav, .p-tabs-navscroller > .p-tabs-nav) > li.p-tabs-header.p-state-loading::after {
+    height: max(var(--p-tabs-active-bar-height), var(--p-ajaxstatus-bar-height));
+    background: linear-gradient(var(--p-tabs-active-bar-background) 0 0) no-repeat;
+    background-size: 40% 100%;
+    opacity: 0;
+    animation: fade-in 0s 0.25s forwards, p-loading-bar var(--p-ajaxstatus-bar-animation-duration) 0.25s linear infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+        background-size: 100% 100%;
+        animation: fade-in 0s 0.25s forwards;
+    }
+}
+
+.p-tabs:is(.p-tabs-left, .p-tabs-right) > .p-tabs-nav > li.p-tabs-header.p-state-loading::after {
+    width: max(var(--p-tabs-active-bar-height), var(--p-ajaxstatus-bar-height));
+    height: auto;
+    background-size: 100% 40%;
+    animation-name: fade-in, p-loading-bar-vertical;
+
+    @media (prefers-reduced-motion: reduce) {
+        background-size: 100% 100%;
+        animation: fade-in 0s 0.25s forwards;
+    }
+}
+
 /* vertical tablist: the nav floats next to the panels */
 .p-tabs-left::after,
 .p-tabs-right::after {

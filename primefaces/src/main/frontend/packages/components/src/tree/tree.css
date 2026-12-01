@@ -305,6 +305,16 @@
     }
 }
 
+/* node expansion: the node loads its children (p-state-loading on the node, set by the widget), the toggler becomes
+   the spinner after the same delay as the table loading state; reduced motion stops the rotation (base/document.css) */
+.p-treenode.p-state-loading > .p-treenode-content > .p-tree-toggler {
+    animation: p-spin var(--p-ajaxstatus-loading-icon-animation-duration) 0.25s linear infinite;
+}
+
+.p-treenode.p-state-loading > .p-treenode-content > .p-tree-toggler::before {
+    animation: p-loading-icon 0s 0.25s forwards;
+}
+
 .p-tree-droppoint {
     list-style: none outside none;
     margin: 0;

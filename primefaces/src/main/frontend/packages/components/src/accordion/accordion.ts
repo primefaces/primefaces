@@ -400,6 +400,8 @@ export class AccordionPanel<Cfg extends AccordionPanelCfg = AccordionPanelCfg> e
             }
         };
 
+        PrimeFaces.utils.trackLoading(this, options, panel.prev('.p-accordion-header'));
+
         if (this.hasBehavior('tabChange')) {
             this.callBehavior('tabChange', options);
         }

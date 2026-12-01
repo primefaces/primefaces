@@ -209,10 +209,10 @@
 }
 
 /*
- * loading state of dataTable, treeTable and dataView (p-state-loading, set by the core while their paging, sorting or
- * filtering request runs): an indeterminate bar at the top edge like p-ajaxstatus-bar (its tokens), over the content
- * without moving it, and the rows / items that are about to be replaced fade. Both after a delay, so fast responses do
- * not flicker; reduced motion: a static bar.
+ * loading state of dataTable, treeTable and dataView (p-state-loading, set by PrimeFaces.utils.trackLoading while their
+ * paging, sorting or filtering request runs): an indeterminate bar at the top edge like p-ajaxstatus-bar (its tokens),
+ * over the content without moving it, and the rows / items that are about to be replaced fade. Both after a delay, so
+ * fast responses do not flicker; reduced motion: a static bar.
  */
 :is(.p-datatable, .p-treetable, .p-dataview).p-state-loading {
     &::before {
@@ -245,6 +245,14 @@
     }
 }
 
+/* an icon becomes the loading spinner (tree / treeTable / row expansion / accordion / fieldset toggler): its ::before
+   swaps the icon, the element itself rotates with p-spin (a mask on the rotating element leaks its box edges in Firefox) */
+@keyframes p-loading-icon {
+    to {
+        mask-image: var(--p-ajaxstatus-loading-icon);
+    }
+}
+
 @keyframes p-loading-bar {
     from {
         background-position: -70% 0;
@@ -252,6 +260,17 @@
 
     to {
         background-position: 170% 0;
+    }
+}
+
+/* p-loading-bar on a vertical bar (active bar of a left / right tabView) */
+@keyframes p-loading-bar-vertical {
+    from {
+        background-position: 0 -70%;
+    }
+
+    to {
+        background-position: 0 170%;
     }
 }
 

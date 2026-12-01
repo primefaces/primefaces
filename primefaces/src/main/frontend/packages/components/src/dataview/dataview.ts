@@ -39,8 +39,6 @@ export class DataView<Cfg extends DataViewCfg = DataViewCfg> extends PrimeFaces.
         this.layoutOptions = this.header.children('.p-dataview-layout-options');
         this.buttons = this.layoutOptions.children('div');
 
-        PrimeFaces.utils.registerAjaxLoadingHandler(this, ['_pagination', '_layout']);
-
         if (this.cfg.paginator) {
             this.setupPaginator();
         }
@@ -148,6 +146,7 @@ export class DataView<Cfg extends DataViewCfg = DataViewCfg> extends PrimeFaces.
             }
         };
 
+        PrimeFaces.utils.trackLoading(this, options);
         PrimeFaces.ajax.Request.handle(options);
     }
 
@@ -181,6 +180,8 @@ export class DataView<Cfg extends DataViewCfg = DataViewCfg> extends PrimeFaces.
                 this.paginator!.updateUI();
             }
         };
+
+        PrimeFaces.utils.trackLoading(this, options);
 
         if (this.hasBehavior('page')) {
             this.callBehavior('page', options);

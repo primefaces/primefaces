@@ -100,8 +100,6 @@ export class SelectOneMenu<Cfg extends SelectOneMenuCfg = SelectOneMenuCfg> exte
     items?: JQuery | null;
     /** The DOM element for the container with the available selectable options. */
     itemsContainer?: JQuery;
-    /** Whether an AJAX request for the autocompletion items is currently in progress. */
-    querying?: boolean;
     /** The DOM element for the wrapper with the container with the available selectable options. */
     itemsWrapper: JQuery = $();
     /** The hidden input that can be focused via the tab key etc. (only used with editable="true") */
@@ -151,6 +149,10 @@ export class SelectOneMenu<Cfg extends SelectOneMenuCfg = SelectOneMenuCfg> exte
         }
         this.label = this.jq.find('.p-selectonemenu-label');
         this.menuIcon = this.jq.children('.p-selectonemenu-trigger');
+        // the spinner, shown by the CSS while the dynamic panel loads (p-state-loading)
+        if (this.cfg.dynamic && !this.menuIcon.children('.p-icon-loading').length) {
+            this.menuIcon.prepend('<span class="p-icon-loading p-icon p-loading-icon p-ajaxstatus-loading-icon" aria-hidden="true"></span>');
+        }
 
         this.keyboardTarget = this.cfg.editable ? this.focusInput! : this.label;
 
@@ -1507,8 +1509,6 @@ export class SelectOneMenu<Cfg extends SelectOneMenuCfg = SelectOneMenuCfg> exte
      * Loads the overlay panel with the selectable options, if dynamic mode is enabled.
      */
     private dynamicPanelLoad(): void {
-        this.setQuerying(true);
-
         const options: PrimeFaces.ajax.Configuration = {
             source: this.getId(),
             process: this.getId(),
@@ -1541,10 +1541,10 @@ export class SelectOneMenu<Cfg extends SelectOneMenuCfg = SelectOneMenuCfg> exte
 
                 this.initContents();
                 this.bindItemEvents();
-                this.setQuerying(false);
             }
         };
 
+        PrimeFaces.utils.trackLoading(this, options, undefined, false);
         PrimeFaces.ajax.Request.handle(options);
     }
 
@@ -1576,21 +1576,9 @@ export class SelectOneMenu<Cfg extends SelectOneMenuCfg = SelectOneMenuCfg> exte
         }
     }
 
-    /**
-     * Sets the querying state.
-     * @param state Querying state to set.
-     */
-    private setQuerying(state: boolean): void {
-        if (state && !this.querying) {
-            this.jq.addClass('p-state-loading');
-            this.menuIcon.prepend('<span class="p-icon-loading p-icon p-loading-icon p-ajaxstatus-loading-icon"></span>');
-
-        }
-        else if (!state && this.querying) {
-            this.jq.removeClass('p-state-loading');
-            this.menuIcon.find('.p-icon-loading').remove();
-        }
-        this.querying = state;
+    /** Whether the dynamic panel is currently loading. */
+    get querying(): boolean {
+        return this.jq.hasClass('p-state-loading');
     }
 
     /**

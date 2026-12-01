@@ -78,3 +78,13 @@
         padding: var(--p-fieldset-content-padding);
     }
 }
+
+/* dynamic content loads on the first expand (p-state-loading on the legend, set by PrimeFaces.utils.trackLoading): the
+   toggler becomes the spinner after the delay of the table loading state, like the accordion */
+.p-fieldset-legend.p-state-loading .p-fieldset-toggler {
+    animation: p-spin var(--p-ajaxstatus-loading-icon-animation-duration) 0.25s linear infinite;
+}
+
+.p-fieldset-legend.p-state-loading .p-fieldset-toggler::before {
+    animation: p-loading-icon 0s 0.25s forwards;
+}

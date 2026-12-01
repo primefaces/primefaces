@@ -513,9 +513,10 @@ export class Paginator<Cfg extends PaginatorCfg = PaginatorCfg> extends PrimeFac
         this.rppSelect.find('option[value="'+rpp+'"]').attr('selected', 'selected');
     }
 
-    /** Whether the owner (e.g. the DataTable) is loading a page, see `PrimeFaces.utils.registerAjaxLoadingHandler`. */
+    /** Whether the owner (e.g. the DataTable) is loading a page, see `PrimeFaces.utils.trackLoading`. */
     private isLoading(): boolean {
-        return this.jq.closest('.p-state-loading').length > 0;
+        // the owner itself: a loading row, node or scroll body of an outer component must not block a nested paginator
+        return this.jq.closest('.p-datatable, .p-treetable, .p-dataview').hasClass('p-state-loading');
     }
 
     /**

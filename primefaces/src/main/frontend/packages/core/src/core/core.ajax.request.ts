@@ -101,7 +101,8 @@ export class AjaxRequest {
         if (cfg.onstart) {
             retVal = cfg.onstart.call(this, cfg);
         }
-        if (cfg.ext && cfg.ext.onstart) {
+        // the extension (e.g. datatable paging) runs only when the callback of the behavior did not cancel
+        if (retVal !== false && cfg.ext && cfg.ext.onstart) {
             retVal = cfg.ext.onstart.call(this, cfg);
         }
 

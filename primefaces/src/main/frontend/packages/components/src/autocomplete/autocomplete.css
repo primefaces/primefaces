@@ -103,18 +103,24 @@
         --_icon: var(--p-autocomplete-dropdown-icon);
     }
 
-    .p-icon-loading {
+    /* the spinner (added by the widget) while the query runs (p-state-loading, set by PrimeFaces.utils.trackLoading),
+       at once: typing expects feedback. The element rotates, its ::before is the masked icon (a mask on the rotating
+       element itself leaks its box edges in Firefox); reduced motion stops the rotation (base/document.css) */
+    > .p-icon-loading {
+        display: none;
         position: absolute;
         top: 50%;
-    }
-
-    &.p-state-loading .p-icon-loading {
         inset-inline-end: var(--p-autocomplete-padding-x);
         margin-top: calc(-1 * var(--p-icon-size) / 2);
         color: var(--p-form-field-icon-color);
+        pointer-events: none;
     }
 
-    &.p-state-loading.p-autocomplete-dd .p-icon-loading {
+    &.p-state-loading > .p-icon-loading {
+        display: inline-block;
+    }
+
+    &.p-autocomplete-dd > .p-icon-loading {
         inset-inline-end: calc(var(--p-autocomplete-padding-x) + var(--p-autocomplete-dropdown-width));
     }
 }

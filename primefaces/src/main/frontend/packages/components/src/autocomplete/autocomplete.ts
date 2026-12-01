@@ -179,8 +179,6 @@ export class AutoComplete<Cfg extends AutoCompleteCfg = AutoCompleteCfg> extends
     preventInputChangeEvent?: boolean;
     /** Text previously entered in the input field. */
     previousText?: string;
-    /** Whether an AJAX request for the autocompletion items is currently in progress. */
-    querying?: boolean;
     /** Unbind callback for the resize handler. */
     resizeHandler?: PrimeFaces.Unbindable;
     /** Unbind callback for the scroll handler. */
@@ -214,6 +212,10 @@ export class AutoComplete<Cfg extends AutoCompleteCfg = AutoCompleteCfg> extends
         this.hinput = $(this.jqId + '_hinput');
         this.panel = this.jq.children(this.panelId);
         this.dropdown = this.jq.children('.p-button');
+        // the spinner, shown by the CSS while a query runs (p-state-loading)
+        if (!this.jq.children('.p-icon-loading').length) {
+            this.jq.append('<span class="p-icon-loading p-icon p-loading-icon p-ajaxstatus-loading-icon" aria-hidden="true"></span>');
+        }
         this.active = true;
         this.cfg.pojo = this.hinput.length == 1;
         this.cfg.minLength = this.cfg.minLength != undefined ? this.cfg.minLength : 1;
@@ -1007,8 +1009,6 @@ export class AutoComplete<Cfg extends AutoCompleteCfg = AutoCompleteCfg> extends
             return;
         }
 
-        this.setQuerying(true);
-
         if (this.cfg.itemtip) {
             this.itemtip.hide();
         }
@@ -1058,7 +1058,6 @@ export class AutoComplete<Cfg extends AutoCompleteCfg = AutoCompleteCfg> extends
                     return true;
                 },
                 oncomplete: () => {
-                    this.setQuerying(false);
                     this.isDynamicLoaded = this.requestId === currentRequestId;
                 }
             };
@@ -1076,10 +1075,9 @@ export class AutoComplete<Cfg extends AutoCompleteCfg = AutoCompleteCfg> extends
             }
         }
 
-        if (this.hasBehavior('query')) {
-            this.callBehavior('query', options);
-        }
-        else if (this.cfg.completeEndpoint) {
+        if (this.cfg.completeEndpoint && !this.hasBehavior('query')) {
+            // not a PrimeFaces request, trackLoading can't wrap it
+            this.jq.addClass('p-state-loading');
             $.ajax({
                 url: this.cfg.completeEndpoint,
                 data: { query: query },
@@ -1104,29 +1102,27 @@ export class AutoComplete<Cfg extends AutoCompleteCfg = AutoCompleteCfg> extends
 
                 this.showSuggestions(query);
             }).always(() => {
-                this.setQuerying(false);
+                this.jq.removeClass('p-state-loading');
             });
         }
         else {
-            PrimeFaces.ajax.Request.handle(options!);
+            if (options) {
+                PrimeFaces.utils.trackLoading(this, options, undefined, false);
+            }
+
+            if (this.hasBehavior('query')) {
+                this.callBehavior('query', options);
+            }
+            else {
+                PrimeFaces.ajax.Request.handle(options!);
+            }
         }
 
     }
 
-    /**
-     * Sets the querying state.
-     * @param state Querying state to set.
-     */
-    private setQuerying(state: boolean): void {
-        if (state && !this.querying) {
-            this.jq.addClass('p-state-loading')
-                .append('<span class="p-icon-loading p-icon p-loading-icon p-ajaxstatus-loading-icon"></span>');
-        }
-        else if (!state && this.querying) {
-            this.jq.removeClass('p-state-loading')
-                .find('.p-icon-loading').remove();
-        }
-        this.querying = state;
+    /** Whether a request for the autocompletion items is currently in progress. */
+    get querying(): boolean {
+        return this.jq.hasClass('p-state-loading');
     }
 
     /**

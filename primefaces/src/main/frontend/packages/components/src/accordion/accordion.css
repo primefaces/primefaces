@@ -211,3 +211,13 @@
         }
     }
 }
+
+/* dynamic tab loads its content (p-state-loading on the header, set by PrimeFaces.utils.trackLoading): the toggler
+   becomes the spinner after the delay of the table loading state; reduced motion stops the rotation (base/document.css) */
+.p-accordion-header.p-state-loading > .p-accordion-toggler {
+    animation: p-spin var(--p-ajaxstatus-loading-icon-animation-duration) 0.25s linear infinite;
+}
+
+.p-accordion-header.p-state-loading > .p-accordion-toggler::before {
+    animation: p-loading-icon 0s 0.25s forwards;
+}

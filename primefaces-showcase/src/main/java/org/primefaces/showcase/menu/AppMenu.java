@@ -507,6 +507,7 @@ public class AppMenu {
         miscMenuItems.add(new MenuItem("ImportConstants", "/misc/importConstants"));
         miscMenuItems.add(new MenuItem("ImportEnum", "/misc/importEnum"));
         miscMenuItems.add(new MenuItem("Lifecycle", "/misc/lifecycle"));
+        miscMenuItems.add(new MenuItem("Loading States", "/misc/loading", "New"));
         miscMenuItems.add(new MenuItem("Log", "/misc/log"));
         miscMenuItems.add(new MenuItem("Focus", "/misc/focus"));
         miscMenuItems.add(new MenuItem("Hotkey", "/misc/hotkey"));
