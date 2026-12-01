@@ -28,9 +28,8 @@ import org.primefaces.util.Constants;
 import org.primefaces.util.LangUtils;
 
 import java.io.Serial;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.event.PhaseEvent;
@@ -43,22 +42,21 @@ public class LifecyclePhaseListener implements PhaseListener {
 
     public static PhaseInfo getPhaseInfo(PhaseId id, FacesContext facesContext) {
 
+        // the store lives in the session and is shared by concurrent requests of that session (e.g. several tabs),
+        // so it must be thread safe: a plain HashMap throws ConcurrentModificationException from computeIfAbsent
         Map<String, Object> session = facesContext.getExternalContext().getSessionMap();
-        Map<String, LinkedHashMap<Integer, PhaseInfo>> storePerView = (Map<String, LinkedHashMap<Integer, PhaseInfo>>)
-                session.computeIfAbsent(LifecyclePhaseListener.class.getName(), k -> new HashMap<>());
+        Map<String, Map<Integer, PhaseInfo>> storePerView = (Map<String, Map<Integer, PhaseInfo>>)
+                session.computeIfAbsent(LifecyclePhaseListener.class.getName(), k -> new ConcurrentHashMap<>());
 
         String viewId = ComponentUtils.calculateViewId(facesContext);
 
-        LinkedHashMap<Integer, PhaseInfo> store = storePerView.computeIfAbsent(viewId, k -> new LinkedHashMap<>());
+        Map<Integer, PhaseInfo> store = storePerView.computeIfAbsent(viewId, k -> new ConcurrentHashMap<>());
 
-        PhaseInfo phaseInfo = store.get(id.getOrdinal());
-        if (phaseInfo == null) {
-            phaseInfo = new PhaseInfo();
-            phaseInfo.setPhase(id.getOrdinal());
-            store.put(id.getOrdinal(), phaseInfo);
-        }
-
-        return phaseInfo;
+        return store.computeIfAbsent(id.getOrdinal(), ordinal -> {
+            PhaseInfo phaseInfo = new PhaseInfo();
+            phaseInfo.setPhase(ordinal);
+            return phaseInfo;
+        });
     }
 
     @Override
