@@ -673,6 +673,12 @@ layer:
   theme (`arya`, `vela`, `*-dark`).
 - **The default follows the operating system** (`color-scheme: light dark`): after the upgrade, users with a dark OS
   setting get dark components. Applications whose own CSS is light only set `:root { color-scheme: light; }`.
+- **The themes `aura`, `lara`, `nora` and `metal` do not define a font** (`--p-typography-font-family: inherit`): the
+  components use the font of the page. Applications without an own `font-family`, which relied on the font of the SASS
+  theme, fall back to the browser default (usually a serif font). Set the font of the page, e.g.
+  `body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }`
+  (the font of the former `saga` / `nova` themes), or only the font of the components with the token
+  `--p-typography-font-family`. `material` and `glass` define their own font.
 - The CSS variables of the SASS themes (`--primary-color`, `--primary-color-text`, `--surface-a` ... `--surface-f`,
   `--surface-ground`, `--surface-border`, `--surface-0` ... `--surface-900`, `--text-color`, `--text-color-secondary`,
   `--font-family`, `--border-radius`, `--focus-ring`, `--maskbg`, the palettes like `--blue-500`, ...) are gone. Use the
