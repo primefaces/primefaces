@@ -238,6 +238,8 @@ public class ScheduleRenderer extends CoreRenderer<Schedule> {
                 .attr("eventStartEditable", component.isDraggable())
                 .attr("eventDurationEditable", component.isResizable())
                 .attr("selectable", component.isSelectable(), false)
+                .attr("droppable", component.isDroppable(), false)
+                .attr("dropAccept", component.getDropAccept(), null)
                 .attr("slotLabelInterval", component.getSlotLabelInterval(), null)
                 .attr("eventTimeFormat", component.getTimeFormat(), null) //https://momentjs.com/docs/#/displaying/
                 .attr("weekNumbers", isShowWeekNumbers, false)

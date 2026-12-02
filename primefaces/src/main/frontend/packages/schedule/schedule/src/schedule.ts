@@ -11,11 +11,18 @@ import {
 } from "@fullcalendar/core";
 import allLocales from "@fullcalendar/core/locales-all.js";
 import dayGridPlugin from "@fullcalendar/daygrid";
-import interactionPlugin, { type DateClickArg, type EventResizeDoneArg } from "@fullcalendar/interaction";
+import interactionPlugin, { Draggable, type DateClickArg, type DropArg, type EventResizeDoneArg } from "@fullcalendar/interaction";
 import listPlugin from "@fullcalendar/list";
 import momentPlugin from "@fullcalendar/moment";
 import momentTimezonePlugin from "@fullcalendar/moment-timezone";
 import timeGridPlugin from "@fullcalendar/timegrid";
+
+/**
+ * CSS selectors (`dropAccept`) whose elements were already made draggable onto schedules. One draggable per selector
+ * for the whole page, a second one would drop the same element twice when several schedules share the selector. They
+ * are never destroyed: a single listener on the body per selector, which also covers elements added later by AJAX.
+ */
+const externalDraggableSelectors = new Set<string>();
 
 /** The options of a FullCalendar view. */
 type ViewOptions = NonNullable<CalendarOptions["views"]>[string];
@@ -286,6 +293,28 @@ export class Schedule<Cfg extends ScheduleCfg = ScheduleCfg> extends PrimeFaces.
                 this.callBehavior('eventResize', ext);
             }
         };
+
+        if (this.cfg.options.droppable) {
+            this.cfg.options.drop = (dropInfo: DropArg) => {
+                if (this.hasBehavior('drop')) {
+                    const ext = {
+                        params: [
+                            { name: this.id + '_dropDate', value: dropInfo.date.toISOString() },
+                            { name: this.id + '_dropAllDay', value: dropInfo.allDay },
+                            { name: this.id + '_dragId', value: dropInfo.draggedEl.id }
+                        ]
+                    };
+
+                    this.callBehavior('drop', ext);
+                }
+            };
+
+            const dropAccept = this.cfg.options.dropAccept;
+            if (typeof dropAccept === 'string' && dropAccept && !externalDraggableSelectors.has(dropAccept)) {
+                externalDraggableSelectors.add(dropAccept);
+                new Draggable(document.body, { itemSelector: dropAccept });
+            }
+        }
 
         if (this.cfg.options.selectable) {
             this.cfg.options.select = (selectionInfo: DateSelectArg) => {

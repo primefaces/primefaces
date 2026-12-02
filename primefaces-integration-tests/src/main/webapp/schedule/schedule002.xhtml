@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+
+        <h:form id="form">
+            <p:messages id="msgs" showDetail="true">
+                <p:autoUpdate/>
+            </p:messages>
+
+            <div id="item1" class="external-item">Item 1</div>
+
+            <p:schedule id="schedule" value="#{schedule002.eventModel}" ref="myschedule" timeZone="UTC" clientTimeZone="UTC"
+                        droppable="true" dropAccept=".external-item">
+                <p:ajax event="drop" listener="#{schedule002.onDrop}" oncomplete="PF('myschedule').update();"/>
+            </p:schedule>
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>
