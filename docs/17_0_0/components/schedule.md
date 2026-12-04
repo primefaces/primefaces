@@ -137,6 +137,32 @@ public class ScheduleBean {
   }
 }
 ```
+## Dropping External Elements
+With `droppable="true"`, elements outside the schedule that match the CSS selector of `dropAccept` can be dragged
+onto it, see https://fullcalendar.io/docs/v5/external-dragging. The schedule does not create an event by itself, the
+`drop` Ajax behavior event receives an `org.primefaces.event.schedule.ScheduleDropEvent` with the date (`getDate()`,
+in `timeZone`), whether it was dropped on an all-day slot (`isAllDay()`) and the id of the dropped element
+(`getDragId()`), so the listener can add an event to the model and refresh the schedule with `PF('ref').update()`.
+
+```xhtml
+<div id="meeting" class="external-event">Meeting</div>
+
+<p:schedule value="#{bean.eventModel}" ref="myschedule" droppable="true" dropAccept=".external-event">
+    <p:ajax event="drop" listener="#{bean.onDrop}" oncomplete="PF('myschedule').update();" />
+</p:schedule>
+```
+
+```java
+public void onDrop(ScheduleDropEvent event) {
+    eventModel.addEvent(DefaultScheduleEvent.builder()
+            .title(event.getDragId())
+            .startDate(event.getDate())
+            .endDate(event.getDate().plusHours(1))
+            .allDay(event.isAllDay())
+            .build());
+}
+```
+
 ## Lazy Loading
 Schedule assumes whole set of events are eagerly provided in ScheduleModel, if you have a huge
 data set of events, lazy loading features would help to improve performance. In lazy loading mode,

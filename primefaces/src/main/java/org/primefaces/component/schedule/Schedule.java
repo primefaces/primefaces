@@ -26,6 +26,7 @@ package org.primefaces.component.schedule;
 import org.primefaces.cdk.api.FacesComponentInfo;
 import org.primefaces.el.ValueExpressionAnalyzer;
 import org.primefaces.event.SelectEvent;
+import org.primefaces.event.schedule.ScheduleDropEvent;
 import org.primefaces.event.schedule.ScheduleEntryMoveEvent;
 import org.primefaces.event.schedule.ScheduleEntryResizeEvent;
 import org.primefaces.event.schedule.ScheduleRangeEvent;
@@ -153,6 +154,14 @@ public class Schedule extends ScheduleBaseImpl {
                 wrapperEvent = new ScheduleEntryResizeEvent(this, behaviorEvent.getBehavior(), resizedEvent,
                         startDeltaYear, startDeltaMonth, startDeltaDay, startDeltaMinute,
                         endDeltaYear, endDeltaMonth, endDeltaDay, endDeltaMinute);
+            }
+            else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.drop)) {
+                ZoneId zoneId = CalendarUtils.calculateZoneId(this.getTimeZone());
+                LocalDateTime date = CalendarUtils.toLocalDateTime(zoneId, params.get(clientId + "_dropDate"));
+                boolean allDay = Boolean.parseBoolean(params.get(clientId + "_dropAllDay"));
+                String dragId = params.get(clientId + "_dragId");
+
+                wrapperEvent = new ScheduleDropEvent(this, behaviorEvent.getBehavior(), date, allDay, dragId);
             }
             else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.viewChange)) {
                 wrapperEvent = new SelectEvent<>(this, behaviorEvent.getBehavior(), getView());
