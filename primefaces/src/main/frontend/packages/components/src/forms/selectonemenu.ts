@@ -209,15 +209,16 @@ export class SelectOneMenu<Cfg extends SelectOneMenuCfg = SelectOneMenuCfg> exte
         }
 
         if (!this.cfg.editable) {
-            // non-editable menus omit the label "for" (a <span> is not labelable), so wire click-to-focus
-            // from the aria-labelledby label to the focusable span ourselves
+            // the label "for" points to the hidden native select, so cancel the default label activation
+            // (it would open the native picker, #15634) and focus the keyboard target ourselves
             const labeledBy = this.label.attr('aria-labelledby');
             this.labeledBy = null;
             if (labeledBy) {
                 const eltLabeledBy = document.getElementById(labeledBy);
                 if (eltLabeledBy) {
                     this.labeledBy = $(eltLabeledBy);
-                    this.labeledBy.off('click.selectonemenu').on('click.selectonemenu', () => {
+                    this.labeledBy.off('click.selectonemenu').on('click.selectonemenu', (e) => {
+                        e.preventDefault();
                         this.keyboardTarget.focus();
                     });
                 }
