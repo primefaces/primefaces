@@ -4737,7 +4737,11 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
     setupResizableColumns(): void {
         this.cfg.resizeMode = this.cfg.resizeMode||'fit';
 
-        this.fixColumnWidths();
+        // #15642 measure the widths on the first resize, the container may get its final width after rendering;
+        // restored widths are applied right away
+        if(this.resizableState?.length) {
+            this.fixColumnWidths();
+        }
 
         this.hasColumnGroup = this.hasColGroup();
         if(this.hasColumnGroup) {
@@ -4754,12 +4758,14 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
 
         // #11918 double click resizes column like Excel
         resizers.on('dblclick', (e) => {
+            this.fixColumnWidths();
             this.autosizeColumnWidth($(e.currentTarget).parent());
         });
 
         PrimeFaces.interactions.draggable(resizers, {
             axis: 'x',
             start: (event, ui: PrimeFaces.interactions.DraggableUi) => {
+                this.fixColumnWidths();
                 ui.helper.data('originalposition', ui.helper.offset()!);
 
                 if(this.cfg.liveResize) {

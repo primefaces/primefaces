@@ -1969,7 +1969,11 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
      * Sets up the draggable with the appropriate event listeners for resizing columns.
      */
     setupResizableColumns(): void {
-        this.fixColumnWidths();
+        // #15642 measure the widths on the first resize, the container may get its final width after rendering;
+        // restored widths are applied right away
+        if (this.resizableState?.length) {
+            this.fixColumnWidths();
+        }
 
         if (!this.cfg.liveResize) {
             this.resizerHelper = $('<div class="p-column-resizer-helper p-state-highlight"></div>').appendTo(this.jq);
@@ -1981,6 +1985,8 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
         PrimeFaces.interactions.draggable(resizers, {
             axis: 'x',
             start: () => {
+                this.fixColumnWidths();
+
                 if (this.cfg.liveResize) {
                     this.jq.css('cursor', 'col-resize');
                 }
