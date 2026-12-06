@@ -576,12 +576,17 @@ export class Dialog<Cfg extends DialogCfg = DialogCfg> extends PrimeFaces.compon
         const el = this.focusedElementBeforeDialogOpened;
         if (el instanceof HTMLElement || el instanceof SVGElement) {
             // #11860 do not return focus to caller if other dialogs are still open
-            const otherDialogs = $(".p-dialog:visible").length > 0;
-            if (otherDialogs) {
+            const otherDialogs = () => $(".p-dialog:visible").length > 0;
+            if (otherDialogs()) {
                 return;
             }
             // #11318 prevent scrolling in Chrome by using delayed execution
-            PrimeFaces.queueTask(function() { el.focus({ preventScroll: true }) }, 100);
+            PrimeFaces.queueTask(() => {
+                // #15635 a dialog opened meanwhile keeps its focus
+                if (!otherDialogs()) {
+                    el.focus({ preventScroll: true });
+                }
+            }, 100);
         }
     }
 
