@@ -157,8 +157,8 @@ PrimeFaces.widget.SelectOneMenu = class SelectOneMenu extends PrimeFaces.widget.
         }
 
         if (!this.cfg.editable) {
-            // non-editable menus omit the label "for" (a <span> is not labelable), so wire click-to-focus
-            // from the aria-labelledby label to the focusable span ourselves
+            // the label "for" points to the hidden native select, so cancel the default label activation
+            // (it would open the native picker, #15634) and focus the keyboard target ourselves
             var labeledBy = this.label.attr('aria-labelledby');
             this.labeledBy = null;
             if (labeledBy) {
@@ -167,6 +167,7 @@ PrimeFaces.widget.SelectOneMenu = class SelectOneMenu extends PrimeFaces.widget.
                     var $this = this;
                     this.labeledBy = $(eltLabeledBy);
                     this.labeledBy.on('click', function (e) {
+                        e.preventDefault();
                         $this.keyboardTarget.focus();
                     });
                 }
