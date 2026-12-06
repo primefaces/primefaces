@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces"
+      xmlns:h="jakarta.faces.html">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head/>
+
+    <h:body>
+
+        <!-- the container gets its final width only after the table was rendered (like a layout component does) -->
+        <div id="container" style="width: 2400px">
+            <h:form id="form">
+                <p:treeTable id="treeTable" value="#{treeTable001.root}" var="document"
+                             resizableColumns="true" liveResize="true">
+                    <p:column headerText="Name">
+                        <h:outputText value="#{document.name}"/>
+                    </p:column>
+
+                    <p:column headerText="Size">
+                        <h:outputText value="#{document.size}"/>
+                    </p:column>
+
+                    <p:column headerText="Type">
+                        <h:outputText value="#{document.type}"/>
+                    </p:column>
+                </p:treeTable>
+            </h:form>
+        </div>
+        <script>
+            document.getElementById('container').style.width = '800px';
+        </script>
+
+    </h:body>
+</f:view>
+
+</html>

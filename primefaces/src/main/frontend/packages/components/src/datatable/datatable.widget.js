@@ -4527,7 +4527,11 @@ PrimeFaces.widget.DataTable = class DataTable extends PrimeFaces.widget.Deferred
     setupResizableColumns() {
         this.cfg.resizeMode = this.cfg.resizeMode||'fit';
 
-        this.fixColumnWidths();
+        // #15642 measure the widths on the first resize, the container may get its final width after rendering;
+        // restored widths are applied right away
+        if(this.resizableState && this.resizableState.length) {
+            this.fixColumnWidths();
+        }
 
         this.hasColumnGroup = this.hasColGroup();
         if(this.hasColumnGroup) {
@@ -4545,12 +4549,14 @@ PrimeFaces.widget.DataTable = class DataTable extends PrimeFaces.widget.Deferred
         
         // #11918 double click resizes column like Excel
         resizers.on('dblclick', function() {
+            $this.fixColumnWidths();
             $this.autosizeColumnWidth($(this).parent());
         });
 
         resizers.draggable({
             axis: 'x',
             start: function(event, ui) {
+                $this.fixColumnWidths();
                 ui.helper.data('originalposition', ui.helper.offset());
 
                 if($this.cfg.liveResize) {

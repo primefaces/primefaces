@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces"
+      xmlns:h="jakarta.faces.html">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head/>
+
+    <h:body>
+
+        <!-- the container gets its final width only after the table was rendered (like a layout component does) -->
+        <div id="container" style="width: 2400px">
+            <h:form id="form">
+                <p:dataTable id="datatable" value="#{dataTable050.progLanguages}" var="lang" rowKey="#{lang.id}"
+                             resizableColumns="true" liveResize="true">
+                    <p:column headerText="Id">
+                        <h:outputText value="#{lang.id}"/>
+                    </p:column>
+
+                    <p:column headerText="Name">
+                        <h:outputText value="#{lang.name}"/>
+                    </p:column>
+
+                    <p:column headerText="Description">
+                        <h:outputText value="#{lang.name}"/>
+                    </p:column>
+                </p:dataTable>
+            </h:form>
+        </div>
+        <script>
+            document.getElementById('container').style.width = '800px';
+        </script>
+
+    </h:body>
+</f:view>
+
+</html>

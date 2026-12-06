@@ -1900,7 +1900,11 @@ PrimeFaces.widget.TreeTable = class TreeTable extends PrimeFaces.widget.Deferred
      * @private
      */
     setupResizableColumns() {
-        this.fixColumnWidths();
+        // #15642 measure the widths on the first resize, the container may get its final width after rendering;
+        // restored widths are applied right away
+        if(this.resizableState && this.resizableState.length) {
+            this.fixColumnWidths();
+        }
 
         if(!this.cfg.liveResize) {
             this.resizerHelper = $('<div class="ui-column-resizer-helper ui-state-highlight"></div>').appendTo(this.jq);
@@ -1913,6 +1917,8 @@ PrimeFaces.widget.TreeTable = class TreeTable extends PrimeFaces.widget.Deferred
         resizers.draggable({
             axis: 'x',
             start: function() {
+                $this.fixColumnWidths();
+
                 if($this.cfg.liveResize) {
                     $this.jq.css('cursor', 'col-resize');
                 }
