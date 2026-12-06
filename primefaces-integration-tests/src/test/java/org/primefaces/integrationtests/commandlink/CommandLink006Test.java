@@ -33,7 +33,6 @@ import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -84,7 +83,7 @@ class CommandLink006Test extends AbstractPrimePageTest {
         assertEquals(Boolean.TRUE, during.get("textSpinner"), "spinner after the text " + during);
         assertEquals("Search", page.linkText.getText().trim());
 
-        PrimeSelenium.waitAjax().until(d -> "1".equals(page.clicks.getText()) && Boolean.FALSE.equals(state(page.linkText).get("loading")));
+        PrimeSelenium.waitAjax().until(d -> "1".equals(clicks()) && Boolean.FALSE.equals(state(page.linkText).get("loading")));
         Map<String, Object> after = state(page.linkText);
         assertEquals(Boolean.FALSE, after.get("textSpinner"), "spinner removed " + after);
         assertNoJavascriptErrors();
@@ -102,11 +101,16 @@ class CommandLink006Test extends AbstractPrimePageTest {
         assertEquals(Boolean.TRUE, during.get("spinner"), "spinner in place of the icon " + during);
         assertEquals(Boolean.FALSE, during.get("afterSpinner"), "no second spinner " + during);
 
-        PrimeSelenium.waitAjax().until(d -> "1".equals(page.clicks.getText()) && Boolean.FALSE.equals(state(link).get("loading")));
+        PrimeSelenium.waitAjax().until(d -> "1".equals(clicks()) && Boolean.FALSE.equals(state(link).get("loading")));
         Map<String, Object> after = state(link);
         assertEquals(Boolean.FALSE, after.get("spinner"), "spinner removed " + after);
         assertEquals(Boolean.TRUE, after.get("iconVisible"), "icon restored " + after);
         assertNoJavascriptErrors();
+    }
+
+    // read in one script: the ajax update replaces the element, a WebElement could become stale between find and read
+    private static String clicks() {
+        return PrimeSelenium.executeScript("return document.getElementById('form:clicks').textContent;");
     }
 
     private static Map<String, Object> state(CommandLink link) {
@@ -122,9 +126,6 @@ class CommandLink006Test extends AbstractPrimePageTest {
 
         @FindBy(id = "form:linkText")
         CommandLink linkText;
-
-        @FindBy(id = "form:clicks")
-        WebElement clicks;
 
         @Override
         public String getLocation() {
