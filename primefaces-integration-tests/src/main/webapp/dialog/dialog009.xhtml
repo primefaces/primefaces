@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head />
+    <h:body>
+        <p:ajaxStatus onstart="PF('statusDlg').show()" onsuccess="PF('statusDlg').hide()" />
+
+        <p:dialog id="statusDlg" widgetVar="statusDlg" modal="true" header="Loading" closable="false" draggable="false" resizable="false">
+            Please wait
+        </p:dialog>
+
+        <h:form id="form">
+            <p:commandLink id="link" value="Delete" process="@this" oncomplete="PF('confirmDlg').show()" />
+            <p:commandLink id="save" value="Save" process="@this" />
+
+            <p:confirmDialog id="confirmDlg" widgetVar="confirmDlg" header="Confirm" message="Really delete?" modal="true">
+                <p:commandButton id="yes" value="Yes" type="button" onclick="PF('confirmDlg').hide()" />
+                <p:commandButton id="no" value="No" type="button" onclick="PF('confirmDlg').hide()" />
+            </p:confirmDialog>
+        </h:form>
+    </h:body>
+</f:view>
+</html>
