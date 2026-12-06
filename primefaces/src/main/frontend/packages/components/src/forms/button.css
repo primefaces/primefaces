@@ -555,7 +555,7 @@ button.p-button::-moz-focus-inner {
 }
 
 /* p:commandLink inline ajax status: the component adds p-state-loading (+ p-state-disabled) while its request runs,
-   a spinner follows the text (the inline ajax status tokens, ajaxstatus/ajaxstatus.css) */
+   a spinner follows the text or replaces its icon (the inline ajax status tokens, ajaxstatus/ajaxstatus.css) */
 .p-commandlink.p-state-loading {
     cursor: progress;
     text-decoration: none;
@@ -570,5 +570,20 @@ button.p-button::-moz-focus-inner {
         forced-color-adjust: none;
         mask: var(--p-button-link-loading-icon) center / contain no-repeat;
         animation: p-spin var(--p-ajaxstatus-loading-icon-animation-duration) linear infinite;
+    }
+
+    /* a link with an icon: the component puts the spinner .p-icon-loading in place of the icon (#15641) */
+    &:has(.p-icon-loading) {
+        &::after {
+            content: none;
+        }
+
+        .p-icon-loading {
+            --_icon: var(--p-button-link-loading-icon);
+        }
+
+        :is(.p-icon, .ui-icon, .pi):not(.p-icon-loading) {
+            display: none;
+        }
     }
 }

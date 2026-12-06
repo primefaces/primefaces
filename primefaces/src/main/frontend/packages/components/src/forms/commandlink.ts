@@ -46,6 +46,10 @@ export class CommandLink<Cfg extends CommandLinkCfg = CommandLinkCfg> extends Pr
                     this.jq.addClass('p-state-loading');
                     this.ajaxStart = Date.now();
                     this.disable();
+
+                    // a link with an icon shows the spinner in its place (button.css hides the icon), see #15641
+                    this.jq.find('.p-icon, .ui-icon, .pi').not('.p-icon-loading').first()
+                            .before('<span class="p-icon-loading p-icon p-loading-icon p-ajaxstatus-loading-icon"></span>');
                 }
             }).on('pfAjaxComplete.' + namespace, (_e, _xhr, settings, args) => {
                 if (PrimeFaces.ajax.Utils.isXhrSource(this, settings)) {
@@ -73,6 +77,7 @@ export class CommandLink<Cfg extends CommandLinkCfg = CommandLinkCfg> extends Pr
      */
     endAjaxDisabled(component: CommandLink): void {
         component.jq.removeClass('p-state-loading');
+        component.jq.find('.p-icon-loading').remove();
 
         if (!component.cfg.disabledAttr) {
             component.enable();

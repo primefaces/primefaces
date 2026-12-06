@@ -12,7 +12,7 @@
     <ui:define name="description">
         Components that load data with Ajax show what is loading without any configuration: tables show a bar at the
         top and fade the rows that are about to be replaced, togglers become a spinner, tabs run their active bar and
-        buttons show a spinner while they are disabled.
+        buttons and links show a spinner while they are disabled.
         Fast responses do not flicker, the state appears after a short delay. The examples simulate a slow server (see
         LoadingView.java).
     </ui:define>
@@ -197,6 +197,21 @@
                         <h5>AutoComplete</h5>
                         <p:autoComplete completeMethod="#{loadingView.completeCountry}" placeholder="Search a country"
                                         scrollHeight="250"/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="col-12 md:col-6">
+                    <div class="card">
+                        <h5>CommandLink: the icon becomes the spinner, a link without icon gets one after the text</h5>
+                        <p:commandLink action="#{loadingView.slow}" process="@this" title="Search" styleClass="mr-4">
+                            <i class="pi pi-search"></i>
+                        </p:commandLink>
+                        <p:commandLink action="#{loadingView.slow}" process="@this" styleClass="mr-4">
+                            <i class="pi pi-download"></i> Download
+                        </p:commandLink>
+                        <p:commandLink value="Refresh" action="#{loadingView.slow}" process="@this"/>
                     </div>
                 </div>
             </div>
