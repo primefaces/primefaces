@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+    <f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+        <h:head/>
+
+        <h:body>
+            <h:form id="form">
+                <p:commandLink id="linkIcon" action="#{commandLink006.sleep}" update="clicks" title="Search">
+                    <i class="ui-icon pi pi-search"></i>
+                </p:commandLink>
+
+                <p:commandLink id="linkIconText" action="#{commandLink006.sleep}" update="clicks">
+                    <i class="ui-icon pi pi-search"></i> Search
+                </p:commandLink>
+
+                <p:commandLink id="linkText" action="#{commandLink006.sleep}" update="clicks" value="Search"/>
+
+                <h:outputText id="clicks" value="#{commandLink006.clicks}"/>
+            </h:form>
+        </h:body>
+    </f:view>
+
+</html>

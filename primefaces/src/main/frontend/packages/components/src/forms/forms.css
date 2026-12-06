@@ -508,6 +508,11 @@
     display: none;
 }
 
+/* commandLink without icon: the spinner follows the text */
+.ui-commandlink > .ui-icon-loading:last-child {
+    margin-left: .5em;
+}
+
 /*button sets*/
 .ui-buttonset .ui-button {
     margin-left: 0;

@@ -62,6 +62,15 @@ PrimeFaces.widget.CommandLink = class CommandLink extends PrimeFaces.widget.Base
                     $this.jq.addClass('ui-state-loading');
                     $this.ajaxStart = Date.now();
                     $this.disable();
+
+                    // the spinner replaces the icon (forms.css hides it) or follows the text of a link without icon, see #15641
+                    var icon = $this.jq.find('.ui-icon').not('.ui-icon-loading').first();
+                    if (icon.length) {
+                        icon.before('<span class="ui-icon-loading ui-icon ui-c pi pi-spin pi-spinner"></span>');
+                    }
+                    else {
+                        $this.jq.append('<span class="ui-icon-loading pi pi-spin pi-spinner"></span>');
+                    }
                 }
             }).on('pfAjaxComplete.' + namespace, function(e, xhr, settings, args) {
                 if (PrimeFaces.ajax.Utils.isXhrSource($this, settings)) {
@@ -89,6 +98,7 @@ PrimeFaces.widget.CommandLink = class CommandLink extends PrimeFaces.widget.Base
      */
     endAjaxDisabled(widget) {
         widget.jq.removeClass('ui-state-loading');
+        widget.jq.find('.ui-icon-loading').remove();
 
         if (!widget.cfg.disabledAttr) {
             widget.enable();
