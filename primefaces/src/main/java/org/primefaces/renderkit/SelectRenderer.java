@@ -110,7 +110,9 @@ public abstract class SelectRenderer<T extends UIInput & PrimeSelect> extends In
                     else if (value instanceof Map<?, ?> map) {
 
                         for (Map.Entry<?, ?> entry : map.entrySet()) {
-                            selectItem = createSelectItem(context, items, entry.getValue(), String.valueOf(entry.getKey()));
+                            // var refers to the Map.Entry, like in UIData and ui:repeat (jakartaee/faces#772)
+                            Object key = entry.getKey();
+                            selectItem = createSelectItem(context, items, entry, entry.getValue(), key == null ? "" : key.toString());
                             addSelectItem(component, selectItems, selectItem, hideNoSelectOption);
                         }
                     }
@@ -150,12 +152,21 @@ public abstract class SelectRenderer<T extends UIInput & PrimeSelect> extends In
     }
 
     protected SelectItem createSelectItem(FacesContext context, UISelectItems uiSelectItems, Object value, Object label) {
+        return createSelectItem(context, uiSelectItems, value, value, label);
+    }
+
+    /**
+     * @param varValue the object exposed under {@code var}
+     * @param value the default item value, if no {@code itemValue} is set
+     * @param label the default item label, if no {@code itemLabel} is set
+     */
+    protected SelectItem createSelectItem(FacesContext context, UISelectItems uiSelectItems, Object varValue, Object value, Object label) {
         Map<String, Object> attrs = uiSelectItems.getAttributes();
         String var = (String) attrs.get("var");
         Map<String, Object> requestMap = context.getExternalContext().getRequestMap();
 
         if (var != null) {
-            requestMap.put(var, value);
+            requestMap.put(var, varValue);
         }
 
         Object itemLabelValue = attrs.get("itemLabel");
