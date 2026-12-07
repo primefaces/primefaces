@@ -25,6 +25,7 @@ package org.primefaces.integrationtests.datatable;
 
 import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeSelenium;
+import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.DataTable;
 
 import java.util.List;
@@ -54,7 +55,7 @@ class DataTable068Test extends AbstractPrimePageTest {
         assertEquals("Java|Rust", element("form:filters").getText());
 
         // switch to asset 2 without processing the table, its own filter is applied
-        PrimeSelenium.guardAjax(element("form:asset2")).click();
+        button("form:asset2").click();
         assertTable(List.of("Rust"), "Rust");
 
         // clear the filter of asset 2
@@ -63,11 +64,11 @@ class DataTable068Test extends AbstractPrimePageTest {
         assertEquals("Java|", element("form:filters").getText());
 
         // back to asset 1, its filter is restored
-        PrimeSelenium.guardAjax(element("form:asset1")).click();
+        button("form:asset1").click();
         assertTable(List.of("Java"), "Java");
 
         // and asset 2 is still unfiltered
-        PrimeSelenium.guardAjax(element("form:asset2")).click();
+        button("form:asset2").click();
         assertTable(List.of("Go", "Rust", "Scala", "Swift"), "");
 
         assertNoJavascriptErrors();
@@ -84,6 +85,12 @@ class DataTable068Test extends AbstractPrimePageTest {
 
     private DataTable dataTable() {
         return PrimeSelenium.createFragment(DataTable.class, By.id("form:datatable"));
+    }
+
+    // the fragment waits until the button is enabled again: it stays disabled for PrimeFaces.ajax.minLoadAnimation (500ms)
+    // after its request started, longer than the guarded AJAX takes
+    private CommandButton button(String id) {
+        return PrimeSelenium.createFragment(CommandButton.class, By.id(id));
     }
 
     private WebElement element(String id) {
