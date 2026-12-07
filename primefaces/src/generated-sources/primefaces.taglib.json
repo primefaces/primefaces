@@ -16902,6 +16902,15 @@
           "type": "boolean",
           "default": "true"
         },
+        "dropAccept": {
+          "description": "CSS selector of the external elements that can be dragged onto a droppable schedule, e.g. \".my-item\".",
+          "type": "String"
+        },
+        "droppable": {
+          "description": "When true, the external elements matching dropAccept can be dragged onto the schedule, see https://fullcalendar.io/docs/v5/droppable. Uses the ajax-event \"drop\".",
+          "type": "boolean",
+          "default": "false"
+        },
         "escape": {
           "description": "Defines whether html would be escaped or not for tooltip content and more.",
           "type": "boolean",
@@ -17098,6 +17107,10 @@
         "rangeSelect": {
           "description": "Fires when a time range is selected.",
           "eventClass": "org.primefaces.event.schedule.ScheduleRangeEvent"
+        },
+        "drop": {
+          "description": "Fires when an external element is dropped onto the schedule.",
+          "eventClass": "org.primefaces.event.schedule.ScheduleDropEvent"
         }
       }
     },
