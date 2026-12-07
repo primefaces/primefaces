@@ -163,6 +163,9 @@ public void onDrop(ScheduleDropEvent event) {
 }
 ```
 
+Schedules with the same `dropAccept` share one draggable. Avoid overlapping selectors on schedules of the same page
+(e.g. `.item` and `.item, .other`): an element matching both is dropped twice.
+
 ## Lazy Loading
 Schedule assumes whole set of events are eagerly provided in ScheduleModel, if you have a huge
 data set of events, lazy loading features would help to improve performance. In lazy loading mode,

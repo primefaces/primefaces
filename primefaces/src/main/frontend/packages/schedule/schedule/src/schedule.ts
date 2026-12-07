@@ -18,11 +18,40 @@ import momentTimezonePlugin from "@fullcalendar/moment-timezone";
 import timeGridPlugin from "@fullcalendar/timegrid";
 
 /**
- * CSS selectors (`dropAccept`) whose elements were already made draggable onto schedules. One draggable per selector
- * for the whole page, a second one would drop the same element twice when several schedules share the selector. They
- * are never destroyed: a single listener on the body per selector, which also covers elements added later by AJAX.
+ * Draggables for the CSS selectors (`dropAccept`) of the droppable schedules on the page, counted by the schedules
+ * using them. One draggable per selector for the whole page, a second one would drop the same element twice when
+ * several schedules share the selector. Its listener is on the body, which also covers elements added later by AJAX,
+ * and it is destroyed when the last schedule using the selector is destroyed or refreshed.
  */
-const externalDraggableSelectors = new Set<string>();
+const externalDraggables = new Map<string, { draggable: Draggable; count: number }>();
+
+/**
+ * Makes the elements matching the selector draggable onto schedules, or counts one more schedule using it.
+ * @param selector CSS selector of the elements to drag.
+ */
+function acquireExternalDraggable(selector: string): void {
+    const entry = externalDraggables.get(selector);
+    if (entry) {
+        entry.count++;
+    } else {
+        externalDraggables.set(selector, {
+            draggable: new Draggable(document.body, { itemSelector: selector }),
+            count: 1
+        });
+    }
+}
+
+/**
+ * Counts one schedule less using the selector, and destroys its draggable when none is left.
+ * @param selector CSS selector of the elements to drag.
+ */
+function releaseExternalDraggable(selector: string): void {
+    const entry = externalDraggables.get(selector);
+    if (entry && --entry.count === 0) {
+        entry.draggable.destroy();
+        externalDraggables.delete(selector);
+    }
+}
 
 /** The options of a FullCalendar view. */
 type ViewOptions = NonNullable<CalendarOptions["views"]>[string];
@@ -310,9 +339,12 @@ export class Schedule<Cfg extends ScheduleCfg = ScheduleCfg> extends PrimeFaces.
             };
 
             const dropAccept = this.cfg.options.dropAccept;
-            if (typeof dropAccept === 'string' && dropAccept && !externalDraggableSelectors.has(dropAccept)) {
-                externalDraggableSelectors.add(dropAccept);
-                new Draggable(document.body, { itemSelector: dropAccept });
+            if (typeof dropAccept === 'string' && dropAccept) {
+                acquireExternalDraggable(dropAccept);
+                // refresh() runs the refresh listeners once and clears the destroy listeners, the count stays balanced
+                const release = () => releaseExternalDraggable(dropAccept);
+                this.addDestroyListener(release);
+                this.addRefreshListener(release);
             }
         }
 
