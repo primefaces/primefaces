@@ -54,9 +54,9 @@ public abstract class LazyDataModel<T> extends DataModel<T> implements Selectabl
     private int rowCount;
     private int pageSize;
 
-    // overwrite to restore serialization support; see #7699
     private int rowIndex = -1;
-    private List<T> data;
+    // the loaded page is not part of the state; data components reload it on postback when it's missing
+    private transient List<T> data;
 
     /**
      * For serialization only

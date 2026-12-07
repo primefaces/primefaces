@@ -23,6 +23,14 @@
  */
 package org.primefaces.integrationtests.general.utilities;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
+import java.io.UncheckedIOException;
+
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 
@@ -70,5 +78,36 @@ public class TestUtils {
     public static FacesMessage addFacesImplMessage() {
         Package p = FacesContext.class.getPackage();
         return addMessage(p.getImplementationTitle(), p.getImplementationVersion());
+    }
+
+    /**
+     * Serializes and deserializes the object once per postback, like a session would be restored on another node.
+     */
+    public static <T extends Serializable> T restoreOncePerPostback(String key, T object) {
+        FacesContext context = FacesContext.getCurrentInstance();
+        if (object == null || !context.isPostback()
+                || context.getExternalContext().getRequestMap().putIfAbsent(TestUtils.class.getName() + "." + key, Boolean.TRUE) != null) {
+            return object;
+        }
+        return serializationRoundtrip(object);
+    }
+
+    @SuppressWarnings("unchecked")
+    public static <T extends Serializable> T serializationRoundtrip(T object) {
+        try {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            try (ObjectOutputStream out = new ObjectOutputStream(bytes)) {
+                out.writeObject(object);
+            }
+            try (ObjectInputStream in = new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+                return (T) in.readObject();
+            }
+        }
+        catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        catch (ClassNotFoundException e) {
+            throw new IllegalStateException(e);
+        }
     }
 }

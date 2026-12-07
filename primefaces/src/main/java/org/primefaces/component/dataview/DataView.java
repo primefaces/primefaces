@@ -39,9 +39,12 @@ import java.util.Map;
 import jakarta.faces.application.ResourceDependency;
 import jakarta.faces.component.FacesComponent;
 import jakarta.faces.component.UIComponent;
+import jakarta.faces.component.visit.VisitCallback;
+import jakarta.faces.component.visit.VisitContext;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.event.AjaxBehaviorEvent;
 import jakarta.faces.event.FacesEvent;
+import jakarta.faces.event.PhaseId;
 import jakarta.faces.model.DataModel;
 
 @FacesComponent(value = DataView.COMPONENT_TYPE, namespace = DataView.COMPONENT_FAMILY)
@@ -148,6 +151,28 @@ public class DataView extends DataViewBaseImpl {
                 }
             }
         }
+    }
+
+    public void loadLazyDataIfRequired() {
+        if (isLazy() && getDataModel().getWrappedData() == null) {
+            loadLazyData();
+        }
+    }
+
+    @Override
+    protected void processChildren(FacesContext context, PhaseId phaseId) {
+        if (context.isPostback()) {
+            loadLazyDataIfRequired();
+        }
+        super.processChildren(context, phaseId);
+    }
+
+    @Override
+    protected boolean visitRows(VisitContext context, VisitCallback callback, boolean visitRows) {
+        if (context.getFacesContext().isPostback() && !ComponentUtils.isSkipIteration(context, context.getFacesContext())) {
+            loadLazyDataIfRequired();
+        }
+        return super.visitRows(context, callback, visitRows);
     }
 
     public void loadLazyData() {
