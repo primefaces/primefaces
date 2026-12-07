@@ -397,13 +397,13 @@
         --p-navigation-submenu-icon-active-color: light-dark(var(--p-surface-500), var(--p-surface-400));
         --p-overlay-select-border-radius: var(--p-border-radius-lg);
         --p-overlay-select-shadow: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.12)), 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.5)), 0 12px 40px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5));
-        --p-overlay-select-background: light-dark(color-mix(in srgb, var(--p-surface-50) 75%, transparent), color-mix(in srgb, var(--p-surface-800) 70%, transparent));
+        --p-overlay-select-background: light-dark(color-mix(in srgb, var(--p-surface-50) 50%, transparent), color-mix(in srgb, var(--p-surface-800) 50%, transparent));
         --p-overlay-select-border-color: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.14));
         --p-overlay-select-color: var(--p-text-color);
         --p-overlay-popover-border-radius: var(--p-border-radius-lg);
         --p-overlay-popover-padding: 0.625rem;
         --p-overlay-popover-shadow: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.12)), 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.5)), 0 12px 40px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.5));
-        --p-overlay-popover-background: light-dark(color-mix(in srgb, var(--p-surface-50) 75%, transparent), color-mix(in srgb, var(--p-surface-800) 70%, transparent));
+        --p-overlay-popover-background: light-dark(color-mix(in srgb, var(--p-surface-50) 50%, transparent), color-mix(in srgb, var(--p-surface-800) 50%, transparent));
         --p-overlay-popover-border-color: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.14));
         --p-overlay-popover-color: var(--p-text-color);
         --p-overlay-modal-border-radius: var(--p-border-radius-xl);
@@ -442,7 +442,7 @@
         --p-scrollbar-thumb-color: light-dark(rgb(0 0 0 / 0.28), rgb(255 255 255 / 0.3));
         --p-scrollbar-track-color: transparent;
         --p-document-background: radial-gradient(70vmax 55vmax at 8% 5%, light-dark(#ffd3e6, #4a1f6e) 0%, transparent 62%) fixed, radial-gradient(65vmax 55vmax at 95% 10%, light-dark(#c4e1ff, #0c3b7a) 0%, transparent 60%) fixed, radial-gradient(70vmax 55vmax at 20% 95%, light-dark(#ffe3bd, #53300d) 0%, transparent 60%) fixed, radial-gradient(60vmax 50vmax at 92% 90%, light-dark(#cff3dd, #0b4d3c) 0%, transparent 60%) fixed, light-dark(var(--p-surface-100), color-mix(in srgb, var(--p-surface-950), var(--p-surface-900) 35%));
-        --p-overlay-backdrop-filter: blur(30px) saturate(180%);
+        --p-overlay-backdrop-filter: blur(16px) saturate(180%);
         --p-navigation-backdrop-filter: blur(24px) saturate(180%);
         --p-button-backdrop-filter: blur(16px) saturate(180%);
         --p-mask-backdrop-filter: blur(6px) saturate(120%);

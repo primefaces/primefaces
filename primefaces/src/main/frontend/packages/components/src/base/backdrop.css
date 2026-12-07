@@ -3,7 +3,7 @@
  * in the other presets.
  *
  * Only elements that float or form a bar get a backdrop filter: overlays (dialogs, minimized dialogs in the docking
- * zone, popovers, dropdown panels, menus, tooltips, growl, log), the toolbar and buttons. An element with a backdrop filter
+ * zone, popovers, dropdown panels, menus, tooltips, growl, log, the colorpicker popup), the toolbar and buttons. An element with a backdrop filter
  * is the backdrop root of its descendants (a nested overlay would only blur what lies inside its parent), so overlays
  * with nested overlays (menus with submenus, cascadeselect lists) blur with a ::before (see below). CascadeSelect: the
  * root panel is only the anchor (no height, its first list is absolutely positioned) and gets no filter.
@@ -23,7 +23,7 @@
 :where(.p-input-overlay:not(.p-cascadeselect-panel)), :where(.p-selectonemenu-panel),
 :where(.p-selectcheckboxmenu-panel), :where(.p-autocomplete-panel), :where(.p-tooltip-text),
 :where(.p-growl-item-container), :where(.p-password-panel), :where(.p-columntoggler), :where(.p-dialog-docked),
-:where(.p-log) {
+:where(.p-log), :where(.clr-picker:not([data-inline=true])) {
     backdrop-filter: var(--p-overlay-backdrop-filter);
 }
 
