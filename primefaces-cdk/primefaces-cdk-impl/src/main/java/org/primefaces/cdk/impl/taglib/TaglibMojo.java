@@ -112,6 +112,18 @@ public class TaglibMojo extends AbstractMojo {
     private String description;
 
     /**
+     * Preferred namespace prefix (e.g. "p"), only written to the JSON taglib
+     */
+    @Parameter
+    private String prefix;
+
+    /**
+     * Optional JSON taglib output file (for tooling/LLMs); not generated if not set
+     */
+    @Parameter
+    private File jsonOutputFile;
+
+    /**
      * Perform taglib XML generation
      */
     @Override
@@ -184,6 +196,12 @@ public class TaglibMojo extends AbstractMojo {
             writeTaglibXml(document, taglibFile);
 
             getLog().info("Generated " + taglibFile.getAbsolutePath());
+
+            if (jsonOutputFile != null) {
+                new TaglibJsonWriter(uri, shortName, prefix, displayName, description).write(jsonOutputFile,
+                        functionInfos, componentInfos, behaviorInfos, converterInfos, validatorInfos, tagHandlerInfos);
+                getLog().info("Generated " + jsonOutputFile.getAbsolutePath());
+            }
             getLog().info("Taglib contains " + componentInfos.size() + " components and " + behaviorInfos.size() + " behaviors");
         }
         catch (Exception e) {

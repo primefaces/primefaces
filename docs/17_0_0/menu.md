@@ -8,6 +8,7 @@
   - [Hello World](/gettingstarted/helloworld.md)
   - [Whats New](/gettingstarted/whatsnew.md)
   - [Community Projects](/gettingstarted/community.md)
+  - [AI Coding Agents](/gettingstarted/agents.md)
   - [Migration Guide](../migrationguide/migrationguide.md)
 
 - Core

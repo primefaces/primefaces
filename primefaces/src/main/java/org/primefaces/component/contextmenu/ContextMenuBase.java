@@ -24,11 +24,14 @@
 package org.primefaces.component.contextmenu;
 
 import org.primefaces.cdk.api.FacesComponentBase;
+import org.primefaces.cdk.api.Facet;
 import org.primefaces.cdk.api.Property;
 import org.primefaces.component.api.PrimeClientComponent;
 import org.primefaces.component.api.StyleAware;
 import org.primefaces.component.api.TouchAware;
 import org.primefaces.component.menu.AbstractMenu;
+
+import jakarta.faces.component.UIComponent;
 
 @FacesComponentBase
 public abstract class ContextMenuBase extends AbstractMenu implements PrimeClientComponent, TouchAware, StyleAware {
@@ -45,6 +48,15 @@ public abstract class ContextMenuBase extends AbstractMenu implements PrimeClien
     public String getFamily() {
         return COMPONENT_FAMILY;
     }
+
+    @Facet(description = "Allows custom HTML in the start of the menu.")
+    public abstract UIComponent getStartFacet();
+
+    @Facet(description = "Allows custom HTML in the end of the menu.")
+    public abstract UIComponent getEndFacet();
+
+    @Facet(description = "Allows custom HTML in the options of the menu.")
+    public abstract UIComponent getOptionsFacet();
 
     @Property(description = "Id of the component to attach to")
     public abstract String getFor();

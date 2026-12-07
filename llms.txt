@@ -1,0 +1,80 @@
+# PrimeFaces
+
+> PrimeFaces is an open source UI component library for Jakarta Faces (JSF) with 150+ components, AJAX, client side validation and design token based theming. Tags live in the namespace `primefaces` (Faces 4.0+) or `http://primefaces.org/ui`, conventionally bound to the prefix `p`.
+
+Versions: 17 is developed on `master` (Faces 4.0/4.1, Java 17+), 16 on the `16.X` branch (Faces 4.0/4.1, Java 11+). Maven: `org.primefaces:primefaces:<version>`. Older versions only have docs here; check the version the project uses (e.g. in its `pom.xml`) before generating code.
+
+## How to use these resources
+
+- Look up tags in the taglib JSON of the matching version instead of guessing attribute names. Structure: `components`, `behaviors` (e.g. `ajax`), `validators`, `tagHandlers` and `functions` (EL functions, `#{p:...}`), each an object keyed by tag name. A component has `attributes`, `facets` and `events`; an attribute has `description`, `type`, `required` and `default`.
+- `events` are the values for `<p:ajax event="...">`; `eventClass` is the parameter type of the `listener` method (e.g. `public void onRowSelect(SelectEvent<Car> event)`). The event marked `default` is used when `event` is omitted.
+- Attributes whose description starts with "Deprecated" should not be used in new code. A `default` of "generated" means the value is computed (e.g. the client id).
+- Read the component doc page (`components/<tagname in lowercase>.md`) for usage examples, the client side API and skinning.
+
+## Conventions for generated code (17)
+
+- Pages need `<h:head>` and `<h:body>` (PrimeFaces adds its resources to the head). Components that submit (commands, inputs, `p:ajax`) must be inside an `<h:form>`.
+- Name client side components with `ref` (e.g. `<p:dialog ref="dlg">`, `PF('dlg').show()`); `widgetVar` is deprecated. The client API is `PrimeFaces.component.*` (formerly `PrimeFaces.widget.*`).
+- `process` and `update` take component ids and search expressions such as `@this`, `@form`, `@parent`, `@none`, `@all`, `@ref(...)` (see Search Expressions).
+- Style classes use the `p-` prefix (`p-component`, `p-state-active`, `p-datatable`); the jQuery UI `ui-` classes are gone except for Grid CSS (`ui-g`, `ui-grid`). Customize the look with CSS variables (design tokens), not by overriding component CSS.
+- The theme is chosen with the context param `primefaces.THEME` (`aura` (default), `lara`, `nora`, `material`, `metal`, `glass`, `none`); `primefaces-themes` (SASS themes) is not used anymore.
+- Removed in 17: `p:calendar` (use `p:datePicker`) and jQuery UI. Don't use jQuery UI APIs or `PrimeFaces.widget` in new client side code.
+
+## Common pitfalls
+
+- Nothing is updated after an AJAX request unless `update` is set (e.g. `update="@form"` or `update="msgs"`). Without `process`, commands and other AJAX sources (`p:commandButton`, `p:commandLink`, `p:menuitem`, `p:remoteCommand`, `p:poll`, ...) process `@all`, `p:ajax` processes `@this`. Set `process="@this"` on `p:poll`, otherwise the whole view is processed on every poll.
+- An input that is not processed doesn't get its value set; if any processed input fails validation, the action is not invoked and no setter is called.
+- A component with `rendered="false"` is not in the DOM and can't be updated: update an always rendered parent instead.
+- Show messages: every input should have a `p:message`, plus a catch-all `p:growl` or `p:messages` that is included in `update` of the actions.
+- Don't nest `h:form` in the DOM. A `p:dialog` with inputs needs its own `h:form` inside the dialog; if the dialog is declared inside another form, set `appendTo="@(body)"` (see the Dialog docs).
+- Components that keep state across AJAX requests (selection, filtering, sorting, paging, dialogs) need a `@ViewScoped` (or longer scoped) bean, not `@RequestScoped`.
+- DataTable selection needs `rowKey` (or a `SelectableDataModel`); lazy loading needs a `LazyDataModel` as `value` (then `lazy` is enabled automatically).
+- "Validation Error: Value is not valid" on select components (`p:selectOneMenu`, `p:autoComplete`, ...): the item class needs `equals`/`hashCode`, the converter must be symmetric and the list of items must be the same on postback (`@ViewScoped`). Values of multi selects must be mutable collections (not `List.of(...)`).
+- `hideNoSelectionOption="true"` always hides the `noSelectionOption` item (e.g. a `#{null}` placeholder), even if nothing is selected; bind it to an expression like `#{not empty bean.value}` if needed.
+- File upload validation (types, size, number of files, content type) is done with a nested `p:validateFile`; `p:fileUpload` has no `allowTypes`/`sizeLimit`/`fileLimit` attributes anymore.
+- File downloads use `p:fileDownload` inside the command, which works with AJAX; a plain download (writing to the response) needs `ajax="false"`.
+- Use `p:ajax` (not `f:ajax`) on PrimeFaces components; take event names and listener parameter types from the taglib JSON.
+- Reference components in `process`/`update` by id or search expression. Ids are resolved relative to the closest naming container (form, dataTable, ...); to reach a component in another naming container use its full client id with a leading colon (`:otherForm:table`) or `@ref(...)`. PrimeFaces Selectors (`@(.my-class)`) only find components that render their id.
+
+## General Jakarta Faces rules
+
+PrimeFaces is built on Jakarta Faces; most mistakes in generated code are general Faces mistakes (scopes, forms, lifecycle, conversion, validation, navigation). For these use [Jakarta Faces Expert](https://github.com/omnifaces/claude-faces-expert) by BalusC, a rule set for coding agents with a PrimeFaces topic.
+
+## Taglib
+
+- [PrimeFaces 17 taglib JSON](https://raw.githubusercontent.com/primefaces/primefaces/master/primefaces/src/generated-sources/primefaces.taglib.json): all components, behaviors, validators, tag handlers and EL functions with their attributes, facets and events
+- [PrimeFaces 16 taglib JSON](https://raw.githubusercontent.com/primefaces/primefaces/16.X/primefaces/src/generated-sources/primefaces.taglib.json): same for PrimeFaces 16
+
+## Docs (17)
+
+- [Docs index](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/menu.md): table of contents of all docs pages; paths are relative to `https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/`
+- [Component docs](https://github.com/primefaces/primefaces/tree/master/docs/17_0_0/components): one page per component, e.g. `https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/components/datatable.md`
+- [What's new](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/gettingstarted/whatsnew.md): big features of this version
+- [Migration guide 16 to 17](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/migrationguide/17_0_0.md): breaking changes; other versions are in the same folder (e.g. `16_0_0.md`)
+- [AI Coding Agents](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/gettingstarted/agents.md): sample `AGENTS.md` for projects using PrimeFaces
+- [Hello World](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/gettingstarted/helloworld.md): minimal page
+- [Configuration](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/gettingstarted/configuration.md): context params
+- [Dependencies](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/gettingstarted/dependencies.md): optional libraries per feature (e.g. Apache POI for DataExporter)
+- [Partial Render / Update](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/ajaxRendering.md)
+- [Partial Execute / Process](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/ajaxProcessing.md)
+- [Search Expressions](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/searchexpression.md): keywords and selectors for `process`/`update`
+- [Client Side Validation](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/csv.md)
+- [Dialog Framework](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/dialogframework.md)
+- [Dynamic Content](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/dynamiccontent.md): streaming images, files and media
+- [EL Functions](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/elFunctions.md)
+- [Client Side Components](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/components.md): `PrimeFaces.component`, `PF('name')`
+- [JavaScript API](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/javascriptAPI.md)
+- [Theming](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/theming.md): themes, design tokens, dark mode, custom themes
+- [Tailwind CSS](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/tailwind.md)
+- [Localization](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/localization.md)
+- [Accessibility](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/accessibility.md)
+
+## Docs (16)
+
+- [Docs index](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/16_0_0/menu.md): paths are relative to `https://raw.githubusercontent.com/primefaces/primefaces/master/docs/16_0_0/`
+
+## Optional
+
+- [Showcase](https://www.primefaces.org/showcase): live examples with source
+- [TypeScript declarations](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/PrimeFaces.d.ts): client side API
+- [Source code](https://github.com/primefaces/primefaces): components in `primefaces/src/main/java/org/primefaces/component`, attributes declared in the `*Base.java` classes

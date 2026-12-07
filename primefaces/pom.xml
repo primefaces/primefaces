@@ -338,6 +338,8 @@
                             <shortName>primefaces</shortName>
                             <displayName>PrimeFaces</displayName>
                             <description>PrimeFaces UI components.</description>
+                            <prefix>p</prefix>
+                            <jsonOutputFile>${project.basedir}/src/generated-sources/primefaces.taglib.json</jsonOutputFile>
                         </configuration>
                     </execution>
                 </executions>

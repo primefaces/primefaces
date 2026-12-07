@@ -26,6 +26,7 @@ package org.primefaces.component.menuitem;
 import org.primefaces.cdk.api.FacesBehaviorEvent;
 import org.primefaces.cdk.api.FacesBehaviorEvents;
 import org.primefaces.cdk.api.FacesComponentBase;
+import org.primefaces.cdk.api.Facet;
 import org.primefaces.cdk.api.Property;
 import org.primefaces.component.api.AjaxSource;
 import org.primefaces.component.api.DialogReturnAware;
@@ -37,6 +38,7 @@ import org.primefaces.util.Callbacks;
 
 import jakarta.el.MethodExpression;
 import jakarta.faces.component.UICommand;
+import jakarta.faces.component.UIComponent;
 import jakarta.faces.event.ActionListener;
 import jakarta.faces.event.AjaxBehaviorEvent;
 
@@ -58,6 +60,9 @@ public abstract class UIMenuItemBase extends UICommand implements AjaxSource, UI
     public String getFamily() {
         return COMPONENT_FAMILY;
     }
+
+    @Facet(description = "Custom content to render instead of the default menuitem markup.")
+    public abstract UIComponent getCustomFacet();
 
     @Override
     @Property(description = "The URL to redirect to after the menu item has been clicked. Similar to outcome which allows to specify " +

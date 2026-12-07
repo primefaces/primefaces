@@ -24,10 +24,13 @@
 package org.primefaces.component.menubar;
 
 import org.primefaces.cdk.api.FacesComponentBase;
+import org.primefaces.cdk.api.Facet;
 import org.primefaces.cdk.api.Property;
 import org.primefaces.component.api.PrimeClientComponent;
 import org.primefaces.component.api.StyleAware;
 import org.primefaces.component.menu.AbstractMenu;
+
+import jakarta.faces.component.UIComponent;
 
 @FacesComponentBase
 public abstract class MenubarBase extends AbstractMenu implements PrimeClientComponent, StyleAware {
@@ -44,6 +47,15 @@ public abstract class MenubarBase extends AbstractMenu implements PrimeClientCom
     public String getFamily() {
         return COMPONENT_FAMILY;
     }
+
+    @Facet(description = "Allows custom HTML in the start of the menu.")
+    public abstract UIComponent getStartFacet();
+
+    @Facet(description = "Allows custom HTML in the end of the menu.")
+    public abstract UIComponent getEndFacet();
+
+    @Facet(description = "Allows custom HTML in the options of the menu.")
+    public abstract UIComponent getOptionsFacet();
 
     @Override
     @Property(description = "MenuModel instance to create menus programmatically")
