@@ -39,13 +39,18 @@ Before writing or changing Facelets (.xhtml) with PrimeFaces components:
 
 Project conventions:
 
-- Theme: `aura` (context param `primefaces.THEME`), customized via CSS variables in `src/main/webapp/resources/css/app.css`.
-- Backing beans are CDI beans (`@Named`), `@ViewScoped` for pages with AJAX interaction.
-- Messages are shown with a global `<p:growl id="growl">`, update it after actions.
-- Build and run: `mvn clean package` / `mvn jetty:run`.
+- TODO: theme (context param `primefaces.THEME`) and where it is customized (e.g. CSS variables in a project stylesheet).
+- TODO: other project specific conventions (layout template, messages, i18n, ...).
+
+Running and testing the UI:
+
+- TODO: how to build and start the app, and the URL it runs on.
+- TODO: how to log in for testing (e.g. a test user from a seed file or an environment variable), so you can open the changed pages in a browser and check them yourself.
 ```
 
-The project conventions are examples, replace them with the ones of your project.
+Replace the TODOs with the conventions of your project. General PrimeFaces and Faces conventions
+(bean scopes, `process`/`update`, messages, performance) are already in `llms.txt` and don't need to be repeated.
+Never put real passwords into the instruction file: point the agent to a test user instead.
 For PrimeFaces 16 replace `master` with `16.X`, `17_0_0` with `16_0_0` and the versions accordingly in the taglib and docs links.
 The conventions in `llms.txt` are written for PrimeFaces 17 (e.g. `ref`, `p-` style classes, token based themes); tell the
 agent to use `widgetVar`, the `ui-` style classes and `primefaces-themes` instead.

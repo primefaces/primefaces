@@ -19,6 +19,8 @@ Versions: 17 is developed on `master` (Faces 4.0/4.1, Java 17+), 16 on the `16.X
 - Style classes use the `p-` prefix (`p-component`, `p-state-active`, `p-datatable`); the jQuery UI `ui-` classes are gone except for Grid CSS (`ui-g`, `ui-grid`). Customize the look with CSS variables (design tokens), not by overriding component CSS.
 - The theme is chosen with the context param `primefaces.THEME` (`aura` (default), `lara`, `nora`, `material`, `metal`, `glass`, `none`); `primefaces-themes` (SASS themes) is not used anymore.
 - Removed in 17: `p:calendar` (use `p:datePicker`) and jQuery UI. Don't use jQuery UI APIs or `PrimeFaces.widget` in new client side code.
+- Backing beans are CDI beans (`@Named` with a scope from `jakarta.enterprise.context` or `jakarta.faces.view.ViewScoped`), not the removed `@ManagedBean`.
+- Choose the shortest scope that works: `@RequestScoped` by default, `@ViewScoped` only for pages that keep state across AJAX requests, `@SessionScoped` only for real session data (e.g. the logged in user). Keep long living beans small: store ids or flags instead of entities or large lists, and reload the data when needed.
 
 ## Common pitfalls
 
@@ -35,6 +37,13 @@ Versions: 17 is developed on `master` (Faces 4.0/4.1, Java 17+), 16 on the `16.X
 - File downloads use `p:fileDownload` inside the command, which works with AJAX; a plain download (writing to the response) needs `ajax="false"`.
 - Use `p:ajax` (not `f:ajax`) on PrimeFaces components; take event names and listener parameter types from the taglib JSON.
 - Reference components in `process`/`update` by id or search expression. Ids are resolved relative to the closest naming container (form, dataTable, ...); to reach a component in another naming container use its full client id with a leading colon (`:otherForm:table`) or `@ref(...)`. PrimeFaces Selectors (`@(.my-class)`) only find components that render their id.
+
+## Performance
+
+- Set `process` and `update` as narrow as possible (the changed part instead of `@form`), as long as it stays maintainable. Prefer AJAX over full postbacks.
+- Getters can be called several times per request (especially in `rendered`): no logic, database calls or object creation in getters; load data in `@PostConstruct` or actions. Data needed several times in a request can be cached in a `@RequestScoped` bean.
+- Keep logic out of EL expressions (e.g. inline conditions); move it into the bean.
+- Prefer plain HTML over components that add nothing: `#{bean.value}` instead of `h:outputText` (unless a converter or `escape` is needed), `<div>` instead of `p:outputPanel`. To update a plain element, give it an id via passthrough (`<div faces:id="...">`, `xmlns:faces="jakarta.faces"`).
 
 ## General Jakarta Faces rules
 
@@ -66,6 +75,7 @@ PrimeFaces is built on Jakarta Faces; most mistakes in generated code are genera
 - [JavaScript API](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/javascriptAPI.md)
 - [Theming](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/theming.md): themes, design tokens, dark mode, custom themes
 - [Tailwind CSS](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/tailwind.md)
+- [Performance](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/performance.md): settings and patterns
 - [Localization](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/localization.md)
 - [Accessibility](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/accessibility.md)
 

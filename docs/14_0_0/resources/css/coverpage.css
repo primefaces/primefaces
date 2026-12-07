@@ -50,3 +50,12 @@ div.PF-version {
     left: 7.2rem;
     font-size: 1.2rem;
 }
+
+/* Navbar (version select) readable on the blue cover */
+body:has(section.cover.show) .app-nav > ul > li {
+    color: #ffffff;
+}
+
+body:has(section.cover.show) .app-nav > ul > li > ul {
+    color: #34495e;
+}
