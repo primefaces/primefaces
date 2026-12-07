@@ -911,7 +911,8 @@ export class AutoComplete<Cfg extends AutoCompleteCfg = AutoCompleteCfg> extends
                     for (let i = 0; i < queryParts.length; i++) {
                         queryParts[i] = PrimeFaces.escapeRegExp(queryParts[i]!);
                     }
-                    const re = new RegExp('(' + queryParts.join('|') + ')', 'gi');
+                    // entities (&amp;) are matched as a whole and kept, a match inside one would break it
+                    const re = new RegExp('(' + queryParts.join('|') + ')|&#?\\w+;', 'gi');
                     const isCustomContent = this.panel.children().is('table');
                     const queryResults = isCustomContent ? this.panel.children().find(this.cfg.highlightSelector as string) : this.items;
                     queryResults.filter(':not(.p-autocomplete-moretext)').each((_i, el) => {
@@ -920,7 +921,7 @@ export class AutoComplete<Cfg extends AutoCompleteCfg = AutoCompleteCfg> extends
                         let text = escape ? item.html() : item.text();
                         const escaped_re = escape ? /${PrimeFaces.escapeHTML(text)}/g : /${text}/g;
                         text = text.replace(escaped_re, '$&');
-                        item.html(text.replace(re, '<span class="p-autocomplete-query">$&</span>'));
+                        item.html(text.replace(re, (m, q) => q ? '<span class="p-autocomplete-query">' + m + '</span>' : m));
                     });
                 }
             }
