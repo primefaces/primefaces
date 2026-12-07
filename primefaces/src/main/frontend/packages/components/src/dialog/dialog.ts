@@ -1472,8 +1472,9 @@ export class DynamicDialog<Cfg extends DynamicDialogCfg = DynamicDialogCfg> exte
      * finds the close icon of the title bar. This puts focus on the first input of the iframe document instead,
      * through the PrimeFaces instance of that document.
      *
-     * When the iframe document already has a focused element, e.g. set by `p:focus` of the dialog page, it is kept.
-     * When the iframe content cannot be accessed (cross-origin or not a PrimeFaces page), the default behavior applies.
+     * When the dialog page already has or requested a focused element, e.g. through `p:focus`, it is kept.
+     * When the iframe content cannot be accessed (cross-origin or not a PrimeFaces page), or the dialog page has no
+     * input to focus, the default behavior applies, so the focus stays inside the dialog.
      */
     protected override applyFocus(): void {
         let frameWindow: Window | null | undefined;
@@ -1491,8 +1492,17 @@ export class DynamicDialog<Cfg extends DynamicDialogCfg = DynamicDialogCfg> exte
             return;
         }
 
-        const activeElement = frameWindow.document.activeElement;
-        if (activeElement && activeElement !== frameWindow.document.body) {
+        // focus already set or requested by the dialog page, e.g. p:focus or autofocus;
+        // PrimeFaces.focus() sets customFocus at once but only focuses the element after a delay
+        const doc = frameWindow.document;
+        if (framePrimeFaces.customFocus || (doc.activeElement && doc.activeElement !== doc.body)) {
+            return;
+        }
+
+        // nothing PrimeFaces.focus() could focus: keep the focus inside the dialog
+        const inputs = $(doc).find(':input:visible:enabled[name]').not(':submit,:button,[readonly]');
+        if (inputs.length === 0) {
+            super.applyFocus();
             return;
         }
 

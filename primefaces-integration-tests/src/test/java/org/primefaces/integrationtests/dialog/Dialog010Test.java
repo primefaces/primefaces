@@ -44,6 +44,11 @@ class Dialog010Test extends AbstractPrimePageTest {
             + "while (el && el.tagName === 'IFRAME') { el = el.contentDocument.activeElement; }"
             + "return el ? (el.id || el.className) : null;";
 
+    /**
+     * Whether the focused element of the main document is inside a dialog, e.g. the close icon or the iframe.
+     */
+    private static final String FOCUS_INSIDE_DIALOG = "return !!document.activeElement.closest('.p-dialog');";
+
     @Test
     @Order(1)
     @DisplayName("Dialog Framework: #10394 focus the first input of the iframe, not the close icon")
@@ -51,13 +56,44 @@ class Dialog010Test extends AbstractPrimePageTest {
         page.open.click();
 
         PrimeSelenium.waitGui().until(d -> "form:first".equals(PrimeSelenium.executeScript(FOCUSED_ELEMENT)));
-        assertEquals("form:first", PrimeSelenium.executeScript(FOCUSED_ELEMENT));
+        assertNoJavascriptErrors();
+    }
+
+    @Test
+    @Order(2)
+    @DisplayName("Dialog Framework: #10394 p:focus of the dialog page keeps the focus")
+    void pFocusKeepsFocus(Page page) {
+        page.openFocus.click();
+
+        PrimeSelenium.waitGui().until(d -> "form:second".equals(PrimeSelenium.executeScript(FOCUSED_ELEMENT)));
+        // the focus must not move to the first input afterwards
+        PrimeSelenium.wait(500);
+        assertEquals("form:second", PrimeSelenium.executeScript(FOCUSED_ELEMENT));
+        assertNoJavascriptErrors();
+    }
+
+    @Test
+    @Order(3)
+    @DisplayName("Dialog Framework: #10394 dialog page without input keeps the focus inside the dialog")
+    void noInputFocusInsideDialog(Page page) {
+        page.openNoInput.click();
+
+        PrimeSelenium.waitGui().until(d -> Boolean.TRUE.equals(PrimeSelenium.executeScript(FOCUS_INSIDE_DIALOG)));
+        PrimeSelenium.wait(500);
+        assertEquals(Boolean.TRUE, PrimeSelenium.executeScript(FOCUS_INSIDE_DIALOG));
+        assertNotEquals("form:openNoInput", PrimeSelenium.executeScript(FOCUSED_ELEMENT));
         assertNoJavascriptErrors();
     }
 
     public static class Page extends AbstractPrimePage {
         @FindBy(id = "form:open")
         CommandButton open;
+
+        @FindBy(id = "form:openFocus")
+        CommandButton openFocus;
+
+        @FindBy(id = "form:openNoInput")
+        CommandButton openNoInput;
 
         @Override
         public String getLocation() {

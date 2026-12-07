@@ -7,7 +7,9 @@
     <h:head />
     <h:body>
         <h:form id="form">
-            <p:commandButton id="open" value="Open" action="#{dialog010.open}" process="@this" />
+            <p:commandButton id="open" value="Open" action="#{dialog010.open('dialog010Content')}" process="@this" />
+            <p:commandButton id="openFocus" value="Open with p:focus" action="#{dialog010.open('dialog010Focus')}" process="@this" />
+            <p:commandButton id="openNoInput" value="Open without input" action="#{dialog010.open('dialog010NoInput')}" process="@this" />
         </h:form>
     </h:body>
 </f:view>

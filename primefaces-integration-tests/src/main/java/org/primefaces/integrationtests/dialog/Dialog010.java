@@ -33,10 +33,10 @@ import jakarta.inject.Named;
 @RequestScoped
 public class Dialog010 {
 
-    public void open() {
+    public void open(String outcome) {
         DialogFrameworkOptions options = DialogFrameworkOptions.builder()
                 .modal(true)
                 .build();
-        PrimeFaces.current().dialog().openDynamic("dialog010Content", options, null);
+        PrimeFaces.current().dialog().openDynamic(outcome, options, null);
     }
 }
