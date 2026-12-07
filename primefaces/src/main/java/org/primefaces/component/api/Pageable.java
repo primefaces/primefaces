@@ -23,6 +23,7 @@
  */
 package org.primefaces.component.api;
 
+import org.primefaces.cdk.api.Facet;
 import org.primefaces.cdk.api.Property;
 
 import jakarta.faces.component.UIComponent;
@@ -66,6 +67,26 @@ public interface Pageable {
     String getPaginatorTemplate();
 
     UIComponent getFacet(String element);
+
+    @Facet(description = "Custom content at the top left of the paginator.")
+    default UIComponent getPaginatorTopLeftFacet() {
+        return getFacet("paginatorTopLeft");
+    }
+
+    @Facet(description = "Custom content at the top right of the paginator.")
+    default UIComponent getPaginatorTopRightFacet() {
+        return getFacet("paginatorTopRight");
+    }
+
+    @Facet(description = "Custom content at the bottom left of the paginator.")
+    default UIComponent getPaginatorBottomLeftFacet() {
+        return getFacet("paginatorBottomLeft");
+    }
+
+    @Facet(description = "Custom content at the bottom right of the paginator.")
+    default UIComponent getPaginatorBottomRightFacet() {
+        return getFacet("paginatorBottomRight");
+    }
 
     int getPageCount();
 

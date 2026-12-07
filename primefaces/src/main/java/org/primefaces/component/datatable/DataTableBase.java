@@ -95,6 +95,12 @@ public abstract class DataTableBase extends UIPageableData implements Widget, RT
     @Facet(description = "Empty message content of the datatable.")
     public abstract UIComponent getEmptyMessageFacet();
 
+    @Facet(description = "Header content of the datatable.")
+    public abstract UIComponent getHeaderFacet();
+
+    @Facet(description = "Footer content of the datatable.")
+    public abstract UIComponent getFooterFacet();
+
     @Property(description = "List to keep the filtered data if filtering is enabled.")
     public abstract Object getFilteredValue();
 

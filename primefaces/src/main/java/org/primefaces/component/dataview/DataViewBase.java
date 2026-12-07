@@ -60,6 +60,9 @@ public abstract class DataViewBase extends UIPageableData
     @Facet(description = "Header content of the dataview.")
     public abstract UIComponent getHeaderFacet();
 
+    @Facet(description = "Footer content of the dataview.")
+    public abstract UIComponent getFooterFacet();
+
     @Facet(description = "Empty message content of the dataview.")
     public abstract UIComponent getEmptyMessageFacet();
 
