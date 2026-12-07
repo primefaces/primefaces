@@ -1,8 +1,10 @@
 ![logo](/resources/images/cover-logo.svg)
 
-# PrimeFaces Documentation <small>17.0.0</small>
+<p class="pf-cover-label">Documentation <span class="pf-cover-version">17.0.0</span></p>
 
-- PrimeFaces is a popular open source framework for JavaServer Faces featuring over 100 components, touch optimized mobilekit, client side validation, theme engine and more.
+# UI Suite for *Jakarta Faces*
+
+- Build complete business UIs in Java: 150+ components for Jakarta EE, Quarkus and Spring Boot, validated in the browser and on the server from the same rules – no npm, no REST layer, no second stack.
 
 [Get Started](#main)
 [GitHub](https://github.com/primefaces/primefaces)

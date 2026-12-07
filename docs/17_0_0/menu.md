@@ -1,5 +1,3 @@
-- [Home](/)
-
 - Getting started
 
   - [Download](/gettingstarted/download.md)

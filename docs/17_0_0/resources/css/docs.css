@@ -1,0 +1,893 @@
+/*
+ * Look of the docs, based on the Aura theme of PrimeFaces 17 (emerald primary, slate surfaces, Inter).
+ * Loaded after the docsify vue.css and overrides it.
+ *
+ * Light and dark mode: html[data-theme="light|dark"], set by the script in index.html.
+ * The --pf-surface-* variables are used by role (0 = page, 50/100 = backgrounds, 200/300 = borders,
+ * 500/600/700/900 = text from muted to strong), so dark mode just maps them to the dark slate shades.
+ */
+:root {
+    color-scheme: light;
+    --pf-primary: #10b981;
+    --pf-primary-text: #047857;
+    --pf-primary-hover: #065f46;
+    --pf-primary-soft: #ecfdf5;
+    --pf-surface-0: #ffffff;
+    --pf-surface-50: #f8fafc;
+    --pf-surface-100: #f1f5f9;
+    --pf-surface-200: #e2e8f0;
+    --pf-surface-300: #cbd5e1;
+    --pf-surface-500: #64748b;
+    --pf-surface-600: #475569;
+    --pf-surface-700: #334155;
+    --pf-surface-900: #0f172a;
+    --pf-shadow: rgba(15, 23, 42, .08);
+    --pf-tip: #ea580c;
+    --pf-tip-soft: #fff7ed;
+    --pf-code-comment: #94a3b8;
+    --pf-code-tag: #047857;
+    --pf-code-attr: #7c3aed;
+    --pf-code-string: #b45309;
+    --pf-code-function: #0369a1;
+    --pf-code-number: #be123c;
+    --pf-radius: 6px;
+    --pf-radius-lg: 12px;
+    --pf-font: "Inter var", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --pf-mono: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+    --theme-color: var(--pf-primary-text);
+}
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --pf-primary-text: #34d399;
+    --pf-primary-hover: #6ee7b7;
+    --pf-primary-soft: rgba(16, 185, 129, .14);
+    --pf-surface-0: #0b1120;
+    --pf-surface-50: #0f172a;
+    --pf-surface-100: #1e293b;
+    --pf-surface-200: #1e293b;
+    --pf-surface-300: #334155;
+    --pf-surface-500: #8594a9;
+    --pf-surface-600: #a3b0c2;
+    --pf-surface-700: #cbd5e1;
+    --pf-surface-900: #f1f5f9;
+    --pf-shadow: rgba(0, 0, 0, .4);
+    --pf-tip: #fb923c;
+    --pf-tip-soft: rgba(249, 115, 22, .12);
+    --pf-code-comment: #64748b;
+    --pf-code-tag: #34d399;
+    --pf-code-attr: #c4b5fd;
+    --pf-code-string: #fcd34d;
+    --pf-code-function: #7dd3fc;
+    --pf-code-number: #fda4af;
+}
+
+html, body {
+    font-family: var(--pf-font);
+    color: var(--pf-surface-700);
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background: var(--pf-surface-0);
+}
+
+/* ── Light/dark toggle (button added by index.html) ──────── */
+
+.pf-theme-toggle {
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    color: var(--pf-surface-600);
+    background: var(--pf-surface-0);
+    border: 1px solid var(--pf-surface-200);
+    border-radius: 999px;
+    box-shadow: 0 1px 2px var(--pf-shadow);
+    cursor: pointer;
+    transition: color .15s, border-color .15s;
+}
+
+.pf-theme-toggle:hover {
+    color: var(--pf-primary-text);
+    border-color: var(--pf-surface-300);
+}
+
+.pf-theme-toggle:focus-visible {
+    outline: 2px solid var(--pf-primary);
+    outline-offset: 2px;
+}
+
+.pf-theme-toggle svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* the moon in light mode, the sun in dark mode */
+.pf-theme-toggle .pf-icon-sun,
+html[data-theme="dark"] .pf-theme-toggle .pf-icon-moon {
+    display: none;
+}
+
+html[data-theme="dark"] .pf-theme-toggle .pf-icon-sun {
+    display: block;
+}
+
+/* ── Sidebar ─────────────────────────────────────────────── */
+
+.sidebar {
+    background: var(--pf-surface-50);
+    border-right: 1px solid var(--pf-surface-200);
+    padding-top: 0;
+}
+
+.sidebar .search {
+    margin: 0;
+    padding: 1rem 1rem .75rem;
+    border-bottom: none;
+}
+
+.sidebar .search .input-wrap {
+    background: var(--pf-surface-0);
+    border: 1px solid var(--pf-surface-300);
+    border-radius: var(--pf-radius);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.sidebar .search .input-wrap:focus-within {
+    border-color: var(--pf-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--pf-primary) 20%, transparent);
+}
+
+.sidebar .search input {
+    font-family: var(--pf-font);
+    font-size: .875rem;
+    padding: .55rem .75rem;
+    background: transparent;
+}
+
+.sidebar .search .clear-button {
+    padding: 0 .6rem;
+}
+
+.sidebar .search .matching-post {
+    border-bottom-color: var(--pf-surface-200);
+}
+
+.sidebar .search .matching-post h2 {
+    font-size: .875rem;
+}
+
+.sidebar .search .matching-post p {
+    font-size: .8rem;
+    color: var(--pf-surface-500);
+}
+
+.sidebar .search a {
+    color: var(--pf-surface-700);
+}
+
+.sidebar .search .search-keyword {
+    color: var(--pf-primary-text);
+    background: var(--pf-primary-soft);
+    font-style: normal;
+    border-radius: 3px;
+}
+
+.sidebar > h1.app-name {
+    margin: .5rem 1.25rem 1.25rem;
+    text-align: left;
+}
+
+.sidebar > h1 .app-name-link {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .4rem;
+}
+
+.sidebar > h1 .app-name-link img {
+    width: 170px;
+    max-width: 100%;
+    height: auto;
+}
+
+/* "Documentation" + version below the logo, added by the plugin in index.html */
+div.PF-version {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-top: .25rem;
+    font-size: .8rem;
+    font-weight: 800;
+    color: var(--pf-surface-900);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+div.PF-version .PF-version-badge {
+    padding: .1rem .5rem;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--pf-primary-text);
+    background: var(--pf-primary-soft);
+    border: 1px solid color-mix(in srgb, var(--pf-primary) 35%, transparent);
+    border-radius: 999px;
+}
+
+.sidebar-nav {
+    padding: 0 .75rem 2rem;
+    font-size: .875rem;
+    line-height: 1.45;
+}
+
+.sidebar ul {
+    margin: 0 0 0 .75rem;
+}
+
+.sidebar-nav > ul {
+    margin: 0;
+}
+
+/* group headings of the menu */
+.sidebar-nav > ul > li > p,
+.sidebar-nav > ul > li > strong {
+    display: block;
+    margin: 1.25rem 0 .25rem .5rem;
+    font-size: .7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--pf-surface-900);
+}
+
+/* nested group labels (e.g. AJAX below Core) */
+.sidebar-nav ul ul li > p:not(:has(> a)) {
+    margin: .6rem 0 .15rem .5rem;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--pf-surface-900);
+}
+
+.sidebar ul li {
+    margin: 0;
+}
+
+/* links in loose lists of menu.md (blank lines between the items) are wrapped in a <p> */
+.sidebar-nav li > p:has(> a) {
+    margin: 0;
+    line-height: inherit;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: .15rem .5rem;
+    font-size: .875rem;
+    color: var(--pf-surface-600);
+    border-radius: var(--pf-radius);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: background-color .15s, color .15s;
+}
+
+.sidebar ul li a:hover {
+    color: var(--pf-surface-900);
+    background: var(--pf-surface-100);
+    text-decoration: none;
+}
+
+.sidebar ul li.active > a {
+    color: var(--pf-primary-text);
+    background: var(--pf-primary-soft);
+    border-right: none;
+    font-weight: 600;
+}
+
+/* headings of the page, listed below the active entry */
+.sidebar ul li ul.app-sub-sidebar {
+    margin-left: .5rem;
+    padding-left: .5rem;
+    border-left: 1px solid var(--pf-surface-200);
+}
+
+.sidebar ul li ul.app-sub-sidebar li a {
+    font-size: .8rem;
+}
+
+.app-sub-sidebar li::before {
+    content: none;
+}
+
+.sidebar-toggle {
+    background: color-mix(in srgb, var(--pf-surface-50) 85%, transparent);
+    backdrop-filter: blur(6px);
+}
+
+.sidebar-toggle span {
+    background-color: var(--pf-primary-text);
+}
+
+/* ── Navbar (version select) ─────────────────────────────── */
+
+body nav.app-nav, body nav.app-nav.no-badge {
+    margin: 16px 74px 0 0;
+}
+
+.app-nav > ul > li {
+    padding: .35rem .85rem;
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--pf-surface-700);
+    background: var(--pf-surface-0);
+    border: 1px solid var(--pf-surface-200);
+    border-radius: 999px;
+    box-shadow: 0 1px 2px var(--pf-shadow);
+    cursor: pointer;
+}
+
+.app-nav > ul > li > p {
+    margin: 0;
+}
+
+.app-nav > ul > li::after {
+    content: "";
+    display: inline-block;
+    width: .4rem;
+    height: .4rem;
+    margin: 0 0 .15rem .5rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.app-nav li ul {
+    top: calc(100% + 4px);
+    right: 0;
+    padding: .35rem;
+    border: 1px solid var(--pf-surface-200);
+    border-radius: var(--pf-radius-lg);
+    background-color: var(--pf-surface-0);
+    box-shadow: 0 10px 30px -10px var(--pf-shadow);
+}
+
+/* keep the menu open while the pointer moves from the button into it */
+.app-nav li ul::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 0;
+    right: 0;
+    height: 6px;
+}
+
+.app-nav li ul li {
+    margin: 0;
+}
+
+.app-nav li ul a {
+    display: block;
+    padding: .4rem .75rem;
+    font-size: .825rem;
+    color: var(--pf-surface-700);
+    border-radius: var(--pf-radius);
+}
+
+.app-nav li ul a:hover {
+    color: var(--pf-primary-text);
+    background: var(--pf-primary-soft);
+}
+
+/* ── Content ─────────────────────────────────────────────── */
+
+.markdown-section {
+    max-width: 960px;
+    padding: 40px 32px 64px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--pf-surface-700);
+}
+
+.markdown-section h1,
+.markdown-section h2,
+.markdown-section h3,
+.markdown-section h4,
+.markdown-section strong {
+    color: var(--pf-surface-900);
+}
+
+.markdown-section h1 {
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin: 0 0 1.25rem;
+}
+
+.markdown-section h2 {
+    font-size: 1.5rem;
+    font-weight: 650;
+    letter-spacing: -.01em;
+    margin: 2.75rem 0 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--pf-surface-200);
+}
+
+.markdown-section h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 2rem 0 .75rem;
+}
+
+.markdown-section h4 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.markdown-section a {
+    color: var(--pf-primary-text);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--pf-primary) 40%, transparent);
+    transition: color .15s, border-color .15s;
+}
+
+.markdown-section a:hover {
+    color: var(--pf-primary-hover);
+    border-bottom-color: var(--pf-primary-hover);
+}
+
+/* heading anchors are links too, but shouldn't look like one */
+.markdown-section h1 a.anchor,
+.markdown-section h2 a.anchor,
+.markdown-section h3 a.anchor,
+.markdown-section h4 a.anchor,
+.markdown-section h5 a.anchor {
+    border-bottom: none;
+    font-weight: inherit;
+}
+
+.markdown-section a.anchor span {
+    color: var(--pf-surface-900);
+}
+
+.markdown-section hr {
+    border-bottom-color: var(--pf-surface-200);
+}
+
+/* inline code */
+.markdown-section code {
+    font-family: var(--pf-mono);
+    font-size: .85em;
+    color: var(--pf-surface-900);
+    background: var(--pf-surface-100);
+    border: 1px solid var(--pf-surface-200);
+    border-radius: 4px;
+    padding: .1em .35em;
+    margin: 0;
+}
+
+/* code blocks */
+.markdown-section pre {
+    background: var(--pf-surface-50);
+    border: 1px solid var(--pf-surface-200);
+    border-radius: var(--pf-radius-lg);
+    padding: 0 1.25rem;
+    margin: 1.25em 0;
+    line-height: 1.55;
+}
+
+.markdown-section pre > code {
+    font-family: var(--pf-mono);
+    font-size: .825rem;
+    color: var(--pf-surface-700);
+    background: transparent;
+    border: none;
+    padding: 1.1em 0;
+}
+
+.markdown-section pre::after {
+    font-family: var(--pf-mono);
+    font-size: .65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--pf-surface-500);
+    top: .5rem;
+    right: .9rem;
+}
+
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: var(--pf-code-comment); }
+.token.tag, .token.keyword, .token.selector { color: var(--pf-code-tag); }
+.token.attr-name, .token.property { color: var(--pf-code-attr); }
+.token.attr-value, .token.string, .token.char { color: var(--pf-code-string); }
+.token.punctuation { color: var(--pf-surface-500); }
+.token.function, .token.class-name { color: var(--pf-code-function); }
+.token.number, .token.boolean, .token.constant { color: var(--pf-code-number); }
+.token.annotation { color: var(--pf-code-string); }
+
+/* tables */
+.markdown-section table {
+    display: table;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--pf-surface-200);
+    border-radius: var(--pf-radius-lg);
+    overflow: hidden;
+    font-size: .85rem;
+    margin: 1.25rem 0 2rem;
+}
+
+/* the long attribute tables of the components scroll instead of squeezing */
+.markdown-section .table-wrap,
+.markdown-section table {
+    max-width: 100%;
+}
+
+.markdown-section th,
+.markdown-section td {
+    border: none;
+    border-bottom: 1px solid var(--pf-surface-200);
+    padding: .6rem .9rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.markdown-section th {
+    font-weight: 600;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--pf-surface-600);
+    background: var(--pf-surface-50);
+}
+
+.markdown-section tr:last-child td {
+    border-bottom: none;
+}
+
+.markdown-section tr:nth-child(2n) {
+    background: transparent;
+}
+
+.markdown-section tbody tr:hover {
+    background: var(--pf-surface-50);
+}
+
+.markdown-section td code {
+    white-space: nowrap;
+}
+
+/* callouts */
+.markdown-section blockquote {
+    margin: 1.5em 0;
+    padding: .75rem 1rem;
+    color: var(--pf-surface-600);
+    background: var(--pf-surface-50);
+    border-left: 3px solid var(--pf-surface-300);
+    border-radius: 0 var(--pf-radius) var(--pf-radius) 0;
+}
+
+.markdown-section blockquote p {
+    margin: 0;
+}
+
+.markdown-section p.tip {
+    margin: 1.5em 0;
+    padding: .75rem 1rem .75rem 2.75rem;
+    color: var(--pf-surface-700);
+    background: var(--pf-tip-soft);
+    border-left: 3px solid var(--pf-tip);
+    border-radius: 0 var(--pf-radius) var(--pf-radius) 0;
+}
+
+.markdown-section p.tip::before {
+    top: .9rem;
+    left: .9rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    line-height: 1.1rem;
+    font-size: .75rem;
+    background-color: var(--pf-tip);
+}
+
+.markdown-section p.tip code {
+    background: color-mix(in srgb, var(--pf-tip) 10%, var(--pf-surface-0));
+    border-color: color-mix(in srgb, var(--pf-tip) 25%, var(--pf-surface-0));
+}
+
+.markdown-section p.warn {
+    margin: 1.5em 0;
+    padding: .75rem 1rem;
+    color: var(--pf-surface-700);
+    background: var(--pf-primary-soft);
+    border-left: 3px solid var(--pf-primary);
+    border-radius: 0 var(--pf-radius) var(--pf-radius) 0;
+}
+
+/* pagination and edit links */
+.markdown-section img {
+    border-radius: var(--pf-radius);
+}
+
+::selection {
+    background: color-mix(in srgb, var(--pf-primary) 25%, transparent);
+}
+
+/* ── Home page (home.md) ─────────────────────────────────── */
+
+.markdown-section .pf-home-intro {
+    position: relative;
+    margin: 0 0 2.5rem;
+    padding: 2.25rem 2rem;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 70% 120% at 100% 0, color-mix(in srgb, var(--pf-primary) 18%, transparent), transparent 60%),
+        var(--pf-surface-50);
+    border: 1px solid var(--pf-surface-200);
+    border-radius: var(--pf-radius-lg);
+}
+
+.markdown-section .pf-home-eyebrow {
+    display: inline-block;
+    margin-bottom: .75rem;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--pf-primary-text);
+}
+
+.markdown-section h1.pf-home-title {
+    margin: 0 0 .75rem;
+    font-size: 2.25rem;
+}
+
+.markdown-section .pf-home-lead {
+    max-width: 640px;
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--pf-surface-600);
+}
+
+.markdown-section h2.pf-home-heading {
+    margin: 2.5rem 0 1rem;
+    padding: 0;
+    font-size: 1.15rem;
+    border: none;
+}
+
+.markdown-section .pf-home-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.markdown-section a.pf-home-card {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    padding: 1.25rem;
+    font-weight: 400;
+    color: var(--pf-surface-600);
+    background: var(--pf-surface-0);
+    border: 1px solid var(--pf-surface-200);
+    border-radius: var(--pf-radius-lg);
+    transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+
+.markdown-section a.pf-home-card:hover {
+    color: var(--pf-surface-600);
+    border-color: color-mix(in srgb, var(--pf-primary) 60%, transparent);
+    box-shadow: 0 8px 24px -12px var(--pf-shadow);
+    transform: translateY(-2px);
+}
+
+.markdown-section a.pf-home-card strong {
+    font-size: .95rem;
+    color: var(--pf-surface-900);
+}
+
+.markdown-section a.pf-home-card > span:last-child {
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
+.markdown-section .pf-home-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-bottom: .5rem;
+    color: var(--pf-primary-text);
+    background: var(--pf-primary-soft);
+    border-radius: var(--pf-radius);
+}
+
+.markdown-section .pf-home-icon svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.markdown-section .pf-home-features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2rem;
+}
+
+.markdown-section .pf-home-feature {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--pf-primary);
+}
+
+.markdown-section .pf-home-feature strong {
+    font-size: .9rem;
+}
+
+.markdown-section .pf-home-feature span {
+    font-size: .85rem;
+    line-height: 1.55;
+    color: var(--pf-surface-600);
+}
+
+.markdown-section .pf-home-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--pf-surface-200);
+}
+
+.markdown-section .pf-home-links a {
+    padding: .4rem .9rem;
+    font-size: .85rem;
+    color: var(--pf-surface-700);
+    border: 1px solid var(--pf-surface-200);
+    border-radius: 999px;
+}
+
+.markdown-section .pf-home-links a:hover {
+    color: var(--pf-primary-text);
+    border-color: var(--pf-primary);
+}
+
+/* ── Large screens: a wider content column ───────────────── */
+
+@media screen and (min-width: 1600px) {
+    .markdown-section {
+        max-width: 1200px;
+    }
+
+    .markdown-section .pf-home-features {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media screen and (max-width: 1100px) {
+    .markdown-section .pf-home-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ── Desktop: the menu is always open, no toggle ──────────── */
+
+@media screen and (min-width: 769px) {
+    .sidebar-toggle {
+        display: none;
+    }
+
+    body.close .sidebar,
+    body.close .content {
+        transform: none;
+    }
+}
+
+/* ── Small screens ───────────────────────────────────────── */
+
+@media screen and (max-width: 768px) {
+    .markdown-section .pf-home-cards,
+    .markdown-section .pf-home-features {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .markdown-section {
+        padding: 32px 20px 56px;
+    }
+
+    body nav.app-nav, body nav.app-nav.no-badge {
+        margin: 14px 56px 0 0;
+    }
+
+    .pf-theme-toggle {
+        top: 10px;
+        right: 14px;
+    }
+
+    .app-nav > ul > li {
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    /* the version select, moved into the menu by docsify (mergeNavbar) */
+    .sidebar > nav > ul > li {
+        padding: 0;
+        cursor: default;
+    }
+
+    .sidebar > nav > ul > li::after {
+        content: none;
+    }
+
+    .sidebar > nav > ul > li > p,
+    .sidebar > nav > ul > li {
+        font-size: .7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        color: var(--pf-surface-900);
+        opacity: 1;
+    }
+
+    .sidebar > nav li ul a {
+        font-size: .875rem;
+        font-weight: 400;
+        text-transform: none;
+        letter-spacing: normal;
+    }
+
+    /* menu button at the top left (like the showcase) instead of the docsify bar at the bottom */
+    .sidebar-toggle,
+    body.close .sidebar-toggle {
+        top: 10px;
+        bottom: auto;
+        left: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        background: var(--pf-surface-0);
+        border: 1px solid var(--pf-surface-200);
+        border-radius: 999px;
+        box-shadow: 0 1px 2px var(--pf-shadow);
+        backdrop-filter: none;
+    }
+
+    .sidebar-toggle .sidebar-toggle-button {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+    }
+
+    .sidebar-toggle span {
+        width: 14px;
+        height: 1.5px;
+        margin: 0;
+        background-color: var(--pf-surface-600);
+    }
+
+    /* room for the button above the search of the opened menu */
+    .sidebar .search {
+        padding-top: 54px;
+    }
+}

@@ -1,61 +1,131 @@
+/* Cover page, in the style of the showcase landing page (light surface, grid pattern and an emerald glow) */
 body section.cover.show {
-    background: radial-gradient(circle at 50% 0, #2371d7, #08264e) !important;
-    color: #ffffff;
+    color: var(--pf-surface-700);
+    background:
+        radial-gradient(ellipse 60% 45% at 50% 0, color-mix(in srgb, var(--pf-primary) 22%, transparent), transparent 70%),
+        linear-gradient(to right, color-mix(in srgb, var(--pf-surface-300) 35%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(to bottom, color-mix(in srgb, var(--pf-surface-300) 35%, transparent) 1px, transparent 1px) 0 0 / 40px 40px,
+        var(--pf-surface-50) !important;
+}
+
+/* fade the grid out towards the bottom */
+body section.cover.show::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 40%;
+    background: linear-gradient(to bottom, transparent, var(--pf-surface-50));
+    pointer-events: none;
+}
+
+body section.cover .cover-main {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body section.cover .cover-main > p:first-child img {
+    width: 360px;
+    max-width: 80vw;
+    height: auto;
+}
+
+/* "Documentation" below the logo, so the cover doesn't look like the showcase landing page */
+body section.cover .cover-main > p.pf-cover-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 1.25rem 0 0;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: var(--pf-surface-900);
+}
+
+body section.cover .cover-main > p.pf-cover-label .pf-cover-version {
+    padding: .3rem .7rem;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--pf-primary-text);
+    background: var(--pf-primary-soft);
+    border: 1px solid color-mix(in srgb, var(--pf-primary) 35%, transparent);
+    border-radius: 999px;
+}
+
+/* the tagline, smaller than the label */
+body section.cover.show .cover-main > h1 {
+    margin: 2rem 0 .75rem;
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    line-height: 1.2;
 }
 
 body section.cover.show .cover-main > h1 .anchor span {
-    color: #ffffff;
+    color: var(--pf-surface-700);
+}
+
+body section.cover.show .cover-main > h1 em {
+    font-style: normal;
+    color: var(--pf-primary-text);
 }
 
 body section.cover.show .cover-main ul {
-    font-size: 17px;
-    max-width: 800px;
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--pf-surface-600);
 }
 
 body section.cover.show .cover-main > p:last-child {
-    margin-top: 2.5rem;
+    margin-top: 2.25rem;
 }
 
 body section.cover.show .cover-main > p:last-child a {
-    opacity: 0.8;
-    border-radius: 3px;
-    font-size: 24px;
+    margin: .4rem .35rem;
+    padding: .7rem 1.6rem;
+    font-size: 1rem;
     font-weight: 600;
     letter-spacing: normal;
-    padding: 0.5em 2rem;
+    border-radius: var(--pf-radius);
+    transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s;
 }
 
 body section.cover.show .cover-main > p:last-child a:first-child {
-    background-color: #ffffff;
-    color: #174f98;
+    color: #fff;
+    background-color: var(--pf-primary);
+    border: 1px solid var(--pf-primary);
+    box-shadow: 0 6px 20px -6px color-mix(in srgb, var(--pf-primary) 60%, transparent);
 }
 
 body section.cover.show .cover-main > p:last-child a:first-child:hover {
-    background-color: #c0cad8;
+    background-color: var(--pf-primary-text);
+    border-color: var(--pf-primary-text);
 }
 
 body section.cover.show .cover-main > p:last-child a:last-child {
-    border: solid 1px #ffffff;
+    color: var(--pf-surface-700);
+    background-color: var(--pf-surface-0);
+    border: 1px solid var(--pf-surface-300);
 }
 
 body section.cover.show .cover-main > p:last-child a:last-child:hover {
-    background-color: rgba(255,255,255,0.16);
+    color: var(--pf-surface-900);
+    border-color: var(--pf-surface-500);
 }
 
-/* Show PrimeFaces-version and provide toggle-switch */
-div.PF-version {
-    top: -3.6rem;
-    position: relative;
-    font-weight: bold;
-    left: 7.2rem;
-    font-size: 1.2rem;
-}
+@media screen and (max-width: 768px) {
+    body section.cover .cover-main > p.pf-cover-label {
+        font-size: 1.4rem;
+    }
 
-/* Navbar (version select) readable on the blue cover */
-body:has(section.cover.show) .app-nav > ul > li {
-    color: #ffffff;
-}
-
-body:has(section.cover.show) .app-nav > ul > li > ul {
-    color: #34495e;
+    body section.cover.show .cover-main > h1 {
+        font-size: 1.35rem;
+    }
 }
