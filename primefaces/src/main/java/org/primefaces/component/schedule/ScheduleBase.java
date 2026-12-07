@@ -31,6 +31,7 @@ import org.primefaces.component.api.PrimeClientComponent;
 import org.primefaces.component.api.RTLAware;
 import org.primefaces.component.api.StyleAware;
 import org.primefaces.event.SelectEvent;
+import org.primefaces.event.schedule.ScheduleDropEvent;
 import org.primefaces.event.schedule.ScheduleEntryMoveEvent;
 import org.primefaces.event.schedule.ScheduleEntryResizeEvent;
 import org.primefaces.event.schedule.ScheduleRangeEvent;
@@ -46,7 +47,8 @@ import jakarta.faces.component.UIComponentBase;
     @FacesBehaviorEvent(name = "eventMove", event = ScheduleEntryMoveEvent.class, description = "Fires when an event is moved."),
     @FacesBehaviorEvent(name = "eventResize", event = ScheduleEntryResizeEvent.class, description = "Fires when an event is resized."),
     @FacesBehaviorEvent(name = "viewChange", event = SelectEvent.class, description = "Fires when the calendar view is changed."),
-    @FacesBehaviorEvent(name = "rangeSelect", event = ScheduleRangeEvent.class, description = "Fires when a time range is selected.")
+    @FacesBehaviorEvent(name = "rangeSelect", event = ScheduleRangeEvent.class, description = "Fires when a time range is selected."),
+    @FacesBehaviorEvent(name = "drop", event = ScheduleDropEvent.class, description = "Fires when an external element is dropped onto the schedule.")
 })
 public abstract class ScheduleBase extends UIComponentBase implements PrimeClientComponent, RTLAware, StyleAware {
 
@@ -97,6 +99,14 @@ public abstract class ScheduleBase extends UIComponentBase implements PrimeClien
             + " Uses the ajax-event \"rangeSelect\" instead of \"dateSelect\".",
             defaultValue = "false")
     public abstract boolean isSelectable();
+
+    @Property(description = "When true, the external elements matching dropAccept can be dragged onto the schedule,"
+            + " see https://fullcalendar.io/docs/v5/droppable. Uses the ajax-event \"drop\".",
+            defaultValue = "false")
+    public abstract boolean isDroppable();
+
+    @Property(description = "CSS selector of the external elements that can be dragged onto a droppable schedule, e.g. \".my-item\".")
+    public abstract String getDropAccept();
 
     @Property(description = "Specifies visibility of header content.",
             defaultValue = "true")

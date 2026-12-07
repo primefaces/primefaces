@@ -269,6 +269,7 @@ public class AppMenu {
         scheduleMenuItems.add(new MenuItem("Lazy", "/data/schedule/lazy"));
         scheduleMenuItems.add(new MenuItem("Locale I18N", "/data/schedule/localization"));
         scheduleMenuItems.add(new MenuItem("Extender", "/data/schedule/extender"));
+        scheduleMenuItems.add(new MenuItem("External Drop", "/data/schedule/externalDrop"));
         dataMenuItems.add(new MenuItem("Schedule", scheduleMenuItems));
 
         dataMenuItems.add(new MenuItem("TagCloud", "/data/tagCloud"));

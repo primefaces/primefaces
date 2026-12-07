@@ -11,11 +11,47 @@ import {
 } from "@fullcalendar/core";
 import allLocales from "@fullcalendar/core/locales-all.js";
 import dayGridPlugin from "@fullcalendar/daygrid";
-import interactionPlugin, { type DateClickArg, type EventResizeDoneArg } from "@fullcalendar/interaction";
+import interactionPlugin, { Draggable, type DateClickArg, type DropArg, type EventResizeDoneArg } from "@fullcalendar/interaction";
 import listPlugin from "@fullcalendar/list";
 import momentPlugin from "@fullcalendar/moment";
 import momentTimezonePlugin from "@fullcalendar/moment-timezone";
 import timeGridPlugin from "@fullcalendar/timegrid";
+
+/**
+ * Draggables for the CSS selectors (`dropAccept`) of the droppable schedules on the page, counted by the schedules
+ * using them. One draggable per selector for the whole page, a second one would drop the same element twice when
+ * several schedules share the selector. Its listener is on the body, which also covers elements added later by AJAX,
+ * and it is destroyed when the last schedule using the selector is destroyed or refreshed.
+ */
+const externalDraggables = new Map<string, { draggable: Draggable; count: number }>();
+
+/**
+ * Makes the elements matching the selector draggable onto schedules, or counts one more schedule using it.
+ * @param selector CSS selector of the elements to drag.
+ */
+function acquireExternalDraggable(selector: string): void {
+    const entry = externalDraggables.get(selector);
+    if (entry) {
+        entry.count++;
+    } else {
+        externalDraggables.set(selector, {
+            draggable: new Draggable(document.body, { itemSelector: selector }),
+            count: 1
+        });
+    }
+}
+
+/**
+ * Counts one schedule less using the selector, and destroys its draggable when none is left.
+ * @param selector CSS selector of the elements to drag.
+ */
+function releaseExternalDraggable(selector: string): void {
+    const entry = externalDraggables.get(selector);
+    if (entry && --entry.count === 0) {
+        entry.draggable.destroy();
+        externalDraggables.delete(selector);
+    }
+}
 
 /** The options of a FullCalendar view. */
 type ViewOptions = NonNullable<CalendarOptions["views"]>[string];
@@ -286,6 +322,31 @@ export class Schedule<Cfg extends ScheduleCfg = ScheduleCfg> extends PrimeFaces.
                 this.callBehavior('eventResize', ext);
             }
         };
+
+        if (this.cfg.options.droppable) {
+            this.cfg.options.drop = (dropInfo: DropArg) => {
+                if (this.hasBehavior('drop')) {
+                    const ext = {
+                        params: [
+                            { name: this.id + '_dropDate', value: dropInfo.date.toISOString() },
+                            { name: this.id + '_dropAllDay', value: dropInfo.allDay },
+                            { name: this.id + '_dragId', value: dropInfo.draggedEl.id }
+                        ]
+                    };
+
+                    this.callBehavior('drop', ext);
+                }
+            };
+
+            const dropAccept = this.cfg.options.dropAccept;
+            if (typeof dropAccept === 'string' && dropAccept) {
+                acquireExternalDraggable(dropAccept);
+                // refresh() runs the refresh listeners once and clears the destroy listeners, the count stays balanced
+                const release = () => releaseExternalDraggable(dropAccept);
+                this.addDestroyListener(release);
+                this.addRefreshListener(release);
+            }
+        }
 
         if (this.cfg.options.selectable) {
             this.cfg.options.select = (selectionInfo: DateSelectArg) => {
