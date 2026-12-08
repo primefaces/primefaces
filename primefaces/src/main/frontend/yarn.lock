@@ -282,17 +282,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@kurkle/color@npm:^0.3.0":
-  version: 0.3.4
-  resolution: "@kurkle/color@npm:0.3.4"
-  checksum: 10c0/0e9fd55c614b005c5f0c4c755bca19ec0293bc7513b4ea3ec1725234f9c2fa81afbc78156baf555c8b9cb0d305619253c3f5bca016067daeebb3d00ebb4ea683
+"@kurkle/color@npm:^0.6.6":
+  version: 0.6.6
+  resolution: "@kurkle/color@npm:0.6.6"
+  checksum: 10c0/ce7c1393621b5c8d51e51478ddb2390259af13e2673b5e10f145a468a5efc686e8c0072b6941fe58299817fac8f62576a7bdd4ab6ea218c9d85817e53b71bec8
   languageName: node
   linkType: hard
 
-"@melloware/coloris@npm:0.25.2":
-  version: 0.25.2
-  resolution: "@melloware/coloris@npm:0.25.2"
-  checksum: 10c0/910c5b47725b2a410f23e8390c6e5223cbeb885571105bcb10d4724beebc788ed77814e6f3b0e78b5095183911810ef140c063c18cbf5ce63eaa253dd1f238a3
+"@melloware/coloris@npm:0.26.0":
+  version: 0.26.0
+  resolution: "@melloware/coloris@npm:0.26.0"
+  checksum: 10c0/8d51194e9c40cf3d5dbc1228b963c311a59fa112d83fea7f648d30a25cd832860546ff638019b300d0272a8fabfde1568469d1517914e61bd014e21b0342124f
   languageName: node
   linkType: hard
 
@@ -309,17 +309,16 @@ __metadata:
     "@fullcalendar/moment": "npm:~5.11.5"
     "@fullcalendar/moment-timezone": "npm:~5.11.5"
     "@fullcalendar/timegrid": "npm:~5.11.5"
-    "@melloware/coloris": "npm:0.25.2"
+    "@melloware/coloris": "npm:0.26.0"
     "@types/autosize": "npm:4.0.3"
     "@types/culori": "npm:4.0.1"
     "@types/downloadjs": "npm:1.4.6"
-    "@types/hammerjs": "npm:2.0.46"
     "@types/inputmask": "npm:5.0.7"
     "@types/jquery": "npm:4.0.1"
     "@types/jquery-cropper": "npm:1.0.4"
     "@types/js-cookie": "npm:3.0.6"
     "@types/moment-jdateformatparser": "npm:1.2.0"
-    "@types/node": "npm:26.6.6"
+    "@types/node": "npm:26.6.11"
     "@types/pnpapi": "npm:0.0.5"
     "@types/raphael": "npm:2.3.10"
     "@types/webcamjs": "npm:1.0.0"
@@ -330,35 +329,34 @@ __metadata:
     autonumeric: "npm:4.10.10"
     autosize: "npm:6.0.1"
     blueimp-file-upload: "patch:blueimp-file-upload@npm%3A10.32.0#~/.yarn/patches/blueimp-file-upload-npm-10.32.0-61b944a244.patch"
-    chart.js: "npm:4.6.1"
+    chart.js: "npm:4.6.3"
     chartjs-adapter-moment: "npm:1.0.1"
-    chartjs-plugin-zoom: "npm:2.2.0"
+    chartjs-plugin-zoom: "npm:3.0.2"
     component-emitter: "npm:1.3.1"
     cropperjs: "npm:1.6.3"
     culori: "npm:4.0.2"
     downloadjs: "patch:downloadjs@npm%3A1.4.7#~/.yarn/patches/downloadjs-npm-1.4.7-952a4ef987.patch"
     esbuild: "npm:0.28.2"
-    hammerjs: "npm:2.0.8"
     inputmask: "npm:5.0.10"
     jquery: "npm:4.1.0"
     jquery-cropper: "npm:1.0.2"
     js-cookie: "npm:3.0.8"
     jsplumb: "npm:2.15.6"
     keycharm: "npm:0.4.0"
-    libphonenumber-js: "npm:1.13.16"
-    lucide-static: "npm:1.74.0"
+    libphonenumber-js: "npm:1.13.18"
+    lucide-static: "npm:1.89.0"
     moment: "npm:2.31.0"
     moment-jdateformatparser: "npm:1.2.1"
     moment-timezone: "npm:0.6.6"
     primeicons: "npm:7.0.0"
-    primelocale: "npm:2.7.0"
+    primelocale: "npm:2.8.0"
     propagating-hammerjs: "npm:3.0.0"
     quill: "npm:2.0.3"
     raphael: "npm:2.3.0"
     typescript: "npm:5.9.3"
     uuid: "npm:14.0.3"
     vis-data: "npm:8.0.6"
-    vis-timeline: "npm:8.5.6"
+    vis-timeline: "npm:8.6.0"
     vis-util: "npm:6.0.3"
     webcamjs: "patch:webcamjs@npm%3A1.0.26#~/.yarn/patches/webcamjs-npm-1.0.26-e450e6a36f.patch"
     xss: "npm:1.0.17"
@@ -386,7 +384,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/hammerjs@npm:2.0.46, @types/hammerjs@npm:^2.0.36, @types/hammerjs@npm:^2.0.45":
+"@types/hammerjs@npm:^2.0.36":
   version: 2.0.46
   resolution: "@types/hammerjs@npm:2.0.46"
   checksum: 10c0/f3c1cb20dc2f0523f7b8c76065078544d50d8ae9b0edc1f62fed657210ed814266ff2dfa835d2c157a075991001eec3b64c88bf92e3e6e895c0db78d05711d06
@@ -432,12 +430,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:26.6.6":
-  version: 26.6.6
-  resolution: "@types/node@npm:26.6.6"
+"@types/node@npm:26.6.11":
+  version: 26.6.11
+  resolution: "@types/node@npm:26.6.11"
   dependencies:
     undici-types: "npm:~8.9.0"
-  checksum: 10c0/5cb63f644f6e85a257a9cd2403cbcbe196760e2a35fd3ec9fb8b5cff663e14cc832b198cc17b53f870a2e30900ed45a1fb3f53e6589aba26b8e8c484aa672053
+  checksum: 10c0/9771f1140557ee98f65de05fdc50a4da8d0e602bbbedf206b41f679f95fb52c9a39d854ad813dc3e4f1fb9a4c22f1b4d324607eb299670c515d3ab093701e815
   languageName: node
   linkType: hard
 
@@ -575,12 +573,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chart.js@npm:4.6.1":
-  version: 4.6.1
-  resolution: "chart.js@npm:4.6.1"
+"chart.js@npm:4.6.3":
+  version: 4.6.3
+  resolution: "chart.js@npm:4.6.3"
   dependencies:
-    "@kurkle/color": "npm:^0.3.0"
-  checksum: 10c0/442e3f3958ddbb217b19ec9f57f997f59695d5543af246a8023f3d373bdca494d67ed4dd080600fef71b0894441cd36d7eaebb8e164b2686a97ceef43d91faa4
+    "@kurkle/color": "npm:^0.6.6"
+  checksum: 10c0/b2e533a447c8b52a524da6b04277834297115f621314dee5552f73227e397218723de84bfca721fbb7cf7e7b9f4925b52be0314fe4dd5934ebd4adbad94c0b0f
   languageName: node
   linkType: hard
 
@@ -594,15 +592,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chartjs-plugin-zoom@npm:2.2.0":
-  version: 2.2.0
-  resolution: "chartjs-plugin-zoom@npm:2.2.0"
-  dependencies:
-    "@types/hammerjs": "npm:^2.0.45"
-    hammerjs: "npm:^2.0.8"
+"chartjs-plugin-zoom@npm:3.0.2":
+  version: 3.0.2
+  resolution: "chartjs-plugin-zoom@npm:3.0.2"
   peerDependencies:
     chart.js: ">=3.2.0"
-  checksum: 10c0/15817e912dcc0c62e66121d10c7f1af04cd788c8c831b9ed8f822e2835501b8816143e10b5b4f286a9afddc91492c3d7104b49e7226a3fb682b94412f9ee4087
+  checksum: 10c0/3c6cd2ec159848a9136582e63c020dba8ecf3a85c3917bc2ded85001d553e7f6b363cbde5ca2e9e264b5083ee46c230ee8c35d0320092d9ef34dd416789b339e
   languageName: node
   linkType: hard
 
@@ -765,13 +760,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"hammerjs@npm:2.0.8, hammerjs@npm:^2.0.8":
-  version: 2.0.8
-  resolution: "hammerjs@npm:2.0.8"
-  checksum: 10c0/5c95e5774b5ea49492cb3fa8f1949aea67048a0b84af33acb555e7139abfcf3c83aca2b83e0c5008755bc230166df7b5e469d1e3eb6746c48f215f3672609fed
-  languageName: node
-  linkType: hard
-
 "inputmask@npm:5.0.10":
   version: 5.0.10
   resolution: "inputmask@npm:5.0.10"
@@ -817,10 +805,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"libphonenumber-js@npm:1.13.16":
-  version: 1.13.16
-  resolution: "libphonenumber-js@npm:1.13.16"
-  checksum: 10c0/72bf6b0246c538e3207e573814cd7802259d604b62be5ac3fb7a22bf712823b4ac2d3b365266524c564b5b2d904725ea93133d1007cf29a168172fec23a0a9cd
+"libphonenumber-js@npm:1.13.18":
+  version: 1.13.18
+  resolution: "libphonenumber-js@npm:1.13.18"
+  checksum: 10c0/61e1736b6146f5b888157b258e3270898b668a3ce99802bba560542820a3b5cbd53ac305c9031b4ed5f17b39d3b1f74f735b0bbceb05c96a85e4fbac15189074
   languageName: node
   linkType: hard
 
@@ -845,10 +833,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lucide-static@npm:1.74.0":
-  version: 1.74.0
-  resolution: "lucide-static@npm:1.74.0"
-  checksum: 10c0/8b2e15e8755542eb647bca92dfbf39ba8587e860361bbccf8361dc6b523e327e766cc10593c4910b5c807c8a64bb938db3fb6c28cfee768a7104b4e2b8e49118
+"lucide-static@npm:1.89.0":
+  version: 1.89.0
+  resolution: "lucide-static@npm:1.89.0"
+  checksum: 10c0/2464eaa6acf1bd770c70578e14c607fc7ff9a6498022af8fa82b2e864cde239708b4b12a776615a029fdba966e90003367544721e93652c21ca1da0492a72ad3
   languageName: node
   linkType: hard
 
@@ -896,10 +884,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"primelocale@npm:2.7.0":
-  version: 2.7.0
-  resolution: "primelocale@npm:2.7.0"
-  checksum: 10c0/9634283ab421c73092b8a8584e98cc8898bce031167045926c6631bd254e8de3b6ebd1e9ed173250f8a522c406b0f98483dfe61f9c2b3149888d64eb5ca0609d
+"primelocale@npm:2.8.0":
+  version: 2.8.0
+  resolution: "primelocale@npm:2.8.0"
+  checksum: 10c0/4aa90bb6e5f73e1f093dc5c262a0e1320ea7a7e11fdc8bafd67f91fd2628f1311c34279df6b5bbe86b59f7ba1881bcb3447b88e0b4d670ed5755b56979ff7296
   languageName: node
   linkType: hard
 
@@ -997,9 +985,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vis-timeline@npm:8.5.6":
-  version: 8.5.6
-  resolution: "vis-timeline@npm:8.5.6"
+"vis-timeline@npm:8.6.0":
+  version: 8.6.0
+  resolution: "vis-timeline@npm:8.6.0"
   peerDependencies:
     "@egjs/hammerjs": ^2.0.0
     component-emitter: ^1.3.0
@@ -1010,7 +998,7 @@ __metadata:
     vis-data: ">=8.0.0"
     vis-util: ">=6.0.0"
     xss: ^1.0.0
-  checksum: 10c0/25d722c1f0195ffcc6cb9baec79558064f268cf10abb3c1734f7b65749849ab1fb95d4ed7ded015a15e08260178527f33789eb827376bb40f53cf5958882b726
+  checksum: 10c0/e0da1e4d9575bfea9fae8d610ba272e2a1b2ca3cdf210c6602cb36f5d80e21e784118933de90bcf26c40a5d15eb621508d71892b279d68ec9acf2ae0418aafed
   languageName: node
   linkType: hard
 
