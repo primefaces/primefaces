@@ -8,6 +8,11 @@ body section.cover.show {
         var(--pf-surface-50) !important;
 }
 
+/* own stacking context: the z-index of the content below stays inside the cover, so the mobile menu covers it */
+body section.cover {
+    isolation: isolate;
+}
+
 /* fade the grid out towards the bottom */
 body section.cover.show::after {
     content: "";
