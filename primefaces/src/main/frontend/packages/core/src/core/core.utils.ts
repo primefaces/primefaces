@@ -1212,8 +1212,13 @@ export class Utils {
                 callbacks?.[key]?.call(param as any);
             };
 
+            // the opposite phase completes a pending one first, so that every onEnter gets its onEntered and every onExit its onExited
+            let completePendingShow: (() => void) | null = null;
+            let completePendingHide: (() => void) | null = null;
+
             return {
                 show: (callbacks) => {
+                    completePendingHide?.();
                     //clear exit state classes
                     element.removeClass([classNameStates.exit, classNameStates.exitActive, classNameStates.exitDone]);
 
@@ -1223,20 +1228,39 @@ export class Utils {
                             element.css('display', 'block').addClass(classNameStates.enter);
                             callTransitionEvent(callbacks, 'onEnter', window);
 
+                            const completeShow = (param: JQuery.TriggeredEvent | Window) => {
+                                element.off('.css-transition-show');
+                                element.removeClass([classNameStates.enterActive, classNameStates.enter]).addClass(classNameStates.enterDone);
+                                callTransitionEvent(callbacks, 'onEntered', param);
+                                core.animationActive = false;
+                            };
+                            const completeThisShow = () => {
+                                if (element.hasClass(classNameStates.enter)) {
+                                    completeShow(window);
+                                }
+                            };
+                            const isCurrentShow = () => completePendingShow === completeThisShow && element.hasClass(classNameStates.enter);
+                            completePendingShow = completeThisShow;
+
                             requestAnimationFrame(() => {
+                                if (!isCurrentShow()) {
+                                    return;
+                                }
+
                                 core.queueTask(() => {
-                                    element.addClass(classNameStates.enterActive);
+                                    if (isCurrentShow()) {
+                                        element.addClass(classNameStates.enterActive);
+                                    }
                                 }, 1);
 
                                 element.one('transitionrun.css-transition-show', (event) => {
                                     callTransitionEvent(callbacks, 'onEntering', event);
-                                }).one('transitioncancel.css-transition-show', () => {
-                                    element.removeClass([classNameStates.enter, classNameStates.enterActive, classNameStates.enterDone]);
-                                    core.animationActive = false;
-                                }).one('transitionend.css-transition-show', (event) => {
-                                    element.removeClass([classNameStates.enterActive, classNameStates.enter]).addClass(classNameStates.enterDone);
-                                    callTransitionEvent(callbacks, 'onEntered', event);
-                                    core.animationActive = false;
+                                });
+                                // a show right after a hide cancels the exit transition, so transitioncancel completes the show too
+                                element.on('transitioncancel.css-transition-show transitionend.css-transition-show', (event) => {
+                                    if (event.target === element[0]) {
+                                        completeShow(event);
+                                    }
                                 });
                             });
                         }
@@ -1250,6 +1274,11 @@ export class Utils {
                     }
                 },
                 hide: (callbacks) => {
+                    if (element.hasClass(classNameStates.exit)) {
+                        return;
+                    }
+
+                    completePendingShow?.();
                     //clear enter state classes
                     element.removeClass([classNameStates.enter, classNameStates.enterActive, classNameStates.enterDone]);
 
@@ -1259,19 +1288,37 @@ export class Utils {
                             element.addClass(classNameStates.exit);
                             callTransitionEvent(callbacks, 'onExit', window);
 
+                            const completeHide = (param: JQuery.TriggeredEvent | Window) => {
+                                element.off('.css-transition-hide');
+                                element.css('display', 'none')
+                                    .removeClass([classNameStates.exitActive, classNameStates.exit])
+                                    .addClass(classNameStates.exitDone);
+                                callTransitionEvent(callbacks, 'onExited', param);
+                                core.animationActive = false;
+                            };
+
+                            const completeThisHide = () => {
+                                if (element.hasClass(classNameStates.exit)) {
+                                    completeHide(window);
+                                }
+                            };
+                            const isCurrentHide = () => completePendingHide === completeThisHide && element.hasClass(classNameStates.exit);
+                            completePendingHide = completeThisHide;
+
                             core.queueTask(() => {
-                                element.addClass(classNameStates.exitActive);
+                                if (isCurrentHide()) {
+                                    element.addClass(classNameStates.exitActive);
+                                }
                             });
 
                             element.one('transitionrun.css-transition-hide', (event) => {
                                 callTransitionEvent(callbacks, 'onExiting', event);
-                            }).one('transitioncancel.css-transition-hide', () => {
-                                element.removeClass([classNameStates.exit, classNameStates.exitActive, classNameStates.exitDone]);
-                                core.animationActive = false;
-                            }).one('transitionend.css-transition-hide', (event) => {
-                                element.css('display', 'none').removeClass([classNameStates.exitActive, classNameStates.exit]).addClass(classNameStates.exitDone);
-                                callTransitionEvent(callbacks, 'onExited', event);
-                                core.animationActive = false;
+                            });
+                            // a hide during the enter transition cancels that transition, so transitioncancel completes the hide too
+                            element.on('transitioncancel.css-transition-hide transitionend.css-transition-hide', (event) => {
+                                if (event.target === element[0]) {
+                                    completeHide(event);
+                                }
                             });
                         }
                         else {
@@ -1817,12 +1864,15 @@ declare global {
          */
         export interface CssTransitionHandler {
             /**
-             * Should be called when an element gets shown.
+             * Should be called when an element gets shown. A hide which is still running is completed first, including
+             * its `onExited` callback.
              * @param callbacks Optional callbacks that will be invoked at the appropriate time.
              */
             show(callbacks?: CssTransitionCallback): void;
             /**
-             * Should be called when an element gets hidden.
+             * Should be called when an element gets hidden. A show which is still running is completed first, including
+             * its `onEntered` callback. A call while the element is already being hidden has no effect and its callbacks are
+             * not invoked.
              * @param callbacks Optional callbacks that will be invoked at the appropriate time.
              */
             hide(callbacks?: CssTransitionCallback): void;
