@@ -23,8 +23,8 @@
  */
 package org.primefaces.integrationtests.datatable;
 
+import org.primefaces.selenium.AbstractPrimePage;
 import org.primefaces.selenium.AbstractPrimePageTest;
-import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.DataTable;
 
@@ -34,8 +34,8 @@ import java.util.stream.Collectors;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -44,38 +44,37 @@ class DataTable068Test extends AbstractPrimePageTest {
     @Test
     @Order(1)
     @DisplayName("DataTable: GitHub #9990 filterValue binding is read again when the model behind it changes")
-    void filterValuePerModel() {
+    void filterValuePerModel(Page page) {
         // Arrange
-        goTo("datatable/dataTable068.xhtml");
-        assertTable(List.of("Java", "Kotlin", "Python", "Ruby"), "");
+        assertTable(page, List.of("Java", "Kotlin", "Python", "Ruby"), "");
 
         // Act + Assert - filter asset 1, the setter of the binding gets the value
-        dataTable().filterAtOnce("Name", "Java");
-        assertTable(List.of("Java"), "Java");
-        assertEquals("Java|Rust", element("form:filters").getText());
+        page.dataTable.filterAtOnce("Name", "Java");
+        assertTable(page, List.of("Java"), "Java");
+        assertEquals("Java|Rust", page.filters.getText());
 
         // switch to asset 2 without processing the table, its own filter is applied
-        button("form:asset2").click();
-        assertTable(List.of("Rust"), "Rust");
+        page.asset2.click();
+        assertTable(page, List.of("Rust"), "Rust");
 
         // clear the filter of asset 2
-        dataTable().filterAtOnce("Name", "");
-        assertTable(List.of("Go", "Rust", "Scala", "Swift"), "");
-        assertEquals("Java|", element("form:filters").getText());
+        page.dataTable.filterAtOnce("Name", "");
+        assertTable(page, List.of("Go", "Rust", "Scala", "Swift"), "");
+        assertEquals("Java|", page.filters.getText());
 
         // back to asset 1, its filter is restored
-        button("form:asset1").click();
-        assertTable(List.of("Java"), "Java");
+        page.asset1.click();
+        assertTable(page, List.of("Java"), "Java");
 
         // and asset 2 is still unfiltered
-        button("form:asset2").click();
-        assertTable(List.of("Go", "Rust", "Scala", "Swift"), "");
+        page.asset2.click();
+        assertTable(page, List.of("Go", "Rust", "Scala", "Swift"), "");
 
         assertNoJavascriptErrors();
     }
 
-    private void assertTable(List<String> expectedRows, String expectedFilter) {
-        DataTable dataTable = dataTable();
+    private void assertTable(Page page, List<String> expectedRows, String expectedFilter) {
+        DataTable dataTable = page.dataTable;
         List<String> rows = dataTable.getRows().stream()
                 .map(row -> row.getCellTexts().get(0))
                 .collect(Collectors.toList());
@@ -83,17 +82,25 @@ class DataTable068Test extends AbstractPrimePageTest {
         assertEquals(expectedFilter, dataTable.getHeader().getCell("Name").orElseThrow().getColumnFilter().getAttribute("value"));
     }
 
-    private DataTable dataTable() {
-        return PrimeSelenium.createFragment(DataTable.class, By.id("form:datatable"));
-    }
+    public static class Page extends AbstractPrimePage {
 
-    // the fragment waits until the button is enabled again: it stays disabled for PrimeFaces.ajax.minLoadAnimation (500ms)
-    // after its request started, longer than the guarded AJAX takes
-    private CommandButton button(String id) {
-        return PrimeSelenium.createFragment(CommandButton.class, By.id(id));
-    }
+        @FindBy(id = "form:datatable")
+        DataTable dataTable;
 
-    private WebElement element(String id) {
-        return getWebDriver().findElement(By.id(id));
+        // the CommandButton fragment waits until the button is enabled again: it stays disabled for
+        // PrimeFaces.ajax.minLoadAnimation (500ms) after its request started, longer than the guarded AJAX takes
+        @FindBy(id = "form:asset1")
+        CommandButton asset1;
+
+        @FindBy(id = "form:asset2")
+        CommandButton asset2;
+
+        @FindBy(id = "form:filters")
+        WebElement filters;
+
+        @Override
+        public String getLocation() {
+            return "datatable/dataTable068.xhtml";
+        }
     }
 }
