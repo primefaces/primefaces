@@ -501,6 +501,16 @@ public final class PrimeSelenium {
     }
 
     /**
+     * Globally enable all CSS and jQuery animations, including the CSS transitions which the configuration
+     * {@code disableAnimations} turns off on page load. Applies to the current page only: the next page load disables
+     * them again.
+     */
+    public static void enableTransitions() {
+        enableAnimations();
+        executeScript("var s = document.getElementById('" + ConfigProvider.DISABLE_TRANSITIONS_STYLE_ID + "'); if (s) { s.remove(); }");
+    }
+
+    /**
      * Sets a value to a hidden input.
      *
      * @param input the WebElement input to set

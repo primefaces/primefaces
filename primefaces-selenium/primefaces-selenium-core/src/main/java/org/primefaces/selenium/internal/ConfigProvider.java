@@ -43,6 +43,7 @@ public class ConfigProvider {
 
     public static final String DEPLOYMENT_ADAPTER = "deployment.adapter";
     public static final String DEPLOYMENT_BASEURL = "deployment.baseUrl";
+    public static final String DISABLE_TRANSITIONS_STYLE_ID = "pfselenium-disable-transitions";
 
     private static ConfigProvider configProvider = null;
 
@@ -211,7 +212,7 @@ public class ConfigProvider {
             // disable them right away too, $(fn) runs async on a loaded page
             onloadScripts.add("if (window.PrimeFaces) { PrimeFaces.utils.disableAnimations(); $(function() { PrimeFaces.utils.disableAnimations(); }); }");
             // the id allows tests of the theme's transitions to remove it
-            onloadScripts.add("document.head.insertAdjacentHTML('beforeend', '<style id=\"pfselenium-disable-transitions\">*, *:before, *:after {"
+            onloadScripts.add("document.head.insertAdjacentHTML('beforeend', '<style id=\"" + DISABLE_TRANSITIONS_STYLE_ID + "\">*, *:before, *:after {"
                         + " transition: none !important; }</style>');");
         }
 
