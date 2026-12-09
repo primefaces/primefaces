@@ -385,6 +385,10 @@ if (!PrimeFaces.utils) {
         registerMutationObserver: function (widget, element, resizeCallback) {
             const domElement = element instanceof jQuery ? element.get(0) : element;
 
+            if (domElement === undefined) {
+                return { bind:() => {}, unbind: () => {} };
+            }
+
             const resizeObserver = new ResizeObserver(entries => {
                 const $entry = $(entries[0].target);
                 if ($entry && ($entry.is(":hidden") || $entry.css('visibility') === 'hidden')) {
