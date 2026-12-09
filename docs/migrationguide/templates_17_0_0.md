@@ -23,7 +23,7 @@ theme becomes a pure layout on top of the PrimeFaces tokens:
 
 ## What you get
 
-* Less code to maintain: no theme copy, no SASS build per color and scheme.
+* Less code to maintain: no theme copy, no SASS build, plain CSS.
 * Light, dark and system mode without reload, chosen by the user and kept across visits.
 * Future PrimeFaces upgrades don't need a template theme update anymore; after this migration the normal migration
   guides apply.
@@ -47,7 +47,7 @@ don't have it, you can purchase it from PrimeTek via [contact@primetek.com.tr](m
 | Menu / topbar themes, menu mode | Stay server side in the template's settings bean, as today. |
 | Dark menu | Every menu / topbar theme gets a dark variant from the template's former dark theme. |
 | PrimeFlex 3 | Can stay; its color utilities need aliases for the old theme variables (step 6). |
-| SASS build | Can stay, with one entry per former set of scheme stylesheets (`layout.scss`, `demo.scss`). |
+| SASS | Remove it, including the SASS Maven plugin: the layout becomes plain CSS with custom properties and CSS nesting (step 5). |
 | `widgetVar` | Can stay (deprecated, still works). |
 
 ## Steps
@@ -89,6 +89,21 @@ Each template is organized a bit differently. Before changing anything, it helps
 * Delete PrimeIcons copies and their `@font-face` rules; PrimeFaces loads PrimeIcons.
 * Keep the template fonts: PrimeFaces doesn't ship any `@font-face`.
 
+Everything else of the template stays: the layout styles (menu, topbar, content, ...), the layout JavaScript, images
+and fonts. For Freya, for example:
+
+| Folder | What happens |
+| --- | --- |
+| `freya-layout/css/layout-light.scss`, `layout-dark.scss` | Replaced by one plain `layout.css` (step 5) |
+| `freya-layout/css/primeicons.css`, `freya-layout/icons` | Deleted |
+| `freya-layout/js`, `freya-layout/images` | Stay |
+| `sass/layout` | Converted to plain CSS on top of the tokens (step 5) |
+| `sass/variables/layout` | Replaced by CSS custom properties (step 5) |
+| `sass/theme`, `sass/variables/theme`, `sass/overrides/_theme_*` | Deleted, replaced by token overrides (step 4) |
+| `sass/overrides/_layout_*` | Own layout changes, converted to CSS like the layout |
+| `primefaces-freya-*` | Deleted |
+| SASS Maven plugin in the `pom.xml` | Removed |
+
 ### 4. Recreate the component look with tokens
 
 The look of the components is now set with tokens on top of the preset, never by copying component CSS
@@ -124,12 +139,47 @@ Check against the template demo:
 The theme configurator and the token reference (`/theming/tokens.xhtml`) of the showcase help to find the right tokens.
 Only what can't be expressed with tokens becomes a small selector override on `p-*` classes.
 
-### 5. Move the layout CSS to tokens
+### 5. Replace SASS with plain CSS on top of the tokens
 
-* Merge the stylesheets per scheme into one (`layout-light.scss` + `layout-dark.scss` -> `layout.scss`, the same for
-  demo styles) and update the references.
-* Replace the SASS variables of the layout with tokens. Map them by meaning, the names differ from template to
-  template:
+The template layout was SASS, compiled per scheme. With the tokens, custom properties, CSS nesting, `light-dark()` and
+`color-mix()` it doesn't need SASS anymore. Remove SASS and the SASS Maven plugin, and turn the layout into plain CSS:
+
+* One stylesheet instead of one per scheme (`layout-light.scss` + `layout-dark.scss` -> `layout.css`, the same for
+  demo styles); update the references. The partials can be merged into it or stay a few separate CSS files.
+* SASS nesting stays as CSS nesting; mixins, loops and `@extend` are written out.
+* SASS variables (`$bodyBgColor`, ...) become tokens or own custom properties (`--layout-body-bg`, ...), declared once.
+  This also removes the `!default` chain between the variable files per scheme.
+
+For the parts that differ between light and dark there are two ways, and they can be combined:
+
+* **Custom properties with `light-dark()`** (recommended for colors): the value follows the color scheme of the page,
+  the system setting and dark areas inside a light page, without JavaScript.
+
+  ```css
+  :root {
+      --layout-body-bg: light-dark(var(--p-surface-50), var(--p-surface-950));
+      --layout-divider-color: var(--p-content-border-color);
+  }
+
+  .layout-wrapper {
+      background: var(--layout-body-bg);
+  }
+  ```
+
+* **Selectors for light and dark**: a small script marks `<html>` with the effective scheme (see step 7), and the
+  styles select it. This works for everything, also images, shadows and borders that only exist in one scheme, and
+  can keep the exact values of the former light and dark variable files.
+
+  ```css
+  html[data-dark=true] .layout-wrapper {
+      background: #3e4754;
+  }
+  ```
+
+Then:
+
+* Map the template variables by meaning to tokens, so the layout also follows the colors chosen in the theme
+  configurator. The names differ from template to template:
 
   | Meaning | Token |
   | --- | --- |
@@ -144,9 +194,9 @@ Only what can't be expressed with tokens becomes a small selector override on `p
 
 * Colors that differ between light and dark use `light-dark(<light>, <dark>)`. A border that exists only in one scheme
   becomes e.g. `1px solid light-dark(transparent, var(--p-content-border-color))`.
-* SASS color functions on variables become CSS: `rgba($x, .7)` -> `color-mix(in srgb, var(--x) 70%, transparent)`,
-  `darken()` on the accent -> a token like `--p-primary-hover-color`.
-* Variables used in `@media` queries stay SASS variables or literals.
+* SASS color functions become CSS: `rgba($x, .7)` -> `color-mix(in srgb, var(--x) 70%, transparent)`, `darken()` on
+  the accent -> a token like `--p-primary-hover-color`.
+* Custom properties can't be used in `@media` queries: breakpoints become literals.
 * Menu and topbar themes become classes that only set custom properties (`--menu-bg-color`, `--menu-text-color`, ...),
   used by one generic menu / topbar style. Only colors go into `light-dark()`; the dark value comes from the former dark
   theme of the template.
@@ -174,8 +224,9 @@ Apply to the template and to every page with its own `<html>`:
   default input style is filled (it must be on `<html>`, otherwise the configurator can't switch it).
 * Standalone pages with fixed colors (e.g. landing) get `color-scheme: light`.
 * Logos and images that depend on the color scheme are switched on the client, the server doesn't know whether the user
-  chose light, dark or system. A small script that marks `<html>` with the effective scheme, updated on the
-  `p-theme-change` event and on changes of the system setting, lets CSS switch them. Logos that also depend on the
+  chose light, dark or system. A small script in the head that marks `<html>` with the effective scheme (e.g.
+  `data-dark="true"`), updated on the `p-theme-change` event and on changes of the system setting, lets CSS switch
+  them. Logos that also depend on the
   menu / topbar theme need both.
 * `<meta name="theme-color">` needs real colors instead of a theme name.
 
