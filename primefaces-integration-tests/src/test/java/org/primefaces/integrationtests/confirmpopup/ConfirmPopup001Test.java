@@ -233,6 +233,27 @@ class ConfirmPopup001Test extends AbstractPrimePageTest {
         assertConfiguration(popup.getClientConfiguration());
     }
 
+    @Test
+    @Order(9)
+    @DisplayName("ConfirmPopup: clicking another source while the popup is open shows the popup for that source")
+    void otherSourceWhileOpen(Page page) {
+        // Arrange
+        ConfirmPopup popup = page.popup;
+        PrimeSelenium.enableTransitions();
+        page.confirm.click();
+        PrimeSelenium.waitGui().until(PrimeExpectedConditions.animationNotActive());
+
+        // Act: the mousedown of the click starts the hide, the click itself arrives while the popup still fades out
+        page.delete.click();
+        PrimeSelenium.waitGui().until(PrimeExpectedConditions.animationNotActive());
+
+        // Assert
+        assertTrue(popup.isVisible());
+        assertEquals("Do you want to delete this record?", popup.getMessage().getText());
+        assertEquals("Delete Me!", popup.getYesButton().getText());
+        assertConfiguration(popup.getClientConfiguration());
+    }
+
     private void assertMessage(Page page, String message) {
         Messages messages = page.messages;
         PrimeSelenium.waitGui().until(PrimeExpectedConditions.visibleInViewport(messages));

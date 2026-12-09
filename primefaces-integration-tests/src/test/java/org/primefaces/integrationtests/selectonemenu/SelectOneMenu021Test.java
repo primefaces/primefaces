@@ -25,6 +25,7 @@ package org.primefaces.integrationtests.selectonemenu;
 
 import org.primefaces.selenium.AbstractPrimePage;
 import org.primefaces.selenium.AbstractPrimePageTest;
+import org.primefaces.selenium.PrimeExpectedConditions;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.SelectOneMenu;
 
@@ -48,7 +49,7 @@ class SelectOneMenu021Test extends AbstractPrimePageTest {
     void selectItemDuringEnterTransition(Page page) {
         // Arrange
         String menu = page.menu.getClientComponentScript();
-        enableTransitions();
+        PrimeSelenium.enableTransitions();
         readStylesOnPanelTransitionEvents(menu);
 
         // Act: the click has to land while the panel fades in
@@ -67,7 +68,7 @@ class SelectOneMenu021Test extends AbstractPrimePageTest {
     @DisplayName("SelectOneMenu: showing the panel right after hiding it before it faded in keeps it shown")
     void showAfterHideDuringEnterTransition(Page page) {
         // Arrange
-        enableTransitions();
+        PrimeSelenium.enableTransitions();
 
         // Act
         String menu = page.menu.getClientComponentScript();
@@ -80,6 +81,26 @@ class SelectOneMenu021Test extends AbstractPrimePageTest {
         assertNoJavascriptErrors();
     }
 
+    @Test
+    @Order(3)
+    @DisplayName("SelectOneMenu: a second transition handler on the panel completes its own hide while the panel fades out")
+    void secondHandlerHideDuringExitTransition(Page page) {
+        // Arrange
+        PrimeSelenium.enableTransitions();
+        String menu = page.menu.getClientComponentScript();
+        PrimeSelenium.executeScript("window.secondHandler = PrimeFaces.utils.registerCSSTransition(" + menu + ".panel, 'p-connected-overlay');");
+
+        // Act
+        PrimeSelenium.executeScript(menu + ".show(); " + menu + ".hide(); "
+                    + "window.secondHandler.hide({ onExited: function() { window.secondHandlerExited = true; } });");
+        PrimeSelenium.waitGui().until(PrimeExpectedConditions.animationNotActive());
+
+        // Assert
+        assertFalse(page.menu.getPanel().isDisplayed());
+        assertEquals(Boolean.TRUE, PrimeSelenium.executeScript("return window.secondHandlerExited === true;"));
+        assertNoJavascriptErrors();
+    }
+
     /**
      * A listener which reads styles on the transition events of the panel, as themes and libraries may, makes the browser
      * cancel the remaining transitions of the panel at once.
@@ -87,11 +108,6 @@ class SelectOneMenu021Test extends AbstractPrimePageTest {
     private static void readStylesOnPanelTransitionEvents(String menu) {
         PrimeSelenium.executeScript("['transitionrun', 'transitioncancel', 'transitionend'].forEach(function(type) { " + menu
                     + ".panel[0].addEventListener(type, function(e) { getComputedStyle(e.currentTarget).opacity; }); });");
-    }
-
-    private static void enableTransitions() {
-        PrimeSelenium.enableAnimations();
-        PrimeSelenium.executeScript("var s = document.getElementById('pfselenium-disable-transitions'); if (s) { s.remove(); }");
     }
 
     public static class Page extends AbstractPrimePage {

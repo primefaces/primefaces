@@ -1188,6 +1188,8 @@ export class Utils {
 
     /**
      * CSS Transition method for overlay panels such as SelectOneMenu/SelectCheckboxMenu/Datepicker's panel etc.
+     * Register one handler per element: a show of one handler does not complete a running hide of another handler on
+     * the same element.
      * @param element An element for which to execute the transition.
      * @param className Class name used for transition phases.
      * @return Two handlers named `show` and `hide` that should be invoked
@@ -1215,6 +1217,7 @@ export class Utils {
             // the opposite phase completes a pending one first, so that every onEnter gets its onEntered and every onExit its onExited
             let completePendingShow: (() => void) | null = null;
             let completePendingHide: (() => void) | null = null;
+            let joinedHideCallbacks: PrimeFaces.CssTransitionCallback[] = [];
 
             return {
                 show: (callbacks) => {
@@ -1231,8 +1234,8 @@ export class Utils {
                             const completeShow = (param: JQuery.TriggeredEvent | Window) => {
                                 element.off('.css-transition-show');
                                 element.removeClass([classNameStates.enterActive, classNameStates.enter]).addClass(classNameStates.enterDone);
-                                callTransitionEvent(callbacks, 'onEntered', param);
                                 core.animationActive = false;
+                                callTransitionEvent(callbacks, 'onEntered', param);
                             };
                             const completeThisShow = () => {
                                 if (element.hasClass(classNameStates.enter)) {
@@ -1274,7 +1277,11 @@ export class Utils {
                     }
                 },
                 hide: (callbacks) => {
-                    if (element.hasClass(classNameStates.exit)) {
+                    if (completePendingHide && element.hasClass(classNameStates.exit)) {
+                        callTransitionEvent(callbacks, 'onExit', window);
+                        if (callbacks) {
+                            joinedHideCallbacks.push(callbacks);
+                        }
                         return;
                     }
 
@@ -1293,8 +1300,14 @@ export class Utils {
                                 element.css('display', 'none')
                                     .removeClass([classNameStates.exitActive, classNameStates.exit])
                                     .addClass(classNameStates.exitDone);
-                                callTransitionEvent(callbacks, 'onExited', param);
+                                completePendingHide = null;
                                 core.animationActive = false;
+                                const joinedHides = joinedHideCallbacks;
+                                joinedHideCallbacks = [];
+                                callTransitionEvent(callbacks, 'onExited', param);
+                                for (const joinedHide of joinedHides) {
+                                    callTransitionEvent(joinedHide, 'onExited', param);
+                                }
                             };
 
                             const completeThisHide = () => {
@@ -1865,14 +1878,15 @@ declare global {
         export interface CssTransitionHandler {
             /**
              * Should be called when an element gets shown. A hide which is still running is completed first, including
-             * its `onExited` callback.
+             * the `onExited` callbacks of all hide calls which joined it.
              * @param callbacks Optional callbacks that will be invoked at the appropriate time.
              */
             show(callbacks?: CssTransitionCallback): void;
             /**
              * Should be called when an element gets hidden. A show which is still running is completed first, including
-             * its `onEntered` callback. A call while the element is already being hidden has no effect and its callbacks are
-             * not invoked.
+             * its `onEntered` callback. A call while a hide of this handler is still running joins that hide: its `onExit` is
+             * invoked at once, its `onExiting` is not invoked, and its `onExited` is invoked when that hide completes, after
+             * the `onExited` of the hide it joined, in call order.
              * @param callbacks Optional callbacks that will be invoked at the appropriate time.
              */
             hide(callbacks?: CssTransitionCallback): void;
