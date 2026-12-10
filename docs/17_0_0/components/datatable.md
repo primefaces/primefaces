@@ -418,8 +418,9 @@ match when filtering in memory, but not with `JPALazyDataModel` (in SQL, a compa
 match mode picker, a `filterValue` binding is only synced with the filter while its type can take the value of the
 picked match mode: the `List` of between / notBetween an `Object` or `List` binding, the single value of the other match
 modes any binding that is not a collection. An empty value (`null`, an empty `List`) in a synced binding clears the
-filter. For date columns, both dates are typed in the format of the column's converter; for a calendar, use a `filter`
-facet with a `p:datePicker selectionMode="range"` instead.
+filter. A value the bean puts into an `Object` binding (e.g. a `Map` for `p:columns`) that doesn't fit the picked match
+mode is ignored. For date columns, both dates are typed in the format of the column's converter; for a calendar, use a
+`filter` facet with a `p:datePicker selectionMode="range"` instead.
 
 The initial match mode is `filterMatchMode` if it is set, otherwise the first option. A `filterMatchMode`, or the match mode
 of a `FilterMeta` passed with `filterBy`, which is not one of the options fails with a `FacesException`. `clearFilters()`

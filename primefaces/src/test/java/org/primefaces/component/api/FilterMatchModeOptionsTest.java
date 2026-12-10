@@ -302,6 +302,33 @@ class FilterMatchModeOptionsTest {
         assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Integer.class), fixed));
     }
 
+    /**
+     * A value read back from an Object binding (e.g. a Map for p:columns) must fit the picked match mode, an empty value
+     * always fits and clears the filter.
+     */
+    @Test
+    void fitsMatchMode() {
+        FilterMeta between = filterMeta(MatchMode.BETWEEN, FilterMatchModeOptions.NUMERIC);
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(between, List.of(1, 5)));
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(between, null));
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(between, Collections.emptyList()));
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(between, " "));
+        assertFalse(FilterMatchModeOptions.fitsMatchMode(between, 2500));
+        assertFalse(FilterMatchModeOptions.fitsMatchMode(between, List.of(1)));
+        assertFalse(FilterMatchModeOptions.fitsMatchMode(between, new Integer[] {1, 5}));
+
+        FilterMeta gte = filterMeta(MatchMode.GREATER_THAN_EQUALS, FilterMatchModeOptions.NUMERIC);
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(gte, 2500));
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(gte, Collections.emptyList()));
+        assertFalse(FilterMatchModeOptions.fitsMatchMode(gte, List.of(1, 5)));
+        assertFalse(FilterMatchModeOptions.fitsMatchMode(gte, new Integer[] {1, 5}));
+
+        // without a picker any value, as before
+        FilterMeta in = filterMeta(MatchMode.IN, Collections.emptyList());
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(in, List.of("a", "b")));
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(filterMeta(MatchMode.BETWEEN, Collections.emptyList()), 2500));
+    }
+
     private static FilterMeta filterMeta(MatchMode matchMode, List<MatchMode> options) {
         FilterMeta filterMeta = FilterMeta.builder().field("salary").matchMode(matchMode).build();
         filterMeta.setMatchModeOptions(options);

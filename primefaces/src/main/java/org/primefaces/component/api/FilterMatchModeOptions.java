@@ -210,6 +210,22 @@ final class FilterMatchModeOptions {
     }
 
     /**
+     * Whether a value read back from a synced {@code filterValue} binding fits the picked match mode: always an empty value
+     * (it clears the filter), a {@code List} of two values for between / notBetween, a single value for the other match
+     * modes. Needed for an {@code Object} binding (e.g. a {@code Map} for {@code p:columns}), which is synced with every
+     * match mode, so the bean may put any value into it. Without a picker any value fits, as before.
+     */
+    static boolean fitsMatchMode(FilterMeta filterMeta, Object filterValue) {
+        if (filterMeta.getMatchModeOptions().isEmpty() || FilterMeta.isEmpty(filterValue)) {
+            return true;
+        }
+        if (filterMeta.getMatchMode().isRange()) {
+            return filterValue instanceof List<?> values && values.size() == 2;
+        }
+        return !(filterValue instanceof Collection) && !filterValue.getClass().isArray();
+    }
+
+    /**
      * Whether {@code filterMatchMode} is set, the getters of {@link Column} and {@link Columns} return the default otherwise.
      */
     private static boolean isFilterMatchModeSet(UIColumn column) {

@@ -28,8 +28,10 @@ import org.primefaces.model.MatchMode;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.convert.DateTimeConverter;
@@ -56,6 +58,8 @@ public class DataTable061 implements Serializable {
     private Integer salaryFilter;
     private List<Integer> salaryRange;
     private List<ColumnModel> columns = List.of(new ColumnModel("First name", "firstName"), new ColumnModel("Last name", "lastName"));
+    private List<ColumnModel> salaryColumns = List.of(new ColumnModel("Salary", "salary"));
+    private Map<String, Object> filters = new HashMap<>();
 
     @Inject
     private EmployeeService service;
@@ -67,6 +71,10 @@ public class DataTable061 implements Serializable {
 
     public void applyDefaultSalaryFilter() {
         salaryFilter = 2500;
+    }
+
+    public void applyDefaultSalaryFilters() {
+        filters.put("salary", 2500);
     }
 
     public void resetSalaryRange() {

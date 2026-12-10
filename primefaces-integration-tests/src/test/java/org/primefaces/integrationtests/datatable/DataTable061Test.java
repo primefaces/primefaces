@@ -795,6 +795,29 @@ class DataTable061Test extends AbstractPrimePageTest {
         assertNoJavascriptErrors();
     }
 
+    @Test
+    @Order(28)
+    @DisplayName("DataTable: GitHub #7427 between with a Map binding (p:columns) ignores a single value the bean puts into it")
+    void betweenMapBindingSetByBean(Page page) {
+        // Arrange
+        DataTable dataTable = page.datatableMapBinding;
+        dataTable.filterMatchMode("Salary", "between");
+        setValueAndFilter(dataTable, cell(dataTable, "Salary").getColumnFilter(), "2300");
+        setValueAndFilter(dataTable, filterTo(cell(dataTable, "Salary")), "2800");
+        assertEquals(List.of("2", "6", "11", "533"), ids(dataTable));
+
+        // Act - the bean puts a single value while between is picked
+        page.buttonDefaultSalaryFilters.click();
+
+        // Assert - it doesn't fit between and is not read into the filter, the range stays applied
+        assertEquals(List.of("2", "6", "11", "533"), ids(dataTable));
+        HeaderCell salary = cell(dataTable, "Salary");
+        assertEquals("between", salary.getFilterMatchMode());
+        assertEquals("2300", salary.getColumnFilter().getDomProperty("value"));
+        assertEquals("2800", filterTo(salary).getDomProperty("value"));
+        assertNoJavascriptErrors();
+    }
+
     private static WebElement clonedHeader(DataTable dataTable) {
         return dataTable.findElement(By.cssSelector(".p-datatable-tablewrapper > table > thead"));
     }
@@ -865,6 +888,12 @@ class DataTable061Test extends AbstractPrimePageTest {
 
         @FindBy(id = "form:buttonResetRange")
         CommandButton buttonResetRange;
+
+        @FindBy(id = "form:datatableMapBinding")
+        DataTable datatableMapBinding;
+
+        @FindBy(id = "form:buttonDefaultSalaryFilters")
+        CommandButton buttonDefaultSalaryFilters;
 
         @FindBy(id = "form:buttonUpdate")
         CommandButton buttonUpdate;
