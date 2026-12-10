@@ -71,6 +71,8 @@
             </p:dataTable>
             <h:outputText id="salaryFilter" value="#{dataTable061.salaryFilter}"/>
             <p:commandButton id="buttonUpdateBinding" value="Update" update="datatableBinding salaryFilter"/>
+            <p:commandButton id="buttonDefaultSalary" value="Default salary" action="#{dataTable061.applyDefaultSalaryFilter}"
+                             update="datatableBinding salaryFilter"/>
 
             <p:dataTable id="datatableSticky" value="#{dataTable061.employees}" var="employee" stickyHeader="true"
                          filteredValue="#{dataTable061.filteredEmployeesSticky}" filterMatchModeOptions="text">

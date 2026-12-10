@@ -155,8 +155,13 @@ public interface UITable<T extends UITableState> extends ColumnAware, MultiViewS
         ELContext elContext = context.getELContext();
         AtomicBoolean changed = new AtomicBoolean();
         forEachFilterValueBinding(elContext, (filter, ve) -> {
+            Object value = ve.getValue(elContext);
+            // #7427 a value that doesn't fit the match mode (e.g. a single value while between is picked) is ignored
+            if (!FilterMatchModeOptions.fitsMatchMode(filter, value)) {
+                return;
+            }
             Object oldValue = filter.getFilterValue();
-            filter.setFilterValue(ve.getValue(elContext));
+            filter.setFilterValue(value);
             if (!Objects.equals(oldValue, filter.getFilterValue())) {
                 changed.set(true);
             }

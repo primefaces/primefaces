@@ -742,6 +742,28 @@ class DataTable061Test extends AbstractPrimePageTest {
         assertNoJavascriptErrors();
     }
 
+    @Test
+    @Order(26)
+    @DisplayName("DataTable: GitHub #7427 between with an incomplete range ignores a single value the bean sets on the binding")
+    void betweenFilterValueBindingSetByBean(Page page) {
+        // Arrange
+        DataTable dataTable = page.datatableBinding;
+        List<String> all = ids(dataTable);
+        dataTable.filterMatchMode("Salary", "between");
+        assertEquals("", page.salaryFilter.getText());
+
+        // Act
+        page.buttonDefaultSalary.click();
+
+        // Assert - still between, the single value doesn't fit and is not read into the filter
+        assertEquals("2500", page.salaryFilter.getText());
+        assertEquals(all, ids(dataTable));
+        HeaderCell salary = cell(dataTable, "Salary");
+        assertEquals("between", salary.getFilterMatchMode());
+        assertEquals("", salary.getColumnFilter().getDomProperty("value"));
+        assertNoJavascriptErrors();
+    }
+
     private static WebElement clonedHeader(DataTable dataTable) {
         return dataTable.findElement(By.cssSelector(".p-datatable-tablewrapper > table > thead"));
     }
@@ -800,6 +822,9 @@ class DataTable061Test extends AbstractPrimePageTest {
 
         @FindBy(id = "form:buttonUpdateBinding")
         CommandButton buttonUpdateBinding;
+
+        @FindBy(id = "form:buttonDefaultSalary")
+        CommandButton buttonDefaultSalary;
 
         @FindBy(id = "form:buttonUpdate")
         CommandButton buttonUpdate;

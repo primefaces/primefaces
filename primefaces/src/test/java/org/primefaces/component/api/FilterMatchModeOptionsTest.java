@@ -302,6 +302,31 @@ class FilterMatchModeOptionsTest {
         assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(List.class), new String[] {"a", "b"}));
     }
 
+    /**
+     * A value read back from a filterValue binding must fit the match mode, e.g. a single value set by the bean while between
+     * is picked with an incomplete range is ignored.
+     */
+    @Test
+    void fitsMatchMode() {
+        FilterMeta between = FilterMeta.builder().field("salary").matchMode(MatchMode.BETWEEN).build();
+        between.setMatchModeOptions(FilterMatchModeOptions.NUMERIC);
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(between, null));
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(between, List.of(1, 5)));
+        assertFalse(FilterMatchModeOptions.fitsMatchMode(between, 2500));
+        assertFalse(FilterMatchModeOptions.fitsMatchMode(between, List.of(1)));
+
+        FilterMeta gte = FilterMeta.builder().field("salary").matchMode(MatchMode.GREATER_THAN_EQUALS).build();
+        gte.setMatchModeOptions(FilterMatchModeOptions.NUMERIC);
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(gte, 2500));
+        assertFalse(FilterMatchModeOptions.fitsMatchMode(gte, List.of(1, 5)));
+        assertFalse(FilterMatchModeOptions.fitsMatchMode(gte, new Integer[] {1, 5}));
+
+        // without a picker, e.g. in with a filter facet, as before
+        FilterMeta in = FilterMeta.builder().field("status").matchMode(MatchMode.IN).build();
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(in, List.of("a", "b")));
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(in, new String[] {"a"}));
+    }
+
     private static ValueExpression valueExpression(Class<?> type) {
         ValueExpression valueExpression = mock(ValueExpression.class);
         doReturn(type).when(valueExpression).getType(null);

@@ -63,6 +63,10 @@ public class DataTable061 implements Serializable {
         employees = service.getEmployees();
     }
 
+    public void applyDefaultSalaryFilter() {
+        salaryFilter = 2500;
+    }
+
     public List<MatchMode> getRoleMatchModes() {
         return List.of(MatchMode.EQUALS, MatchMode.NOT_EQUALS);
     }

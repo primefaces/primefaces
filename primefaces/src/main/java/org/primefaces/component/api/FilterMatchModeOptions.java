@@ -210,6 +210,25 @@ final class FilterMatchModeOptions {
     }
 
     /**
+     * Whether a value read back from the {@code filterValue} binding fits the match mode of the filter: between / notBetween
+     * need a {@code List} of two values, the other match modes of a match mode picker a single value. Without a picker any
+     * value fits, e.g. a collection for {@code in} from a {@code filter} facet.
+     */
+    static boolean fitsMatchMode(FilterMeta filterMeta, Object filterValue) {
+        if (filterValue == null) {
+            return true;
+        }
+        MatchMode matchMode = filterMeta.getMatchMode();
+        if (matchMode != null && matchMode.isRange()) {
+            return filterValue instanceof List<?> values && values.size() == 2;
+        }
+        if (!filterMeta.getMatchModeOptions().isEmpty()) {
+            return !(filterValue instanceof Collection) && !filterValue.getClass().isArray();
+        }
+        return true;
+    }
+
+    /**
      * Whether {@code filterMatchMode} is set, the getters of {@link Column} and {@link Columns} return the default otherwise.
      */
     private static boolean isFilterMatchModeSet(UIColumn column) {
