@@ -248,6 +248,48 @@ class MoveScriptsToBottomResponseWriterTest {
     }
 
     @Test
+    void inlineScriptEndingWithLineComment() throws IOException {
+        writer.startElement("body", null);
+
+        // e.g. OmniFaces wraps its inline scripts in //<![CDATA[ ... //]]>
+        writer.startElement("script", null);
+        writer.writeText("//<![CDATA[\nOmniFaces.Unload.init('id')\n//]]>", null);
+        writer.endElement("script");
+
+        // e.g. BodyRenderer#encodeOnloadScripts
+        writer.startElement("script", null);
+        writer.writeText("(function(){console.log('executeScript')})();", null);
+        writer.endElement("script");
+
+        writer.startElement("script", null);
+        writer.writeText("console.log('last') // trailing comment", null);
+        writer.endElement("script");
+
+        writer.endElement("body");
+
+        // the separator must not end up inside the line comment
+        verify(wrappedWriter).write(contains("//]]>\n;\n(function(){console.log('executeScript')})();"));
+        verify(wrappedWriter).write(contains("// trailing comment\n;document.getElementById('"));
+    }
+
+    @Test
+    void inlineScriptWithoutLineCommentKeepsMinimizedSeparator() throws IOException {
+        writer.startElement("body", null);
+
+        writer.startElement("script", null);
+        writer.writeText("/* block */ script1()", null);
+        writer.endElement("script");
+
+        writer.startElement("script", null);
+        writer.writeText("script2()", null);
+        writer.endElement("script");
+
+        writer.endElement("body");
+
+        verify(wrappedWriter).write(startsWith("/* block */ script1();\nscript2();document.getElementById('"));
+    }
+
+    @Test
     void includeScripts() throws IOException {
         writer.startElement("body", null);
         verify(wrappedWriter).startElement("body", null);
