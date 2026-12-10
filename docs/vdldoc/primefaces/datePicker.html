@@ -165,7 +165,7 @@
                             <td class="colFirst"><a href="#builtInValidation"><code>builtInValidation</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
-                    </td><td class="colLast">When disabled, the value is not validated against mindate / maxdate, disabledDates, enabledDates, disabledDays and the order of the range dates on the server. Required, the converter and the validators are still executed.Default is true.</td>
+                    </td><td class="colLast">When disabled, the value is not validated against mindate / maxdate, minTime / maxTime, disabledDates, enabledDates, disabledDays and the order of the range dates on the server. Required, the converter and the validators are still executed.Default is true.</td>
                         </tr>
                         <tr id="buttonTabindex" class="rowColor">
                             <td class="colFirst"><a href="#buttonTabindex"><code>buttonTabindex</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
@@ -371,11 +371,23 @@
                                 (<i>must evaluate to </i><code>java.lang.Integer</code>)
                     </td><td class="colLast">Defines the maximum number of characters allowed in the input.Default is Integer.MIN_VALUE.</td>
                         </tr>
-                        <tr id="mindate" class="rowColor">
+                        <tr id="maxTime" class="rowColor">
+                            <td class="colFirst"><a href="#maxTime"><code>maxTime</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.Object</code>)
+                    </td><td class="colLast">Latest selectable time of every day, a LocalTime or a string like 17:00.</td>
+                        </tr>
+                        <tr id="mindate" class="altColor">
                             <td class="colFirst"><a href="#mindate"><code>mindate</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Object</code>)
                     </td><td class="colLast">Minimum selectable date.</td>
+                        </tr>
+                        <tr id="minTime" class="rowColor">
+                            <td class="colFirst"><a href="#minTime"><code>minTime</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.Object</code>)
+                    </td><td class="colLast">Earliest selectable time of every day, a LocalTime or a string like 09:00.</td>
                         </tr>
                         <tr id="model" class="altColor">
                             <td class="colFirst"><a href="#model"><code>model</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
