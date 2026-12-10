@@ -3,12 +3,7 @@
 
 # primefaces-showcase
 
-Deployable version of **PrimeFaces Showcase** WAR file can be downloaded manually or build it from sources.
-
-## Prebuilt WAR
-
-The showcase can be downloaded from [Maven](https://repo.maven.apache.org/maven2/org/primefaces/primefaces-showcase).  
-The prebuilt WAR is the version for Servlet Containers (like Tomcat or Jetty) and comes with a Faces and CDI implementation (MyFaces and Weld).
+Deployable version of **PrimeFaces Showcase** WAR file can be build from sources.
 
 ## Build from sources
 
