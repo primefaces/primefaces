@@ -682,7 +682,7 @@ class DataTable061Test extends AbstractPrimePageTest {
 
     @Test
     @Order(24)
-    @DisplayName("DataTable: GitHub #7427 between with a filterValue binding to a single value, which gets null")
+    @DisplayName("DataTable: GitHub #7427 between with a filterValue binding to a single value, which keeps its value")
     void betweenFilterValueBinding(Page page) {
         // Arrange
         DataTable dataTable = page.datatableBinding;
@@ -693,16 +693,52 @@ class DataTable061Test extends AbstractPrimePageTest {
         dataTable.filterMatchMode("Salary", "between");
         setValueAndFilter(dataTable, filterTo(cell(dataTable, "Salary")), "2800");
 
-        // Assert - filtered, the Integer binding cannot take the List
+        // Assert - filtered, the Integer binding cannot take the List and keeps its value (null of the incomplete range after
+        // picking between)
         assertEquals(List.of("2", "6", "11", "533"), ids(dataTable));
+        assertEquals("", page.salaryFilter.getText());
+
+        // Act - the binding is not read back into the filter on the next requests (#9990)
+        dataTable.sort("ID");
+        dataTable.sort("ID");
+        page.buttonUpdateBinding.click();
+
+        // Assert - still filtered with between, both inputs show the range
+        assertEquals(List.of("533", "11", "6", "2"), ids(dataTable));
+        HeaderCell salary = cell(dataTable, "Salary");
+        assertEquals("between", salary.getFilterMatchMode());
+        assertEquals("2300", salary.getColumnFilter().getDomProperty("value"));
+        assertEquals("2800", filterTo(salary).getDomProperty("value"));
         assertEquals("", page.salaryFilter.getText());
 
         // Act
         dataTable.filterMatchMode("Salary", "gte");
 
-        // Assert
-        assertEquals(List.of("1", "2", "4", "6", "11", "533"), ids(dataTable));
+        // Assert - sorted by ID descending
+        assertEquals(List.of("533", "11", "6", "4", "2", "1"), ids(dataTable));
         assertEquals("2300", page.salaryFilter.getText());
+        assertNoJavascriptErrors();
+    }
+
+    @Test
+    @Order(25)
+    @DisplayName("DataTable: GitHub #7427 between with a filterValue binding, an incomplete range is not shown after an update")
+    void betweenFilterValueBindingIncomplete(Page page) {
+        // Arrange
+        DataTable dataTable = page.datatableBinding;
+        List<String> all = ids(dataTable);
+        dataTable.filterMatchMode("Salary", "between");
+        setValueAndFilter(dataTable, filterTo(cell(dataTable, "Salary")), "2800");
+        assertEquals(all, ids(dataTable));
+
+        // Act
+        page.buttonUpdateBinding.click();
+
+        // Assert - like the first input, the "To" input shows the (empty) binding, not the submitted value
+        HeaderCell salary = cell(dataTable, "Salary");
+        assertEquals("between", salary.getFilterMatchMode());
+        assertEquals("", salary.getColumnFilter().getDomProperty("value"));
+        assertEquals("", filterTo(salary).getDomProperty("value"));
         assertNoJavascriptErrors();
     }
 
@@ -761,6 +797,9 @@ class DataTable061Test extends AbstractPrimePageTest {
 
         @FindBy(id = "form:salaryFilter")
         WebElement salaryFilter;
+
+        @FindBy(id = "form:buttonUpdateBinding")
+        CommandButton buttonUpdateBinding;
 
         @FindBy(id = "form:buttonUpdate")
         CommandButton buttonUpdate;

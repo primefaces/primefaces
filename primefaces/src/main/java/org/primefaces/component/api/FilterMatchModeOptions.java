@@ -44,6 +44,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+import jakarta.el.ELContext;
 import jakarta.el.ValueExpression;
 import jakarta.el.ValueReference;
 import jakarta.faces.FacesException;
@@ -186,6 +187,26 @@ final class FilterMatchModeOptions {
 
     private static Object convert(FacesContext context, UIColumn column, String value) {
         return ComponentUtils.getConvertedValue(context, column.asUIComponent(), column.getConverter(), value);
+    }
+
+    /**
+     * Whether the {@code filterValue} binding of a column can take the filter value: a {@code List} (between / notBetween)
+     * only a binding to an {@code Object} or a matching collection, a single value only a binding that is not a collection,
+     * as a match mode picker may offer both kinds of match modes for the same column.
+     */
+    static boolean fitsFilterValueBinding(ELContext elContext, ValueExpression filterValueVE, Object filterValue) {
+        if (filterValue == null) {
+            return true;
+        }
+        Class<?> type = filterValueVE.getType(elContext);
+        if (type == null || type == Object.class) {
+            return true;
+        }
+        boolean collection = Collection.class.isAssignableFrom(type);
+        if (filterValue instanceof Collection) {
+            return collection && type.isInstance(filterValue);
+        }
+        return !collection || filterValue.getClass().isArray();
     }
 
     /**

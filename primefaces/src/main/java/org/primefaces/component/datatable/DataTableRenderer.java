@@ -951,7 +951,8 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
 
         if (range) {
             boolean hidden = !filterMeta.getMatchMode().isRange();
-            if (filterValueTo == null && !component.isReset() && !hidden) {
+            // like the first input in findFilterValueForColumn: the submitted value only without a writable binding (#9990)
+            if (filterValueTo == null && !component.isReset() && !hidden && !isFilterValueBindingWritable(context, column)) {
                 filterValueTo = context.getExternalContext().getRequestParameterMap().get(filterId + "_to");
             }
             encodeFilterValueToInput(context, column, writer, disableTabbing, filterId + "_to", hidden, filterValueTo);
@@ -1027,6 +1028,11 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
         writer.endElement("input");
     }
 
+    private static boolean isFilterValueBindingWritable(FacesContext context, UIColumn column) {
+        ValueExpression filterValueVE = column.getValueExpression(Column.PropertyKeys.filterValue.toString());
+        return filterValueVE != null && !filterValueVE.isReadOnly(context.getELContext());
+    }
+
     protected Object findFilterValueForColumn(FacesContext context, DataTable component,
         UIColumn column, String filterId) {
 
@@ -1038,8 +1044,7 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
             filterValue = component.getFilterValue(column);
             if (filterValue == null) {
                 Map<String, String> params = context.getExternalContext().getRequestParameterMap();
-                ValueExpression filterValueVE = column.getValueExpression(Column.PropertyKeys.filterValue.toString());
-                if (filterValueVE != null && !filterValueVE.isReadOnly(context.getELContext())) {
+                if (isFilterValueBindingWritable(context, column)) {
                     // #9990 the binding is the source of truth, not a submitted value of a previous filter
                     filterValue = Constants.EMPTY_STRING;
                 }

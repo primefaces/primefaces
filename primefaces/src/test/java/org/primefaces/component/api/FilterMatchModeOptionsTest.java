@@ -30,12 +30,16 @@ import org.primefaces.model.FilterMeta;
 import org.primefaces.model.MatchMode;
 import org.primefaces.model.filter.GreaterThanEqualsFilterConstraint;
 
+import java.math.BigDecimal;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import jakarta.el.MethodExpression;
+import jakarta.el.ValueExpression;
 import jakarta.faces.FacesException;
 import jakarta.faces.component.UIComponent;
 import jakarta.faces.component.html.HtmlOutputText;
@@ -52,6 +56,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 
 class FilterMatchModeOptionsTest {
@@ -268,5 +273,38 @@ class FilterMatchModeOptionsTest {
         assertNull(FilterMatchModeOptions.convertFilterValue(context, column, MatchMode.BETWEEN, "1", " "));
         assertNull(FilterMatchModeOptions.convertFilterValue(context, column, MatchMode.BETWEEN, null, "5"));
         assertNull(FilterMatchModeOptions.convertFilterValue(context, column, MatchMode.BETWEEN, "1", "x"));
+    }
+
+    /**
+     * between / notBetween of a match mode picker give a List, the other match modes of the same column a single value, a
+     * filterValue binding is only written and read back if its type takes the filter value.
+     */
+    @Test
+    void fitsFilterValueBinding() {
+        List<Integer> range = Arrays.asList(10, 100);
+
+        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(Object.class), range));
+        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(List.class), range));
+        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(Collection.class), range));
+        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(null), range));
+        assertFalse(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(BigDecimal.class), range));
+        assertFalse(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(int.class), range));
+        assertFalse(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(Set.class), range));
+
+        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(Integer.class), 10));
+        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(int.class), 10));
+        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(Object.class), 10));
+        assertFalse(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(List.class), 10));
+        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(Integer.class), null));
+
+        // unchanged: EL coerces a String, an array goes to a List binding as before
+        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(Integer.class), "10"));
+        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(List.class), new String[] {"a", "b"}));
+    }
+
+    private static ValueExpression valueExpression(Class<?> type) {
+        ValueExpression valueExpression = mock(ValueExpression.class);
+        doReturn(type).when(valueExpression).getType(null);
+        return valueExpression;
     }
 }

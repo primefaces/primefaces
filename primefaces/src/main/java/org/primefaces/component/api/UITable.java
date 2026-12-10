@@ -176,7 +176,9 @@ public interface UITable<T extends UITableState> extends ColumnAware, MultiViewS
                 dynamicColumn.applyStatelessModel();
             }
             try {
-                if (!ve.isReadOnly(elContext)) {
+                // #7427 a binding that can't take the filter value (between gives a List) is neither written nor read back,
+                // otherwise the next request would replace the filter value with the binding's
+                if (!ve.isReadOnly(elContext) && FilterMatchModeOptions.fitsFilterValueBinding(elContext, ve, filter.getFilterValue())) {
                     callback.accept(filter, ve);
                 }
             }

@@ -408,12 +408,16 @@ column (`p:column`, `p:columns`) or on `p:dataTable` as default for all columns,
 `in` and `notIn` cannot be selected, they need a collection as filter value, e.g. from a `filter` facet with a
 `selectCheckboxMenu`. Columns with a `filter` facet or a `filterFunction` get no menu, and TreeTable ignores the attribute.
 
-With **between** / **notBetween**, a second input for the end of the range is shown while one of them is selected. Both
-ends are included. Each value is converted with the column's `converter`, the filter value is a `List` of the two (as
-`FilterMeta#getFilterValue()` passes it to a `LazyDataModel`). If one of them is empty or does not convert, the filter is
-inactive, open-ended ranges are not supported. The values are not swapped: with a start after the end, `between` matches no
-row. A `filterValue` binding of such a column gets the `List` only if its type takes it (e.g. `Object` or `List`), and a
-single value only if its type is not a collection, otherwise `null`.
+With **between** / **notBetween**, a second input for the end of the range is shown while one of them is selected. Each
+value is converted with the column's `converter`, the filter value is a `List` of the two (as
+`FilterMeta#getFilterValue()` passes it to a `LazyDataModel`). If one of them is empty or does not convert, the filter
+is inactive, open-ended ranges are not supported. Both ends are included as converted: for a date-time column, an end
+date without a time converts to midnight, so rows later on that day are not included. The values are not swapped: with a
+start after the end, `between` matches no row. Rows with an empty value never match `between`; with `notBetween` they
+match when filtering in memory, but not with `JPALazyDataModel` (in SQL, a comparison with `NULL` is never true). A
+`filterValue` binding of such a column is only written and read back while its type takes the filter value (the `List`
+e.g. an `Object` or `List` binding, a single value any binding that is not a collection). Otherwise the binding keeps
+its value, and the filter is still applied on paging and sorting.
 
 The initial match mode is `filterMatchMode` if it is set, otherwise the first option. A `filterMatchMode`, or the match mode
 of a `FilterMeta` passed with `filterBy`, which is not one of the options fails with a `FacesException`. `clearFilters()`
