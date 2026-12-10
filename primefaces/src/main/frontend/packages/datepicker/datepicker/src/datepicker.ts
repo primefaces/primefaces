@@ -3825,14 +3825,18 @@ export class DatePicker<Cfg extends DatePickerCfg = DatePickerCfg> extends Prime
     }
 
     /**
-     * Switches the time between AM and PM by adding or subtracting 12 hours and fires the selection events.
+     * Switches the time between AM and PM by adding or subtracting 12 hours and fires the selection events, unless the
+     * new time is outside of min / max date or min / max time.
      * @param event The click event of the AM / PM button.
      */
     private toggleAmPm(event: JQuery.TriggeredEvent): void {
         const currentTime = this.getTimeSource();
         const currentHour = currentTime.getHours();
-        this.updateTime(event, currentHour >= 12 ? currentHour - 12 : currentHour + 12, currentTime.getMinutes(), currentTime.getSeconds(), currentTime.getMilliseconds());
-        this.fireDateSelectEvent();
+        const hour = currentHour >= 12 ? currentHour - 12 : currentHour + 12;
+        if (this.validateTime(hour, currentTime.getMinutes(), currentTime.getSeconds(), currentTime.getMilliseconds(), currentTime)) {
+            this.updateTime(event, hour, currentTime.getMinutes(), currentTime.getSeconds(), currentTime.getMilliseconds());
+            this.fireDateSelectEvent();
+        }
         event.preventDefault();
     }
 

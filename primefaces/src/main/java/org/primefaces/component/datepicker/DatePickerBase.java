@@ -182,8 +182,8 @@ public abstract class DatePickerBase extends UICalendar implements PrimeClientCo
     @Property(description = "Latest selectable time of every day, a LocalTime or a string like 17:00.")
     public abstract Object getMaxTime();
 
-    @Property(description = "When disabled, the value is not validated against mindate / maxdate, disabledDates, enabledDates, disabledDays"
-            + " and the order of the range dates on the server. Required, the converter and the validators are still executed.",
+    @Property(description = "When disabled, the value is not validated against mindate / maxdate, minTime / maxTime, disabledDates, enabledDates,"
+            + " disabledDays and the order of the range dates on the server. Required, the converter and the validators are still executed.",
             defaultValue = "true")
     public abstract boolean isBuiltInValidation();
 
