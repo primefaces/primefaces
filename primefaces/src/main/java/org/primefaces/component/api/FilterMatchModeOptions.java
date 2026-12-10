@@ -190,42 +190,23 @@ final class FilterMatchModeOptions {
     }
 
     /**
-     * Whether the {@code filterValue} binding of a column can take the filter value: a {@code List} (between / notBetween)
-     * only a binding to an {@code Object} or a matching collection, a single value only a binding that is not a collection,
-     * as a match mode picker may offer both kinds of match modes for the same column.
+     * Whether the {@code filterValue} binding of a column is synced with the filter (written and read back): with a match mode
+     * picker only while its type can take the value of the picked match mode, a {@code List} of between / notBetween an
+     * {@code Object} or {@code List} binding, the single value of the other match modes a binding that is not a collection.
+     * Without a picker always, as before.
      */
-    static boolean fitsFilterValueBinding(ELContext elContext, ValueExpression filterValueVE, Object filterValue) {
-        if (filterValue == null) {
+    static boolean isFilterValueBindingSynced(ELContext elContext, ValueExpression filterValueVE, FilterMeta filterMeta) {
+        if (filterMeta.getMatchModeOptions().isEmpty()) {
             return true;
         }
         Class<?> type = filterValueVE.getType(elContext);
         if (type == null || type == Object.class) {
             return true;
         }
-        boolean collection = Collection.class.isAssignableFrom(type);
-        if (filterValue instanceof Collection) {
-            return collection && type.isInstance(filterValue);
+        if (filterMeta.getMatchMode().isRange()) {
+            return type.isAssignableFrom(List.class);
         }
-        return !collection || filterValue.getClass().isArray();
-    }
-
-    /**
-     * Whether a value read back from the {@code filterValue} binding fits the match mode of the filter: between / notBetween
-     * need a {@code List} of two values, the other match modes of a match mode picker a single value. Without a picker any
-     * value fits, e.g. a collection for {@code in} from a {@code filter} facet.
-     */
-    static boolean fitsMatchMode(FilterMeta filterMeta, Object filterValue) {
-        if (filterValue == null) {
-            return true;
-        }
-        MatchMode matchMode = filterMeta.getMatchMode();
-        if (matchMode != null && matchMode.isRange()) {
-            return filterValue instanceof List<?> values && values.size() == 2;
-        }
-        if (!filterMeta.getMatchModeOptions().isEmpty()) {
-            return !(filterValue instanceof Collection) && !filterValue.getClass().isArray();
-        }
-        return true;
+        return !Collection.class.isAssignableFrom(type) && !type.isArray();
     }
 
     /**

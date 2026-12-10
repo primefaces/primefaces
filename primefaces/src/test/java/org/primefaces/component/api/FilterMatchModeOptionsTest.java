@@ -30,7 +30,6 @@ import org.primefaces.model.FilterMeta;
 import org.primefaces.model.MatchMode;
 import org.primefaces.model.filter.GreaterThanEqualsFilterConstraint;
 
-import java.math.BigDecimal;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -276,55 +275,37 @@ class FilterMatchModeOptionsTest {
     }
 
     /**
-     * between / notBetween of a match mode picker give a List, the other match modes of the same column a single value, a
-     * filterValue binding is only written and read back if its type takes the filter value.
+     * With a match mode picker, a filterValue binding is only synced while its type can take the value of the picked match
+     * mode, without a picker always.
      */
     @Test
-    void fitsFilterValueBinding() {
-        List<Integer> range = Arrays.asList(10, 100);
+    void isFilterValueBindingSynced() {
+        FilterMeta between = filterMeta(MatchMode.BETWEEN, FilterMatchModeOptions.NUMERIC);
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Object.class), between));
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(null), between));
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(List.class), between));
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Collection.class), between));
+        assertFalse(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Integer.class), between));
+        assertFalse(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(int.class), between));
+        assertFalse(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Set.class), between));
 
-        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(Object.class), range));
-        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(List.class), range));
-        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(Collection.class), range));
-        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(null), range));
-        assertFalse(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(BigDecimal.class), range));
-        assertFalse(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(int.class), range));
-        assertFalse(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(Set.class), range));
+        FilterMeta gte = filterMeta(MatchMode.GREATER_THAN_EQUALS, FilterMatchModeOptions.NUMERIC);
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Object.class), gte));
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Integer.class), gte));
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(int.class), gte));
+        assertFalse(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(List.class), gte));
+        assertFalse(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Integer[].class), gte));
 
-        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(Integer.class), 10));
-        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(int.class), 10));
-        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(Object.class), 10));
-        assertFalse(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(List.class), 10));
-        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(Integer.class), null));
-
-        // unchanged: EL coerces a String, an array goes to a List binding as before
-        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(Integer.class), "10"));
-        assertTrue(FilterMatchModeOptions.fitsFilterValueBinding(null, valueExpression(List.class), new String[] {"a", "b"}));
+        // without a picker as before, e.g. between with a datePicker range facet and a List binding, or in with any binding
+        FilterMeta fixed = filterMeta(MatchMode.BETWEEN, Collections.emptyList());
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(List.class), fixed));
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Integer.class), fixed));
     }
 
-    /**
-     * A value read back from a filterValue binding must fit the match mode, e.g. a single value set by the bean while between
-     * is picked with an incomplete range is ignored.
-     */
-    @Test
-    void fitsMatchMode() {
-        FilterMeta between = FilterMeta.builder().field("salary").matchMode(MatchMode.BETWEEN).build();
-        between.setMatchModeOptions(FilterMatchModeOptions.NUMERIC);
-        assertTrue(FilterMatchModeOptions.fitsMatchMode(between, null));
-        assertTrue(FilterMatchModeOptions.fitsMatchMode(between, List.of(1, 5)));
-        assertFalse(FilterMatchModeOptions.fitsMatchMode(between, 2500));
-        assertFalse(FilterMatchModeOptions.fitsMatchMode(between, List.of(1)));
-
-        FilterMeta gte = FilterMeta.builder().field("salary").matchMode(MatchMode.GREATER_THAN_EQUALS).build();
-        gte.setMatchModeOptions(FilterMatchModeOptions.NUMERIC);
-        assertTrue(FilterMatchModeOptions.fitsMatchMode(gte, 2500));
-        assertFalse(FilterMatchModeOptions.fitsMatchMode(gte, List.of(1, 5)));
-        assertFalse(FilterMatchModeOptions.fitsMatchMode(gte, new Integer[] {1, 5}));
-
-        // without a picker, e.g. in with a filter facet, as before
-        FilterMeta in = FilterMeta.builder().field("status").matchMode(MatchMode.IN).build();
-        assertTrue(FilterMatchModeOptions.fitsMatchMode(in, List.of("a", "b")));
-        assertTrue(FilterMatchModeOptions.fitsMatchMode(in, new String[] {"a"}));
+    private static FilterMeta filterMeta(MatchMode matchMode, List<MatchMode> options) {
+        FilterMeta filterMeta = FilterMeta.builder().field("salary").matchMode(matchMode).build();
+        filterMeta.setMatchModeOptions(options);
+        return filterMeta;
     }
 
     private static ValueExpression valueExpression(Class<?> type) {

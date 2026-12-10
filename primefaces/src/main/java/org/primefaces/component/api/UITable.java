@@ -155,13 +155,8 @@ public interface UITable<T extends UITableState> extends ColumnAware, MultiViewS
         ELContext elContext = context.getELContext();
         AtomicBoolean changed = new AtomicBoolean();
         forEachFilterValueBinding(elContext, (filter, ve) -> {
-            Object value = ve.getValue(elContext);
-            // #7427 a value that doesn't fit the match mode (e.g. a single value while between is picked) is ignored
-            if (!FilterMatchModeOptions.fitsMatchMode(filter, value)) {
-                return;
-            }
             Object oldValue = filter.getFilterValue();
-            filter.setFilterValue(value);
+            filter.setFilterValue(ve.getValue(elContext));
             if (!Objects.equals(oldValue, filter.getFilterValue())) {
                 changed.set(true);
             }
@@ -181,9 +176,8 @@ public interface UITable<T extends UITableState> extends ColumnAware, MultiViewS
                 dynamicColumn.applyStatelessModel();
             }
             try {
-                // #7427 a binding that can't take the filter value (between gives a List) is neither written nor read back,
-                // otherwise the next request would replace the filter value with the binding's
-                if (!ve.isReadOnly(elContext) && FilterMatchModeOptions.fitsFilterValueBinding(elContext, ve, filter.getFilterValue())) {
+                // #7427 with a match mode picker, only a binding that can take the value of the picked match mode is synced
+                if (!ve.isReadOnly(elContext) && FilterMatchModeOptions.isFilterValueBindingSynced(elContext, ve, filter)) {
                     callback.accept(filter, ve);
                 }
             }

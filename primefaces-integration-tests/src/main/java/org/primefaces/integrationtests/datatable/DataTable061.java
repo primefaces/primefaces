@@ -27,6 +27,7 @@ import org.primefaces.model.MatchMode;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
@@ -53,6 +54,7 @@ public class DataTable061 implements Serializable {
     private List<Employee> filteredEmployeesPlain;
     private List<Employee> filteredEmployeesSticky;
     private Integer salaryFilter;
+    private List<Integer> salaryRange;
     private List<ColumnModel> columns = List.of(new ColumnModel("First name", "firstName"), new ColumnModel("Last name", "lastName"));
 
     @Inject
@@ -65,6 +67,10 @@ public class DataTable061 implements Serializable {
 
     public void applyDefaultSalaryFilter() {
         salaryFilter = 2500;
+    }
+
+    public void resetSalaryRange() {
+        salaryRange = new ArrayList<>();
     }
 
     public List<MatchMode> getRoleMatchModes() {

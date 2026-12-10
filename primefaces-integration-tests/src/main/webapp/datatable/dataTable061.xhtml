@@ -74,6 +74,17 @@
             <p:commandButton id="buttonDefaultSalary" value="Default salary" action="#{dataTable061.applyDefaultSalaryFilter}"
                              update="datatableBinding salaryFilter"/>
 
+            <!-- GitHub #7427: a filterValue binding to a List, synced with between -->
+            <p:dataTable id="datatableRangeBinding" value="#{dataTable061.employees}" var="employee">
+                <p:ajax event="filter" update="form:salaryRange"/>
+                <p:column headerText="ID" field="id" filterable="false"/>
+                <p:column headerText="Salary" field="salary" filterMatchModeOptions="numeric" filterMatchMode="between"
+                          converter="jakarta.faces.Integer" filterValue="#{dataTable061.salaryRange}"/>
+            </p:dataTable>
+            <h:outputText id="salaryRange" value="#{dataTable061.salaryRange}"/>
+            <p:commandButton id="buttonResetRange" value="Reset range" action="#{dataTable061.resetSalaryRange}"
+                             update="datatableRangeBinding salaryRange"/>
+
             <p:dataTable id="datatableSticky" value="#{dataTable061.employees}" var="employee" stickyHeader="true"
                          filteredValue="#{dataTable061.filteredEmployeesSticky}" filterMatchModeOptions="text">
                 <p:column headerText="ID" field="id" filterMatchModeOptions="numeric" converter="jakarta.faces.Integer"/>

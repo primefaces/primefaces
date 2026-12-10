@@ -375,8 +375,11 @@ class DataTable061Test extends AbstractPrimePageTest {
         assertEquals("Filter ID To", filterTo.getDomAttribute("aria-label"));
         assertEquals("To", filterTo.getDomAttribute("placeholder"));
         assertEquals("ID", id.getColumnFilter().getDomAttribute("placeholder"));
-        // beside the first input, on the same line
-        assertEquals(id.getColumnFilter().getLocation().getY(), filterTo.getLocation().getY());
+        // the ID column is too narrow for two values side by side: under the first input, as wide as it
+        WebElement filter = id.getColumnFilter();
+        assertTrue(filterTo.getLocation().getY() >= filter.getLocation().getY() + filter.getSize().getHeight());
+        assertEquals(filter.getLocation().getX(), filterTo.getLocation().getX());
+        assertEquals(filter.getSize().getWidth(), filterTo.getSize().getWidth());
         assertEquals(8, dataTable.getRows().size());
 
         // Act
@@ -682,7 +685,7 @@ class DataTable061Test extends AbstractPrimePageTest {
 
     @Test
     @Order(24)
-    @DisplayName("DataTable: GitHub #7427 between with a filterValue binding to a single value, which keeps its value")
+    @DisplayName("DataTable: GitHub #7427 between with a filterValue binding to a single value, which isn't synced")
     void betweenFilterValueBinding(Page page) {
         // Arrange
         DataTable dataTable = page.datatableBinding;
@@ -693,10 +696,9 @@ class DataTable061Test extends AbstractPrimePageTest {
         dataTable.filterMatchMode("Salary", "between");
         setValueAndFilter(dataTable, filterTo(cell(dataTable, "Salary")), "2800");
 
-        // Assert - filtered, the Integer binding cannot take the List and keeps its value (null of the incomplete range after
-        // picking between)
+        // Assert - filtered, the Integer binding can't take the List and isn't synced while between is picked
         assertEquals(List.of("2", "6", "11", "533"), ids(dataTable));
-        assertEquals("", page.salaryFilter.getText());
+        assertEquals("2300", page.salaryFilter.getText());
 
         // Act - the binding is not read back into the filter on the next requests (#9990)
         dataTable.sort("ID");
@@ -709,7 +711,7 @@ class DataTable061Test extends AbstractPrimePageTest {
         assertEquals("between", salary.getFilterMatchMode());
         assertEquals("2300", salary.getColumnFilter().getDomProperty("value"));
         assertEquals("2800", filterTo(salary).getDomProperty("value"));
-        assertEquals("", page.salaryFilter.getText());
+        assertEquals("2300", page.salaryFilter.getText());
 
         // Act
         dataTable.filterMatchMode("Salary", "gte");
@@ -744,7 +746,7 @@ class DataTable061Test extends AbstractPrimePageTest {
 
     @Test
     @Order(26)
-    @DisplayName("DataTable: GitHub #7427 between with an incomplete range ignores a single value the bean sets on the binding")
+    @DisplayName("DataTable: GitHub #7427 between ignores a single value the bean sets on the binding")
     void betweenFilterValueBindingSetByBean(Page page) {
         // Arrange
         DataTable dataTable = page.datatableBinding;
@@ -755,12 +757,41 @@ class DataTable061Test extends AbstractPrimePageTest {
         // Act
         page.buttonDefaultSalary.click();
 
-        // Assert - still between, the single value doesn't fit and is not read into the filter
+        // Assert - still between, the Integer binding isn't synced while between is picked
         assertEquals("2500", page.salaryFilter.getText());
         assertEquals(all, ids(dataTable));
         HeaderCell salary = cell(dataTable, "Salary");
         assertEquals("between", salary.getFilterMatchMode());
         assertEquals("", salary.getColumnFilter().getDomProperty("value"));
+        assertNoJavascriptErrors();
+    }
+
+    @Test
+    @Order(27)
+    @DisplayName("DataTable: GitHub #7427 between with a List binding, synced both ways, an empty List clears the filter")
+    void betweenListBinding(Page page) {
+        // Arrange
+        DataTable dataTable = page.datatableRangeBinding;
+        List<String> all = ids(dataTable);
+
+        // Act
+        setValueAndFilter(dataTable, cell(dataTable, "Salary").getColumnFilter(), "2300");
+        setValueAndFilter(dataTable, filterTo(cell(dataTable, "Salary")), "2800");
+
+        // Assert - the List is written to the binding
+        assertEquals(List.of("2", "6", "11", "533"), ids(dataTable));
+        assertEquals("[2300, 2800]", page.salaryRange.getText());
+
+        // Act - the bean resets the range
+        page.buttonResetRange.click();
+
+        // Assert - the empty List is read back and clears the filter
+        assertEquals("[]", page.salaryRange.getText());
+        assertEquals(all, ids(dataTable));
+        HeaderCell salary = cell(dataTable, "Salary");
+        assertEquals("between", salary.getFilterMatchMode());
+        assertEquals("", salary.getColumnFilter().getDomProperty("value"));
+        assertEquals("", filterTo(salary).getDomProperty("value"));
         assertNoJavascriptErrors();
     }
 
@@ -825,6 +856,15 @@ class DataTable061Test extends AbstractPrimePageTest {
 
         @FindBy(id = "form:buttonDefaultSalary")
         CommandButton buttonDefaultSalary;
+
+        @FindBy(id = "form:datatableRangeBinding")
+        DataTable datatableRangeBinding;
+
+        @FindBy(id = "form:salaryRange")
+        WebElement salaryRange;
+
+        @FindBy(id = "form:buttonResetRange")
+        CommandButton buttonResetRange;
 
         @FindBy(id = "form:buttonUpdate")
         CommandButton buttonUpdate;

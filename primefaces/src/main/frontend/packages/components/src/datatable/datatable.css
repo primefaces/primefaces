@@ -186,13 +186,15 @@
     }
 
     /* between / notBetween: the second input (end of the range) beside the first one, so the header row keeps its height;
-       the first input takes the full width while the second one is hidden */
+       a column too narrow for two values like a date (2026-11-30) puts it under the first one (the margin-top of the
+       inputs is the space between the lines); the first input takes the full width while the second one is hidden */
     .p-datatable-filter-range {
         display: flex;
-        gap: var(--p-datatable-header-cell-gap);
+        flex-wrap: wrap;
+        column-gap: var(--p-datatable-header-cell-gap);
 
         > .p-column-filter {
-            flex: 1 1 0;
+            flex: 1 1 calc(11ch + 2 * var(--p-form-field-padding-x));
             min-width: 0;
             margin-inline: 0;
         }

@@ -414,12 +414,12 @@ value is converted with the column's `converter`, the filter value is a `List` o
 is inactive, open-ended ranges are not supported. Both ends are included as converted: for a date-time column, an end
 date without a time converts to midnight, so rows later on that day are not included. The values are not swapped: with a
 start after the end, `between` matches no row. Rows with an empty value never match `between`; with `notBetween` they
-match when filtering in memory, but not with `JPALazyDataModel` (in SQL, a comparison with `NULL` is never true). A
-`filterValue` binding of such a column is only written and read back while its type takes the filter value (the `List`
-e.g. an `Object` or `List` binding, a single value any binding that is not a collection). Otherwise the binding keeps
-its value, and the filter is still applied on paging and sorting. A value set on the binding, e.g. by a bean action, is
-only applied if it fits the picked match mode (a `List` of two values for between / notBetween, a single value
-otherwise).
+match when filtering in memory, but not with `JPALazyDataModel` (in SQL, a comparison with `NULL` is never true). With a
+match mode picker, a `filterValue` binding is only synced with the filter while its type can take the value of the
+picked match mode: the `List` of between / notBetween an `Object` or `List` binding, the single value of the other match
+modes any binding that is not a collection. An empty value (`null`, an empty `List`) in a synced binding clears the
+filter. For date columns, both dates are typed in the format of the column's converter; for a calendar, use a `filter`
+facet with a `p:datePicker selectionMode="range"` instead.
 
 The initial match mode is `filterMatchMode` if it is set, otherwise the first option. A `filterMatchMode`, or the match mode
 of a `FilterMeta` passed with `filterBy`, which is not one of the options fails with a `FacesException`. `clearFilters()`

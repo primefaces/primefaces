@@ -934,10 +934,11 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
         boolean range = options.stream().anyMatch(MatchMode::isRange);
         Object filterValueTo = null;
         if (!options.isEmpty() && filterValue instanceof List<?> values) {
-            MatchMode matchMode = filterMeta.getMatchMode();
-            if (matchMode.isRange() && values.size() == 2) {
-                filterValue = formatFilterValue(context, column, values.get(0));
-                filterValueTo = formatFilterValue(context, column, values.get(1));
+            if (filterMeta.getMatchMode().isRange()) {
+                // e.g. an empty List from the filterValue binding: both inputs empty
+                boolean complete = values.size() == 2;
+                filterValue = complete ? formatFilterValue(context, column, values.get(0)) : Constants.EMPTY_STRING;
+                filterValueTo = complete ? formatFilterValue(context, column, values.get(1)) : Constants.EMPTY_STRING;
             }
         }
 
