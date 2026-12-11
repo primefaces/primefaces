@@ -308,6 +308,10 @@ public class MoveScriptsToBottomResponseWriter extends ResponseWriterWrapper {
                     script.append(inline);
 
                     if (!inline.endsWith(";")) {
+                        // a trailing line comment (e.g. "//]]>" of a CDATA wrapper) would swallow the separator
+                        if (endsWithLineComment(inline)) {
+                            script.append('\n');
+                        }
                         script.append(';');
                     }
                 }
@@ -340,6 +344,18 @@ public class MoveScriptsToBottomResponseWriter extends ResponseWriterWrapper {
         }
 
         return script.toString();
+    }
+
+    /**
+     * Checks if the last line of the given script may end inside a single line comment ("//").
+     * It may also match a "//" inside a string literal, which only costs an additional line break.
+     *
+     * @param inline the trimmed inline script
+     * @return true if anything appended on the same line could be commented out
+     */
+    protected static boolean endsWithLineComment(String inline) {
+        int lastLineStart = Math.max(inline.lastIndexOf('\n'), inline.lastIndexOf('\r')) + 1;
+        return inline.indexOf("//", lastLineStart) >= 0;
     }
 
     @Override
