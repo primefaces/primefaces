@@ -155,8 +155,13 @@ public interface UITable<T extends UITableState> extends ColumnAware, MultiViewS
         ELContext elContext = context.getELContext();
         AtomicBoolean changed = new AtomicBoolean();
         forEachFilterValueBinding(elContext, (filter, ve) -> {
+            Object value = ve.getValue(elContext);
+            // #7427 e.g. a single value an Object binding (a Map for p:columns) got from the bean while between is picked
+            if (!FilterMatchModeOptions.fitsMatchMode(filter, value)) {
+                return;
+            }
             Object oldValue = filter.getFilterValue();
-            filter.setFilterValue(ve.getValue(elContext));
+            filter.setFilterValue(value);
             if (!Objects.equals(oldValue, filter.getFilterValue())) {
                 changed.set(true);
             }
@@ -176,7 +181,8 @@ public interface UITable<T extends UITableState> extends ColumnAware, MultiViewS
                 dynamicColumn.applyStatelessModel();
             }
             try {
-                if (!ve.isReadOnly(elContext)) {
+                // #7427 with a match mode picker, only a binding that can take the value of the picked match mode is synced
+                if (!ve.isReadOnly(elContext) && FilterMatchModeOptions.isFilterValueBindingSynced(elContext, ve, filter)) {
                     callback.accept(filter, ve);
                 }
             }
@@ -310,14 +316,19 @@ public interface UITable<T extends UITableState> extends ColumnAware, MultiViewS
                                 filterMeta.setMatchMode(m);
                                 filterMeta.setConstraint(FilterConstraints.of(m));
                             });
-                }
 
-                try {
-                    // if no custom filter provided and conversion necessary, use UIColumn#converter instead
-                    filterValue = ComponentUtils.getConvertedValue(context, column.asUIComponent(), column.getConverter(), filterValue);
+                    // between / notBetween get a List of the values of both inputs
+                    filterValue = FilterMatchModeOptions.convertFilterValue(context, column, filterMeta.getMatchMode(), (String) filterValue,
+                            params.get(columnClientId + separator + "filter_to"));
                 }
-                catch (ConverterException ex) {
-                    filterValue = null;
+                else {
+                    try {
+                        // if no custom filter provided and conversion necessary, use UIColumn#converter instead
+                        filterValue = ComponentUtils.getConvertedValue(context, column.asUIComponent(), column.getConverter(), filterValue);
+                    }
+                    catch (ConverterException ex) {
+                        filterValue = null;
+                    }
                 }
             }
 

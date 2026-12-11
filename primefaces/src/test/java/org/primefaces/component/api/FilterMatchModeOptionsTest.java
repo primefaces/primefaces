@@ -30,21 +30,32 @@ import org.primefaces.model.FilterMeta;
 import org.primefaces.model.MatchMode;
 import org.primefaces.model.filter.GreaterThanEqualsFilterConstraint;
 
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 import jakarta.el.MethodExpression;
+import jakarta.el.ValueExpression;
 import jakarta.faces.FacesException;
+import jakarta.faces.component.UIComponent;
 import jakarta.faces.component.html.HtmlOutputText;
 import jakarta.faces.context.FacesContext;
+import jakarta.faces.convert.Converter;
+import jakarta.faces.convert.ConverterException;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 
 class FilterMatchModeOptionsTest {
@@ -122,10 +133,21 @@ class FilterMatchModeOptionsTest {
 
     @Test
     void unsupportedMatchModes() {
-        for (String operator : List.of("in", "notIn", "between", "notBetween", "global")) {
+        for (String operator : List.of("in", "notIn", "global")) {
             Column column = column("equals," + operator, null);
             assertThrows(FacesException.class, () -> FilterMatchModeOptions.resolve(context, table, column), operator);
         }
+    }
+
+    @Test
+    void rangeMatchModes() {
+        assertEquals(List.of(MatchMode.EQUALS, MatchMode.BETWEEN, MatchMode.NOT_BETWEEN),
+                FilterMatchModeOptions.resolve(context, table, column("equals,between,notBetween", null)));
+        assertTrue(FilterMatchModeOptions.NUMERIC.containsAll(List.of(MatchMode.BETWEEN, MatchMode.NOT_BETWEEN)));
+        assertTrue(FilterMatchModeOptions.DATE.containsAll(List.of(MatchMode.BETWEEN, MatchMode.NOT_BETWEEN)));
+        assertFalse(FilterMatchModeOptions.TEXT.contains(MatchMode.BETWEEN));
+        assertEquals(List.of(MatchMode.BETWEEN, MatchMode.NOT_BETWEEN),
+                Arrays.stream(MatchMode.values()).filter(MatchMode::isRange).collect(Collectors.toList()));
     }
 
     @Test
@@ -161,7 +183,8 @@ class FilterMatchModeOptionsTest {
         FilterMatchModeOptions.apply(context, table, column, filterMeta);
 
         FilterMatchModeOptions.validateFilterByMatchMode(filterMeta, MatchMode.GREATER_THAN);
-        for (MatchMode matchMode : List.of(MatchMode.CONTAINS, MatchMode.BETWEEN)) {
+        FilterMatchModeOptions.validateFilterByMatchMode(filterMeta, MatchMode.BETWEEN);
+        for (MatchMode matchMode : List.of(MatchMode.CONTAINS, MatchMode.EXACT)) {
             FacesException e = assertThrows(FacesException.class,
                     () -> FilterMatchModeOptions.validateFilterByMatchMode(filterMeta, matchMode));
             assertTrue(e.getMessage().contains("'" + matchMode.operator() + "'"), e.getMessage());
@@ -209,5 +232,112 @@ class FilterMatchModeOptionsTest {
         FilterMeta implicitMeta = FilterMeta.of(context, "row", implicit, false);
         FilterMatchModeOptions.apply(context, table, implicit, implicitMeta);
         assertEquals(MatchMode.EQUALS, implicitMeta.getMatchMode());
+    }
+
+    private Column integerColumn() {
+        Column column = column("numeric", null);
+        column.setConverter(new Converter<Integer>() {
+            @Override
+            public Integer getAsObject(FacesContext context, UIComponent component, String value) {
+                try {
+                    return value == null ? null : Integer.valueOf(value);
+                }
+                catch (NumberFormatException e) {
+                    throw new ConverterException(e);
+                }
+            }
+
+            @Override
+            public String getAsString(FacesContext context, UIComponent component, Integer value) {
+                return String.valueOf(value);
+            }
+        });
+        return column;
+    }
+
+    @Test
+    void convertSingleValue() {
+        Column column = integerColumn();
+        assertEquals(42, FilterMatchModeOptions.convertFilterValue(context, column, MatchMode.EQUALS, "42", null));
+        assertNull(FilterMatchModeOptions.convertFilterValue(context, column, MatchMode.EQUALS, "x", null));
+        assertNull(FilterMatchModeOptions.convertFilterValue(context, column, MatchMode.EQUALS, " ", null));
+    }
+
+    @Test
+    void convertBetween() {
+        Column column = integerColumn();
+        assertEquals(List.of(1, 5), FilterMatchModeOptions.convertFilterValue(context, column, MatchMode.BETWEEN, " 1", "5 "));
+        assertEquals(List.of(1, 5), FilterMatchModeOptions.convertFilterValue(context, column, MatchMode.NOT_BETWEEN, "1", "5"));
+        // no open-ended ranges, and inactive if one value does not convert
+        assertNull(FilterMatchModeOptions.convertFilterValue(context, column, MatchMode.BETWEEN, "1", " "));
+        assertNull(FilterMatchModeOptions.convertFilterValue(context, column, MatchMode.BETWEEN, null, "5"));
+        assertNull(FilterMatchModeOptions.convertFilterValue(context, column, MatchMode.BETWEEN, "1", "x"));
+    }
+
+    /**
+     * With a match mode picker, a filterValue binding is only synced while its type can take the value of the picked match
+     * mode, without a picker always.
+     */
+    @Test
+    void isFilterValueBindingSynced() {
+        FilterMeta between = filterMeta(MatchMode.BETWEEN, FilterMatchModeOptions.NUMERIC);
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Object.class), between));
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(null), between));
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(List.class), between));
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Collection.class), between));
+        assertFalse(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Integer.class), between));
+        assertFalse(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(int.class), between));
+        assertFalse(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Set.class), between));
+
+        FilterMeta gte = filterMeta(MatchMode.GREATER_THAN_EQUALS, FilterMatchModeOptions.NUMERIC);
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Object.class), gte));
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Integer.class), gte));
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(int.class), gte));
+        assertFalse(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(List.class), gte));
+        assertFalse(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Integer[].class), gte));
+
+        // without a picker as before, e.g. between with a datePicker range facet and a List binding, or in with any binding
+        FilterMeta fixed = filterMeta(MatchMode.BETWEEN, Collections.emptyList());
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(List.class), fixed));
+        assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Integer.class), fixed));
+    }
+
+    /**
+     * A value read back from an Object binding (e.g. a Map for p:columns) must fit the picked match mode, an empty value
+     * always fits and clears the filter.
+     */
+    @Test
+    void fitsMatchMode() {
+        FilterMeta between = filterMeta(MatchMode.BETWEEN, FilterMatchModeOptions.NUMERIC);
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(between, List.of(1, 5)));
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(between, null));
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(between, Collections.emptyList()));
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(between, " "));
+        assertFalse(FilterMatchModeOptions.fitsMatchMode(between, 2500));
+        assertFalse(FilterMatchModeOptions.fitsMatchMode(between, List.of(1)));
+        assertFalse(FilterMatchModeOptions.fitsMatchMode(between, new Integer[] {1, 5}));
+
+        FilterMeta gte = filterMeta(MatchMode.GREATER_THAN_EQUALS, FilterMatchModeOptions.NUMERIC);
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(gte, 2500));
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(gte, Collections.emptyList()));
+        assertFalse(FilterMatchModeOptions.fitsMatchMode(gte, List.of(1, 5)));
+        assertFalse(FilterMatchModeOptions.fitsMatchMode(gte, new Integer[] {1, 5}));
+
+        // without a picker any value, as before
+        FilterMeta in = filterMeta(MatchMode.IN, Collections.emptyList());
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(in, List.of("a", "b")));
+        assertTrue(FilterMatchModeOptions.fitsMatchMode(filterMeta(MatchMode.BETWEEN, Collections.emptyList()), 2500));
+    }
+
+    private static FilterMeta filterMeta(MatchMode matchMode, List<MatchMode> options) {
+        FilterMeta filterMeta = FilterMeta.builder().field("salary").matchMode(matchMode).build();
+        filterMeta.setMatchModeOptions(options);
+        return filterMeta;
+    }
+
+    private static ValueExpression valueExpression(Class<?> type) {
+        ValueExpression valueExpression = mock(ValueExpression.class);
+        doReturn(type).when(valueExpression).getType(null);
+        return valueExpression;
     }
 }
