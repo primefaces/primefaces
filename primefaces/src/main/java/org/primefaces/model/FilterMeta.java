@@ -211,8 +211,14 @@ public class FilterMeta implements Serializable {
         this.constraint = constraint;
     }
 
+    /**
+     * Whether this filter filters anything: with a filter value that is not empty (see {@link #isEmpty(Object)}), or with a
+     * match mode that needs no value ({@link MatchMode#requiresValue()}), e.g. {@link MatchMode#EMPTY}.
+     *
+     * @return <code>true</code> if the filter is applied
+     */
     public boolean isActive() {
-        return !isEmpty(filterValue);
+        return matchMode != null && !matchMode.requiresValue() || !isEmpty(filterValue);
     }
 
     public MatchMode getMatchMode() {
