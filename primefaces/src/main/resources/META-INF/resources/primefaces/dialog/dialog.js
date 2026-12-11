@@ -1209,6 +1209,51 @@ PrimeFaces.widget.DynamicDialog = PrimeFaces.widget.Dialog.extend({
         if(this.cfg.fitViewport) {
             this.fitViewport();
         }
+    },
+
+    /**
+     * The content of a dynamic dialog lives in an iframe, so searching the dialog element for a focusable input only
+     * finds the close icon of the title bar. This puts focus on the first input of the iframe document instead,
+     * through the PrimeFaces instance of that document.
+     *
+     * When the dialog page already has or requested a focused element, e.g. through `p:focus`, it is kept.
+     * When the iframe content cannot be accessed (cross-origin or not a PrimeFaces page), or the dialog page has no
+     * input to focus, the default behavior applies, so the focus stays inside the dialog.
+     * @override
+     * @protected
+     * @inheritdoc
+     */
+    applyFocus: function() {
+        var frameWindow, framePrimeFaces;
+        try {
+            var frame = this.content.children('iframe').get(0);
+            frameWindow = frame ? frame.contentWindow : null;
+            framePrimeFaces = frameWindow ? frameWindow.PrimeFaces : null;
+        }
+        catch (error) {
+            // cross-origin iframe content
+        }
+
+        if (!frameWindow || !framePrimeFaces) {
+            this._super();
+            return;
+        }
+
+        // focus already set or requested by the dialog page, e.g. p:focus or autofocus;
+        // PrimeFaces.focus() sets customFocus at once but only focuses the element after a delay
+        var doc = frameWindow.document;
+        if (framePrimeFaces.customFocus || (doc.activeElement && doc.activeElement !== doc.body)) {
+            return;
+        }
+
+        // nothing PrimeFaces.focus() could focus: keep the focus inside the dialog
+        var inputs = $(doc).find(':input:visible:enabled[name]').not(':submit,:button,[readonly]');
+        if (inputs.length === 0) {
+            this._super();
+            return;
+        }
+
+        framePrimeFaces.focus();
     }
 
 });
