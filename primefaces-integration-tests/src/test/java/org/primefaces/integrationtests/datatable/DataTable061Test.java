@@ -53,8 +53,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class DataTable061Test extends AbstractPrimePageTest {
 
     private static final List<String> TEXT = List.of("startsWith", "notStartsWith", "endsWith", "notEndsWith",
-            "contains", "notContains", "exact", "notExact");
-    private static final List<String> NUMERIC = List.of("equals", "notEquals", "lt", "lte", "gt", "gte", "between", "notBetween");
+            "contains", "notContains", "exact", "notExact", "empty", "notEmpty");
+    private static final List<String> NUMERIC = List.of("equals", "notEquals", "lt", "lte", "gt", "gte", "between", "notBetween",
+            "empty", "notEmpty");
 
     @Test
     @Order(1)
@@ -818,6 +819,151 @@ class DataTable061Test extends AbstractPrimePageTest {
         assertNoJavascriptErrors();
     }
 
+    @Test
+    @Order(29)
+    @DisplayName("DataTable: GitHub #7427 empty / notEmpty filter without a value, the input is disabled")
+    void empty(Page page) {
+        // Arrange
+        DataTable dataTable = page.datatable;
+        dataTable.filter("Salary", "2600");
+
+        // Act
+        dataTable.filterMatchMode("Salary", "empty");
+
+        // Assert - only the employee without a salary, the input is cleared and disabled
+        HeaderCell salary = cell(dataTable, "Salary");
+        assertEquals(List.of("3"), ids(dataTable));
+        assertEquals("", salary.getColumnFilter().getDomProperty("value"));
+        assertFalse(salary.getColumnFilter().isEnabled());
+        assertTrue(PrimeSelenium.hasCssClass(icon(salary.getFilterMatchModeTrigger()), "p-filter-matchmode-empty-icon"));
+
+        // Act
+        dataTable.filterMatchMode("Salary", "notEmpty");
+
+        // Assert
+        assertEquals(List.of("1", "2", "4", "5", "6", "11", "533"), ids(dataTable));
+
+        // Act - kept across an update
+        page.buttonUpdate.click();
+
+        // Assert
+        salary = cell(dataTable, "Salary");
+        assertEquals("notEmpty", salary.getFilterMatchMode());
+        assertFalse(salary.getColumnFilter().isEnabled());
+        assertEquals(List.of("1", "2", "4", "5", "6", "11", "533"), ids(dataTable));
+
+        // Act - a match mode with a value enables the input again
+        dataTable.filterMatchMode("Salary", "gte");
+
+        // Assert - no value, no filter
+        salary = cell(dataTable, "Salary");
+        assertTrue(salary.getColumnFilter().isEnabled());
+        assertEquals(8, dataTable.getRows().size());
+        assertNoJavascriptErrors();
+    }
+
+    @Test
+    @Order(30)
+    @DisplayName("DataTable: GitHub #7427 clearFilters() enables the input of an empty filter again")
+    void emptyClearFilters(Page page) {
+        // Arrange
+        DataTable dataTable = page.datatable;
+        dataTable.filterMatchMode("Salary", "empty");
+        assertEquals(List.of("3"), ids(dataTable));
+
+        // Act
+        PrimeSelenium.executeScript(true, "PF('wgtTable').clearFilters();");
+
+        // Assert
+        HeaderCell salary = cell(dataTable, "Salary");
+        assertEquals("gte", salary.getFilterMatchMode());
+        assertTrue(salary.getColumnFilter().isEnabled());
+        assertEquals(8, dataTable.getRows().size());
+        assertNoJavascriptErrors();
+    }
+
+    @Test
+    @Order(31)
+    @DisplayName("DataTable: GitHub #7427 empty / notEmpty with a DefaultLazyDataModel")
+    void emptyLazyDefault(LazyPage page) {
+        // Arrange
+        DataTable dataTable = page.datatableDefault;
+
+        // Act
+        dataTable.filterMatchMode("Salary", "empty");
+
+        // Assert
+        assertEquals(List.of("3"), ids(dataTable));
+
+        // Act
+        dataTable.filterMatchMode("Salary", "notEmpty");
+
+        // Assert
+        assertEquals(List.of("1", "2", "4", "5", "6", "11", "533"), ids(dataTable));
+        assertNoJavascriptErrors();
+    }
+
+    @Test
+    @Order(32)
+    @DisplayName("DataTable: GitHub #7427 empty / notEmpty with a JPALazyDataModel, filtered in the database query")
+    void emptyLazyJpa(LazyPage page) {
+        // Arrange
+        DataTable dataTable = page.datatableJpa;
+        dataTable.filter("Population (M)", "1400");
+        dataTable.filterMatchMode("Population (M)", "gte");
+        assertEquals(List.of("China"), ids(dataTable));
+
+        // Act - every country has a population
+        dataTable.filterMatchMode("Population (M)", "notEmpty");
+
+        // Assert - the value of gte is not used anymore
+        assertEquals(10, dataTable.getRows().size());
+
+        // Act
+        dataTable.filterMatchMode("Population (M)", "empty");
+
+        // Assert
+        assertTrue(dataTable.getRows().stream().allMatch(row -> row.getCells().size() == 1), "only the empty message");
+        assertNoJavascriptErrors();
+    }
+
+    @Test
+    @Order(33)
+    @DisplayName("DataTable: GitHub #7427 no empty / notEmpty for a custom LazyDataModel, which doesn't support them")
+    void emptyLazyCustom(LazyPage page) {
+        // Assert
+        assertEquals(TEXT.subList(0, 8), cell(page.datatableCustom, "Name").getFilterMatchModeOptions());
+        assertNoJavascriptErrors();
+    }
+
+    @Test
+    @Order(34)
+    @DisplayName("DataTable: GitHub #7427 empty with a filterValue binding, which keeps its value")
+    void emptyFilterValueBinding(Page page) {
+        // Arrange
+        DataTable dataTable = page.datatableBinding;
+        dataTable.filter("Salary", "2300");
+        assertEquals("2300", page.salaryFilter.getText());
+
+        // Act
+        dataTable.filterMatchMode("Salary", "empty");
+
+        // Assert
+        assertEquals(List.of("3"), ids(dataTable));
+        assertEquals("2300", page.salaryFilter.getText());
+
+        // Act - the binding is not read back into the filter on the next requests (#9990)
+        page.buttonUpdateBinding.click();
+
+        // Assert
+        HeaderCell salary = cell(dataTable, "Salary");
+        assertEquals("empty", salary.getFilterMatchMode());
+        assertEquals("", salary.getColumnFilter().getDomProperty("value"));
+        assertEquals(List.of("3"), ids(dataTable));
+        assertEquals("2300", page.salaryFilter.getText());
+        assertNoJavascriptErrors();
+    }
+
     private static WebElement clonedHeader(DataTable dataTable) {
         return dataTable.findElement(By.cssSelector(".p-datatable-tablewrapper > table > thead"));
     }
@@ -920,6 +1066,9 @@ class DataTable061Test extends AbstractPrimePageTest {
 
         @FindBy(id = "form:datatableJpa")
         DataTable datatableJpa;
+
+        @FindBy(id = "form:datatableCustom")
+        DataTable datatableCustom;
 
         @Override
         public String getLocation() {

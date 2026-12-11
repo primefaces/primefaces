@@ -39,11 +39,13 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.EnumSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Supplier;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -245,7 +247,8 @@ public class JPALazyDataModel<T> extends LazyDataModel<T> implements Serializabl
             Locale locale = LocaleUtils.getCurrentLocale(context);
             PropertyDescriptorResolver propResolver = PrimeApplicationContext.getCurrentInstance(context).getPropertyDescriptorResolver();
             for (FilterMeta filter : filterBy) {
-                if (filter.getField() == null || filter.getFilterValue() == null || filter.isGlobalFilter()) {
+                // a filter without a value is skipped, unless its match mode needs none (e.g. empty)
+                if (filter.getField() == null || filter.getFilterValue() == null && !filter.isActive() || filter.isGlobalFilter()) {
                     continue;
                 }
 
@@ -253,8 +256,11 @@ public class JPALazyDataModel<T> extends LazyDataModel<T> implements Serializabl
                 Object filterValue = filter.getFilterValue();
                 Object convertedFilterValue;
 
-                Class<?> filterValueClass = filterValue.getClass();
-                if (filterValueClass.isArray() || Collection.class.isAssignableFrom(filterValueClass)) {
+                Class<?> filterValueClass = filterValue == null ? null : filterValue.getClass();
+                if (filterValueClass == null) {
+                    convertedFilterValue = null;
+                }
+                else if (filterValueClass.isArray() || Collection.class.isAssignableFrom(filterValueClass)) {
                     convertedFilterValue = filterValue;
                 }
                 else {
@@ -335,11 +341,35 @@ public class JPALazyDataModel<T> extends LazyDataModel<T> implements Serializabl
                 Iterator<Object> iterNotBetween = filterValueAsCollection.get().iterator();
                 return cb.and(cb.greaterThanOrEqualTo(fieldExpression, (Comparable) iterNotBetween.next()),
                     cb.lessThanOrEqualTo(fieldExpression, (Comparable) iterNotBetween.next())).not();
+            case EMPTY:
+                return createEmptyPredicate(pd, cb, fieldExpression);
+            case NOT_EMPTY:
+                return createEmptyPredicate(pd, cb, fieldExpression).not();
             case GLOBAL:
                 throw new UnsupportedOperationException("MatchMode.GLOBAL currently not supported!");
         }
 
         return null;
+    }
+
+    /**
+     * The predicate of {@link MatchMode#EMPTY}: <code>null</code>, for a String property also blank (like
+     * {@link FilterMeta#isEmpty(Object)}).
+     */
+    protected Predicate createEmptyPredicate(PropertyDescriptor pd, CriteriaBuilder cb, Expression fieldExpression) {
+        Predicate isNull = cb.isNull(fieldExpression);
+        if (!CharSequence.class.isAssignableFrom(pd.getPropertyType())) {
+            return isNull;
+        }
+        return cb.or(isNull, cb.equal(cb.trim(fieldExpression.as(String.class)), Constants.EMPTY_STRING));
+    }
+
+    /**
+     * All match modes, also the ones that need no filter value, e.g. {@link MatchMode#EMPTY}.
+     */
+    @Override
+    public Set<MatchMode> getSupportedMatchModes() {
+        return EnumSet.allOf(MatchMode.class);
     }
 
     protected String getStringFilterValue(Object filterValue, Locale locale) {
