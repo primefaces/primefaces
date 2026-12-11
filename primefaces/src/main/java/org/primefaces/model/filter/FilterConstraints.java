@@ -53,6 +53,8 @@ public final class FilterConstraints {
             .put(MatchMode.GLOBAL, new GlobalFilterConstraint())
             .put(MatchMode.BETWEEN, new BetweenFilterConstraint())
             .put(MatchMode.NOT_BETWEEN, new NegationFilterConstraintWrapper(new BetweenFilterConstraint()))
+            .put(MatchMode.EMPTY, new EmptyFilterConstraint())
+            .put(MatchMode.NOT_EMPTY, new NegationFilterConstraintWrapper(new EmptyFilterConstraint()))
             .build();
 
     private FilterConstraints() {

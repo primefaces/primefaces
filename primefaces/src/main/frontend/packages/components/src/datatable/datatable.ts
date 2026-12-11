@@ -1042,6 +1042,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
 
         trigger.siblings('.p-datatable-filter-matchmode-input').val(matchMode!);
         this.updateFilterValueTo(trigger, matchMode);
+        this.updateFilterValueInput(trigger, matchMode);
         options.removeClass('p-state-active').attr('aria-checked', 'false');
         option.addClass('p-state-active').attr('aria-checked', 'true');
         // the semantic icon class of the match mode, as rendered for its option
@@ -1081,6 +1082,21 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
     }
 
     /**
+     * Clears and disables the filter input of a column for the match modes that need no value (`empty` / `notEmpty`), so it
+     * is not submitted, and enables it for the other match modes.
+     * @param trigger The trigger button of the picker.
+     * @param matchMode The operator of the match mode, e.g. `empty`.
+     */
+    private updateFilterValueInput(trigger: JQuery, matchMode: string | undefined): void {
+        var valueless = matchMode === 'empty' || matchMode === 'notEmpty',
+            filter = trigger.parent().find('.p-column-filter').not('.p-datatable-filter-to');
+        if (valueless) {
+            filter.val('');
+        }
+        filter.prop('disabled', valueless).toggleClass('p-state-disabled', valueless);
+    }
+
+        /**
      * Sets up the event listeners for the text filters on a column.
      * @param filter INPUT element of the text filter.
      */

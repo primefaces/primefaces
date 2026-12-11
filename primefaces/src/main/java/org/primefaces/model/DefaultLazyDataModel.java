@@ -37,11 +37,13 @@ import java.io.Serializable;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -81,6 +83,14 @@ public class DefaultLazyDataModel<T> extends LazyDataModel<T> {
     @Override
     public int count(Map<String, FilterMeta> filterBy) {
         return 0;
+    }
+
+    /**
+     * All match modes, also the ones that need no filter value, e.g. {@link MatchMode#EMPTY}.
+     */
+    @Override
+    public Set<MatchMode> getSupportedMatchModes() {
+        return EnumSet.allOf(MatchMode.class);
     }
 
     @Override
@@ -158,7 +168,9 @@ public class DefaultLazyDataModel<T> extends LazyDataModel<T> {
                     // local filtering
                     for (FilterMeta filterMeta : filterBy.values()) {
                         // skip filter
-                        if (filterMeta.getField() == null || filterMeta.getFilterValue() == null || filterMeta.isGlobalFilter()) {
+                        // a filter without a value is skipped, unless its match mode needs none (e.g. empty)
+                        if (filterMeta.getField() == null || filterMeta.getFilterValue() == null && !filterMeta.isActive()
+                                || filterMeta.isGlobalFilter()) {
                             continue;
                         }
 
@@ -188,7 +200,7 @@ public class DefaultLazyDataModel<T> extends LazyDataModel<T> {
                         Object filterValue = filterMeta.getFilterValue();
                         Object convertedFilterValue = null;
 
-                        if (fieldValue != null) {
+                        if (fieldValue != null && filterValue != null) {
                             Class<?> filterValueClass = filterValue.getClass();
                             if (filterValueClass.isArray() || Collection.class.isAssignableFrom(filterValueClass)) {
                                 convertedFilterValue = filterValue;

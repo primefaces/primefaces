@@ -50,6 +50,8 @@ public class DataTable061Lazy implements Serializable {
     private final LazyDataModelCallTracker lazyDataModelCallTracker = new LazyDataModelCallTracker();
     private LazyDataModel<Employee> employees;
     private TrackingJPALazyDataModel<CountryJpaEntity> countries;
+    // a custom LazyDataModel, which skips filters without a value
+    private LazyDataModel<ProgrammingLanguage> languages = new ProgrammingLanguageLazyDataModel();
 
     @Inject
     private EmployeeService service;

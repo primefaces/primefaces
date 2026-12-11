@@ -145,6 +145,8 @@
 .p-filter-matchmode-gte-icon { --_icon: var(--p-icon-greater-equal); }
 .p-filter-matchmode-between-icon { --_icon: var(--p-icon-between); }
 .p-filter-matchmode-not-between-icon { --_icon: var(--p-icon-not-between); }
+.p-filter-matchmode-empty-icon { --_icon: var(--p-icon-empty); }
+.p-filter-matchmode-not-empty-icon { --_icon: var(--p-icon-not-empty); }
 
 .p-component-overlay {
     background: var(--p-mask-background);

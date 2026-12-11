@@ -25,9 +25,11 @@ package org.primefaces.model;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.EnumSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import jakarta.faces.component.UIComponent;
 import jakarta.faces.context.FacesContext;
@@ -101,6 +103,22 @@ public abstract class LazyDataModel<T> extends DataModel<T> implements Selectabl
      * @return the data
      */
     public abstract List<T> load(int first, int pageSize, Map<String, SortMeta> sortBy, Map<String, FilterMeta> filterBy);
+
+    /**
+     * The match modes this model can filter by. The match mode picker of a DataTable column ({@code filterMatchModeOptions})
+     * only offers these.
+     * <p>
+     * By default all match modes except the ones that need no filter value ({@link MatchMode#requiresValue()}, e.g.
+     * {@link MatchMode#EMPTY}): a filter with such a match mode has no filter value, which a model that skips filters
+     * without a value would silently ignore. Override this to support them, see {@link FilterMeta#isActive()}.
+     *
+     * @return the supported match modes
+     */
+    public Set<MatchMode> getSupportedMatchModes() {
+        Set<MatchMode> matchModes = EnumSet.allOf(MatchMode.class);
+        matchModes.removeIf(m -> !m.requiresValue());
+        return matchModes;
+    }
 
     @Override
     public T getRowData(String rowKey) {
