@@ -25,6 +25,12 @@
                 <p:column headerText="Population (M)" field="population" filterMatchModeOptions="numeric"
                           converter="jakarta.faces.Integer"/>
             </p:dataTable>
+
+            <!-- a custom LazyDataModel, it doesn't support empty / notEmpty (LazyDataModel#getSupportedMatchModes) -->
+            <p:dataTable id="datatableCustom" value="#{dataTable061Lazy.languages}" var="lang" lazy="true"
+                         paginator="true" rows="10">
+                <p:column headerText="Name" field="name" filterMatchModeOptions="text"/>
+            </p:dataTable>
         </h:form>
 
     </h:body>
