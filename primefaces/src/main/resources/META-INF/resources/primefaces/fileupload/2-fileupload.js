@@ -212,34 +212,24 @@ PrimeFaces.widget.FileUpload = PrimeFaces.widget.BaseWidget.extend({
 
                 const fileLimit = dataFileInput ? dataFileInput.data('p-filelimit') : null;
                 const originalFileCount = data.originalFiles ? data.originalFiles.length : 0;
-                const currentFileCount = $this.uploadedFileCount + Math.max(originalFileCount, $this.files.length + 1);
+                // "file": accept files until the limit is reached, otherwise reject the whole selection (#13817)
+                const selectedFileCount = dataFileInput && dataFileInput.data('p-filelimitmode') === 'file'
+                    ? $this.files.length + 1
+                    : Math.max(originalFileCount, $this.files.length + 1);
+                const currentFileCount = $this.uploadedFileCount + selectedFileCount;
                 if (fileLimit && (currentFileCount > fileLimit)) {
-                    $this.clearMessages();
+                    var limitMsg = PrimeFaces.validation.Utils.getMessage('primefaces.FileValidator.FILE_LIMIT', [ fileLimit ]);
+                    var limitMessages = {};
+                    limitMessages[$this.id] = [{ ...limitMsg, severity: limitMsg.severity || 'error', rendered: false }];
+                    $this.addSelectionMessages(limitMessages, update);
 
-                    // try to render the msg first with our CSV framework
-                    var vc = PrimeFaces.validation.ValidationContext;
-                    vc.clear();
-                    vc.addMessage($this.id, PrimeFaces.validation.Utils.getMessage('primefaces.FileValidator.FILE_LIMIT', [ fileLimit ]));
-                    PrimeFaces.validation.Utils.renderMessages(vc.messages, update);
-
-                    // if the messages hasn't been rendered, use our internal messages display
-                    for (let clientId in vc.messages) {
-                        for (let msg of vc.messages[clientId]) {
-                            if (!msg.rendered) {
-                                $this.showMessage(msg);
-                            }
-                        }
-                    }
-
-                    vc.clear();
+                    $this.postSelectFile(data);
 
                     return;
                 }
 
                 var file = data.files ? data.files[0] : null;
                 if (file) {
-                    $this.clearMessages();
- 
                     // #13211 Create a new DataTransfer object to hold just the current file
                     var dataTransfer = new DataTransfer();
                     dataTransfer.items.add(file);
@@ -251,21 +241,15 @@ PrimeFaces.widget.FileUpload = PrimeFaces.widget.BaseWidget.extend({
                     singleFileInput.data(dataFileInput.data());
  
                     // pass the single file input being processed
-                    var validationResult = PrimeFaces.validation.validate($this.jq, singleFileInput, update, true, true, true, true, false);
- 
+                    // messages are rendered together with those of the other files of this selection
+                    var validationResult = PrimeFaces.validation.validate($this.jq, singleFileInput, update, true, true, false, true, false);
+
                     // clean up the temporary file input
                     singleFileInput.remove();
- 
+
                     // if the file is invalid, show the message
                     if (!validationResult.valid) {
-                        // if the messages hasn't been rendered, use our internal messages display
-                        for (let clientId in validationResult.messages) {
-                            for (let msg of validationResult.messages[clientId]) {
-                                if (!msg.rendered) {
-                                    $this.showMessage(msg);
-                                }
-                            }
-                        }
+                        $this.addSelectionMessages(validationResult.messages, update);
 
                         $this.postSelectFile(data);
 
@@ -836,6 +820,54 @@ PrimeFaces.widget.FileUpload = PrimeFaces.widget.BaseWidget.extend({
     clearMessages: function() {
         this.messageContainer.hide();
         this.messageList.children().remove();
+    },
+
+    /**
+     * Collects validation messages of the current file selection. jquery-fileupload calls `add` for all files
+     * of a selection in one loop, so the messages are rendered once afterwards, as message components clear
+     * themselves on each render.
+     * @param {Record<string, PrimeFaces.FacesMessage[]>} messages Messages to add, by client id.
+     * @param {JQuery} update Components to render the messages in.
+     * @private
+     */
+    addSelectionMessages: function(messages, update) {
+        var $this = this;
+        if (!this.selectionMessages) {
+            this.selectionMessages = {};
+            Promise.resolve().then(function() {
+                $this.renderSelectionMessages(update);
+            });
+        }
+
+        for (let clientId in messages) {
+            var existing = this.selectionMessages[clientId] || (this.selectionMessages[clientId] = []);
+            for (let msg of messages[clientId] || []) {
+                if (!existing.some(function(m) { return m.summary === msg.summary && m.detail === msg.detail; })) {
+                    existing.push(msg);
+                }
+            }
+        }
+    },
+
+    /**
+     * Renders the collected validation messages of the current file selection.
+     * @param {JQuery} update Components to render the messages in.
+     * @private
+     */
+    renderSelectionMessages: function(update) {
+        var messages = this.selectionMessages || {};
+        this.selectionMessages = null;
+
+        PrimeFaces.validation.Utils.renderMessages(messages, update);
+
+        // if the messages haven't been rendered, use our internal messages display
+        for (let clientId in messages) {
+            for (let msg of messages[clientId]) {
+                if (!msg.rendered) {
+                    this.showMessage(msg);
+                }
+            }
+        }
     },
 
     /**

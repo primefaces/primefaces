@@ -58,6 +58,7 @@ public class FileValidator extends AbstractPrimeValidator implements ClientValid
     public enum PropertyKeys {
         allowTypes,
         fileLimit,
+        fileLimitMode,
         sizeLimit,
         contentType,
         virusScan;
@@ -160,6 +161,11 @@ public class FileValidator extends AbstractPrimeValidator implements ClientValid
         Integer fileLimit = getFileLimit();
         if (fileLimit != null) {
             metadata.put("data-p-filelimit", fileLimit);
+
+            String fileLimitMode = getFileLimitMode();
+            if (LangUtils.isNotBlank(fileLimitMode)) {
+                metadata.put("data-p-filelimitmode", fileLimitMode);
+            }
         }
 
         Long sizeLimit = getSizeLimit();
@@ -207,6 +213,14 @@ public class FileValidator extends AbstractPrimeValidator implements ClientValid
 
     public void setFileLimit(Integer fileLimit) {
         getStateHelper().put(PropertyKeys.fileLimit, fileLimit);
+    }
+
+    public String getFileLimitMode() {
+        return (String) getStateHelper().eval(PropertyKeys.fileLimitMode, null);
+    }
+
+    public void setFileLimitMode(String fileLimitMode) {
+        getStateHelper().put(PropertyKeys.fileLimitMode, fileLimitMode);
     }
 
     public Long getSizeLimit() {

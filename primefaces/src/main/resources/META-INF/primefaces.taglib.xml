@@ -136,6 +136,14 @@
         </attribute>
         <attribute>
             <description>
+                <![CDATA[What happens if a selection exceeds the fileLimit (advanced mode only): "selection" rejects the whole selection, "file" accepts files until the limit is reached and rejects the rest. Default is selection.]]>
+            </description>
+            <name>fileLimitMode</name>
+            <required>false</required>
+            <type>java.lang.String</type>
+        </attribute>
+        <attribute>
+            <description>
                 <![CDATA[Individual file size limit in bytes. Default is unlimited.]]>
             </description>
             <name>sizeLimit</name>

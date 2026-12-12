@@ -956,7 +956,9 @@ if (window.PrimeFaces) {
                     showDetail = growlComponent.data('detail'),
                     growlWidget = PrimeFaces.getWidgetById(growlComponent.attr('id'));
 
-                growlWidget.removeAll();
+                if (!growlWidget.cfg.keepAlive) {
+                    growlWidget.removeAll();
+                }
 
                 for (let clientId in messages) {
                     for (let msg of messages[clientId]) {
