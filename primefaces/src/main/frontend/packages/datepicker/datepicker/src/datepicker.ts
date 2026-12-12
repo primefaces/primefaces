@@ -3341,23 +3341,28 @@ export class DatePicker<Cfg extends DatePickerCfg = DatePickerCfg> extends Prime
     }
 
     /**
-     * Increments (positive step) or decrements the hour (0), minute (1), second (2) or millisecond (3), wrapping around
-     * at the end of the range, and updates the selected value if the new time is within min / max date.
+     * Increments (positive step) or decrements the hour (0), minute (1), second (2) or millisecond (3), carrying over
+     * to the larger units (#15660, e.g. 10:00 - 1 minute is 09:59), and updates the selected value if the new time is
+     * within min / max date and time. The day is never changed, the time wraps around at midnight.
      * @param event The event that triggered the change.
      * @param type The part of the time to change.
      * @param step The amount to add, negative to decrement.
      */
     private stepTime(event: JQuery.TriggeredEvent, type: number, step: number): void {
         const currentTime = this.getTimeSource();
-        const time = [currentTime.getHours(), currentTime.getMinutes(), currentTime.getSeconds(), currentTime.getMilliseconds()];
-        const ranges = [24, 60, 60, 1000];
-        let value = type === 1 ? this.stepMinute(time[1]!, step) : time[type]! + step;
-        const range = ranges[type]!;
-        value = value >= range ? value - range : value < 0 ? value + range : value;
-        time[type] = value;
+        const units = [3600000, 60000, 1000, 1];
+        const day = 86400000;
+        const minute = currentTime.getMinutes();
+        const delta = type === 1 ? this.stepMinute(minute, step) - minute : step;
+        const timeOfDay = (((this.getTimeOfDay(currentTime) + delta * units[type]!) % day) + day) % day;
 
-        if (this.validateTime(time[0]!, time[1]!, time[2]!, time[3]!, currentTime, step > 0 ? 'INCREMENT' : 'DECREMENT')) {
-            this.updateTime(event, time[0]!, time[1]!, time[2]!, time[3]!);
+        const hour = Math.floor(timeOfDay / units[0]!);
+        const newMinute = Math.floor(timeOfDay / units[1]!) % 60;
+        const second = Math.floor(timeOfDay / units[2]!) % 60;
+        const millisecond = timeOfDay % 1000;
+
+        if (this.validateTime(hour, newMinute, second, millisecond, currentTime, step > 0 ? 'INCREMENT' : 'DECREMENT')) {
+            this.updateTime(event, hour, newMinute, second, millisecond);
         }
     }
 
