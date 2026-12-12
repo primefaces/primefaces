@@ -587,8 +587,8 @@ export class Paginator<Cfg extends PaginatorCfg = PaginatorCfg> extends PrimeFac
      * @param element Element to disabled.
      */
     private disableElement(element: JQuery): void {
-        element.removeClass('p-state-hover p-state-focus p-state-active').addClass('p-state-disabled').attr('tabindex', -1);
-        element.removeClass('p-state-hover p-state-focus p-state-active').addClass('p-state-disabled').attr('tabindex', -1);
+        element.removeClass('p-state-hover p-state-focus p-state-active').addClass('p-state-disabled')
+            .attr({ 'tabindex': -1, 'aria-disabled': 'true' });
     }
 
     /**
@@ -596,7 +596,7 @@ export class Paginator<Cfg extends PaginatorCfg = PaginatorCfg> extends PrimeFac
      * @param element Element to disabled.
      */
     private enableElement(element: JQuery): void {
-        element.removeClass('p-state-disabled').attr('tabindex', 0);
+        element.removeClass('p-state-disabled').attr('tabindex', 0).removeAttr('aria-disabled');
     }
 
     /**

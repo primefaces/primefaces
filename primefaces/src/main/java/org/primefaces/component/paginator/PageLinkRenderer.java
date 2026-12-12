@@ -42,6 +42,9 @@ public class PageLinkRenderer {
         writer.writeAttribute("type", "button", null);
         writer.writeAttribute("class", styleClass, null);
         writer.writeAttribute("tabindex", tabindex, null);
+        if (disabled) {
+            writer.writeAttribute("aria-disabled", "true", null);
+        }
 
         if (LangUtils.isNotEmpty(iconClass)) {
             writer.startElement("span", null);
