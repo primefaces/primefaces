@@ -62,6 +62,8 @@
  * @prop {JQuery} messageList The DOM element of the UL list element with the file upload messages which inform the user
  * about whether a file was uploaded.
  * @prop {string} rowCancelActionSelector Selector for the button for canceling a file upload.
+ * @prop {Record<string, PrimeFaces.FacesMessage[]> | null} selectionMessages Validation messages of the current file
+ * selection by client id, until they are rendered.
  * @prop {JQueryFileUpload.FileUploadOptions} ucfg Options for the BlueImp jQuery file upload plugin.
  * @prop {JQuery} uploadButton The DOM element for the button for starting the file upload.
  * @prop {number} uploadedFileCount Number of currently uploaded files.
@@ -220,7 +222,7 @@ PrimeFaces.widget.FileUpload = PrimeFaces.widget.BaseWidget.extend({
                 if (fileLimit && (currentFileCount > fileLimit)) {
                     var limitMsg = PrimeFaces.validation.Utils.getMessage('primefaces.FileValidator.FILE_LIMIT', [ fileLimit ]);
                     var limitMessages = {};
-                    limitMessages[$this.id] = [{ ...limitMsg, severity: limitMsg.severity || 'error', rendered: false }];
+                    limitMessages[$this.id] = [Object.assign({}, limitMsg, { severity: limitMsg.severity || 'error', rendered: false })];
                     $this.addSelectionMessages(limitMessages, update);
 
                     $this.postSelectFile(data);
