@@ -204,6 +204,11 @@ public class FileValidator extends FileValidatorBaseImpl implements ClientValida
         Integer fileLimit = getFileLimit();
         if (fileLimit != null) {
             metadata.put("data-p-filelimit", fileLimit);
+
+            String fileLimitMode = getFileLimitMode();
+            if (LangUtils.isNotBlank(fileLimitMode)) {
+                metadata.put("data-p-filelimitmode", fileLimitMode);
+            }
         }
 
         Long sizeLimit = getSizeLimit();

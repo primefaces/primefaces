@@ -227,6 +227,11 @@ export class FileUpload<Cfg extends FileUploadCfg> extends PrimeFaces.widget.Bas
     fileAddIndex: number = 0;
 
     /**
+     * Validation messages of the current file selection by client id, until they are rendered.
+     */
+    private selectionMessages: Record<string, PrimeType.FacesMessage[]> | null = null;
+
+    /**
      * ID of the current file.
      */
     fileId: number = 0;
@@ -386,34 +391,22 @@ export class FileUpload<Cfg extends FileUploadCfg> extends PrimeFaces.widget.Bas
                 dataFileInput.data(PrimeFaces.CLIENT_ID_DATA, this.id);
 
                 const fileLimit = dataFileInput?.data('p-filelimit') ?? null;
-                const currentFileCount = this.uploadedFileCount + Math.max(data.originalFiles?.length ?? 0, this.files.length + 1);
+                // "file": accept files until the limit is reached, otherwise reject the whole selection (#13817)
+                const selectedFileCount = dataFileInput?.data('p-filelimitmode') === 'file'
+                    ? this.files.length + 1
+                    : Math.max(data.originalFiles?.length ?? 0, this.files.length + 1);
+                const currentFileCount = this.uploadedFileCount + selectedFileCount;
                 if (fileLimit && (currentFileCount > fileLimit)) {
-                    this.clearMessages();
+                    const msg = PrimeFaces.validation.Utils.getMessage('primefaces.FileValidator.FILE_LIMIT', [ fileLimit ]);
+                    this.addSelectionMessages({ [this.getId()]: [{ ...msg, severity: msg.severity ?? 'error', rendered: false }] }, update);
 
-                    // try to render the msg first with our CSV framework
-                    var vc = PrimeFaces.validation.ValidationContext;
-                    vc.clear();
-                    vc.addMessage(this.getId(), PrimeFaces.validation.Utils.getMessage('primefaces.FileValidator.FILE_LIMIT', [ fileLimit ]));
-                    PrimeFaces.validation.Utils.renderMessages(vc.messages, update);
-
-                    // if the messages hasn't been rendered, use our internal messages display
-                    for (let clientId in vc.messages) {
-                        for (let msg of vc.messages[clientId] ?? []) {
-                            if (!msg.rendered) {
-                                this.showMessage(msg);
-                            }
-                        }
-                    }
-
-                    vc.clear();
+                    this.postSelectFile(data);
 
                     return;
                 }
 
                 var file = data.files ? data.files[0] : null;
                 if (file) {
-                    this.clearMessages();
- 
                     // #13211 Create a new DataTransfer object to hold just the current file
                     const dataTransfer = new DataTransfer();
                     dataTransfer.items.add(file);
@@ -425,21 +418,15 @@ export class FileUpload<Cfg extends FileUploadCfg> extends PrimeFaces.widget.Bas
                     singleFileInput.data(dataFileInput.data());
  
                     // pass the single file input being processed
-                    const validationResult = PrimeFaces.validation.validate(this.jq, singleFileInput, update, true, true, true, true, false);
- 
+                    // messages are rendered together with those of the other files of this selection
+                    const validationResult = PrimeFaces.validation.validate(this.jq, singleFileInput, update, true, true, false, true, false);
+
                     // clean up the temporary file input
                     singleFileInput.remove();
- 
+
                     // if the file is invalid, show the message
                     if (!validationResult.valid) {
-                        // if the messages hasn't been rendered, use our internal messages display
-                        for (let clientId in validationResult.messages) {
-                            for (let msg of validationResult.messages[clientId] ?? []) {
-                                if (!msg.rendered) {
-                                    this.showMessage(msg);
-                                }
-                            }
-                        }
+                        this.addSelectionMessages(validationResult.messages, update);
 
                         this.postSelectFile(data);
 
@@ -1016,6 +1003,49 @@ export class FileUpload<Cfg extends FileUploadCfg> extends PrimeFaces.widget.Bas
     clearMessages(): void {
         this.messageContainer.hide();
         this.messageList.children().remove();
+    }
+
+    /**
+     * Collects validation messages of the current file selection. jquery-fileupload calls `add` for all files
+     * of a selection in one loop, so the messages are rendered once afterwards, as message components clear
+     * themselves on each render.
+     * @param messages Messages to add, by client id.
+     * @param update Components to render the messages in.
+     */
+    private addSelectionMessages(messages: Record<string, PrimeType.FacesMessage[]>, update: JQuery): void {
+        if (!this.selectionMessages) {
+            this.selectionMessages = {};
+            queueMicrotask(() => this.renderSelectionMessages(update));
+        }
+
+        for (const clientId in messages) {
+            const existing = this.selectionMessages[clientId] ??= [];
+            for (const msg of messages[clientId] ?? []) {
+                if (!existing.some(m => m.summary === msg.summary && m.detail === msg.detail)) {
+                    existing.push(msg);
+                }
+            }
+        }
+    }
+
+    /**
+     * Renders the collected validation messages of the current file selection.
+     * @param update Components to render the messages in.
+     */
+    private renderSelectionMessages(update: JQuery): void {
+        const messages = this.selectionMessages ?? {};
+        this.selectionMessages = null;
+
+        PrimeFaces.validation.Utils.renderMessages(messages, update);
+
+        // if the messages haven't been rendered, use our internal messages display
+        for (const clientId in messages) {
+            for (const msg of messages[clientId] ?? []) {
+                if (!msg.rendered) {
+                    this.showMessage(msg);
+                }
+            }
+        }
     }
 
     /**

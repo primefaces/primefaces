@@ -25182,6 +25182,11 @@
           "description": "Maximum number of files to be uploaded.",
           "type": "Integer"
         },
+        "fileLimitMode": {
+          "description": "What happens if a selection exceeds the fileLimit (advanced mode only): \"selection\" rejects the whole selection, \"file\" accepts files until the limit is reached and rejects the rest.",
+          "type": "String",
+          "default": "selection"
+        },
         "sizeLimit": {
           "description": "Individual file size limit in bytes.",
           "type": "Long",

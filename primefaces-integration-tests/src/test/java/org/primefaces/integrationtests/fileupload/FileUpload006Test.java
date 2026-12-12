@@ -28,8 +28,10 @@ import org.primefaces.selenium.component.DataTable;
 import org.primefaces.selenium.component.FileUpload;
 
 import java.io.File;
+import java.util.List;
 
 import org.json.JSONObject;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -223,6 +225,30 @@ class FileUpload006Test extends AbstractFileUploadTest {
         // Assert
         assertNoJavascriptErrors();
         assertUploadedFiles(page.uploadedFiles);
+        assertConfiguration(fileUpload);
+    }
+
+    @Test
+    @Order(8)
+    @DisplayName("FileUpload: keep the validation messages of all invalid files of one selection")
+    void advancedMultipleUploadKeepsAllMessages(Page page) {
+        // Arrange
+        FileUpload fileUpload = page.fileupload;
+        assertEquals("", fileUpload.getValue());
+
+        // Act
+        File tooLarge = locateClientSideFile("file3.csv");
+        File wrongType = locateClientSideFile("file1.png");
+        File valid = locateClientSideFile("file1.csv");
+        fileUpload.setValue(tooLarge, wrongType, valid);
+
+        // Assert
+        assertEquals(List.of(valid.getName()), fileUpload.getWidgetValues());
+        List<String> errors = fileUpload.getWidgetErrorMessages();
+        assertEquals(2, errors.size(), errors.toString());
+        assertTrue(errors.toString().contains("Invalid file size"), errors.toString());
+        assertTrue(errors.toString().contains("Invalid file type"), errors.toString());
+        assertNoJavascriptErrors();
         assertConfiguration(fileUpload);
     }
 

@@ -261,7 +261,9 @@ export function registerMessageRenderHookForGrowlWidget(): void {
                     continue;
                 }
 
-                growlWidget.removeAll();
+                if (!growlWidget.cfg.keepAlive) {
+                    growlWidget.removeAll();
+                }
 
                 for (const clientId in messages) {
                     for (const msg of messages[clientId] ?? []) {
