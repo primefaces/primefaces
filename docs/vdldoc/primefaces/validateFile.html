@@ -128,13 +128,19 @@
                                 (<i>must evaluate to </i><code>java.lang.Integer</code>)
                     </td><td class="colLast">Maximum number of files to be uploaded.</td>
                         </tr>
-                        <tr id="sizeLimit" class="rowColor">
+                        <tr id="fileLimitMode" class="rowColor">
+                            <td class="colFirst"><a href="#fileLimitMode"><code>fileLimitMode</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">What happens if a selection exceeds the fileLimit (advanced mode only): "selection" rejects the whole selection, "file" accepts files until the limit is reached and rejects the rest.Default is selection.</td>
+                        </tr>
+                        <tr id="sizeLimit" class="altColor">
                             <td class="colFirst"><a href="#sizeLimit"><code>sizeLimit</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Long</code>)
                     </td><td class="colLast">Individual file size limit in bytes.Default is unlimited.</td>
                         </tr>
-                        <tr id="virusScan" class="altColor">
+                        <tr id="virusScan" class="rowColor">
                             <td class="colFirst"><a href="#virusScan"><code>virusScan</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
