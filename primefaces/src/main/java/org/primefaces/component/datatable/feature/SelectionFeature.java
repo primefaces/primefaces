@@ -34,6 +34,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -117,7 +119,7 @@ public class SelectionFeature implements DataTableFeature {
         Map<String, Object> rowKeyToObjectMap = getSelectionMapFromValueExpression(context, table);
 
         if (rowKeyToObjectMap != null && !rowKeyToObjectMap.isEmpty()) {
-            rowKeys = new HashSet<>(rowKeyToObjectMap.keySet());
+            rowKeys = new LinkedHashSet<>(rowKeyToObjectMap.keySet());
         }
         table.setSelectedRowKeys(rowKeys);
     }
@@ -253,7 +255,7 @@ public class SelectionFeature implements DataTableFeature {
                 else {
                     selection = new ArrayList<>(selectionMap.values());
                 }
-                rowKeys = new HashSet<>(selectionMap.keySet());
+                rowKeys = new LinkedHashSet<>(selectionMap.keySet());
             }
             else {
                 String rowKeySingle = selectionMap.keySet().iterator().next();
@@ -377,7 +379,7 @@ public class SelectionFeature implements DataTableFeature {
      * @throws FacesException if multiple selection is not an Array or List
      */
     private static Map<String, Object> getSelectionMapFromValueExpression(FacesContext context, DataTable table) {
-        Map<String, Object> rowKeyToObjectMap = new HashMap<>();
+        Map<String, Object> rowKeyToObjectMap = new LinkedHashMap<>();
         ValueExpression selectionVE = table.getValueExpression(DataTable.PropertyKeys.selection.name());
         if (selectionVE == null) {
             return rowKeyToObjectMap;
