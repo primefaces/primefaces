@@ -162,10 +162,15 @@ Version | Status | JSF version | Java version | Documentation
 
 PrimeFaces JAR can be downloaded manually via the [Maven Repository](https://repo1.maven.org/maven2/org/primefaces/primefaces/).
 
-### Tag Library
+### Tag Library & JavaScript API
 ***
 
-The VDL documentation for the PrimeFaces tag library can be found here: https://primefaces.github.io/primefaces/vdldoc/
+The documentation is published per major version next to the user guide, e.g. for 17.0:
+
+- VDL documentation of the tag library: https://primefaces.github.io/primefaces/17_0_0/vdldoc/
+- JavaScript API documentation: https://primefaces.github.io/primefaces/17_0_0/jsdocs/
+
+For other versions, replace `17_0_0` with the version folder, e.g. `18_0_0`.
 
 ### Usage
 ***
