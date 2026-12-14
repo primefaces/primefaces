@@ -1,7 +1,13 @@
 name: Continuous Integration
 
 on:
+  # Only long-lived branches build on push; every other branch (dependabot,
+  # maintainer feature branches) builds via its pull_request, avoiding two
+  # identical runs per commit.
   push:
+    branches:
+      - master
+      - '*.X'
     paths-ignore:
       - '**/**.md'
   workflow_dispatch:
