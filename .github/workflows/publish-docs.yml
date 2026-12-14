@@ -9,6 +9,12 @@ on:
 permissions:
   contents: write
 
+# Runs that overlap would push to master at the same time. Only the newest run is
+# needed: it regenerates all docs.
+concurrency:
+  group: publish-docs-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   JAVA_VERSION: '21'
   JAVA_DISTRO: 'temurin'
@@ -75,4 +81,10 @@ jobs:
         if: steps.check-changes.outputs.changes == 'true'
         run: |
           git commit -m "Update VDL and JavaScript API documentation [skip ci]"
-          git push
+          # master may have moved while the docs were generated: rebase onto it and retry.
+          for attempt in 1 2 3 4 5; do
+            git pull --rebase origin ${{ env.BRANCH }} && git push origin HEAD:${{ env.BRANCH }} && exit 0
+            echo "Push failed (attempt $attempt), retrying..."
+            sleep $((attempt * 5))
+          done
+          exit 1
