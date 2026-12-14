@@ -368,7 +368,7 @@ public class PrimeExceptionHandler extends ExceptionHandlerWrapper {
             if (externalContext.isResponseCommitted() && !context.getPartialViewContext().isAjaxRequest()) {
                 PartialResponseWriter writer = context.getPartialViewContext().getPartialResponseWriter();
                 writer.startElement("script", null);
-                writer.write("window.location.href = '" + url + "';");
+                writer.write("window.location.href = '" + EscapeUtils.forJavaScript(url) + "';");
                 writer.endElement("script");
                 writer.getWrapped().endDocument();
             }
