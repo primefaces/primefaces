@@ -227,7 +227,7 @@ public class HeadRenderer extends Renderer {
         writer.write("if(window.PrimeFaces){");
 
         writer.write("PrimeFaces.settings.locale='" + EscapeUtils.forJavaScript(LocaleUtils.getCurrentLocale(context).toString()) + "';");
-        writer.write("PrimeFaces.settings.viewId='" + context.getViewRoot().getViewId() + "';");
+        writer.write("PrimeFaces.settings.viewId='" + EscapeUtils.forJavaScript(context.getViewRoot().getViewId()) + "';");
         writer.write("PrimeFaces.settings.contextPath='" + EscapeUtils.forJavaScript(context.getExternalContext().getRequestContextPath()) + "';");
 
         writer.write("PrimeFaces.settings.cookiesSecure=" + (requestContext.isSecure() && applicationContext.getConfig().isCookiesSecure()) + ";");
@@ -263,9 +263,9 @@ public class HeadRenderer extends Renderer {
                     writer.write(',');
                 }
 
-                String errorPageUrl = context.getExternalContext().getRequestContextPath() + entry.getValue();
-                errorPageUrl = context.getApplication().evaluateExpressionGet(context, errorPageUrl, String.class);
+                String errorPageUrl = getErrorPageUrl(context, entry.getValue());
                 errorPageUrl = context.getExternalContext().encodeActionURL(errorPageUrl);
+                errorPageUrl = EscapeUtils.forJavaScript(errorPageUrl);
 
                 writer.write("'" + (entry.getKey() == null ? "" : entry.getKey()) + "':'" + errorPageUrl + "'");
 
@@ -324,5 +324,14 @@ public class HeadRenderer extends Renderer {
 
             writer.endElement("script");
         }
+    }
+
+    /**
+     * Resolves the URL of a configured error page. EL is only evaluated in the location,
+     * the context path is added as plain text because it may contain request data.
+     */
+    protected String getErrorPageUrl(FacesContext context, String location) {
+        String value = context.getApplication().evaluateExpressionGet(context, location, String.class);
+        return context.getExternalContext().getRequestContextPath() + (value == null ? "" : value);
     }
 }
