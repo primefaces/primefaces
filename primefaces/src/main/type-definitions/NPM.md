@@ -12,7 +12,7 @@ Here are [some of the users](https://www.primefaces.org/whouses) who notified us
 
 This package contains the type declarations file for the client-side JavaScript part of PrimeFaces.
 
-You can also [view the documentation](https://primefaces.github.io/primefaces/jsdocs/index.html) generated via TypeDoc
+You can also [view the documentation](https://primefaces.github.io/primefaces/17_0_0/jsdocs/index.html) generated via TypeDoc
 from this declaration file.
 
 Finally, you may also  be interested in the [PrimeFaces user guide](https://primefaces.github.io/primefaces/).
