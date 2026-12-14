@@ -3672,7 +3672,7 @@
           "default": "startsWith"
         },
         "filterMatchModeOptions": {
-          "description": "Lets the user pick the filter match mode from a menu in the column header (DataTable only, ignored by TreeTable). Not set or \"none\": no menu. \"auto\": preset derived from the column's value type (numeric and date values only with a converter). Presets: \"text\", \"numeric\", \"date\". Or a comma separated list of match modes (e.g. \"contains,startsWith,equals\") or a Collection<MatchMode>. The initial match mode is filterMatchMode if set (it must be one of them), otherwise the first one. Ignored for a filter facet or filterFunction.",
+          "description": "Lets the user pick the filter match mode from a menu in the column header (DataTable only, ignored by TreeTable). Not set or \"none\": no menu. \"auto\": preset derived from the column's value type (numeric and date values only with a converter). Presets: \"text\", \"numeric\", \"date\". Or a comma separated list of match modes (e.g. \"contains,startsWith,equals\") or a Collection<MatchMode>. The initial match mode is filterMatchMode if set (it must be one of them), otherwise the first one. Ignored for a filter facet or filterFunction. With \"between\" / \"notBetween\" a second input for the end of the range is shown.",
           "type": "Object"
         },
         "filterMaxLength": {
@@ -4005,7 +4005,7 @@
           "default": "startsWith"
         },
         "filterMatchModeOptions": {
-          "description": "Lets the user pick the filter match mode from a menu in the column header (DataTable only, ignored by TreeTable). Not set or \"none\": no menu. \"auto\": preset derived from the column's value type (numeric and date values only with a converter). Presets: \"text\", \"numeric\", \"date\". Or a comma separated list of match modes (e.g. \"contains,startsWith,equals\") or a Collection<MatchMode>. The initial match mode is filterMatchMode if set (it must be one of them), otherwise the first one. Ignored for a filter facet or filterFunction.",
+          "description": "Lets the user pick the filter match mode from a menu in the column header (DataTable only, ignored by TreeTable). Not set or \"none\": no menu. \"auto\": preset derived from the column's value type (numeric and date values only with a converter). Presets: \"text\", \"numeric\", \"date\". Or a comma separated list of match modes (e.g. \"contains,startsWith,equals\") or a Collection<MatchMode>. The initial match mode is filterMatchMode if set (it must be one of them), otherwise the first one. Ignored for a filter facet or filterFunction. With \"between\" / \"notBetween\" a second input for the end of the range is shown.",
           "type": "Object"
         },
         "filterMaxLength": {
@@ -6105,7 +6105,7 @@
           "default": "generated"
         },
         "builtInValidation": {
-          "description": "When disabled, the value is not validated against mindate / maxdate, disabledDates, enabledDates, disabledDays and the order of the range dates on the server. Required, the converter and the validators are still executed.",
+          "description": "When disabled, the value is not validated against mindate / maxdate, minTime / maxTime, disabledDates, enabledDates, disabledDays and the order of the range dates on the server. Required, the converter and the validators are still executed.",
           "type": "boolean",
           "default": "true"
         },
@@ -6254,6 +6254,10 @@
           "type": "int",
           "default": "2147483647"
         },
+        "maxTime": {
+          "description": "Latest selectable time of every day, a LocalTime or a string like 17:00.",
+          "type": "Object"
+        },
         "maxdate": {
           "description": "Maximum selectable date.",
           "type": "Object"
@@ -6262,6 +6266,10 @@
           "description": "Defines the maximum number of characters allowed in the input.",
           "type": "int",
           "default": "Integer.MIN_VALUE"
+        },
+        "minTime": {
+          "description": "Earliest selectable time of every day, a LocalTime or a string like 09:00.",
+          "type": "Object"
         },
         "mindate": {
           "description": "Minimum selectable date.",
@@ -25596,6 +25604,11 @@
         "fileLimit": {
           "description": "Maximum number of files to be uploaded.",
           "type": "Integer"
+        },
+        "fileLimitMode": {
+          "description": "What happens if a selection exceeds the fileLimit (advanced mode only): \"selection\" rejects the whole selection, \"file\" accepts files until the limit is reached and rejects the rest.",
+          "type": "String",
+          "default": "selection"
         },
         "sizeLimit": {
           "description": "Individual file size limit in bytes.",
