@@ -179,7 +179,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
 
             this.bindKeyEvents();
 
-            this.updateButtonsState();
+            this.updateButtons();
 
             this.updateListRole();
         }
@@ -576,7 +576,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
             this.fireItemSelectEvent(item);
         }
 
-        this.updateButtonsState();
+        this.updateButtons();
     }
 
     /**
@@ -601,7 +601,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
             this.fireItemUnselectEvent(item);
         }
 
-        this.updateButtonsState();
+        this.updateButtons();
     }
 
     /**
@@ -1251,7 +1251,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
                     this.refilterSource();
                     this.refilterTarget();
                     this.toggleDragDrop(true);
-                    this.updateButtonsState();
+                    this.updateButtons();
                 }
             };
 
@@ -1263,7 +1263,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
         }
         else {
             this.toggleDragDrop(true);
-            this.updateButtonsState();
+            this.updateButtons();
         }
 
         this.fireInputChanged();
@@ -1327,7 +1327,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
     private fireReorderEvent(): void {
         this.callBehavior('reorder');
         this.fireInputChanged();
-        this.updateButtonsState();
+        this.updateButtons();
     }
 
     /**
@@ -1364,13 +1364,6 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
      */
     private getTabIndex(): string {
         return this.cfg.tabindex||'0';
-    }
-
-    /**
-     * Updates the state of all buttons of this pick list, such as whether they are disabled or enabled.
-     */
-    private updateButtonsState(): void {
-        this.updateButtons();
     }
 
     /**

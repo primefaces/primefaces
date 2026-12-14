@@ -1121,7 +1121,7 @@ export class Dialog<Cfg extends DialogCfg = DialogCfg> extends PrimeFaces.compon
      * Applies all `ARIA` attributes to the contents of this dialog.
      */
     protected applyARIA(): void {
-        var confirm = this instanceof PrimeFaces.component.ConfirmDialog;
+        const confirm = this instanceof PrimeFaces.component.ConfirmDialog;
         this.jq.attr({
             'role': confirm ? 'alertdialog' : 'dialog',
             'aria-hidden': !this.cfg.visible,
