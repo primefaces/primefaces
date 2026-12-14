@@ -5,27 +5,27 @@ are many other third party libraries and plugins used to support features.
 
 | Library | Version | URL |
 | --- | --- | --- |
-| [AutoNumeric](../jsdocs/classes/node_modules_autonumeric.export_-1.html) | 4.10.8 | https://github.com/autoNumeric/autoNumeric |
-| [Chart.js](../jsdocs/classes/node_modules__types_chart_js.export_-1.html) | 4.4.8 | https://www.chartjs.org |
-| [Coloris](../jsdocs/interfaces/src_PrimeFaces.Coloris.html) | 0.24.0 | https://github.com/mdbassit/Coloris |
-| [Cookie](../jsdocs/modules/node_modules__types_js_cookie.html) | 3.0.5 | https://github.com/js-cookie/js-cookie |
-| [Cropper.js](../jsdocs/classes/node_modules_cropperjs_types.Cropper-1.html) | 1.5.13 | https://github.com/fengyuanchen/cropperjs |
-| [Download.js](../jsdocs/modules/node_modules__types_downloadjs.html) | 4.21 | https://github.com/rndme/download |
-| [FullCalendar](../jsdocs/classes/node_modules__fullcalendar_core_main.Calendar.html) | 5.11.3 | https://fullcalendar.io/ |
-| [Idle Timer](../jsdocs/interfaces/src_PrimeFaces.JQuery-1.html#idleTimer) | 1.1.1 | https://github.com/thorst/jquery-idletimer |
-| [Input Mask](../jsdocs/interfaces/node_modules__types_inputmask.default.Static.html) | 5.0.10 | https://github.com/RobinHerbots/Inputmask |
-| [jQuery Autosize](../jsdocs/modules/src_PrimeFaces.html#autosize-1) | 4.0.2 | http://www.jacklmoore.com/autosize |
-| [jQuery Cycle Plugin](../jsdocs/interfaces/src_PrimeFaces.JQuery-1.html#cycle) | 2.88 |  http://jquery.malsup.com/cycle/ |
-| [jQuery File Upload Plugin](../jsdocs/interfaces/src_PrimeFaces.JQuery-1.html#fileupload) | 10.2.0 | https://github.com/blueimp/jQuery-File-Upload |
-| [jQuery Hotkeys Plugin](../jsdocs/interfaces/src_PrimeFaces.JQueryStatic.html#hotkeys) | 0.2.0 | https://github.com/tzuryby/jquery.hotkeys |
-| [jQuery.print](../jsdocs/modules/src_PrimeFaces.html#printJS) | 1.6.2 | https://github.com/DoersGuild/jQuery.print |
-| [jQuery](../jsdocs/interfaces/src_PrimeFaces.JQuery-1.html) | 4.0.0 | https://jquery.com/ |
-| [JSPlumb Diagram](../jsdocs/modules/node_modules_jsplumb.export_.html) | 2.15.6 | https://github.com/jsplumb/jsplumb |
-| [Keypad](../jsdocs/interfaces/src_PrimeFaces.JQuery-1.html#keypad) | 2.1.1 | http://keith-wood.name/keypad.html |
+| AutoNumeric | 4.10.8 | https://github.com/autoNumeric/autoNumeric |
+| Chart.js | 4.4.8 | https://www.chartjs.org |
+| Coloris | 0.24.0 | https://github.com/mdbassit/Coloris |
+| Cookie | 3.0.5 | https://github.com/js-cookie/js-cookie |
+| Cropper.js | 1.5.13 | https://github.com/fengyuanchen/cropperjs |
+| Download.js | 4.21 | https://github.com/rndme/download |
+| FullCalendar | 5.11.3 | https://fullcalendar.io/ |
+| Idle Timer | 1.1.1 | https://github.com/thorst/jquery-idletimer |
+| Input Mask | 5.0.10 | https://github.com/RobinHerbots/Inputmask |
+| jQuery Autosize | 4.0.2 | http://www.jacklmoore.com/autosize |
+| jQuery Cycle Plugin | 2.88 |  http://jquery.malsup.com/cycle/ |
+| jQuery File Upload Plugin | 10.2.0 | https://github.com/blueimp/jQuery-File-Upload |
+| jQuery Hotkeys Plugin | 0.2.0 | https://github.com/tzuryby/jquery.hotkeys |
+| jQuery.print | 1.6.2 | https://github.com/DoersGuild/jQuery.print |
+| jQuery | 4.0.0 | https://jquery.com/ |
+| JSPlumb Diagram | 2.15.6 | https://github.com/jsplumb/jsplumb |
+| Keypad | 2.1.1 | http://keith-wood.name/keypad.html |
 | libphonenumber-js | 1.13.15 | https://gitlab.com/catamphetamine/libphonenumber-js |
-| [Moment](../jsdocs/modules/node_modules_moment_ts3_1_typings_moment.html) | 2.30.1 | https://github.com/moment/moment |
-| [Moment Timezone](../jsdocs/modules/node_modules_moment_ts3_1_typings_moment.html#tz) | 0.5.45 | https://github.com/moment/moment-timezone |
-| [Quill Editor](../jsdocs/modules/node_modules__types_quill.html) | 2.0.3 | https://quilljs.com/ |
-| [Raphaël](../jsdocs/interfaces/node_modules__types_raphael.RaphaelStatic.html) | 2.3.0 | http://raphaeljs.com |
-| [Timeline](../jsdocs/modules/node_modules_vis_timeline_declarations.html) | 7.7.2 | https://github.com/visjs/vis-timeline |
-| [WebcamJS](../jsdocs/modules/src_PrimeFaces.Webcam.html) | 1.0.26 | https://github.com/jhuckaby/webcamjs |
+| Moment | 2.30.1 | https://github.com/moment/moment |
+| Moment Timezone | 0.5.45 | https://github.com/moment/moment-timezone |
+| Quill Editor | 2.0.3 | https://quilljs.com/ |
+| Raphaël | 2.3.0 | http://raphaeljs.com |
+| Timeline | 7.7.2 | https://github.com/visjs/vis-timeline |
+| WebcamJS | 1.0.26 | https://github.com/jhuckaby/webcamjs |
