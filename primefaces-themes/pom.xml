@@ -23,6 +23,7 @@
                     <artifactId>dart-sass-maven-plugin</artifactId>
                     <version>1.5.0</version>
                     <configuration>
+                        <version>${dart-sass.version}</version>
                         <inputFolder>${project.basedir}</inputFolder>
                         <outputFolder>${project.basedir}</outputFolder>
                         <update>true</update>

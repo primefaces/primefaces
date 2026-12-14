@@ -74,6 +74,7 @@
         <junit.version>5.11.4</junit.version>
         <poi.version>5.4.0</poi.version>
         <jacoco.version>0.8.12</jacoco.version>
+        <dart-sass.version>1.79.6</dart-sass.version>
 
         <sonar.skip>true</sonar.skip>
         <sonar.coverage.jacoco.xmlReportPaths>../primefaces-coverage/target/site/jacoco-aggregate/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
