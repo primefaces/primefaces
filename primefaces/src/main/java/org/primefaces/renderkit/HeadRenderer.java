@@ -200,7 +200,7 @@ public class HeadRenderer extends Renderer {
         writer.write("if(window.PrimeFaces){");
 
         writer.write("PrimeFaces.settings.locale='" + EscapeUtils.forJavaScript(LocaleUtils.getCurrentLocale(context).toString()) + "';");
-        writer.write("PrimeFaces.settings.viewId='" + context.getViewRoot().getViewId() + "';");
+        writer.write("PrimeFaces.settings.viewId='" + EscapeUtils.forJavaScript(context.getViewRoot().getViewId()) + "';");
         writer.write("PrimeFaces.settings.contextPath='" + EscapeUtils.forJavaScript(context.getExternalContext().getRequestContextPath()) + "';");
 
         writer.write("PrimeFaces.settings.cookiesSecure=" + (requestContext.isSecure() && applicationContext.getConfig().isCookiesSecure()) + ";");
