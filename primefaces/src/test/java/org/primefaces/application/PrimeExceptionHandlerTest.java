@@ -31,10 +31,18 @@ import java.util.Map;
 
 import jakarta.el.ELException;
 import jakarta.faces.FacesException;
+import jakarta.faces.application.Application;
+import jakarta.faces.context.ExternalContext;
+import jakarta.faces.context.FacesContext;
 
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 public class PrimeExceptionHandlerTest extends PrimeExceptionHandler {
 
@@ -72,6 +80,36 @@ public class PrimeExceptionHandlerTest extends PrimeExceptionHandler {
 
         String errorPage = evaluateErrorPage(errorPages, new Throwable());
         assertEquals("", errorPage);
+    }
+
+    @Test
+    void constructRedirectUrlDoesNotEvaluateContextPath() {
+        String url = constructRedirectUrl(mockContext("/${7*7}"), "/error.xhtml");
+        assertEquals("/${7*7}/error.xhtml", url);
+    }
+
+    @Test
+    void constructRedirectUrlEvaluatesLocation() {
+        String url = constructRedirectUrl(mockContext("/app"), "/error.xhtml?n=${7*7}");
+        assertEquals("/app/error.xhtml?n=49", url);
+    }
+
+    /**
+     * Stub EL: replaces "${7*7}" with "49" wherever it occurs in the evaluated string.
+     */
+    private static FacesContext mockContext(String contextPath) {
+        ExternalContext externalContext = mock(ExternalContext.class);
+        when(externalContext.getRequestContextPath()).thenReturn(contextPath);
+        when(externalContext.encodeActionURL(anyString())).thenAnswer(i -> i.getArgument(0));
+
+        FacesContext context = mock(FacesContext.class);
+        Application application = mock(Application.class);
+        when(application.evaluateExpressionGet(eq(context), anyString(), any()))
+                .thenAnswer(i -> i.<String>getArgument(1).replace("${7*7}", "49"));
+
+        when(context.getExternalContext()).thenReturn(externalContext);
+        when(context.getApplication()).thenReturn(application);
+        return context;
     }
 
     private Map<String, String> getErrorPages() {
