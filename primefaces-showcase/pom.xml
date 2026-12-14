@@ -229,6 +229,7 @@
                     </execution>
                 </executions>
                 <configuration>
+                    <version>${dart-sass.version}</version>
                     <inputFolder>${basedir}/src/main/webapp/resources/showcase/css/layout</inputFolder>
                     <outputFolder>${basedir}/src/main/webapp/resources/showcase/css/layout</outputFolder>
                     <update>true</update>
