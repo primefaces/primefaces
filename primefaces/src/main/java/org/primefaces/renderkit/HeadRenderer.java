@@ -209,7 +209,7 @@ public class HeadRenderer extends Renderer {
 
         writer.write("PrimeFaces.settings={");
         writer.write("locale:'" + EscapeUtils.forJavaScript(LocaleUtils.getCurrentLocale(context).toString()) + "',");
-        writer.write("viewId:'" + context.getViewRoot().getViewId() + "',");
+        writer.write("viewId:'" + EscapeUtils.forJavaScript(context.getViewRoot().getViewId()) + "',");
         writer.write("contextPath:'" + EscapeUtils.forJavaScript(externalContext.getRequestContextPath()) + "',");
         writer.write("cookiesSecure:" + (requestContext.isSecure() && configuration.isCookiesSecure()));
 
@@ -241,8 +241,7 @@ public class HeadRenderer extends Renderer {
                     writer.write(',');
                 }
 
-                String errorPageUrl = externalContext.getRequestContextPath() + entry.getValue();
-                errorPageUrl = context.getApplication().evaluateExpressionGet(context, errorPageUrl, String.class);
+                String errorPageUrl = getErrorPageUrl(context, entry.getValue());
                 errorPageUrl = externalContext.encodeActionURL(errorPageUrl);
                 errorPageUrl = EscapeUtils.forJavaScript(errorPageUrl);
 
@@ -324,5 +323,14 @@ public class HeadRenderer extends Renderer {
             if (nameB != null && nameB.endsWith(resource)) return 1;
             return 0;
         });
+    }
+
+    /**
+     * Resolves the URL of a configured error page. EL is only evaluated in the location,
+     * the context path is added as plain text because it may contain request data.
+     */
+    protected String getErrorPageUrl(FacesContext context, String location) {
+        String value = context.getApplication().evaluateExpressionGet(context, location, String.class);
+        return context.getExternalContext().getRequestContextPath() + (value == null ? "" : value);
     }
 }
