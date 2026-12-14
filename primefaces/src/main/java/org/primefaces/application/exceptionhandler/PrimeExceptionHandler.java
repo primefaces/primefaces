@@ -402,7 +402,7 @@ public class PrimeExceptionHandler extends ExceptionHandlerWrapper {
             if (externalContext.isResponseCommitted() && !context.getPartialViewContext().isAjaxRequest()) {
                 PartialResponseWriter writer = context.getPartialViewContext().getPartialResponseWriter();
                 writer.startElement("script", null);
-                writer.write("window.location.href = '" + url + "';");
+                writer.write("window.location.href = '" + EscapeUtils.forJavaScript(url) + "';");
                 writer.endElement("script");
                 writer.getWrapped().endDocument();
             }
@@ -415,9 +415,9 @@ public class PrimeExceptionHandler extends ExceptionHandlerWrapper {
     }
 
     protected String constructRedirectUrl(FacesContext facesContext, String errorPage) {
-        String url = facesContext.getExternalContext().getRequestContextPath() + errorPage;
-
-        url = facesContext.getApplication().evaluateExpressionGet(facesContext, url, String.class);
+        // evaluate EL only in the configured location, the context path may contain request data
+        String location = facesContext.getApplication().evaluateExpressionGet(facesContext, errorPage, String.class);
+        String url = facesContext.getExternalContext().getRequestContextPath() + (location == null ? "" : location);
         url = facesContext.getExternalContext().encodeActionURL(url);
 
         return url;
