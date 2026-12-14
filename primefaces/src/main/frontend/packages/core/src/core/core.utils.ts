@@ -31,7 +31,7 @@ export class Utils {
     /**
      * TextEncoder instance used for string encoding operations.
      * 
-     * Initialized as `null` and typically set to a {@Link TextEncoder} instance
+     * Initialized as `null` and typically set to a {@link TextEncoder} instance
      * when needed.
      */
     private TEXT_ENCODER: TextEncoder | null = null;

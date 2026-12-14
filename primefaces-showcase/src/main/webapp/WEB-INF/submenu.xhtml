@@ -64,14 +64,14 @@
             </ui:fragment>
 
             <ui:fragment rendered="#{not empty componentLink}">
-                <a class="submenu-resource-link" href="https://primefaces.github.io/primefaces/jsdocs/classes/src_PrimeFaces.PrimeFaces.widget.#{componentLink}.html#{not empty componentLinkHash ? '#'.concat(componentLinkHash) : ''}" target="_blank" rel="noopener noreferrer">
+                <a class="submenu-resource-link" href="https://primefaces.github.io/primefaces/#{app.docsVersion}/jsdocs/classes/component.#{componentLink}.html#{not empty componentLinkHash ? '#'.concat(componentLinkHash) : ''}" target="_blank" rel="noopener noreferrer">
                     <i class="pi pi-external-link"></i>
                     <span>JSDoc</span>
                 </a>
             </ui:fragment>
 
             <ui:fragment rendered="#{not empty primefacesClientApiLink}">
-                <a class="submenu-resource-link" href="https://primefaces.github.io/primefaces/jsdocs/#{primefacesClientApiLink}" target="_blank" rel="noopener noreferrer">
+                <a class="submenu-resource-link" href="https://primefaces.github.io/primefaces/#{app.docsVersion}/jsdocs/#{primefacesClientApiLink}" target="_blank" rel="noopener noreferrer">
                     <i class="pi pi-external-link"></i>
                     <span>JSDoc</span>
                 </a>
@@ -79,7 +79,7 @@
 
             <!--
             <ui:fragment rendered="#{tagLibrary.isTagVdlAvailable(documentationLink)}">
-                <a class="submenu-resource-link" href="https://primefaces.github.io/primefaces/vdldoc/primefaces/#{tagLibrary.getTagVdlComponent(documentationLink)}.html" target="_blank" rel="noopener noreferrer">
+                <a class="submenu-resource-link" href="https://primefaces.github.io/primefaces/#{app.docsVersion}/vdldoc/primefaces/#{tagLibrary.getTagVdlComponent(documentationLink)}.html" target="_blank" rel="noopener noreferrer">
                     <i class="pi pi-external-link"></i>
                     <span>Tag VDL</span>
                 </a>

@@ -60,4 +60,17 @@ public class App implements Serializable {
     public String getPrimeFacesVersion() {
         return PrimeApplicationContext.getCurrentInstance(FacesContext.getCurrentInstance()).getEnvironment().getBuildVersion();
     }
+
+    /**
+     * The folder of the documentation for this PrimeFaces version on
+     * https://primefaces.github.io/primefaces/, e.g. {@code 17_0_0} for 17.0.3 or 17.0.0-SNAPSHOT.
+     * The user guide, JSDocs and VDLDocs of a major version all live in that folder.
+     *
+     * @return the documentation folder of the major version
+     */
+    public String getDocsVersion() {
+        String version = getPrimeFacesVersion();
+        int dot = version.indexOf('.');
+        return (dot > 0 ? version.substring(0, dot) : version) + "_0_0";
+    }
 }

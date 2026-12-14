@@ -2,7 +2,7 @@
 
 ## PrimeFaces.validation.validate
 
-[PrimeFaces.validation.validate](../jsdocs/modules/src_PrimeFaces.PrimeFaces.validation.html#validate) is the main
+[PrimeFaces.validation.validate](jsdocs/classes/Validation.html#validate) is the main
 method used by PrimeFaces commands like `p:commandButton` when `validateClient` is activated.
 
 ```js
@@ -34,7 +34,7 @@ if (!result.valid) {
 
 ## PrimeFaces.validation.validateInstant
 
-[PrimeFaces.validation.validateInstant](../jsdocs/modules/src_PrimeFaces.PrimeFaces.validation.html#validateInstant) is
+[PrimeFaces.validation.validateInstant](jsdocs/classes/Validation.html#validateinstant) is
 the main method used by `p:clientBehavior` which only validates a single input.
 
 ```js

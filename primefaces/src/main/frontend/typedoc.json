@@ -1,0 +1,22 @@
+{
+    "$schema": "https://typedoc.org/schema.json",
+    "name": "PrimeFaces",
+    "readme": "none",
+    "plugin": ["typedoc-plugin-missing-exports"],
+    "internalModule": "internal",
+    "highlightLanguages": ["typescript", "javascript", "html", "css", "json", "bash", "java", "xml"],
+    "excludePrivate": true,
+    "excludeProtected": false,
+    "excludeExternals": true,
+    "excludeInternal": true,
+    "skipErrorChecking": true,
+    "disableSources": true,
+    "githubPages": true,
+    "cleanOutputDir": true,
+    "sort": ["kind", "alphabetical"],
+    "validation": {
+        "notExported": false,
+        "invalidLink": false
+    },
+    "logLevel": "Warn"
+}

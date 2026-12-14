@@ -1141,7 +1141,7 @@ declare global {
          * A map with all registered validator. Key is the name of the validator,
          * the value is the validator implementation.
          * 
-         * @implNote This really should be just a `Record<string, Validator>`.
+         * Note: This really should be just a `Record<string, Validator>`.
          * However, for legacy reasons, PrimeFaces also includes the
          * {@link ValidationHighlighter} in this "map" as
          * `PrimeFaces.validation.Highlighter`. A Validator is incompatible with

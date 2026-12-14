@@ -352,7 +352,7 @@ PrimeFaces.setGlobalLocaleValue('firstDayOfWeek', 1);
 ### Usage
 
 To add another locale to the API, first create the locale object first with settings and assign it as a
-property of [PrimeFaces.locales](../jsdocs/modules/src_PrimeFaces.PrimeFaces.html#locales) JavaScript object such as;
+property of [PrimeFaces.locales](jsdocs/classes/Core.html#locales) JavaScript object such as;
 
 _PrimeFaces.locales['de'] = {//settings}_
 
