@@ -468,7 +468,7 @@
             <dependency>
                 <groupId>com.googlecode.libphonenumber</groupId>
                 <artifactId>libphonenumber</artifactId>
-                <version>9.0.43</version>
+                <version>9.0.45</version>
             </dependency>
 
             <!-- Data Exporter -->
