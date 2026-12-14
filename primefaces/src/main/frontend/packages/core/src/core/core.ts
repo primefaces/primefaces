@@ -1533,7 +1533,7 @@ export class Core {
      * @typeParam ComponentName Name of the component class, as registered in {@link PrimeFaces.ComponentRegistry}
      * @param componentName Name of the component class, as registered in {@link component | PrimeFaces.component}
      * @param ref Name of the component (ref)
-     * @param cfg Configuration for the component, without the `ref` property.
+     * @param partialCfg Configuration for the component, without the `ref` property.
      */
     createComponent<ComponentName extends keyof PrimeFaces.ComponentRegistry>(
         componentName: ComponentName,

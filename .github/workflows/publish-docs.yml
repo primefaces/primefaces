@@ -1,4 +1,4 @@
-name: Publish VDL Documentation
+name: Publish VDL and JavaScript API Documentation
 
 on:
   workflow_dispatch:
@@ -15,10 +15,10 @@ env:
   BRANCH: 'master'
 
 jobs:
-  generate-vdldoc:
+  generate-docs:
     runs-on: ubuntu-latest
     if: github.repository == 'primefaces/primefaces'
-    name: Generate VDL Documentation
+    name: Generate VDL and JavaScript API Documentation
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,21 +40,32 @@ jobs:
       - name: Build PrimeFaces
         run: mvn -B -T1C --no-transfer-progress clean install -pl primefaces -am -DskipTests -Dcheckstyle.skip
 
-      - name: Generate VDL Documentation
+      # Each major version has one documentation folder, e.g. docs/17_0_0, with the user
+      # guide, the VDL docs (vdldoc) and the JavaScript API docs (jsdocs).
+      - name: Determine documentation folder
+        id: docs-dir
+        run: |
+          VERSION=$(mvn -B -q --no-transfer-progress help:evaluate -Dexpression=project.version -DforceStdout -pl primefaces)
+          echo "dir=docs/${VERSION%%.*}_0_0" >> $GITHUB_OUTPUT
+
+      # The vdl profile generates the VDL docs into target/site/vdldoc and the
+      # JavaScript API docs (yarn run build:jsdocs) into docs/<major>_0_0/jsdocs.
+      - name: Generate VDL and JavaScript API Documentation
         working-directory: primefaces
         run: mvn -B -T1C --no-transfer-progress -Pvdl
 
       - name: Copy VDL Documentation
         run: |
-          rsync -av --delete primefaces/target/site/vdldoc/ docs/vdldoc/
+          mkdir -p ${{ steps.docs-dir.outputs.dir }}/vdldoc
+          rsync -av --delete primefaces/target/site/vdldoc/ ${{ steps.docs-dir.outputs.dir }}/vdldoc/
 
       - name: Check for changes
         id: check-changes
         # Compare the staged content: vdldoc writes stylesheet.css with CRLF line endings,
         # so git status reports it as modified even though git add normalizes it back.
         run: |
-          git add docs/vdldoc/
-          if ! git diff --cached --quiet -- docs/vdldoc/; then
+          git add ${{ steps.docs-dir.outputs.dir }}/vdldoc/ ${{ steps.docs-dir.outputs.dir }}/jsdocs/
+          if ! git diff --cached --quiet -- ${{ steps.docs-dir.outputs.dir }}/; then
             echo "changes=true" >> $GITHUB_OUTPUT
           else
             echo "changes=false" >> $GITHUB_OUTPUT
@@ -63,5 +74,5 @@ jobs:
       - name: Commit and push changes
         if: steps.check-changes.outputs.changes == 'true'
         run: |
-          git commit -m "Update VDL documentation [skip ci]"
+          git commit -m "Update VDL and JavaScript API documentation [skip ci]"
           git push

@@ -3,13 +3,13 @@
 PrimeFaces AJAX Javascript API is powered by jQuery and optimized for Jakarta Faces.
 The whole API consists of three properly namespaced simple JavaScript functions.
 
-[See the AJAX Javascript API Docs.](../jsdocs/modules/src_PrimeFaces.PrimeFaces.ajax.html)
+[See the AJAX Javascript API Docs.](jsdocs/modules/ajax.html)
 
 ## PrimeFaces.ajax.Request
 
 Sends AJAX requests that execute Jakarta Faces lifecycle and retrieve partial output.
 
-See the [APIDocs for PrimeFaces.ajax.Request](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Request.html#handle)
+See the [APIDocs for PrimeFaces.ajax.Request](jsdocs/classes/ajax.AjaxRequest.html#handle)
 for details. Briefly, the function signature is as follows:
 
 ```js
@@ -21,22 +21,22 @@ This also returns a promise you can use to access the response data.
 **Configuration Options**
 
 All available options are described in the
-[APIDocs for PrimeFaces.ajax.Configuration](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Configuration.html).
+[APIDocs for PrimeFaces.ajax.Configuration](jsdocs/interfaces/ajax.Configuration.html).
 The most common options are:
 
 | Option | Description |
 | --- | --- |
-[formId](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Configuration.html#formId) | Id of the form element to serialize, if not defined parent form of source is used.
-[async](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Configuration.html#async) | Flag to define whether request should go in ajax queue or not, default is false.
-[global](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Configuration.html#global) | Flag to define if p:ajaxStatus should be triggered or not, default is true.
-[update](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Configuration.html#update) | Component(s) to update with ajax.
-[process](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Configuration.html#process) | Component(s) to process in partial request.
-[source](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Configuration.html#source) | Client id of the source component causing the request.
-[params](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Configuration.html#params) | Additional parameters to send in ajax request.
-[onstart(cfg)](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Configuration.html#onstart) | Javascript callback to process before sending the ajax request, return false to cancel the request. Takes the configuration of the request as argument.
-[onsuccess(data, status, xhr)](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Configuration.html#onsuccess) | Javascript callback to process when ajax request returns with success code. Takes three arguments, xml response, status code and xmlhttprequest.
-[onerror(xhr, status, error)](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Configuration.html#onerror) | Javascript callback to process when ajax request fails. Takes three arguments, xmlhttprequest, status string and exception thrown if any.
-[oncomplete(xhr, status, args, data)](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Configuration.html#oncomplete) | Javascript callback to process when ajax request completes. Takes four arguments, xmlhttprequest, status string, optional arguments provided by PrimeFaces.current() API and the xml response. When the request failed, the first argument is the exception thrown and the last one the xmlhttprequest.
+[formId](jsdocs/interfaces/ajax.Configuration.html#formid) | Id of the form element to serialize, if not defined parent form of source is used.
+[async](jsdocs/interfaces/ajax.Configuration.html#async) | Flag to define whether request should go in ajax queue or not, default is false.
+[global](jsdocs/interfaces/ajax.Configuration.html#global) | Flag to define if p:ajaxStatus should be triggered or not, default is true.
+[update](jsdocs/interfaces/ajax.Configuration.html#update) | Component(s) to update with ajax.
+[process](jsdocs/interfaces/ajax.Configuration.html#process) | Component(s) to process in partial request.
+[source](jsdocs/interfaces/ajax.Configuration.html#source) | Client id of the source component causing the request.
+[params](jsdocs/interfaces/ajax.Configuration.html#params) | Additional parameters to send in ajax request.
+[onstart(cfg)](jsdocs/interfaces/ajax.Configuration.html#onstart) | Javascript callback to process before sending the ajax request, return false to cancel the request. Takes the configuration of the request as argument.
+[onsuccess(data, status, xhr)](jsdocs/interfaces/ajax.Configuration.html#onsuccess) | Javascript callback to process when ajax request returns with success code. Takes three arguments, xml response, status code and xmlhttprequest.
+[onerror(xhr, status, error)](jsdocs/interfaces/ajax.Configuration.html#onerror) | Javascript callback to process when ajax request fails. Takes three arguments, xmlhttprequest, status string and exception thrown if any.
+[oncomplete(xhr, status, args, data)](jsdocs/interfaces/ajax.Configuration.html#oncomplete) | Javascript callback to process when ajax request completes. Takes four arguments, xmlhttprequest, status string, optional arguments provided by PrimeFaces.current() API and the xml response. When the request failed, the first argument is the exception thrown and the last one the xmlhttprequest.
 
 ### Examples
 Suppose you have a Jakarta Faces page called _createUser_ with a simple form and some input components.
@@ -77,13 +77,13 @@ possible as it achieves the same with much less effort and less possibility of a
 
 ## PrimeFaces.ajax.Response
 
-[PrimeFaces.ajax.Response.handle()](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Response.html#handle) updates
+[PrimeFaces.ajax.Response.handle()](jsdocs/classes/ajax.AjaxResponse.html#handle) updates
 the specified components if any and synchronizes the client side Jakarta Faces state. DOM updates are implemented using jQuery
 which uses a very fast algorithm.
 
 ## Abort
 
-Use the [abort API](../jsdocs/interfaces/src_PrimeFaces.PrimeFaces.ajax.Queue.html#abortAll) in case you'd like to cancel all the ongoing requests:
+Use the [abort API](jsdocs/classes/ajax.AjaxQueue.html#abortall) in case you'd like to cancel all the ongoing requests:
 
 ```js
 PrimeFaces.ajax.Queue.abortAll()

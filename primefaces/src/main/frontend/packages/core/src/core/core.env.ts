@@ -215,7 +215,7 @@ export class Environment {
 
     /**
      * Media query to determine if screen size is below pixel count.
-     * @param The number of pixels to check.
+     * @param pixels The number of pixels to check.
      * @return `true` if screen is less than number of pixels
      */
     isScreenSizeLessThan(pixels: number): boolean {

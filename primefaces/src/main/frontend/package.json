@@ -17,6 +17,7 @@
     "build:themes:check": "node build/scripts/themes/check.mjs && node build/scripts/themes/generate-density.mjs --check",
     "build:themes:density": "node build/scripts/themes/generate-density.mjs",
     "build:themes:tokens": "node build/scripts/themes/export-tokens.mjs",
+    "build:jsdocs": "node build/scripts/jsdocs.mjs",
     "verify": "node build/scripts/verify.mjs && tsc -b"
   },
   "jsdocs": {},
@@ -79,6 +80,8 @@
     "primeicons": "7.0.0",
     "primelocale": "2.8.0",
     "raphael": "2.3.0",
+    "typedoc": "0.28.20",
+    "typedoc-plugin-missing-exports": "4.1.4",
     "typescript": "5.9.3",
     "uuid": "14.0.3",
     "webcamjs": "patch:webcamjs@npm%3A1.0.26#~/.yarn/patches/webcamjs-npm-1.0.26-e450e6a36f.patch",

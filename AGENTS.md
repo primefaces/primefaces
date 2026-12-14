@@ -194,4 +194,4 @@ Do not edit generated `*Impl` files directly; edit the annotated base class inst
 
 - **Build CI:** `.github/workflows/build.yml` (push/PR) — builds on Java 17 and 25, then runs the integration tests headless in Chrome with `theme-aura,csp` with Mojarra and MyFaces: 4.0 on Java 17, 4.1 on Java 21, both on Java 25
 - **Nightly integration tests:** `.github/workflows/nightly.yml` (daily at 06:00 UTC, broader matrix over Java versions, Faces impls, browsers, and theme combinations), plus `nightly-safari.yml` and `nightly-file.upload.yml`
-- **Publishing:** `publish-snapshot.yml`, `publish-vdldoc.yml`, `deploy-showcase.yml`, `release.yml`
+- **Publishing:** `publish-snapshot.yml`, `publish-docs.yml` (VDL + JS API docs into `docs/<major>_0_0/`), `deploy-showcase.yml`, `release.yml`

@@ -710,9 +710,10 @@ export class DynamicOverlayComponent<Cfg extends DynamicOverlayComponentCfg = Dy
     modalOverlay: JQuery | null = null;
 
     /**
-     * @param The DOM element for the overlay.
-     * @param The ID of the overlay, usually the component ID.
-     * @param The DOM element that is the target of this overlay
+     * @param cfg The component configuration.
+     * @param overlay The DOM element for the overlay.
+     * @param overlayId The ID of the overlay, usually the component ID.
+     * @param target The DOM element that is the target of this overlay
      */
     override init(cfg: PrimeFaces.component.PartialComponentCfg<Cfg>, overlay?: JQuery, overlayId?: string, target?: JQuery): void {
         super.init(cfg);

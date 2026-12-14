@@ -7,3 +7,6 @@
 !.yarn/sdks
 !.yarn/versions
 dist
+
+# generated typedoc entry modules (build/scripts/jsdocs.mjs)
+build/jsdocs
