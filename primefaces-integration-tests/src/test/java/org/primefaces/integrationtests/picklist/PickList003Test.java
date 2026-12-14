@@ -65,7 +65,9 @@ class PickList003Test extends AbstractPrimePageTest {
         // Act
         openDialog(page);
 
-        // Assert - the list role was removed because the items were not :visible while the dialog was hidden
+        // Assert - #15607 the content does not describe the dialog, screen readers would read all its buttons
+        assertNull(page.dialog.getAttribute("aria-describedby"));
+        // the list role was removed because the items were not :visible while the dialog was hidden
         PickList pickList = page.dialogPickList;
         assertEquals("menu", pickList.getSourceList().getAttribute("role"));
         assertNull(pickList.getTargetList().getAttribute("role"));
@@ -83,6 +85,10 @@ class PickList003Test extends AbstractPrimePageTest {
         // Arrange
         openDialog(page);
         PickList pickList = page.dialogPickList;
+        // #15607 count the buttons which lose the focus to nowhere (the document body), screen readers announce the dialog
+        // again then (WebDriver itself moves the focus this way before it sends the keys to a button)
+        PrimeSelenium.executeScript("window.pfFocusLost = 0; document.addEventListener('focusout', (e) => {"
+                + " if (!e.relatedTarget && e.target.closest('.p-picklist-buttons')) { window.pfFocusLost++; } });");
 
         // Act
         pickList.getAddAllButton().sendKeys(Keys.ENTER);
@@ -102,6 +108,7 @@ class PickList003Test extends AbstractPrimePageTest {
         assertFocused(pickList.getSourceList());
         assertEquals("menu", pickList.getSourceList().getAttribute("role"));
         assertNull(pickList.getTargetList().getAttribute("role"));
+        assertEquals(0L, ((Number) PrimeSelenium.executeScript("return window.pfFocusLost;")).longValue());
         assertNoJavascriptErrors();
     }
 
