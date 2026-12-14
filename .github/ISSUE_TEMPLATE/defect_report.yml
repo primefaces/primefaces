@@ -7,10 +7,10 @@ body:
     attributes:
       # yamllint disable rule:line-length
       value: |
-        <h2>This is the issue tracker of the PrimeFaces (JSF / Java) community edition</h2>
+        <h2>This is the community issue tracker of PrimeFaces (JSF / Java)</h2>
         There is <strong>no guarantee in receiving an immediate response</strong> when you create an issue here!<br/>
-        PrimeFaces PRO will guarantee response within 1 business day.<br/>
-        For more information please read <a href="https://github.com/primefaces/primefaces/blob/master/README.md#community--elite--pro">Community <> Elite <> Pro</a>.
+        Need guaranteed, ticket-based support or backports to older versions? Commercial support is provided by the PrimeFaces project lead through <a href="https://neroe.org">neroe.org</a>.<br/>
+        For more information please read <a href="https://github.com/primefaces/primefaces#commercial-support">Commercial Support</a> and the <a href="https://github.com/primefaces/primefaces#support-and-end-of-life-eol-policy">support and EOL policy</a>.
       # yamllint enable rule:line-length
   - type: textarea
     id: description
