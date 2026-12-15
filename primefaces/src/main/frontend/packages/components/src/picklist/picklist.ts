@@ -179,7 +179,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
 
             this.bindKeyEvents();
 
-            this.updateButtonsState();
+            this.updateButtons();
 
             this.updateListRole();
         }
@@ -576,7 +576,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
             this.fireItemSelectEvent(item);
         }
 
-        this.updateButtonsState();
+        this.updateButtons();
     }
 
     /**
@@ -601,7 +601,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
             this.fireItemUnselectEvent(item);
         }
 
-        this.updateButtonsState();
+        this.updateButtons();
     }
 
     /**
@@ -1251,7 +1251,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
                     this.refilterSource();
                     this.refilterTarget();
                     this.toggleDragDrop(true);
-                    this.updateButtonsState();
+                    this.updateButtons();
                 }
             };
 
@@ -1263,7 +1263,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
         }
         else {
             this.toggleDragDrop(true);
-            this.updateButtonsState();
+            this.updateButtons();
         }
 
         this.fireInputChanged();
@@ -1327,7 +1327,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
     private fireReorderEvent(): void {
         this.callBehavior('reorder');
         this.fireInputChanged();
-        this.updateButtonsState();
+        this.updateButtons();
     }
 
     /**
@@ -1364,20 +1364,6 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
      */
     private getTabIndex(): string {
         return this.cfg.tabindex||'0';
-    }
-
-    /**
-     * Updates the state of all buttons of this pick list, such as whether they are disabled or enabled.
-     */
-    private updateButtonsState(): void {
-        // #15525 remember the focused button, it loses the focus if it gets disabled
-        const focusedButton = this.jq.find('.p-picklist-buttons .p-button').filter((_i, el) => el === document.activeElement);
-
-        this.updateButtons();
-
-        if (focusedButton.length && focusedButton.prop('disabled')) {
-            this.keepFocus(focusedButton);
-        }
     }
 
     /**
@@ -1421,6 +1407,12 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
      * Enables or disables the buttons of this pick list depending on the items and the selection of the lists.
      */
     private updateButtons(): void {
+        // the lists first, a button which gets disabled moves the focus to a list which can take it
+        const sourceHasItems = this.sourceList.find('li.p-picklist-item:not(.p-state-disabled)').length > 0;
+        const targetHasItems = this.targetList.find('li.p-picklist-item:not(.p-state-disabled)').length > 0;
+        this.sourceList.attr('tabindex', sourceHasItems ? this.getTabIndex() : '-1');
+        this.targetList.attr('tabindex', targetHasItems ? this.getTabIndex() : '-1');
+
         const addButton = $(this.jqId + ' .p-picklist-button-add');
         const sourceListButtons = $(this.jqId + ' .p-picklist-source-controls .p-button');
         const sourceSelectedItems = this.sourceList.find('li.p-state-highlight');
@@ -1504,23 +1496,19 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
         }
 
         const addAllButton = $(this.jqId + ' .p-picklist-button-add-all');
-        if (this.sourceList.find('li.p-picklist-item:not(.p-state-disabled)').length) {
+        if (sourceHasItems) {
             this.enableButton(addAllButton);
-            this.sourceList.attr('tabindex', this.getTabIndex());
         }
         else {
             this.disableButton(addAllButton);
-            this.sourceList.attr('tabindex', '-1');
         }
 
         const removeAllButton = $(this.jqId + ' .p-picklist-button-remove-all');
-        if (this.targetList.find('li.p-picklist-item:not(.p-state-disabled)').length) {
+        if (targetHasItems) {
             this.enableButton(removeAllButton);
-            this.targetList.attr('tabindex', this.getTabIndex());
         }
         else {
             this.disableButton(removeAllButton);
-            this.targetList.attr('tabindex', '-1');
         }
     }
 
@@ -1543,6 +1531,12 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
      * @param button A button to disable.
      */
     private disableButton(button: JQuery): void {
+        // #15525 #15607 move the focus to a list before the button is disabled, so it never falls back to the body,
+        // where screen readers lose their position and announce a surrounding dialog again
+        const focusedButton = button.filter((_i, el) => el === document.activeElement);
+        if (focusedButton.length) {
+            this.keepFocus(focusedButton);
+        }
         if (button.hasClass('p-state-focus')) {
             button.trigger("blur");
         }

@@ -1121,13 +1121,18 @@ export class Dialog<Cfg extends DialogCfg = DialogCfg> extends PrimeFaces.compon
      * Applies all `ARIA` attributes to the contents of this dialog.
      */
     protected applyARIA(): void {
-        var role = this instanceof PrimeFaces.component.ConfirmDialog ? 'alertdialog' : 'dialog';
+        const confirm = this instanceof PrimeFaces.component.ConfirmDialog;
         this.jq.attr({
-            'role': role,
-            'aria-describedby': this.id + '_content',
+            'role': confirm ? 'alertdialog' : 'dialog',
             'aria-hidden': !this.cfg.visible,
             'aria-modal': this.cfg.modal,
         });
+
+        // #15607 only the message of a confirm dialog describes it, the content of a dialog with buttons, lists or
+        // headings would be read as one long text whenever the focus enters the dialog
+        if (confirm) {
+            this.jq.attr('aria-describedby', this.id + '_content');
+        }
         
         // GitHub #4727
         var title = this.id + '_title';
