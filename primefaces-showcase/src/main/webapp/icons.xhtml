@@ -61,16 +61,72 @@
         <div class="content-section introduction">
             <div class="feature-intro">
                 <h1>Icons</h1>
-                <p>Every <code>icon</code> attribute takes plain style classes, so any icon font can be used.
-                    <a href="https://github.com/primefaces/primeicons" target="_blank" rel="noopener noreferrer">PrimeIcons</a>, the
-                    icon font of <a href="https://www.primetek.com.tr" target="_blank" rel="noopener noreferrer">PrimeTek</a>, is part
-                    of the PrimeFaces JAR and available on every page, nothing has to be installed.
-                    <a href="#fontawesome">FontAwesome</a> can be added with a single dependency.</p>
+                <p>Every <code>icon</code> attribute takes plain style classes, so any icon font can be used, e.g.
+                    <a href="#primeicons">PrimeIcons</a> or <a href="#fontawesome">FontAwesome</a>. Icon fonts are not part of
+                    PrimeFaces, add the one you like to your application. The icons the components draw themselves (dropdowns,
+                    checkboxes, ...) come from the theme and need no icon font, applications can
+                    use these <a href="#internalicons">PrimeFaces Internal Icons</a> as well.</p>
             </div>
         </div>
 
         <div class="content-section documentation">
-            <h2>PrimeIcons</h2>
+            <h2 id="internalicons">PrimeFaces Internal Icons</h2>
+            <p>The icons the components draw themselves are SVGs in the CSS of PrimeFaces: they need no icon font and are not
+                PrimeIcons. They are used with <code>p-icon</code> and the class of the icon, in the <code>icon</code> attribute
+                or in own markup. It is the small set the components need, use an icon font for everything else.</p>
+
+<pre><code class="language-xml">
+&lt;p:commandButton value="Delete" icon="p-icon p-trash-icon"/&gt;
+&lt;i class="p-icon p-search-icon"&gt;&lt;/i&gt;
+
+</code></pre>
+
+            <div class="icons-demo">
+                <p:commandButton type="button" value="Delete" icon="p-icon p-trash-icon"/>
+                <i class="p-icon p-search-icon"></i>
+            </div>
+
+            <div class="grid icons-list">
+                <ui:repeat value="#{['close', 'clear', 'check', 'indeterminate', 'plus', 'minus', 'zoom-in',
+                    'zoom-out', 'up', 'down', 'prev', 'next', 'dropdown', 'collapsed',
+                    'expanded', 'first', 'last', 'top', 'bottom', 'arrow-up', 'arrow-down',
+                    'arrow-left', 'arrow-right', 'sort', 'sort-asc', 'sort-desc', 'search', 'edit',
+                    'trash', 'copy', 'reset', 'upload', 'show', 'hide', 'maximize',
+                    'restore', 'file', 'list', 'grid', 'options', 'home', 'calendar',
+                    'star', 'star-filled', 'palette', 'light', 'dark', 'system', 'info',
+                    'success', 'warn', 'error', 'fatal', 'equal', 'not-equal', 'less',
+                    'less-equal', 'greater', 'greater-equal', 'starts-with', 'not-starts-with', 'ends-with', 'not-ends-with',
+                    'contains', 'not-contains', 'between', 'not-between', 'loading']}" var="icon">
+                    <div class="col-6 sm:col-4 md:col-3 xl:col-2">
+                        <i class="p-icon p-#{icon}-icon"></i>
+                        <div>p-#{icon}-icon</div>
+                    </div>
+                </ui:repeat>
+            </div>
+
+            <h2 id="primeicons">PrimeIcons</h2>
+            <p>This showcase uses <a href="https://github.com/primefaces/primeicons" target="_blank" rel="noopener noreferrer">PrimeIcons</a>
+                7.0.0. Add the WebJar to your <code>pom.xml</code>:</p>
+
+<pre><code class="language-xml">
+&lt;dependency&gt;
+    &lt;groupId&gt;org.webjars.npm&lt;/groupId&gt;
+    &lt;artifactId&gt;primeicons&lt;/artifactId&gt;
+    &lt;version&gt;7.0.0&lt;/version&gt;
+&lt;/dependency&gt;
+
+</code></pre>
+
+            <p>Then import the stylesheet in the <code>h:head</code>. The servlet container serves the WebJar under
+                <code>/webjars</code>, the font URLs of the stylesheet are relative to it. The <code>primefaces.vendor</code> layer
+                is the one of the other third-party CSS of PrimeFaces: the component CSS wins over the rules of the font
+                (e.g. the icon of a loading button is hidden).</p>
+
+<pre><code class="language-xml">
+&lt;style&gt;@import url("\#{request.contextPath}/webjars/primeicons/7.0.0/primeicons.css") layer(primefaces.vendor);&lt;/style&gt;
+
+</code></pre>
+
             <p>PrimeIcons use the <strong>pi pi-&#123;icon&#125;</strong> syntax such as <strong>pi pi-check</strong>.
             A standalone icon can be displayed using an element like <code>i</code> or <code>span</code>.</p>
 
@@ -136,10 +192,11 @@
 
 </code></pre>
 
-            <p>Then include the stylesheet. The <code>-jsf</code> variant resolves the font URLs through the Faces resource handler.</p>
+            <p>Then import the stylesheet in the <code>h:head</code>, in the <code>primefaces.vendor</code> layer like PrimeIcons.
+                The <code>-jsf</code> variant resolves the font URLs through the Faces resource handler.</p>
 
 <pre><code class="language-xml">
-&lt;h:outputStylesheet library="webjars" name="font-awesome/6.7.2/css/all.min-jsf.css"/&gt;
+&lt;style&gt;@import url("\#{resource['webjars:font-awesome/6.7.2/css/all.min-jsf.css']}") layer(primefaces.vendor);&lt;/style&gt;
 
 </code></pre>
 
@@ -153,9 +210,7 @@
 </code></pre>
 
             <h2>List of PrimeIcons</h2>
-            <p>Here is the current list of PrimeIcons, more icons are added periodically. You may also
-                <a href="https://github.com/primefaces/primeicons/issues" target="_blank" rel="noopener noreferrer">request new icons</a>
-                at the issue tracker.</p>
+            <p>Here is the list of the icons of PrimeIcons 7.0.0.</p>
 
             <p:inputText type="search" oninput="onFilter(event)" styleClass="icon-filter" placeholder="Search an icon" />
 

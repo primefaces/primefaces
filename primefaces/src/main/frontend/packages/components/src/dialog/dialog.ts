@@ -1022,15 +1022,15 @@ export class Dialog<Cfg extends DialogCfg = DialogCfg> extends PrimeFaces.compon
     protected renderDockItem(): JQuery {
         const item = $('<div class="p-dialog-docked"></div>').attr('id', this.getId() + '_docked');
         $('<span class="p-dialog-docked-title"></span>').text(this.titlebar.children('.p-dialog-title').text()).appendTo(item);
-        this.renderDockIcon(item, this.minimizeIcon, 'p-dialog-docked-restore', () => this.toggleMinimize());
-        this.renderDockIcon(item, this.maximizeIcon, 'p-dialog-docked-maximize', () => this.toggleMaximize());
-        this.renderDockIcon(item, this.closeIcon, 'p-dialog-docked-close', () => this.hide());
+        this.renderDockIcon(item, this.minimizeIcon, 'p-dialog-docked-restore', 'p-restore-icon p-dialog-unminimize-icon', () => this.toggleMinimize());
+        this.renderDockIcon(item, this.maximizeIcon, 'p-dialog-docked-maximize', 'p-maximize-icon p-dialog-maximize-icon', () => this.toggleMaximize());
+        this.renderDockIcon(item, this.closeIcon, 'p-dialog-docked-close', 'p-close-icon p-dialog-close-icon', () => this.hide());
         return item;
     }
 
-    private renderDockIcon(item: JQuery, icon: JQuery, styleClass: string, action: () => void): void {
+    private renderDockIcon(item: JQuery, icon: JQuery, styleClass: string, iconClass: string, action: () => void): void {
         if (icon.length) {
-            $('<a href="#" role="button" class="p-dialog-docked-icon"><span class="p-icon"></span></a>')
+            $('<a href="#" role="button" class="p-dialog-docked-icon"><span class="p-icon ' + iconClass + '"></span></a>')
                 .addClass(styleClass)
                 .attr('aria-label', icon.attr('aria-label') ?? null)
                 .on('click', (e) => {
@@ -1359,7 +1359,7 @@ export class ConfirmDialog<Cfg extends ConfirmDialogCfg = ConfirmDialogCfg> exte
 
         // Set icon if provided (an icon font class), the severity icon of the dialog otherwise, or hide it
         if (msg.icon) {
-            this.icon.removeClass().addClass('p-confirm-dialog-severity ' + msg.icon);
+            this.icon.removeClass().addClass('p-custom-icon p-confirm-dialog-severity ' + msg.icon);
             this.icon.show();
         } else if (this.icon.data('p-icon')) {
             this.icon.removeClass().addClass('p-confirm-dialog-severity ' + this.icon.data('p-icon'));

@@ -47,7 +47,6 @@ public class PrimeConfiguration {
     private final boolean interpretEmptyStringAsNull;
     private final String theme;
     private final boolean themeConfiguratorEnabled;
-    private final boolean primeIconsEnabled;
     private final boolean clientSideLocalizationEnabled;
     private final boolean clientSideValidationEnabled;
     private final boolean transformMetadataEnabled;
@@ -102,9 +101,6 @@ public class PrimeConfiguration {
 
         value = externalContext.getInitParameter(Constants.ContextParams.THEME_CONFIGURATOR);
         themeConfiguratorEnabled = Boolean.parseBoolean(value);
-
-        value = externalContext.getInitParameter(Constants.ContextParams.PRIME_ICONS);
-        primeIconsEnabled = Boolean.parseBoolean(Objects.toString(value, "true"));
 
         value = externalContext.getInitParameter(Constants.ContextParams.TRANSFORM_METADATA);
         transformMetadataEnabled = Boolean.parseBoolean(value);
@@ -240,10 +236,6 @@ public class PrimeConfiguration {
 
     public boolean isThemeConfiguratorEnabled() {
         return themeConfiguratorEnabled;
-    }
-
-    public boolean isPrimeIconsEnabled() {
-        return primeIconsEnabled;
     }
 
     public boolean isClientSideLocalizationEnabled() {

@@ -86,21 +86,19 @@
     font-weight: var(--p-typography-font-weight);
 }
 
-/* icons the application sets (icon="pi pi-check", Font Awesome, ...): the icon size of the theme, by their slot class */
-.pi,
-.p-button-icon-left,
-.p-button-icon-right,
-.p-menuitem-icon,
-.p-submenu-icon,
-.p-treenode-icon {
+/*
+ * Icons the application sets, of any icon font: <span class="p-custom-icon p-menuitem-icon pi pi-check">. Only the icon
+ * size of the theme, the icon font draws them (its ::before).
+ */
+.p-custom-icon {
     font-size: var(--p-icon-size);
 }
 
 /*
  * Icons the components draw themselves: <span class="p-icon p-close-icon p-panel-close-icon">. The generic class draws
  * the SVG of --_icon as mask in the text color, the component CSS maps its class (and state) to the icon token once:
- * .p-panel-close-icon { --_icon: var(--p-panel-close-icon); }. The meaning class (p-close-icon) is a hook for
- * application CSS only. Without --_icon (e.g. an unchecked checkbox) nothing is drawn.
+ * .p-panel-close-icon { --_icon: var(--p-panel-close-icon); }. The meaning class (p-close-icon) is mapped to
+ * the icon set in icons.css, so applications can use it too. Without --_icon (e.g. an unchecked checkbox) nothing is drawn.
  */
 .p-icon {
     display: inline-block;
@@ -251,7 +249,7 @@
    swaps the icon, the element itself rotates with p-spin (a mask on the rotating element leaks its box edges in Firefox) */
 @keyframes p-loading-icon {
     to {
-        mask-image: var(--p-ajaxstatus-loading-icon);
+        mask-image: var(--p-loading-icon);
     }
 }
 

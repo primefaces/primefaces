@@ -116,14 +116,14 @@
         --_icon: var(--p-inputnumber-decrement-icon);
     }
 
-    /* horizontal / vertical: plus / minus; no inputnumber tokens for them, the generic icon tokens */
+    /* horizontal / vertical: plus / minus */
     &:is(.p-spinner-horizontal, .p-spinner-horizontal-after, .p-spinner-vertical) {
         .p-spinner-increment-icon {
-            --_icon: var(--p-icon-plus);
+            --_icon: var(--p-inputnumber-horizontal-increment-icon);
         }
 
         .p-spinner-decrement-icon {
-            --_icon: var(--p-icon-minus);
+            --_icon: var(--p-inputnumber-horizontal-decrement-icon);
         }
     }
 

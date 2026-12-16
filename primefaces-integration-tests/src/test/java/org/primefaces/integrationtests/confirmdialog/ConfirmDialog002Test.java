@@ -56,7 +56,7 @@ class ConfirmDialog002Test extends AbstractPrimePageTest {
         // Assert
         assertDialog(page, true);
         assertEquals("Are you sure you want to proceed?", dialog.getMessage().getText());
-        assertEquals("p-confirm-dialog-severity pi pi-exclamation-triangle", dialog.getIcon().getDomAttribute("class"));
+        assertEquals("p-custom-icon p-confirm-dialog-severity pi pi-exclamation-triangle", dialog.getIcon().getDomAttribute("class"));
     }
 
     @Test
@@ -98,7 +98,7 @@ class ConfirmDialog002Test extends AbstractPrimePageTest {
         assertFalse(dialog.isVisible());
         page.confirm.click();
         assertEquals("Are you sure you want to proceed?", dialog.getMessage().getText());
-        assertEquals("p-confirm-dialog-severity pi pi-exclamation-triangle", dialog.getIcon().getDomAttribute("class"));
+        assertEquals("p-custom-icon p-confirm-dialog-severity pi pi-exclamation-triangle", dialog.getIcon().getDomAttribute("class"));
 
         // Act
         dialog.cancel();
@@ -117,7 +117,7 @@ class ConfirmDialog002Test extends AbstractPrimePageTest {
         page.confirm.click();
         assertTrue(dialog.isVisible());
         assertEquals("Are you sure you want to proceed?", dialog.getMessage().getText());
-        assertEquals("p-confirm-dialog-severity pi pi-exclamation-triangle", dialog.getIcon().getDomAttribute("class"));
+        assertEquals("p-custom-icon p-confirm-dialog-severity pi pi-exclamation-triangle", dialog.getIcon().getDomAttribute("class"));
 
         // Act
         dialog.confirm();
@@ -136,7 +136,7 @@ class ConfirmDialog002Test extends AbstractPrimePageTest {
         assertFalse(dialog.isVisible());
         page.delete.click();
         assertEquals("Do you want to delete this record?", dialog.getMessage().getText());
-        assertEquals("p-confirm-dialog-severity pi pi-info-circle", dialog.getIcon().getDomAttribute("class"));
+        assertEquals("p-custom-icon p-confirm-dialog-severity pi pi-info-circle", dialog.getIcon().getDomAttribute("class"));
 
         // Act
         dialog.cancel();
@@ -155,7 +155,7 @@ class ConfirmDialog002Test extends AbstractPrimePageTest {
         assertFalse(dialog.isVisible());
         page.delete.click();
         assertEquals("Do you want to delete this record?", dialog.getMessage().getText());
-        assertEquals("p-confirm-dialog-severity pi pi-info-circle", dialog.getIcon().getDomAttribute("class"));
+        assertEquals("p-custom-icon p-confirm-dialog-severity pi pi-info-circle", dialog.getIcon().getDomAttribute("class"));
 
         // Act
         dialog.confirm();

@@ -20,7 +20,7 @@ available to get notified when a chip is hidden.
 <p:chip label="text" removable="true"></p:chip>
 ```
 
-The remove icon is rendered as `<span class="p-icon p-close-icon p-chip-remove-icon">` and shows
+The remove icon is rendered as `<span class="p-icon p-clear-icon p-chip-remove-icon">` and shows
 the icon token `--p-chip-remove-icon` (default `--p-icon-clear`, see [Theming](/core/theming.md?id=icons)); the former
 `removeIcon` attribute is gone.
 

@@ -61,7 +61,6 @@ import jakarta.servlet.http.HttpServletResponse;
  * - First Facet
  * - Theme configurator script (primefaces.THEME_CONFIGURATOR)
  * - Theme CSS
- * - PrimeIcons CSS
  * - Middle Facet
  * - Registered Resources
  * - Client Validation Scripts
@@ -112,11 +111,6 @@ public class HeadRenderer extends Renderer<UIComponent> {
             encodeCSS(context, themeLibrary, "theme.css");
         }
 
-        //Icons
-        if (applicationContext.getConfig().isPrimeIconsEnabled()) {
-            encodeCSS(context, LIBRARY, "primeicons/primeicons.css");
-        }
-
         //Middle facet
         UIComponent middle = component.getFacet("middle");
         if (FacetUtils.shouldRenderFacet(middle)) {
@@ -132,7 +126,6 @@ public class HeadRenderer extends Renderer<UIComponent> {
         //Registered Resources
         UIViewRoot viewRoot = context.getViewRoot();
         List<UIComponent> resources = new ArrayList<>(viewRoot.getComponentResources(context, "head"));
-        moveResourceToTop(resources, "primeicons/primeicons.css");
         moveResourceToTop(resources, "theme.css");
         for (int i = 0; i < resources.size(); i++) {
             UIComponent resource = resources.get(i);
@@ -318,7 +311,7 @@ public class HeadRenderer extends Renderer<UIComponent> {
 
     /**
      * Moves a resource component to the top of the resources list based on its name.
-     * This is used to ensure certain resources like theme.css and primeicons.css are loaded first.
+     * This is used to ensure certain resources like theme.css are loaded first.
      *
      * @param resources The list of UIComponent resources to sort
      * @param resource The resource name suffix to move to the top

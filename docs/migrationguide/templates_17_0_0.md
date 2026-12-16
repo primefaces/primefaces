@@ -19,7 +19,8 @@ theme becomes a pure layout on top of the PrimeFaces tokens:
 | Component color = selected theme | One token: `--p-primary-base` |
 | Layout / demo CSS compiled per scheme (`layout-light.css`, `layout-dark.css`, ...) | One stylesheet each, on top of the tokens, light and dark via `light-dark()` |
 | Dark mode, input style, ripple, RTL and component color in the template configurator (server state, stylesheet switching) | `pc:themeConfigurator`; the template only adds its layout options |
-| Own ripple and PrimeIcons copy | Provided by PrimeFaces |
+| Own ripple | Provided by PrimeFaces |
+| Own PrimeIcons copy | PrimeIcons WebJar |
 
 ## What you get
 
@@ -86,7 +87,8 @@ Each template is organized a bit differently. Before changing anything, it helps
 * Delete the template's copy of the PrimeFaces theme: the `primefaces-<template>-*` folders and the theme SASS sources.
 * Delete the template ripple (scripts, styles, `data-p-ripple` attributes, ripple classes and spans). PrimeFaces has its
   own ripple for its components.
-* Delete PrimeIcons copies and their `@font-face` rules; PrimeFaces loads PrimeIcons.
+* Replace PrimeIcons copies and their `@font-face` rules with the PrimeIcons WebJar, see
+  [PrimeIcons](17_0_0.md#primeicons).
 * Keep the template fonts: PrimeFaces doesn't ship any `@font-face`.
 
 Everything else of the template stays: the layout styles (menu, topbar, content, ...), the layout JavaScript, images

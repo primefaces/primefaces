@@ -59,9 +59,9 @@ request is done to update the outputtext with new value whenever a spinner butto
 
 ## Icons
 The button icons are icon tokens of the theme (see [Theming](/core/theming.md?id=icons)): `--p-inputnumber-increment-icon`
-and `--p-inputnumber-decrement-icon` for the default `stacked` layout, `--p-icon-plus` and `--p-icon-minus` for the
-`horizontal`, `horizontal-after` and `vertical` layouts. Set them in `:root, [data-p-scope]` for all spinners or on a style class for
-some:
+and `--p-inputnumber-decrement-icon` for the default `stacked` layout, `--p-inputnumber-horizontal-increment-icon` and
+`--p-inputnumber-horizontal-decrement-icon` for the `horizontal`, `horizontal-after` and `vertical` layouts. Set them in
+`:root, [data-p-scope]` for all spinners or on a style class for some:
 
 ```css
 .custom-icons-spinner {

@@ -59,7 +59,7 @@
   },
   "devDependencies": {
     "@types/culori": "4.0.1",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/pnpapi": "0.0.5",
     "@xenorange/esbuild-plugin-banned-dependencies": "1.0.0",
     "@xenorange/esbuild-plugin-faces-resource-loader": "1.1.2",
@@ -75,14 +75,13 @@
     "jquery": "4.1.0",
     "jquery-cropper": "1.0.2",
     "js-cookie": "3.0.8",
-    "lucide-static": "1.89.0",
+    "lucide-static": "1.93.0",
     "moment-jdateformatparser": "1.2.1",
-    "primeicons": "7.0.0",
-    "primelocale": "2.8.0",
+    "primelocale": "2.9.0",
     "raphael": "2.3.0",
     "typedoc": "0.28.20",
     "typedoc-plugin-missing-exports": "4.1.4",
-    "typescript": "5.9.3",
+    "typescript": "6.0.3",
     "uuid": "14.0.3",
     "webcamjs": "patch:webcamjs@npm%3A1.0.26#~/.yarn/patches/webcamjs-npm-1.0.26-e450e6a36f.patch",
     "xss": "1.0.17"
@@ -126,7 +125,8 @@
   ],
   "resolutions": {
     "@types/jquery": "4.0.0",
-    "jquery": "4.1.0"
+    "jquery": "4.1.0",
+    "minimatch": "11.0.13"
   },
   "packageManager": "yarn@4.9.2"
 }

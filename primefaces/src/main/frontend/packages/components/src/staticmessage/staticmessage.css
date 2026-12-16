@@ -39,7 +39,7 @@
     }
 
     /* custom icon (icon attribute, e.g. "pi pi-star") */
-    > .pi {
+    > .p-custom-icon {
         flex-shrink: 0;
         color: var(--_color);
         font-size: var(--_icon-size);

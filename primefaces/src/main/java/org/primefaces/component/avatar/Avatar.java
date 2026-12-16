@@ -43,7 +43,7 @@ public class Avatar extends AvatarBaseImpl {
     public static final String DYNAMIC_COLOR_CLASS = "p-avatar-dynamic";
     public static final String DYNAMIC_COLOR_DARK_CLASS = "p-avatar-dark";
     public static final String DYNAMIC_COLOR_LIGHT_CLASS = "p-avatar-light";
-    public static final String ICON_CLASS = "p-avatar-icon";
+    public static final String ICON_CLASS = "p-custom-icon p-avatar-icon";
 
     public boolean canFallback() {
         return LangUtils.isNotBlank(getLabel()) || LangUtils.isNotBlank(getIcon());

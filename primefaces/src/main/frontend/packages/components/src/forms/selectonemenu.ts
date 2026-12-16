@@ -150,8 +150,8 @@ export class SelectOneMenu<Cfg extends SelectOneMenuCfg = SelectOneMenuCfg> exte
         this.label = this.jq.find('.p-selectonemenu-label');
         this.menuIcon = this.jq.children('.p-selectonemenu-trigger');
         // the spinner, shown by the CSS while the dynamic panel loads (p-state-loading)
-        if (this.cfg.dynamic && !this.menuIcon.children('.p-icon-loading').length) {
-            this.menuIcon.prepend('<span class="p-icon-loading p-icon p-loading-icon p-ajaxstatus-loading-icon" aria-hidden="true"></span>');
+        if (this.cfg.dynamic && !this.menuIcon.children('.p-selectonemenu-loading-icon').length) {
+            this.menuIcon.prepend('<span class="p-icon p-loading-icon p-selectonemenu-loading-icon" aria-hidden="true"></span>');
         }
 
         this.keyboardTarget = this.cfg.editable ? this.focusInput! : this.label;

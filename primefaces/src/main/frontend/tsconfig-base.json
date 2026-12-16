@@ -12,12 +12,10 @@
 		"emitDeclarationOnly": true,
 		"noErrorTruncation": true,
 
-		"allowSyntheticDefaultImports": false,
 		"allowUmdGlobalAccess": true,
 		"resolvePackageJsonExports": true,
 		"noResolve": false,
 		"erasableSyntaxOnly": true,
-		"esModuleInterop": false,
 		"isolatedDeclarations": true,
 		"isolatedModules": true,
 		"verbatimModuleSyntax": true,
@@ -25,7 +23,6 @@
 		"skipDefaultLibCheck": true,
 		"skipLibCheck": true,
 		
-		"alwaysStrict": false,
 		"strict": true,
 		"strictBindCallApply": true,
 		"strictBuiltinIteratorReturn": true,

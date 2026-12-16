@@ -43,6 +43,6 @@ public class Tag extends TagBaseImpl {
     public static final String SEVERITY_HELP_CLASS = "p-tag-help";
     public static final String ROUNDED_CLASS = "p-tag-rounded";
     public static final String OUTLINED_CLASS = "p-tag-outlined";
-    public static final String ICON_CLASS = "p-tag-icon";
+    public static final String ICON_CLASS = "p-custom-icon p-tag-icon";
     public static final String VALUE_CLASS = "p-tag-value";
 }

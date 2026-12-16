@@ -99,13 +99,13 @@
 
     /* loading (dynamic): the spinner (added by the widget to the trigger) replaces the dropdown icon while the panel
        loads (p-state-loading, set by PrimeFaces.utils.trackLoading), at once: the click expects feedback */
-    .p-selectonemenu-trigger > .p-icon-loading {
+    .p-selectonemenu-trigger > .p-selectonemenu-loading-icon {
         display: none;
         color: var(--p-select-dropdown-color);
     }
 
     &.p-state-loading .p-selectonemenu-trigger {
-        > .p-icon-loading {
+        > .p-selectonemenu-loading-icon {
             display: inline-block;
         }
 

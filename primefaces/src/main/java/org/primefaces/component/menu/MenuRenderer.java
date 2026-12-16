@@ -179,7 +179,7 @@ public class MenuRenderer extends BaseMenuRenderer<Menu> {
         }
 
         if (icon != null) {
-            encodeIcon(context, label, "p-submenu-icon " + icon);
+            encodeIcon(context, label, Menu.MENUITEM_ICON_CLASS + " " + icon);
         }
 
         if (label != null) {

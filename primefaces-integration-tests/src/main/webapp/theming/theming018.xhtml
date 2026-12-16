@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+        <title>PrimeFaces Selenium - Theming</title>
+    </h:head>
+    <h:body>
+        <h:form id="form">
+            <p:commandButton id="button" value="Delete" type="button" icon="p-icon p-trash-icon" />
+            <i id="icon" class="p-icon p-close-icon"></i>
+            <p:panel id="panel" header="Panel" closable="true">Content</p:panel>
+        </h:form>
+    </h:body>
+</f:view>
+
+</html>

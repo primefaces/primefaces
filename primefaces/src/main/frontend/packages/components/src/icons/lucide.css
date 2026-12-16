@@ -103,6 +103,12 @@
         --p-icon-zoom-out: url("lucide-static/icons/zoom-out.svg");
         --p-icon-star: url("lucide-static/icons/star.svg");
         --p-icon-star-filled: url("lucide-static/icons/star.svg?fill");
+        --p-icon-copy: url("lucide-static/icons/copy.svg");
+        --p-icon-reset: url("lucide-static/icons/rotate-ccw.svg");
+        --p-icon-palette: url("lucide-static/icons/palette.svg");
+        --p-icon-light: url("lucide-static/icons/sun.svg");
+        --p-icon-dark: url("lucide-static/icons/moon.svg");
+        --p-icon-system: url("lucide-static/icons/monitor.svg");
 
         --p-icon-equal: url("lucide-static/icons/equal.svg");
         --p-icon-not-equal: url("lucide-static/icons/equal-not.svg");

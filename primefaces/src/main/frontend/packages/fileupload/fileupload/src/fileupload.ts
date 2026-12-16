@@ -1077,7 +1077,7 @@ export class FileUpload<Cfg extends FileUploadCfg = FileUploadCfg> extends Prime
     private renderMessages(): void {
         var markup = '<div class="p-messages p-component p-hidden p-fileupload-messages"><div class="p-messages-error">' +
                 '<a class="p-messages-close" href="#"><span class="p-icon p-close-icon p-messages-close-icon"></span></a>' +
-                '<span class="p-messages-error-icon p-icon p-error-icon"></span>' +
+                '<span class="p-icon p-error-icon p-messages-error-icon"></span>' +
                 '<ul></ul>' +
                 '</div></div>';
 

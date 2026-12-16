@@ -226,9 +226,11 @@ public class SpeedDialRenderer extends BaseMenuRenderer<SpeedDial> {
         }
 
         //show icon: the icon of the application or the icon token of the theme
-        String showIcon = LangUtils.isNotEmpty(component.getShowIcon()) ? component.getShowIcon() : SpeedDial.SHOW_ICON_CLASS;
+        String showIcon = LangUtils.isNotEmpty(component.getShowIcon())
+                ? HTML.BUTTON_LEFT_ICON_CLASS + " " + component.getShowIcon()
+                : SpeedDial.SHOW_ICON_CLASS;
         writer.startElement("span", null);
-        writer.writeAttribute("class", HTML.BUTTON_LEFT_ICON_CLASS + " " + showIcon, null);
+        writer.writeAttribute("class", showIcon, null);
         writer.endElement("span");
 
         //hide icon

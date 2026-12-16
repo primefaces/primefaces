@@ -29,11 +29,10 @@ const readFolder = (dir) => fs.readdirSync(dir).filter((f) => f.endsWith('.css')
 const defs = (css) => new Set([...css.matchAll(/(--p-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
 const refs = (css, withFallback) => new Set([...css.matchAll(withFallback ? /var\((--p-[a-z0-9-]+)/g : /var\((--p-[a-z0-9-]+)\s*\)/g)].map((m) => m[1]));
 
-// the component CSS: every CSS file of the packages except the bundles (index.css), the icon set and PrimeIcons
+// the component CSS: every CSS file of the packages except the bundles (index.css) and the icon set
 const sources = fs.readdirSync(packagesDir, { recursive: true })
     .map((f) => path.join(packagesDir, f))
-    .filter((f) => f.endsWith('.css') && path.basename(f) !== 'index.css' && !f.startsWith(iconsDir)
-        && !f.includes(`${path.sep}primeicons${path.sep}`) && !f.includes(`${path.sep}node_modules${path.sep}`))
+    .filter((f) => f.endsWith('.css') && path.basename(f) !== 'index.css' && !f.startsWith(iconsDir) && !f.includes(`${path.sep}node_modules${path.sep}`))
     .sort()
     .map(read);
 const sourceCss = sources.map((s) => s.css).join('\n');

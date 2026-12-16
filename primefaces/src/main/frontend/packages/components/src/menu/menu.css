@@ -2,7 +2,7 @@
  * Menu: p:menu
  *
  * The common .p-menu markup is styled by menu/menu.base.css, this file only has the toggleable p:menu
- * (.p-menu-toggleable): li.p-component-header[aria-expanded] > h3 > [.p-menu-toggle-icon] [.p-submenu-icon] label.
+ * (.p-menu-toggleable): li.p-component-header[aria-expanded] > h3 > [.p-menu-toggle-icon] [.p-menuitem-icon] label.
  */
 .p-menu.p-menu-toggleable {
     li.p-component-header {
@@ -27,7 +27,7 @@
             scale: -1 1;
         }
 
-        .p-submenu-icon {
+        .p-menuitem-icon {
             color: var(--_item-icon-color);
             font-size: var(--_item-icon-size);
         }
@@ -37,7 +37,7 @@
                 color: var(--_submenu-icon-focus-color);
             }
 
-            .p-submenu-icon {
+            .p-menuitem-icon {
                 color: var(--_item-icon-focus-color);
             }
         }

@@ -106,7 +106,7 @@
     /* the spinner (added by the widget) while the query runs (p-state-loading, set by PrimeFaces.utils.trackLoading),
        at once: typing expects feedback. The element rotates, its ::before is the masked icon (a mask on the rotating
        element itself leaks its box edges in Firefox); reduced motion stops the rotation (base/document.css) */
-    > .p-icon-loading {
+    > .p-autocomplete-loading-icon {
         display: none;
         position: absolute;
         top: 50%;
@@ -116,11 +116,11 @@
         pointer-events: none;
     }
 
-    &.p-state-loading > .p-icon-loading {
+    &.p-state-loading > .p-autocomplete-loading-icon {
         display: inline-block;
     }
 
-    &.p-autocomplete-dd > .p-icon-loading {
+    &.p-autocomplete-dd > .p-autocomplete-loading-icon {
         inset-inline-end: calc(var(--p-autocomplete-padding-x) + var(--p-autocomplete-dropdown-width));
     }
 }

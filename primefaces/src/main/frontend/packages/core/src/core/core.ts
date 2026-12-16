@@ -1260,7 +1260,7 @@ export class Core {
                     component.disable?.();
                 }
 
-                const loadIcon = $('<span class="p-icon-loading p-icon p-loading-icon p-ajaxstatus-loading-icon p-c"></span>');
+                const loadIcon = $('<span class="p-icon p-loading-icon p-button-loading-icon p-c"></span>');
                 const uiIcon = button.find('.p-button-icon-left, .p-button-icon-right');
                 if (uiIcon.length) {
                     var prefix = 'p-button-icon-';
@@ -1311,7 +1311,7 @@ export class Core {
             component.enable();
         }
 
-        button.find('.p-icon-loading').remove();
+        button.find('.p-button-loading-icon').remove();
     }
 
     /**

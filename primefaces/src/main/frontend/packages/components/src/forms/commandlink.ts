@@ -5,6 +5,12 @@ export interface CommandLinkCfg extends PrimeFaces.component.BaseComponentCfg {
 }
 
 /**
+ * The icon of a link: a theme icon, PrimeIcons, Font Awesome, or the icon of any other font marked with
+ * `p-custom-icon`.
+ */
+const IconSelector = '.p-custom-icon, .p-icon, .ui-icon, .pi, .fa, .fas, .far, .fab, .fa-solid, .fa-regular, .fa-brands';
+
+/**
  * __PrimeFaces CommandLink Component__
  *
  * CommandLink is an extended version of standard commandLink with AJAX and theming.
@@ -47,9 +53,10 @@ export class CommandLink<Cfg extends CommandLinkCfg = CommandLinkCfg> extends Pr
                     this.ajaxStart = Date.now();
                     this.disable();
 
-                    // a link with an icon shows the spinner in its place (button.css hides the icon), see #15641
-                    this.jq.find('.p-icon, .ui-icon, .pi').not('.p-icon-loading').first()
-                            .before('<span class="p-icon-loading p-icon p-loading-icon p-ajaxstatus-loading-icon"></span>');
+                    // a link with an icon shows the spinner in its place (button.css hides the replaced icon), see #15641
+                    this.jq.find(IconSelector).not('.p-commandlink-loading-icon').first()
+                            .addClass('p-commandlink-icon-replaced')
+                            .before('<span class="p-icon p-loading-icon p-commandlink-loading-icon"></span>');
                 }
             }).on('pfAjaxComplete.' + namespace, (_e, _xhr, settings, args) => {
                 if (PrimeFaces.ajax.Utils.isXhrSource(this, settings)) {
@@ -77,7 +84,8 @@ export class CommandLink<Cfg extends CommandLinkCfg = CommandLinkCfg> extends Pr
      */
     endAjaxDisabled(component: CommandLink): void {
         component.jq.removeClass('p-state-loading');
-        component.jq.find('.p-icon-loading').remove();
+        component.jq.find('.p-commandlink-loading-icon').remove();
+        component.jq.find('.p-commandlink-icon-replaced').removeClass('p-commandlink-icon-replaced');
 
         if (!component.cfg.disabledAttr) {
             component.enable();

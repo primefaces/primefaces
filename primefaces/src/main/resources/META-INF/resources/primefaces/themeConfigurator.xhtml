@@ -40,7 +40,7 @@
              class="p-themeconfigurator p-themeconfigurator-#{cc.attrs.mode eq 'inline' ? 'inline' : 'overlay'}#{empty cc.attrs.styleClass ? '' : ' '.concat(cc.attrs.styleClass)}">
             <button type="button" id="#{tcId}_toggle" class="p-themeconfigurator-toggle p-button p-component p-button-icon-only"
                     aria-controls="#{tcId}_panel" aria-expanded="false" title="Theme" data-tc-toggle="">
-                <span class="p-button-icon-left p-c pi pi-palette"></span>
+                <span class="p-button-icon-left p-c p-icon p-palette-icon p-themeconfigurator-toggle-icon"></span>
                 <span class="p-button-text p-c">Theme</span>
             </button>
 
@@ -49,11 +49,11 @@
                     <div class="p-themeconfigurator-title">Theme</div>
                     <button type="button" class="p-button p-component p-button-text-icon-left p-button-flat p-button-secondary p-button-sm"
                             title="Reset color scheme, density, input style, primary color and tokens" data-tc-reset="">
-                        <span class="p-button-icon-left p-c pi pi-refresh"></span><span class="p-button-text p-c">Reset</span>
+                        <span class="p-button-icon-left p-c p-icon p-reset-icon p-themeconfigurator-reset-icon"></span><span class="p-button-text p-c">Reset</span>
                     </button>
                     <button type="button" class="p-themeconfigurator-close p-button p-component p-button-icon-only p-button-flat p-button-secondary p-button-sm"
                             title="Close" aria-label="Close" data-tc-close="">
-                        <span class="p-button-icon-left p-c pi pi-times"></span><span class="p-button-text p-c">Close</span>
+                        <span class="p-button-icon-left p-c p-icon p-close-icon p-themeconfigurator-close-icon"></span><span class="p-button-text p-c">Close</span>
                     </button>
                 </div>
 
@@ -84,9 +84,9 @@
 
                     <div class="p-themeconfigurator-label">Color scheme <span class="p-themeconfigurator-hint">color-scheme</span></div>
                     <fieldset class="p-themeconfigurator-segments p-selectonebutton p-buttonset p-component" aria-label="Color scheme">
-                        <ui:repeat value="#{[['light', 'Light', 'pi-sun'], ['dark', 'Dark', 'pi-moon'], ['system', 'System', 'pi-desktop']]}" var="s">
+                        <ui:repeat value="#{[['light', 'Light'], ['dark', 'Dark'], ['system', 'System']]}" var="s">
                             <button type="button" class="p-button p-component p-state-default p-button-text-icon-left" data-tc-scheme="#{s[0]}">
-                                <span class="p-button-icon-left p-c pi #{s[2]}"></span><span class="p-button-text p-c">#{s[1]}</span>
+                                <span class="p-button-icon-left p-c p-icon p-#{s[0]}-icon p-themeconfigurator-#{s[0]}-icon"></span><span class="p-button-text p-c">#{s[1]}</span>
                             </button>
                         </ui:repeat>
                     </fieldset>
@@ -256,7 +256,7 @@
                         <div class="p-themeconfigurator-note">Only the tokens that differ from the preset.</div>
                         <pre class="p-themeconfigurator-snippet" data-tc-snippet=""></pre>
                         <button type="button" class="p-button p-component p-button-text-icon-left p-button-sm p-button-outlined" data-tc-copy="">
-                            <span class="p-button-icon-left p-c pi pi-copy"></span><span class="p-button-text p-c">Copy</span>
+                            <span class="p-button-icon-left p-c p-icon p-copy-icon p-themeconfigurator-copy-icon"></span><span class="p-button-text p-c">Copy</span>
                         </button>
                     </details>
                 </ui:fragment>

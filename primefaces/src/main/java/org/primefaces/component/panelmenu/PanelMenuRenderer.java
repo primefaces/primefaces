@@ -115,7 +115,7 @@ public class PanelMenuRenderer extends BaseMenuRenderer<PanelMenu> {
         //user icon
         if (hasIcon) {
             writer.startElement("span", null);
-            writer.writeAttribute("class", "p-submenu-icon " + icon, null);
+            writer.writeAttribute("class", PanelMenu.MENUITEM_ICON_CLASS + " " + icon, null);
             writer.endElement("span");
         }
 
@@ -205,7 +205,7 @@ public class PanelMenuRenderer extends BaseMenuRenderer<PanelMenu> {
         //user icon
         if (hasIcon) {
             writer.startElement("span", null);
-            writer.writeAttribute("class", "p-submenu-icon " + icon, null);
+            writer.writeAttribute("class", PanelMenu.MENUITEM_ICON_CLASS + " " + icon, null);
             writer.endElement("span");
         }
 

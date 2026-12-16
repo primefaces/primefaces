@@ -103,7 +103,7 @@ export class ConfirmPopup<Cfg extends ConfirmPopupCfg = ConfirmPopupCfg> extends
         if (this.cfg.global) {
             this.content.data('p-text', this.content.text());
             this.message.data('p-text', this.message.text());
-            this.icon.data('p-icon', this.icon.removeClass('p-confirm-popup-icon').attr('class') ?? "");
+            this.icon.data('p-icon', this.icon.removeClass('p-custom-icon p-confirm-popup-icon').attr('class') ?? "");
             this.yesButton = this.jq.find('.p-confirm-popup-yes');
             this.noButton = this.jq.find('.p-confirm-popup-no');
             this.yesButton.data('p-text', this.yesButton.children('.p-button-text').text());
@@ -288,7 +288,7 @@ export class ConfirmPopup<Cfg extends ConfirmPopupCfg = ConfirmPopupCfg> extends
                 $this.message.text($this.message.data('p-text'));
             }
             if ($this.icon.data('p-icon')) {
-                $this.icon.attr('class', 'p-confirm-popup-icon ' + $this.icon.data('p-icon'));
+                $this.icon.attr('class', 'p-custom-icon p-confirm-popup-icon ' + $this.icon.data('p-icon'));
             }
             $this.yesButton.removeClass($this.yesButton.data('p-class'));
             $this.noButton.removeClass($this.noButton.data('p-class'));
@@ -385,7 +385,7 @@ export class ConfirmPopup<Cfg extends ConfirmPopupCfg = ConfirmPopupCfg> extends
         const beforeShow = () => {
             const iconClass = msg.icon || this.icon.data('p-icon');
             if (iconClass) {
-                this.icon.removeClass().addClass('p-confirm-popup-icon ' + iconClass);
+                this.icon.removeClass().addClass('p-custom-icon p-confirm-popup-icon ' + iconClass);
                 this.icon.show();
             } else {
                 this.icon.hide();

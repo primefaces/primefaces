@@ -80,7 +80,7 @@ public class Tree extends TreeBaseImpl {
     public static final String TOGGLER_CLASS_H = "p-tree-toggler p-icon p-toggle-icon p-tree-horizontal-toggle-icon";
     public static final String FILTER_ICON_CLASS = "p-icon p-search-icon p-tree-filter-icon";
     public static final String LEAF_ICON_CLASS = "p-treenode-leaf-icon";
-    public static final String NODE_ICON_CLASS = "p-treenode-icon";
+    public static final String NODE_ICON_CLASS = "p-custom-icon p-treenode-icon";
     public static final String NODE_LABEL_CLASS = "p-treenode-label";
 
     private Map<String, UITreeNode> nodes;

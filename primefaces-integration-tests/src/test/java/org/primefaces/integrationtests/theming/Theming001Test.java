@@ -56,12 +56,11 @@ class Theming001Test extends AbstractThemingTest {
 
     private static final List<String> EXPECTED_STYLESHEETS = Arrays.asList(
             "primefaces-aura:theme.css",
-            "primefaces:primeicons/primeicons.css",
             "primefaces:components.css");
 
     @Test
     @Order(1)
-    @DisplayName("Theming: the theme (primefaces-aura:theme.css) first, then PrimeIcons and components.css")
+    @DisplayName("Theming: the theme (primefaces-aura:theme.css) first, then components.css")
     void stylesheets(Page page) {
         // Arrange
         setColorScheme("light");

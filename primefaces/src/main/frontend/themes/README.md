@@ -73,9 +73,9 @@ A page renders:
   `texteditor/texteditor.css` (Quill), `timeline/timeline.css` (vis-timeline).
 
 PrimeFaces does not compress resources: enable gzip / brotli in the server (`components.css` ~360 KB minified; a theme
-~210 KB; gzip ~47 KB + ~25 KB). PrimeIcons are still loaded (unless `primefaces.PRIME_ICONS` is false) for the icons applications
-set themselves (`icon="pi pi-check"`), in the `primefaces.vendor` layer (component CSS and application CSS win
-over the `.pi` rules).
+~210 KB; gzip ~47 KB + ~25 KB). PrimeFaces does not ship an icon font: applications add one (PrimeIcons, Font Awesome,
+...) for the icons they set themselves (`icon="pi pi-check"`, rendered with `p-custom-icon`), in the `primefaces.vendor` layer
+(component CSS and application CSS win over the rules of the font).
 
 ## Structure
 
@@ -257,7 +257,8 @@ The renderers emit semantic classes: `<span class="p-icon p-close-icon p-panel-c
 after PrimeUIX, e.g. `p-growl-close-icon` for `--p-toast-close-icon`). `.p-icon` (base/common.css) shows `--_icon`
 as mask of a `::before`, the color is `currentColor` and the size the font size; the component CSS maps its class to
 the token once
-(`.p-panel-close-icon { --_icon: var(--p-panel-close-icon); }`). Icons that change with the state have one class
+(`.p-panel-close-icon { --_icon: var(--p-panel-close-icon); }`). The meaning class alone (`p-icon p-close-icon`) shows the
+icon of the icon set (`base/icons.css`, one `:where()` rule per `--p-icon-*` token), for applications. Icons that change with the state have one class
 (`p-panel-toggle-icon`), the CSS picks the token by the state of the component (`aria-expanded`,
 `p-state-active`, ...); the components do not swap icon classes. Exceptions: the checkbox icon carries the state as
 `p-checkbox-checked-icon` / `p-checkbox-indeterminate-icon` / `p-checkbox-crossed-icon` (tree / treeTable selection
@@ -266,7 +267,8 @@ sort order from it, `aria-sort` is only set on one column), the filter match mod
 (`filterMatchModeOptions`): its trigger shows the selected match mode with one class per mode
 (`p-filter-matchmode-gte-icon`, `-starts-with-icon`, ...), the component copies the class of the picked menu option. These
 classes are not component specific and mapped once in `base/common.css` (`.p-filter-matchmode-gte-icon { --_icon:
-var(--p-icon-greater-equal); }`). There are no JSF attributes for these icons, they are configured with CSS only, on two levels:
+var(--p-icon-greater-equal); }`), and the loading spinner `p-icon p-loading-icon` (core `ajaxstatus/ajaxstatus.css`, also for
+applications). There are no JSF attributes for these icons, they are configured with CSS only, on two levels:
 
 ```css
 /* the icon set: one token per meaning, packages/components/src/icons/lucide.css (Lucide, ISC) */
@@ -476,7 +478,7 @@ establish loopback connection"), Tomcat / Jetty do not start: set
 The `index.css` files import the CSS of the libraries the components use into `@layer primefaces.vendor` (below the
 components): the base rules of the interactions (components.css, `src/base/interactions.css`, derived from the jQuery
 UI base theme), Coloris (colorpicker), jsPlumb (diagram), cropperjs (imageCropper), Quill
-snow (textEditor), vis-timeline (timeline), FullCalendar 5 (schedule), PrimeIcons (primeicons/primeicons.css). The versions are the ones of `package.json`, the
+snow (textEditor), vis-timeline (timeline), FullCalendar 5 (schedule). The versions are the ones of `package.json`, the
 same the JavaScript uses.
 
 ## Known limitations

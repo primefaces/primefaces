@@ -101,8 +101,7 @@
         cursor: pointer;
     }
 
-    .p-menuitem-link .p-menuitem-icon,
-    .p-submenu-icon {
+    .p-menuitem-icon {
         display: inline-block;
     }
 
@@ -150,7 +149,7 @@
             gap: var(--_item-gap);
         }
 
-        .p-component-header .p-submenu-icon {
+        .p-component-header .p-menuitem-icon {
             position: static;
             float: none;
             margin: 0;
@@ -182,7 +181,7 @@
             background: var(--_item-focus-background);
             color: var(--_item-focus-color);
 
-            .p-submenu-icon {
+            .p-menuitem-icon {
                 color: var(--_item-icon-focus-color);
             }
         }

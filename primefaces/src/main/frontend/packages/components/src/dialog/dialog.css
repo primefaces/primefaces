@@ -334,15 +334,15 @@ body.p-dialog-open {
         }
     }
 
-    .p-dialog-docked-restore .p-icon {
+    .p-dialog-unminimize-icon {
         --_icon: var(--p-dialog-unminimize-icon);
     }
 
-    .p-dialog-docked-maximize .p-icon {
+    .p-dialog-maximize-icon {
         --_icon: var(--p-dialog-maximize-icon);
     }
 
-    .p-dialog-docked-close .p-icon {
+    .p-dialog-close-icon {
         --_icon: var(--p-dialog-close-icon);
     }
 }

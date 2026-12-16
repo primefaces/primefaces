@@ -44,9 +44,10 @@ The value can be an EL expression, e.g. `#{userSettings.theme}` to switch the th
   `primefaces:datepicker/datepicker.css`, `schedule/schedule.css` (incl. the FullCalendar CSS),
   `texteditor/texteditor.css` (Quill) or `timeline/timeline.css` (vis-timeline).
 
-PrimeIcons are still loaded (unless `primefaces.PRIME_ICONS` is `false`) for the icons the application sets itself,
-e.g. `<p:commandButton icon="pi pi-check"/>`. The icons the components draw themselves come from the icon tokens (in
-`components.css`), see [Icons](#icons).
+PrimeFaces does not load an icon font: the icons the components draw themselves come from the icon tokens (in
+`components.css`), see [Icons](#icons). For the icons the application sets itself, e.g.
+`<p:commandButton icon="pi pi-check"/>`, add an icon font such as PrimeIcons or FontAwesome, see
+[Font Icons](/core/fonticons.md).
 
 ## Light and dark mode
 
@@ -169,8 +170,9 @@ density.
 There are two kinds of icons:
 
 - **Icons the application sets**, e.g. `<p:commandButton icon="pi pi-check"/>` or `<p:menuitem icon="fa fa-home"/>`:
-  plain CSS classes of an icon library (PrimeIcons, Font Awesome, ...). They are not part of the theme and work as
-  before.
+  plain CSS classes of an icon library (PrimeIcons, Font Awesome, ...). They are not part of the theme; the application
+  loads the icon library, see [Font Icons](/core/fonticons.md). The icons of the second kind can be used as well,
+  e.g. `icon="p-icon p-trash-icon"`, see [PrimeFaces Internal Icons](/core/fonticons.md?id=primefaces-internal-icons).
 - **Icons the components draw themselves**: toggler, close, sort, dropdown, pagination, checkbox check, loading, ...
   They come from **icon tokens** (the icon set in `components.css`) and are configured with CSS only.
 
@@ -185,7 +187,8 @@ Every component icon is an SVG image in a token. The components render a semanti
 ```
 
 - `p-icon`: every icon a component draws.
-- `p-close-icon`: the meaning (close, dropdown, search, prev / next, toggle, sort, info / warn / error, ...).
+- `p-close-icon`: the meaning (close, dropdown, search, prev / next, toggle, sort, info / warn / error, ...). Alone with
+  `p-icon` it shows the icon of the icon set (`--p-icon-close`), e.g. in own markup.
 - `p-panel-close-icon`: the icon of one component, named after the component and its control (usually the token name
   without `--`; where the token block has another name, the class keeps the component name, e.g. `p-growl-close-icon`
   for `--p-toast-close-icon`, `p-selectonemenu-dropdown-icon` for `--p-select-dropdown-icon`). Icons that change with
@@ -212,6 +215,14 @@ So:
 - **Size:** the font size of its element (`1em`). Many components have size tokens for it, e.g.
   `--p-checkbox-icon-size`, `--p-chip-remove-icon-size`, `--p-avatar-icon-size`.
 - No icon font is loaded for them and they need no extra request: the default icons are inlined in `components.css`.
+- **Loading spinner:** `<span class="p-icon p-loading-icon"></span>` is the rotating spinner of the components. It is not
+  bound to Ajax requests, use it for own code as well, e.g. while a REST call runs. Its tokens are `--p-loading-icon` and
+  `--p-loading-icon-animation-duration`. The components add their own class (`p-icon p-loading-icon
+  p-autocomplete-loading-icon`) to override them for one component only:
+  `.p-autocomplete-loading-icon { --p-loading-icon: url("..."); }`, the same for `p-selectonemenu-loading-icon` and
+  `p-button-loading-icon`. The other spinners have an own icon token, by default `--p-loading-icon`:
+  `--p-button-link-loading-icon` (commandLink), `--p-deferred-loading-icon` (also deferred outputPanel),
+  `--p-dataview-loading-icon` (dataScroller) and `--p-blockui-loading-icon`.
 
 ### Two levels of tokens
 
@@ -248,6 +259,7 @@ The icon set (default: [Lucide](https://lucide.dev), ISC license):
 | `--p-icon-calendar` | date picker | `--p-icon-home` | breadcrumb home |
 | `--p-icon-file` | file upload | `--p-icon-star` / `-star-filled` | rating |
 | `--p-icon-list` / `-grid` | dataView layout | `--p-icon-upload` | file upload, drop zone |
+| `--p-icon-copy` / `-reset` | copy, reset to the defaults | `--p-icon-palette` / `-light` / `-dark` / `-system` | theme and color scheme |
 | `--p-icon-info` / `-success` / `-warn` / `-error` / `-fatal` | message severities | | |
 
 ### Overriding icons

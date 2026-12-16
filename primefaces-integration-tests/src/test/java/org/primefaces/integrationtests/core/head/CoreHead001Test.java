@@ -62,25 +62,21 @@ public class CoreHead001Test extends AbstractPrimePageTest {
         assertEquals(themeCss.getTagName(), "link");
         assertTrue(themeCss.getDomAttribute("href").contains("theme.css"));
 
-        WebElement primeiconsCss = headElements.get(2);
-        assertEquals(primeiconsCss.getTagName(), "link");
-        assertTrue(primeiconsCss.getDomAttribute("href").contains("primeicons.css"));
-
-        WebElement componentsCss = headElements.get(3);
+        WebElement componentsCss = headElements.get(2);
         assertEquals(componentsCss.getTagName(), "link");
         assertTrue(componentsCss.getDomAttribute("href").contains("components.css"));
 
         // the CSS of p:datePicker (loaded with its script)
-        WebElement datePickerCss = headElements.get(4);
+        WebElement datePickerCss = headElements.get(3);
         assertEquals(datePickerCss.getTagName(), "link");
         assertTrue(datePickerCss.getDomAttribute("href").contains("datepicker/datepicker.css"));
 
         // Title
-        WebElement titleTag =  headElements.get(5);
+        WebElement titleTag =  headElements.get(4);
         assertEquals(titleTag.getTagName(), "title");
 
         // <f:facet name="last">
-        WebElement webMeta = headElements.get(6);
+        WebElement webMeta = headElements.get(5);
         assertEquals(webMeta.getTagName(), "meta");
         assertEquals(webMeta.getDomAttribute("name"), "mobile-web-app-capable");
         assertEquals(webMeta.getDomAttribute("content"), "yes");

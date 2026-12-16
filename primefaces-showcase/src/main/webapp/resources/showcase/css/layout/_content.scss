@@ -189,7 +189,7 @@
                 overflow: auto;
             }
 
-            i:not([class~="pi"]) {
+            i:not([class~="pi"], [class~="p-icon"]) {
                 background-color: var(--surface-a);
                 color: #2196f3;
                 font-family: Monaco, courier, monospace;

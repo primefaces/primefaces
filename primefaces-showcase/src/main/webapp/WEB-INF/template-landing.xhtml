@@ -29,6 +29,8 @@
         <script src="#{resource['theming:scheme.js']}" data-p-no-move="true"></script>
 
         <h:outputStylesheet name="primeflex/4.0.0/primeflex.min.css" library="webjars" />
+        <!-- PrimeIcons are not part of PrimeFaces: in the vendor layer, so the component CSS wins over the .pi rules -->
+        <style>@import url("#{request.contextPath}/webjars/primeicons/7.0.0/primeicons.css") layer(primefaces.vendor);</style>
         <h:outputStylesheet name="css/flags/flags.css" library="showcase"/>
         <!-- maps the variables of the showcase layout to the tokens of the theme -->
         <h:outputStylesheet name="theming/showcase.css"/>

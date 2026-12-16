@@ -1,6 +1,6 @@
 /*
- * AjaxStatus: p:ajaxStatus + the inline ajax status of the components (PrimeFaces only tokens: the ajaxstatus block
- * of presets/*.css)
+ * AjaxStatus: p:ajaxStatus + the inline ajax status of the components (PrimeFaces only tokens: the ajaxstatus and
+ * loading blocks of presets/*.css)
  *
  * Markup: div#id (styleClass) > div#id_start | _success | _complete | _error (display:none, the component shows the
  *         facet of the current request phase) and div#id_default (always shown).
@@ -10,10 +10,9 @@
  *                      an element in the start facet (<f:facet name="start"><div class="p-ajaxstatus-bar"/></f:facet>)
  *                      or as styleClass of p:ajaxStatus itself, which then needs a start facet (its content is hidden).
  *
- * Inline ajax status: buttons (from the core) get a spinner
- * <span class="p-icon-loading p-icon p-loading-icon p-ajaxstatus-loading-icon"> while their request runs (the
- * --p-ajaxstatus-loading-icon token, rotated by the p-spin animation below); p:autoComplete and p:selectOneMenu add it
- * once and show it with CSS while they are p-state-loading.
+ * Inline ajax status: buttons (from the core) get a spinner <span class="p-icon p-loading-icon p-button-loading-icon">
+ * while their request runs, p:commandLink one with p-commandlink-loading-icon; p:autoComplete (p-autocomplete-loading-icon)
+ * and p:selectOneMenu (p-selectonemenu-loading-icon) add it once and show it with CSS while they are p-state-loading.
  */
 
 /* the rotation of every spinner of the theme (blockUI, commandLink, dataScroller, deferred, outputPanel, inline ajax status);
@@ -38,12 +37,13 @@
     }
 }
 
-.p-icon-loading {
-    animation: p-spin var(--p-ajaxstatus-loading-icon-animation-duration) linear infinite;
-}
+/* the loading spinner, not bound to ajax requests: applications can use <span class="p-icon p-loading-icon"> as well.
+   The components add their own class (p-button-loading-icon, ...); those with own tokens (deferred, dataScroller,
+   commandLink) override the icon */
+.p-loading-icon {
+    --_icon: var(--p-loading-icon);
 
-.p-ajaxstatus-loading-icon {
-    --_icon: var(--p-ajaxstatus-loading-icon);
+    animation: p-spin var(--p-loading-icon-animation-duration) linear infinite;
 }
 
 /* the bar: an element in the start facet, or the start facet of p:ajaxStatus styleClass="p-ajaxstatus-bar" */

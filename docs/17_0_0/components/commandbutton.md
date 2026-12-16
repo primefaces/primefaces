@@ -74,13 +74,13 @@ A loading indicator will be shown by default when the button triggers an Ajax re
 If you don't want this default styling, you can suppress it using the following custom CSS rules:
 
 ```css
-html .p-state-loading.p-button-text-only .p-icon-loading + .p-button-text {
+html .p-state-loading.p-button-text-only .p-button-loading-icon + .p-button-text {
     opacity: inherit;
 }
-html .p-state-loading .p-icon-loading {
+html .p-state-loading .p-button-loading-icon {
     display: none;
 }
-html .p-state-loading :is(.p-button-icon-left, .p-button-icon-right, .p-icon):not(.p-icon-loading) {
+html .p-state-loading :is(.p-button-icon-left, .p-button-icon-right, .p-icon):not(.p-button-loading-icon) {
     display: inherit;
 }
 ```

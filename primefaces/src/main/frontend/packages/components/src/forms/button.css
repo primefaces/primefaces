@@ -173,10 +173,10 @@
     }
 
     /*
-     * inline ajax status: the core prepends a spinner .p-icon-loading while the request runs. It takes the place of
-     * the icon (it gets p-button-icon-left / -right like it); a button without icon shows it next to the label.
+     * inline ajax status: the core prepends a spinner .p-button-loading-icon while the request runs. It takes the
+     * place of the icon (it gets p-button-icon-left / -right like it); a button without icon shows it next to the label.
      */
-    &.p-state-loading :is(.p-button-icon-left, .p-button-icon-right, .p-icon):not(.p-icon-loading) {
+    &.p-state-loading :is(.p-button-icon-left, .p-button-icon-right, .p-icon):not(.p-button-loading-icon) {
         display: none;
     }
 }
@@ -569,20 +569,21 @@ button.p-button::-moz-focus-inner {
         background: currentColor;
         forced-color-adjust: none;
         mask: var(--p-button-link-loading-icon) center / contain no-repeat;
-        animation: p-spin var(--p-ajaxstatus-loading-icon-animation-duration) linear infinite;
+        animation: p-spin var(--p-loading-icon-animation-duration) linear infinite;
     }
 
-    /* a link with an icon: the component puts the spinner .p-icon-loading in place of the icon (#15641) */
-    &:has(.p-icon-loading) {
+    /* a link with an icon: the component puts the spinner .p-commandlink-loading-icon in place of the icon (#15641) */
+    &:has(.p-commandlink-loading-icon) {
         &::after {
             content: none;
         }
 
-        .p-icon-loading {
+        .p-commandlink-loading-icon {
             --_icon: var(--p-button-link-loading-icon);
         }
 
-        :is(.p-icon, .ui-icon, .pi):not(.p-icon-loading) {
+        /* the icon the spinner replaces, marked by the component */
+        .p-commandlink-icon-replaced {
             display: none;
         }
     }

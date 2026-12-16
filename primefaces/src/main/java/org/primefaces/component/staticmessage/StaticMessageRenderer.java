@@ -27,6 +27,7 @@ import org.primefaces.cdk.api.FacesRendererInfo;
 import org.primefaces.component.messages.Messages;
 import org.primefaces.renderkit.CoreRenderer;
 import org.primefaces.util.ComponentScriptBuilder;
+import org.primefaces.util.HTML;
 import org.primefaces.util.LangUtils;
 
 import java.io.IOException;
@@ -113,6 +114,9 @@ public class StaticMessageRenderer extends CoreRenderer<StaticMessage> {
             // secondary and contrast show the info icon (--p-message-secondary-icon: var(--p-icon-info))
             String meaning = "secondary".equals(severity) || "contrast".equals(severity) ? "info" : severity;
             icon = "p-icon p-" + meaning + "-icon p-message-" + severity + "-icon";
+        }
+        else {
+            icon = HTML.CUSTOM_ICON_CLASS + " " + icon;
         }
         writer.startElement("span", null);
         writer.writeAttribute("class", icon, null);

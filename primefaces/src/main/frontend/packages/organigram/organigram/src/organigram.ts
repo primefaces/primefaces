@@ -317,7 +317,7 @@ export class Organigram<Cfg extends OrganigramCfg = OrganigramCfg> extends Prime
         // top icons
         const topIconContainer = $("<div class='p-organigram-icon-container'></div>").appendTo(node);
         if (nodeSource.data("icon")) {
-            const icon = $("<div class='p-organigram-icon'></div>").appendTo(topIconContainer);
+            const icon = $("<div class='p-custom-icon p-organigram-icon'></div>").appendTo(topIconContainer);
             icon.addClass(nodeSource.data("icon"));
 
             const iconPos = nodeSource.data("icon-pos");
@@ -380,8 +380,8 @@ export class Organigram<Cfg extends OrganigramCfg = OrganigramCfg> extends Prime
             // the icons of the node (collapsedIcon / expandedIcon) are switched, the default toggle icon is the same for
             // both states: its CSS follows the collapsed class of the node
             const defaultIcon = "p-icon p-toggle-icon p-organigram-toggle-icon";
-            const collapsedIcon: string = nodeSource.data("collapsed-icon") ? nodeSource.data("collapsed-icon") : defaultIcon;
-            const expandedIcon: string = nodeSource.data("expanded-icon") ? nodeSource.data("expanded-icon") : defaultIcon;
+            const collapsedIcon: string = nodeSource.data("collapsed-icon") ? "p-custom-icon " + nodeSource.data("collapsed-icon") : defaultIcon;
+            const expandedIcon: string = nodeSource.data("expanded-icon") ? "p-custom-icon " + nodeSource.data("expanded-icon") : defaultIcon;
             const initialIcon = node.hasClass("collapsed") ? collapsedIcon : expandedIcon;
 
             const expander = $("<div class='expander " + initialIcon + "'>&nbsp;</div>").appendTo(bottomIconContainer);

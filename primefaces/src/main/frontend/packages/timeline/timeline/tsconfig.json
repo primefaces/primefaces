@@ -2,6 +2,7 @@
 	"extends": "../../../tsconfig-base.json",
 	"compilerOptions": {
 		"composite": true,
+		"noUncheckedSideEffectImports": false,
 		"rootDir": ".",
 		"outDir": "dist",
 		"types": [

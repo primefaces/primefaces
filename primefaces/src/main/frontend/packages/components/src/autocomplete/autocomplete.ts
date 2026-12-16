@@ -213,8 +213,8 @@ export class AutoComplete<Cfg extends AutoCompleteCfg = AutoCompleteCfg> extends
         this.panel = this.jq.children(this.panelId);
         this.dropdown = this.jq.children('.p-button');
         // the spinner, shown by the CSS while a query runs (p-state-loading)
-        if (!this.jq.children('.p-icon-loading').length) {
-            this.jq.append('<span class="p-icon-loading p-icon p-loading-icon p-ajaxstatus-loading-icon" aria-hidden="true"></span>');
+        if (!this.jq.children('.p-autocomplete-loading-icon').length) {
+            this.jq.append('<span class="p-icon p-loading-icon p-autocomplete-loading-icon" aria-hidden="true"></span>');
         }
         this.active = true;
         this.cfg.pojo = this.hinput.length == 1;

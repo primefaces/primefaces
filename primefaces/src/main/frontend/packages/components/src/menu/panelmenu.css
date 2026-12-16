@@ -3,12 +3,12 @@
  *
  * Markup: .p-panelmenu > .p-panelmenu-panel
  *           > h3.p-panelmenu-header (p-state-active when expanded, p-state-hover, p-menuitem-outline when focused)
- *             > span.p-panelmenu-header-icon (toggle) + span.p-submenu-icon (submenu icon, optional) + a (label)
+ *             > span.p-panelmenu-header-icon (toggle) + span.p-menuitem-icon (submenu icon, optional) + a (label)
  *           + .p-panelmenu-content (p-hidden when collapsed) > ul.p-menu-list
  *             > li.p-menuitem > a.p-menuitem-link (p-state-hover) > span.p-menuitem-icon + span.p-menuitem-text
  *               (p-menuitem-outline on the text = keyboard / click focus)
  *             > li.p-menu-parent > a.p-menuitem-link[aria-expanded] > .p-panelmenu-submenu-icon (toggle)
- *               + span.p-submenu-icon + span.p-menuitem-text
+ *               + span.p-menuitem-icon + span.p-menuitem-text
  *               + ul.p-menu-list (p-hidden when collapsed)
  * Like PrimeUIX: separate bordered panels with a gap, the headers look like items.
  */
@@ -80,7 +80,7 @@
             text-decoration: none;
         }
 
-        :is(.p-menuitem-icon, .p-submenu-icon) {
+        .p-menuitem-icon {
             color: var(--p-panelmenu-item-icon-color);
             font-size: var(--p-panelmenu-item-icon-size);
         }
@@ -109,10 +109,10 @@
             color: var(--p-panelmenu-item-focus-color);
         }
 
-        &:not(.p-state-disabled):hover :is(.p-menuitem-icon, .p-submenu-icon),
-        &.p-state-hover :is(.p-menuitem-icon, .p-submenu-icon),
-        &:not(.p-state-disabled):focus-visible :is(.p-menuitem-icon, .p-submenu-icon),
-        &:not(.p-state-disabled):has(> a:focus-visible) :is(.p-menuitem-icon, .p-submenu-icon) {
+        &:not(.p-state-disabled):hover .p-menuitem-icon,
+        &.p-state-hover .p-menuitem-icon,
+        &:not(.p-state-disabled):focus-visible .p-menuitem-icon,
+        &:not(.p-state-disabled):has(> a:focus-visible) .p-menuitem-icon {
             color: var(--p-panelmenu-item-icon-focus-color);
         }
 
@@ -175,7 +175,7 @@
         transition: background var(--p-panelmenu-transition-duration), color var(--p-panelmenu-transition-duration),
             outline-color var(--p-panelmenu-transition-duration), box-shadow var(--p-panelmenu-transition-duration);
 
-        > span:is(.p-menuitem-icon, .p-submenu-icon) {
+        > span.p-menuitem-icon {
             color: var(--p-panelmenu-item-icon-color);
             font-size: var(--p-panelmenu-item-icon-size);
         }
@@ -214,10 +214,10 @@
             outline: 0 none;
         }
 
-        &:not(.p-state-disabled):hover span:is(.p-menuitem-icon, .p-submenu-icon),
-        &.p-state-hover span:is(.p-menuitem-icon, .p-submenu-icon),
-        &:has(> .p-menuitem-outline) span:is(.p-menuitem-icon, .p-submenu-icon),
-        &:not(.p-state-disabled):focus-visible span:is(.p-menuitem-icon, .p-submenu-icon) {
+        &:not(.p-state-disabled):hover span.p-menuitem-icon,
+        &.p-state-hover span.p-menuitem-icon,
+        &:has(> .p-menuitem-outline) span.p-menuitem-icon,
+        &:not(.p-state-disabled):focus-visible span.p-menuitem-icon {
             color: var(--p-panelmenu-item-icon-focus-color);
         }
 

@@ -25,6 +25,9 @@ Look into [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../
     * PrimeFaces does not ship jQuery UI and jQuery UI Touch Punch anymore. Drag and drop, sorting and resizing are PrimeFaces' own implementation based on pointer events (mouse, pen and touch): `PrimeFaces.interactions`; positioning and effects are `PrimeFaces.utils.position` and `PrimeFaces.effects` (Web Animations API), see [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../migrationguide/17_0_0?id=jquery-ui).
     * The resource `jquery/jquery-plugins.js` was removed, its remaining jQuery extensions are part of `core.js`.
     * The jQuery TouchSwipe plugin was removed, swipe and long tap are `PrimeFaces.interactions.swipe` (pointer events).
+* PrimeIcons removed
+    * PrimeFaces does not ship PrimeIcons anymore, applications that use `pi pi-*` classes add the icon font themselves, see [Font Icons](/core/fonticons.md).
+    * The icons the components draw themselves can be used in applications as well: `icon="p-icon p-trash-icon"`, see [PrimeFaces Internal Icons](/core/fonticons.md?id=primefaces-internal-icons).
 * Calendar removed
     * `p:calendar` (based on the jQuery UI datepicker) was removed, use [DatePicker](/components/datepicker.md) instead, see [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../migrationguide/17_0_0?id=calendar).
 * Tag

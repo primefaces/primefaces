@@ -52,7 +52,7 @@ public class CoreHead002Test extends AbstractPrimePageTest {
         List<WebElement> scriptElements = body.findElements(By.cssSelector("script[src]"));
 
         // Act & Assert
-        assertEquals(6, headElements.size());
+        assertEquals(5, headElements.size());
         // <f:facet name="first">
         WebElement viewportMeta = headElements.get(0);
         assertEquals("meta", viewportMeta.getTagName());
@@ -64,17 +64,13 @@ public class CoreHead002Test extends AbstractPrimePageTest {
         assertEquals("link", themeCss.getTagName());
         assertTrue(themeCss.getDomAttribute("href").contains("theme.css"));
 
-        WebElement primeiconsCss = headElements.get(2);
-        assertEquals("link", primeiconsCss.getTagName());
-        assertTrue(primeiconsCss.getDomAttribute("href").contains("primeicons.css"));
-
         // Title
-        WebElement titleTag = headElements.get(3);
+        WebElement titleTag = headElements.get(2);
         assertEquals("title", titleTag.getTagName());
 
 
         // <f:facet name="last">
-        WebElement webMeta = headElements.get(4);
+        WebElement webMeta = headElements.get(3);
         assertEquals("meta", webMeta.getTagName());
         assertEquals("mobile-web-app-capable", webMeta.getDomAttribute("name"));
         assertEquals("yes", webMeta.getDomAttribute("content"));

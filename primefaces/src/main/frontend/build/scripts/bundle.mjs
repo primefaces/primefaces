@@ -458,6 +458,16 @@ function createBaseOptions() {
         format: "iife",
         platform: "browser",
         legalComments: "external",
+        // The compiler options that affect the output, instead of those of tsconfig-base.json: "strict" is for the type check
+        // only there, esbuild would also add "use strict" to the bundles. Bundled libraries (juxtapose, webcamjs, downloadjs)
+        // assign undeclared variables or use arguments.callee, which throws in strict mode.
+        tsconfigRaw: {
+            compilerOptions: {
+                alwaysStrict: false,
+                useDefineForClassFields: false,
+                verbatimModuleSyntax: true,
+            },
+        },
         metafile: true,
         minify: Env.IsProduction,
         sourcemap: Env.IsProduction ? false : "inline",

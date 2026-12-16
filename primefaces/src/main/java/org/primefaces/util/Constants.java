@@ -48,7 +48,6 @@ public class Constants {
         public static final String MARK_INPUT_AS_INVALID_ON_ERROR_MSG = "primefaces.MARK_INPUT_AS_INVALID_ON_ERROR_MSG";
         public static final String MOVE_SCRIPTS_TO_BOTTOM = "primefaces.MOVE_SCRIPTS_TO_BOTTOM";
         public static final String MULTI_VIEW_STATE_STORE = "primefaces.MULTI_VIEW_STATE_STORE";
-        public static final String PRIME_ICONS = "primefaces.PRIME_ICONS";
         public static final String RESET_VALUES = "primefaces.RESET_VALUES";
         public static final String SUBMIT = "primefaces.SUBMIT";
         public static final String THEME = "primefaces.THEME";

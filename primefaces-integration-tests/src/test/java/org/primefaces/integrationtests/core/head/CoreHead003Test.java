@@ -68,7 +68,7 @@ public class CoreHead003Test extends AbstractPrimePageTest {
         List<WebElement> headElements = head.findElements(By.tagName("*"));
         List<WebElement> headScriptElements = head.findElements(By.cssSelector("script[src]"));
         List<WebElement> scriptElements = body.findElements(By.cssSelector("script[src]"));
-        int expectedHeadElementsSize = isChartJsIncluded ? 8 : 7;
+        int expectedHeadElementsSize = isChartJsIncluded ? 7 : 6;
         assertEquals(expectedHeadElementsSize, headElements.size(), "Header elements not expected size");
 
         // <f:facet name="first">
@@ -82,29 +82,25 @@ public class CoreHead003Test extends AbstractPrimePageTest {
         assertEquals("link", themeCss.getTagName());
         assertTrue(themeCss.getDomAttribute("href").contains("theme.css"));
 
-        WebElement primeiconsCss = headElements.get(2);
-        assertEquals("link", primeiconsCss.getTagName());
-        assertTrue(primeiconsCss.getDomAttribute("href").contains("primeicons.css"));
-
-        WebElement componentsCss = headElements.get(3);
+        WebElement componentsCss = headElements.get(2);
         assertEquals(componentsCss.getTagName(), "link");
         assertTrue(componentsCss.getDomAttribute("href").contains("components.css"));
 
         // Title
-        WebElement titleTag = headElements.get(4);
+        WebElement titleTag = headElements.get(3);
         assertEquals("title", titleTag.getTagName());
 
          // <f:facet name="last">
-        WebElement webMeta = headElements.get(5);
+        WebElement webMeta = headElements.get(4);
         assertEquals(webMeta.getTagName(), "meta");
         assertEquals(webMeta.getDomAttribute("name"), "mobile-web-app-capable");
         assertEquals(webMeta.getDomAttribute("content"), "yes");
 
-        WebElement inlineStyle = headElements.get(6);
+        WebElement inlineStyle = headElements.get(5);
         assertEquals("style", inlineStyle.getTagName());
 
         if (isChartJsIncluded) {
-            WebElement chartJs = headElements.get(7);
+            WebElement chartJs = headElements.get(6);
             assertEquals("script", chartJs.getTagName());
             assertTrue(chartJs.getDomAttribute("src").contains("chart/chart.js"));
         }

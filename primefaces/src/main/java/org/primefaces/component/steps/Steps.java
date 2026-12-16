@@ -46,7 +46,7 @@ public class Steps extends StepsBaseImpl {
     public static final String VISITED_ITEM_CLASS = "p-steps-item p-state-default";
     public static final String EXECUTABLE_ITEM_CLASS = "p-steps-item-executable";
     public static final String STEP_NUMBER_CLASS = "p-steps-number";
-    public static final String STEP_NUMBER_ICON_CLASS = "p-steps-number-icon";
+    public static final String STEP_NUMBER_ICON_CLASS = "p-custom-icon p-steps-number-icon";
     public static final String STEP_TITLE_CLASS = "p-steps-title";
 
     @Override

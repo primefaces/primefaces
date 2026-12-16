@@ -40,16 +40,17 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class CommandLink006Test extends AbstractPrimePageTest {
 
     private static final String LOADING = "p-state-loading";
-    private static final String SPINNER = "p-icon-loading";
+    private static final String SPINNER = "p-commandlink-loading-icon";
 
     // state of a link: loading class, link / icon visible, the spinner element in place of the icon, a ::after spinner
     private static final String STATE = "var l = document.getElementById(arguments[0]);"
-                + " var icon = l.querySelector('.pi-search');"
+                + " var icon = l.querySelector('.pi-search, .fa-search, .bi-search');"
                 + " var load = l.querySelector('.' + arguments[2]);"
                 + " var after = getComputedStyle(l, '::after').content;"
                 + " return { loading: l.classList.contains(arguments[1]),"
                 + " linkVisible: l.getBoundingClientRect().width > 0,"
                 + " iconVisible: !!icon && getComputedStyle(icon).display !== 'none',"
+                + " otherIconHidden: Array.from(l.querySelectorAll('.pi-star')).some(i => getComputedStyle(i).display === 'none'),"
                 + " spinner: !!load && getComputedStyle(load).display !== 'none' && load.getBoundingClientRect().width > 0"
                 + " && load.nextElementSibling === icon,"
                 + " afterSpinner: after !== 'none' && after !== 'normal',"
@@ -89,6 +90,27 @@ class CommandLink006Test extends AbstractPrimePageTest {
         assertNoJavascriptErrors();
     }
 
+    @Test
+    @Order(4)
+    @DisplayName("CommandLink: p-custom-icon marks the icon of any icon font, the spinner takes its place during AJAX")
+    void iconOfOtherIconFont(Page page) {
+        assertIconReplaced(page, page.linkIconFont);
+    }
+
+    @Test
+    @Order(5)
+    @DisplayName("CommandLink: a Font Awesome icon is replaced by the spinner during AJAX")
+    void fontAwesome(Page page) {
+        assertIconReplaced(page, page.linkFontAwesome);
+    }
+
+    @Test
+    @Order(6)
+    @DisplayName("CommandLink: only the first of several icons is replaced by the spinner during AJAX")
+    void severalIcons(Page page) {
+        assertIconReplaced(page, page.linkIcons);
+    }
+
     private void assertIconReplaced(Page page, CommandLink link) {
         // Act
         link.clickUnguarded();
@@ -98,6 +120,7 @@ class CommandLink006Test extends AbstractPrimePageTest {
         assertEquals(Boolean.TRUE, during.get("loading"), "loading " + during);
         assertEquals(Boolean.TRUE, during.get("linkVisible"), "link visible " + during);
         assertEquals(Boolean.FALSE, during.get("iconVisible"), "icon hidden " + during);
+        assertEquals(Boolean.FALSE, during.get("otherIconHidden"), "other icons stay visible " + during);
         assertEquals(Boolean.TRUE, during.get("spinner"), "spinner in place of the icon " + during);
         assertEquals(Boolean.FALSE, during.get("afterSpinner"), "no second spinner " + during);
 
@@ -123,6 +146,15 @@ class CommandLink006Test extends AbstractPrimePageTest {
 
         @FindBy(id = "form:linkIconText")
         CommandLink linkIconText;
+
+        @FindBy(id = "form:linkIconFont")
+        CommandLink linkIconFont;
+
+        @FindBy(id = "form:linkFontAwesome")
+        CommandLink linkFontAwesome;
+
+        @FindBy(id = "form:linkIcons")
+        CommandLink linkIcons;
 
         @FindBy(id = "form:linkText")
         CommandLink linkText;

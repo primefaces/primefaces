@@ -354,12 +354,15 @@ public class HTML {
     public static final String ARIA_ROLE_SEPARATOR = "separator";
     public static final String ARIA_ROLE_TEXTBOX = "textbox";
 
+    /** Icon of the application (any icon font), the counterpart of <code>p-icon</code>: the icons the components draw themselves. */
+    public static final String CUSTOM_ICON_CLASS = "p-custom-icon";
+
     public static final String BUTTON_TEXT_ONLY_BUTTON_CLASS = "p-button p-component p-state-default p-button-text-only";
     public static final String BUTTON_ICON_ONLY_BUTTON_CLASS = "p-button p-component p-state-default p-button-icon-only";
     public static final String BUTTON_TEXT_ICON_LEFT_BUTTON_CLASS = "p-button p-component p-state-default p-button-text-icon-left";
     public static final String BUTTON_TEXT_ICON_RIGHT_BUTTON_CLASS = "p-button p-component p-state-default p-button-text-icon-right";
-    public static final String BUTTON_LEFT_ICON_CLASS = "p-button-icon-left p-c";
-    public static final String BUTTON_RIGHT_ICON_CLASS = "p-button-icon-right p-c";
+    public static final String BUTTON_LEFT_ICON_CLASS = "p-custom-icon p-button-icon-left p-c";
+    public static final String BUTTON_RIGHT_ICON_CLASS = "p-custom-icon p-button-icon-right p-c";
     public static final String BUTTON_TEXT_CLASS = "p-button-text p-c";
     public static final String BUTTON_TEXT_ONLY_BUTTON_FLAT_CLASS = "p-button p-component p-state-default p-button-text-only";
 

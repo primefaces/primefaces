@@ -45,7 +45,7 @@
             box-shadow: var(--p-notificationbar-close-button-focus-ring-shadow);
         }
 
-        .pi {
+        .p-custom-icon {
             font-size: var(--p-message-close-icon-size);
         }
     }

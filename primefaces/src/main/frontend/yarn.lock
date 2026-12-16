@@ -295,6 +295,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@isaacs/nonrecursive-glob-match@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.0"
+  checksum: 10c0/89f8535f3d8147649360de992f58fba2b0e97b687e18cdc16c5b34a6c52afff4f474d05c5a0b6411708614f368cf19c41b037d3a1c6c6821e02aee967d888e98
+  languageName: node
+  linkType: hard
+
 "@kurkle/color@npm:^0.6.6":
   version: 0.6.6
   resolution: "@kurkle/color@npm:0.6.6"
@@ -331,7 +338,7 @@ __metadata:
     "@types/jquery-cropper": "npm:1.0.4"
     "@types/js-cookie": "npm:3.0.6"
     "@types/moment-jdateformatparser": "npm:1.2.0"
-    "@types/node": "npm:26.6.11"
+    "@types/node": "npm:26.6.12"
     "@types/pnpapi": "npm:0.0.5"
     "@types/raphael": "npm:2.3.10"
     "@types/webcamjs": "npm:1.0.0"
@@ -357,18 +364,17 @@ __metadata:
     jsplumb: "npm:2.15.6"
     keycharm: "npm:0.4.0"
     libphonenumber-js: "npm:1.13.18"
-    lucide-static: "npm:1.89.0"
+    lucide-static: "npm:1.93.0"
     moment: "npm:2.31.0"
     moment-jdateformatparser: "npm:1.2.1"
     moment-timezone: "npm:0.6.6"
-    primeicons: "npm:7.0.0"
-    primelocale: "npm:2.8.0"
+    primelocale: "npm:2.9.0"
     propagating-hammerjs: "npm:3.0.0"
     quill: "npm:2.0.3"
     raphael: "npm:2.3.0"
     typedoc: "npm:0.28.20"
     typedoc-plugin-missing-exports: "npm:4.1.4"
-    typescript: "npm:5.9.3"
+    typescript: "npm:6.0.3"
     uuid: "npm:14.0.3"
     vis-data: "npm:8.0.6"
     vis-timeline: "npm:8.6.0"
@@ -499,12 +505,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:26.6.11":
-  version: 26.6.11
-  resolution: "@types/node@npm:26.6.11"
+"@types/node@npm:26.6.12":
+  version: 26.6.12
+  resolution: "@types/node@npm:26.6.12"
   dependencies:
     undici-types: "npm:~8.9.0"
-  checksum: 10c0/9771f1140557ee98f65de05fdc50a4da8d0e602bbbedf206b41f679f95fb52c9a39d854ad813dc3e4f1fb9a4c22f1b4d324607eb299670c515d3ab093701e815
+  checksum: 10c0/b14bf7f9c70115e5fb5d908e59546ec1573a3f04b3df49d49f35e1f439871361e52f585c7e4cb1c4d49e4246aa06f6909bce2570b63803eee13ccfa555786d31
   languageName: node
   linkType: hard
 
@@ -663,12 +669,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"brace-expansion@npm:^5.0.8":
-  version: 5.1.4
-  resolution: "brace-expansion@npm:5.1.4"
+"brace-expansion@npm:^5.0.12":
+  version: 5.1.5
+  resolution: "brace-expansion@npm:5.1.5"
   dependencies:
     balanced-match: "npm:^4.0.2"
-  checksum: 10c0/6ee4d862ff25029b3d8955a1add3644a25e70832167e4ec92cbcdf2990491fa37ed5f352cdaaaee8ff26437552196d54a211e43125aa6197aa6ab4b185b3c2f7
+  checksum: 10c0/7ac95d9976c45eefe314b8ccd62ccadbbe1d4ba03aaf0908e0194274357cd80f3a6d40f293af810b8dc1584c8bfda973139db4e45c2826775d7a1915a4d7380a
   languageName: node
   linkType: hard
 
@@ -948,10 +954,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lucide-static@npm:1.89.0":
-  version: 1.89.0
-  resolution: "lucide-static@npm:1.89.0"
-  checksum: 10c0/2464eaa6acf1bd770c70578e14c607fc7ff9a6498022af8fa82b2e864cde239708b4b12a776615a029fdba966e90003367544721e93652c21ca1da0492a72ad3
+"lucide-static@npm:1.93.0":
+  version: 1.93.0
+  resolution: "lucide-static@npm:1.93.0"
+  checksum: 10c0/f83a41b513ce0da7364e8709e55714c05757feb7e1435df574c86e5584d18f8ef39d0780ae0446d1b358ad2fe47cc89a4c8cf8568dc2be77997ad4b3c69b4e2d
   languageName: node
   linkType: hard
 
@@ -985,12 +991,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^10.2.5":
-  version: 10.2.6
-  resolution: "minimatch@npm:10.2.6"
+"minimatch@npm:11.0.13":
+  version: 11.0.13
+  resolution: "minimatch@npm:11.0.13"
   dependencies:
-    brace-expansion: "npm:^5.0.8"
-  checksum: 10c0/4559a836243b98bd4d17ea9f7edae698717c76399eea7be374f3737f33164e4907f19e9726891ddeb122f750a5a7fa80d2ac43e851d6e5984dc4ff42ec127d3a
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.0"
+    brace-expansion: "npm:^5.0.12"
+  checksum: 10c0/4f6e8c5f2a0832c24827452e30006566542ee799146badf286fb15981ba2569d215c42cf975514730b93328a13a172c24d1a6362af3ae09244899efc6edfe308
   languageName: node
   linkType: hard
 
@@ -1031,17 +1038,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"primeicons@npm:7.0.0":
-  version: 7.0.0
-  resolution: "primeicons@npm:7.0.0"
-  checksum: 10c0/a7f6344d6db49e785d2040b35f8cae761d15bb8f8ee70ade8981d45438245414e913fe7235921122aade2b0a11a032c98b44dc527be2da11aa791ff145099c06
-  languageName: node
-  linkType: hard
-
-"primelocale@npm:2.8.0":
-  version: 2.8.0
-  resolution: "primelocale@npm:2.8.0"
-  checksum: 10c0/4aa90bb6e5f73e1f093dc5c262a0e1320ea7a7e11fdc8bafd67f91fd2628f1311c34279df6b5bbe86b59f7ba1881bcb3447b88e0b4d670ed5755b56979ff7296
+"primelocale@npm:2.9.0":
+  version: 2.9.0
+  resolution: "primelocale@npm:2.9.0"
+  checksum: 10c0/d0fa73e79c22600d609829e0eb2c523736a42cdcd114050d1488d81afbd155b2548fea161b774d2f51ed88a3a2dad6aea261034894320f30a6258c134ce1f61a
   languageName: node
   linkType: hard
 
@@ -1126,23 +1126,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@npm:5.9.3":
-  version: 5.9.3
-  resolution: "typescript@npm:5.9.3"
+"typescript@npm:6.0.3":
+  version: 6.0.3
+  resolution: "typescript@npm:6.0.3"
   bin:
     tsc: bin/tsc
     tsserver: bin/tsserver
-  checksum: 10c0/6bd7552ce39f97e711db5aa048f6f9995b53f1c52f7d8667c1abdc1700c68a76a308f579cd309ce6b53646deb4e9a1be7c813a93baaf0a28ccd536a30270e1c5
+  checksum: 10c0/4a25ff5045b984370f48f196b3a0120779b1b343d40b9a68d114ea5e5fff099809b2bb777576991a63a5cd59cf7bffd96ff6fe10afcefbcb8bd6fb96ad4b6606
   languageName: node
   linkType: hard
 
-"typescript@patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>":
-  version: 5.9.3
-  resolution: "typescript@patch:typescript@npm%3A5.9.3#optional!builtin<compat/typescript>::version=5.9.3&hash=5786d5"
+"typescript@patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>":
+  version: 6.0.3
+  resolution: "typescript@patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>::version=6.0.3&hash=5786d5"
   bin:
     tsc: bin/tsc
     tsserver: bin/tsserver
-  checksum: 10c0/ad09fdf7a756814dce65bc60c1657b40d44451346858eea230e10f2e95a289d9183b6e32e5c11e95acc0ccc214b4f36289dcad4bf1886b0adb84d711d336a430
+  checksum: 10c0/2f25c74e65663c248fa1ade2b8459d9ce5372ff9dad07067310f132966ebec1d93f6c42f0baf77a6b6a7a91460463f708e6887013aaade22111037457c6b25df
   languageName: node
   linkType: hard
 

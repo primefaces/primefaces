@@ -106,14 +106,14 @@ public class ToggleSwitchRenderer extends InputRenderer<ToggleSwitch> {
         // on icon
         if (LangUtils.isNotEmpty(component.getOnIcon())) {
             writer.startElement("span", null);
-            writer.writeAttribute("class", component.getOnIcon(), null);
+            writer.writeAttribute("class", HTML.CUSTOM_ICON_CLASS + " " + component.getOnIcon(), null);
             writer.endElement("span");
         }
 
         // off icon
         if (LangUtils.isNotEmpty(component.getOffIcon())) {
             writer.startElement("span", null);
-            writer.writeAttribute("class", component.getOffIcon(), null);
+            writer.writeAttribute("class", HTML.CUSTOM_ICON_CLASS + " " + component.getOffIcon(), null);
             writer.endElement("span");
         }
 

@@ -5,7 +5,10 @@
       xmlns:p="primefaces">
 
     <f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
-        <h:head/>
+        <h:head>
+            <!-- stands in for an icon font (PrimeFaces ships none): the icon has a size, in the vendor layer like a font -->
+            <style>@layer primefaces.vendor { .pi { display: inline-block; width: 1em; height: 1em; } }</style>
+        </h:head>
 
         <h:body>
             <h:form id="form">
@@ -15,6 +18,18 @@
 
                 <p:commandLink id="linkIconText" action="#{commandLink006.sleep}" update="clicks">
                     <i class="ui-icon pi pi-search"></i> Search
+                </p:commandLink>
+
+                <p:commandLink id="linkIconFont" action="#{commandLink006.sleep}" update="clicks">
+                    <i class="p-custom-icon bi bi-search"></i> Search
+                </p:commandLink>
+
+                <p:commandLink id="linkFontAwesome" action="#{commandLink006.sleep}" update="clicks">
+                    <i class="fa-solid fa-search"></i> Search
+                </p:commandLink>
+
+                <p:commandLink id="linkIcons" action="#{commandLink006.sleep}" update="clicks">
+                    <i class="pi pi-search"></i> Search <i class="pi pi-star"></i>
                 </p:commandLink>
 
                 <p:commandLink id="linkText" action="#{commandLink006.sleep}" update="clicks" value="Search"/>

@@ -19,6 +19,7 @@
 @import url("./src/base/document.css") layer(primefaces.components);
 @import url("./src/base/grid.css") layer(primefaces.components);
 @import url("./src/base/helpers.css") layer(primefaces.components);
+@import url("./src/base/icons.css") layer(primefaces.components);
 @import url("./src/base/scrollbar.css") layer(primefaces.components);
 
 /* shared */

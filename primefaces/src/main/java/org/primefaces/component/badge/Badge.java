@@ -51,7 +51,7 @@ public class Badge extends BadgeBaseImpl {
     public static final String SEVERITY_SECONDARY_CLASS = "p-badge-secondary";
     public static final String SEVERITY_HELP_CLASS = "p-badge-help";
     public static final String LABEL_CLASS = "p-badge-label";
-    public static final String ICON_CLASS = "p-badge-icon";
+    public static final String ICON_CLASS = "p-custom-icon p-badge-icon";
 
     public BadgeRenderer getRenderer() {
         return (BadgeRenderer) getFacesContext().getRenderKit().getRenderer(getFamily(), getRendererType());

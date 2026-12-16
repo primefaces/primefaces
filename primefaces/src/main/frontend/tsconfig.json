@@ -41,7 +41,6 @@
         { "path": "./packages/moment/moment-timezone-with-data" },
         { "path": "./packages/organigram/organigram" },
         { "path": "./packages/photocam/photocam" },
-        { "path": "./packages/primeicons/primeicons" },
         { "path": "./packages/printer/printer" },
         { "path": "./packages/raphael/raphael" },
         { "path": "./packages/schedule/schedule" },

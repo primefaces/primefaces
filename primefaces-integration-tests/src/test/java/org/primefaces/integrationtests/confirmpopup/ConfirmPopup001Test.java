@@ -58,7 +58,7 @@ class ConfirmPopup001Test extends AbstractPrimePageTest {
         // Assert
         assertTrue(popup.isVisible());
         assertEquals("Are you sure you want to proceed?", popup.getMessage().getText());
-        assertEquals("p-confirm-popup-icon pi pi-exclamation-triangle", popup.getIcon().getAttribute("class"));
+        assertEquals("p-custom-icon p-confirm-popup-icon pi pi-exclamation-triangle", popup.getIcon().getAttribute("class"));
         assertConfiguration(popup.getClientConfiguration());
     }
 
@@ -165,7 +165,7 @@ class ConfirmPopup001Test extends AbstractPrimePageTest {
         // Assert
         assertTrue(popup.isVisible());
         assertTrue(page.messages.isEmpty());
-        assertCss(popup.getIcon(), "p-confirm-popup-icon pi pi-question-circle");
+        assertCss(popup.getIcon(), "p-custom-icon p-confirm-popup-icon pi pi-question-circle");
         assertConfiguration(popup.getClientConfiguration());
     }
 
