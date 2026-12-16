@@ -186,6 +186,19 @@ textarea::placeholder {
     vertical-align: top;
 }
 
+/*
+ * The browser draws the native resizer square into the end corner and ignores border-radius: a large radius (Glass,
+ * Metal) cuts through it. That corner stays at most 4px round. Specificity 0,1,1 / 0,2,1 (filled): above .p-inputfield,
+ * below the square inner corners of the inputGroup.
+ */
+textarea.p-inputfield:where(:not(.p-inputtextarea-resizable)) {
+    border-end-end-radius: min(var(--p-inputtext-border-radius), 4px);
+
+    &:is(.p-input-filled *, .p-input-filled) {
+        border-end-end-radius: min(var(--p-form-field-filled-bottom-border-radius), 4px);
+    }
+}
+
 /* p:inputTextarea autoResize */
 .p-inputtextarea-resizable {
     overflow: hidden;
