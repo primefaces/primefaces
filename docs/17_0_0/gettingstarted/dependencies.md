@@ -11,7 +11,7 @@ any 3rd part work incorporated are compatible with the PrimeFaces Licenses.
 | Jakarta Expression Language | | | 5.0+ | Required | Apache Tomcat, Eclipse Jetty, ... |
 | Jakarta Validation | | | 3.0+ | Optional | Hibernate Validator, Apache BVal, ... |
 | Jakarta XML Binding API | jakarta.xml.bind | jakarta.xml.bind-api | 4.0.2 | Optional | PhotoCam, VirusTotal virus scanner (if not provided by the application server) |
-| Libre OpenPDF | com.github.librepdf | openpdf | 2.0.6 | Optional | DataExporter (PDF) |
+| Libre OpenPDF | com.github.librepdf | openpdf | 2.0.7 | Optional | DataExporter (PDF) |
 | Apache POI | org.apache.poi | poi | 6.0.0 | Optional | DataExporter (Excel XLS or XML) |
 | Apache POI | org.apache.poi | poi-ooxml | 6.0.0 | Optional | DataExporter (Excel XLSX) |
 | RSS Reader | com.apptasticsoftware | rssreader | 3.12.0 | Optional | FeedReader |
