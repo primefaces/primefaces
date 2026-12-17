@@ -32,11 +32,26 @@
     .p-knob-range {
         fill: none;
         stroke: var(--p-knob-range-background);
+        transition: stroke var(--p-transition-duration);
     }
 
     .p-knob-value {
         fill: none;
         stroke: var(--p-knob-value-background);
+        transition: stroke var(--p-transition-duration);
+    }
+
+    /* no tokens: mixed here, so the states follow the foregroundColor / backgroundColor attributes */
+    &:not(.p-state-disabled) .p-knob-svg:hover .p-knob-range {
+        stroke: color-mix(in srgb, var(--p-knob-range-background), var(--p-text-muted-color) 30%);
+    }
+
+    &:not(.p-state-disabled) .p-knob-svg:active {
+        cursor: grabbing;
+
+        .p-knob-value {
+            stroke: color-mix(in srgb, var(--p-knob-value-background), var(--p-content-background) 25%);
+        }
     }
 
     .p-knob-label {

@@ -42,12 +42,6 @@ export class SelectBooleanCheckbox<Cfg extends SelectBooleanCheckboxCfg = Select
         }
         this.box.removeClass('p-state-disabled')
             .off('.selectBooleanCheckbox')
-            .on('mouseenter.selectBooleanCheckbox', () => {
-                this.box.addClass('p-state-hover');
-            })
-            .on('mouseleave.selectBooleanCheckbox', () => {
-                this.box.removeClass('p-state-hover');
-            })
             .on('click.selectBooleanCheckbox', () => {
                 this.input.trigger('click').trigger('focus.selectBooleanCheckbox');
             });
@@ -72,6 +66,15 @@ export class SelectBooleanCheckbox<Cfg extends SelectBooleanCheckboxCfg = Select
             .on('click.selectBooleanCheckbox', () => {
                 this.toggle();
                 this.input.trigger('focus');
+            });
+
+        // the label is part of the checkbox: it shows the hover state of the box too
+        this.box.add(this.itemLabel)
+            .on('mouseenter.selectBooleanCheckbox', () => {
+                this.box.addClass('p-state-hover');
+            })
+            .on('mouseleave.selectBooleanCheckbox', () => {
+                this.box.removeClass('p-state-hover');
             });
     }
 

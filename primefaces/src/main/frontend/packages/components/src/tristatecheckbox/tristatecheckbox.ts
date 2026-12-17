@@ -43,13 +43,16 @@ export class TriStateCheckbox<Cfg extends TriStateCheckboxCfg = TriStateCheckbox
 
         //bind events if not disabled/readonly
         if (!this.disabled) {
-            this.box.on('mouseenter.triStateCheckbox', () => {
-                this.box.addClass('p-state-hover');
-            })
-            .on('mouseleave.triStateCheckbox', () => {
-                this.box.removeClass('p-state-hover');
-            })
-            .on('click.triStateCheckbox', () => {
+            // the label is part of the checkbox: it shows the hover state of the box too
+            this.box.add(this.itemLabel)
+                .on('mouseenter.triStateCheckbox', () => {
+                    this.box.addClass('p-state-hover');
+                })
+                .on('mouseleave.triStateCheckbox', () => {
+                    this.box.removeClass('p-state-hover');
+                });
+
+            this.box.on('click.triStateCheckbox', () => {
                 this.toggle(1);
                 this.input.trigger('focus');
             });

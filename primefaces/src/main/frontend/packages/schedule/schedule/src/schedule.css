@@ -153,6 +153,12 @@
         border-radius: var(--p-schedule-event-border-radius);
     }
 
+    /* an image above the background color: it also works for events with their own color */
+    .fc-h-event:hover,
+    .fc-v-event:hover {
+        background-image: linear-gradient(var(--p-schedule-event-hover-overlay), var(--p-schedule-event-hover-overlay));
+    }
+
     .fc-daygrid-event {
         border-radius: var(--p-schedule-event-border-radius);
     }

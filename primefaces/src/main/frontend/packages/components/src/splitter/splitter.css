@@ -39,6 +39,7 @@
         }
     }
 
+    .p-splitter-gutter:hover,
     .p-splitter-gutter-resizing {
         background: var(--p-splitter-gutter-resizing-background);
     }

@@ -124,6 +124,15 @@
         border-radius: var(--p-form-field-border-radius);
         font-size: var(--p-form-field-sm-font-size);
 
+        label {
+            transition: background var(--p-transition-duration), color var(--p-transition-duration);
+
+            &:hover {
+                color: var(--p-text-color);
+                background: var(--p-content-hover-background);
+            }
+        }
+
         label:first-of-type {
             border-radius: var(--p-form-field-border-radius) 0 0 var(--p-form-field-border-radius);
         }

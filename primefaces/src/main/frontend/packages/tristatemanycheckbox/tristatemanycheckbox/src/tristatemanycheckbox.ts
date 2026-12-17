@@ -59,10 +59,20 @@ export class TriStateManyCheckbox<Cfg extends TriStateManyCheckboxCfg = TriState
      */
     private bindEvents(): void {
         this.boxes.on('click.tristatemanycheckbox', (e) => this.onClick(this.boxes.index(e.currentTarget)));
-        this.labels.on('click.tristatemanycheckbox', (e) => {
-            e.preventDefault();
-            this.onClick(this.labels.index(e.currentTarget));
-        });
+        this.labels
+            .on('click.tristatemanycheckbox', (e) => {
+                e.preventDefault();
+                this.onClick(this.labels.index(e.currentTarget));
+            })
+            // the label is part of the checkbox: it shows the hover state of the box too
+            .on('mouseenter.tristatemanycheckbox', (e) => {
+                this.boxes.eq(this.labels.index(e.currentTarget))
+                    .addClass('p-state-hover');
+            })
+            .on('mouseleave.tristatemanycheckbox', (e) => {
+                this.boxes.eq(this.labels.index(e.currentTarget))
+                    .removeClass('p-state-hover');
+            });
 
         this.inputs
             .on('focus.tristatemanycheckbox', (e) => this.boxes.eq(this.inputs.index(e.currentTarget)).addClass('p-state-focus'))

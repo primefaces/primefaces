@@ -116,6 +116,7 @@ handy to specify the dimensions of the slider. Following is the list of structur
 .p-slider-range-min | Range from the minimum to the handle (range="min")
 .p-slider-range-max | Range from the handle to the maximum (range="max")
 .p-slider-animate | Main container element while the handles move animated
+.p-slider-dragging | Main container element while a handle is dragged
 .p-state-disabled | Main container element of a disabled slider
 .p-state-readonly | Main container element of a readonly slider
 

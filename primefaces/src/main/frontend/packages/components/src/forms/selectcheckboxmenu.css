@@ -430,7 +430,7 @@
                 border-color var(--p-list-option-transition-duration), box-shadow var(--p-list-option-transition-duration),
                 outline-color var(--p-list-option-transition-duration);
 
-            &.p-state-hover {
+            &:not(.p-state-disabled):hover {
                 background: var(--p-multiselect-option-focus-background);
                 color: var(--p-multiselect-option-focus-color);
             }
@@ -441,7 +441,7 @@
                 font-weight: var(--p-multiselect-option-selected-font-weight);
             }
 
-            &.p-state-highlight.p-state-hover {
+            &.p-state-highlight:not(.p-state-disabled):hover {
                 background: var(--p-multiselect-option-selected-focus-background);
                 color: var(--p-multiselect-option-selected-focus-color);
             }

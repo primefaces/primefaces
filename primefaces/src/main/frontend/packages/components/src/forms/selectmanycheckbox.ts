@@ -84,19 +84,19 @@ export class SelectManyCheckbox<Cfg extends SelectManyCheckboxCfg = SelectManyCh
             this.toggle(input, checkbox, e);
         });
 
-        this.labels.filter(':not(.p-state-disabled)').off(namespace).on('click' + namespace, (e) => {
-            const target = $(PrimeFaces.escapeClientId($(e.currentTarget).attr('for') ?? ''));
-            let checkbox: JQuery;
-
-            // checks if target is input or not(custom labels)
-            if (target.is(':input')) {
-                checkbox = target.parent().next();
-            }
-            else {
-                checkbox = target.children('.p-chkbox-box'); // custom layout
-            }
-
-            checkbox.trigger('click');
+        this.labels.filter(':not(.p-state-disabled)').off(namespace)
+        .on('mouseenter' + namespace, (e) => {
+            this.findCheckbox($(e.currentTarget))
+                .not('.p-state-disabled')
+                .addClass('p-state-hover');
+        })
+        .on('mouseleave' + namespace, (e) => {
+            this.findCheckbox($(e.currentTarget))
+                .removeClass('p-state-hover');
+        })
+        .on('click' + namespace, (e) => {
+            this.findCheckbox($(e.currentTarget))
+                .trigger('click');
 
             e.preventDefault();
         });
@@ -118,6 +118,18 @@ export class SelectManyCheckbox<Cfg extends SelectManyCheckboxCfg = SelectManyCh
                 e.stopPropagation();
             }
         });
+    }
+
+    /**
+     * Finds the visible checkbox of the given label.
+     * @param label A label of a checkbox.
+     * @returns The visible checkbox the label belongs to.
+     */
+    private findCheckbox(label: JQuery): JQuery {
+        const target = $(PrimeFaces.escapeClientId(label.attr('for') ?? ''));
+
+        // checks if target is input or not(custom labels)
+        return target.is(':input') ? target.parent().next() : target.children('.p-chkbox-box');
     }
 
     /**

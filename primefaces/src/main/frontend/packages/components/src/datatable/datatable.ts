@@ -3956,6 +3956,8 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
 
         }
         else if(this.cfg.editMode === 'cell') {
+            this.jq.addClass('p-datatable-cell-edit');
+
             var originalCellSelector = '> tr > .p-editable-column',
             cellSelector = this.cfg.cellSeparator || originalCellSelector,
             editEvent = (this.cfg.editInitEvent !== 'click') ? this.cfg.editInitEvent + '.datatable-cell click.datatable-cell' : 'click.datatable-cell';

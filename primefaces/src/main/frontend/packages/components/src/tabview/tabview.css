@@ -87,6 +87,12 @@
 
             &.p-tabs-header .p-tabs-close-icon {
                 --_icon: var(--p-tabs-close-icon);
+                border-radius: 50%;
+                transition: background var(--p-tabs-transition-duration);
+
+                &:hover {
+                    background: var(--p-tabs-close-icon-hover-background);
+                }
             }
 
             /* active bar: horizontal at the bottom of the tab (top orientation) */

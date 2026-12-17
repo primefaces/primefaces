@@ -1,8 +1,9 @@
 /*
  * Slider: p:slider
  *
- * Supported classes: p-slider-horizontal, p-slider-vertical, p-state-disabled, p-slider-animate (while the
- *                    handle moves to a clicked / set value), range (two handles + .p-slider-range), range="min" / "max"
+ * Supported classes: p-slider-horizontal, p-slider-vertical, p-state-disabled, p-state-readonly, p-slider-animate (while the
+ *                    handle moves to a clicked / set value), p-slider-dragging (while a handle is dragged),
+ *                    range (two handles + .p-slider-range), range="min" / "max"
  */
 .p-slider {
     position: relative;
@@ -10,6 +11,27 @@
     background: var(--p-slider-track-background);
     border: 0 none;
     border-radius: var(--p-slider-track-border-radius);
+    transition: background var(--p-slider-transition-duration);
+
+    /* the track is only a few pixels thick: invisible hit area as thick as the handle */
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+
+    &:not(.p-state-disabled, .p-state-readonly) {
+        cursor: pointer;
+
+        &:hover {
+            background: var(--p-slider-track-hover-background);
+        }
+    }
+
+    /* the slider captures the pointer while dragging, so its cursor counts and not the one of the handle */
+    &.p-slider-dragging {
+        cursor: grabbing;
+    }
 
     .p-slider-handle {
         position: absolute;
@@ -27,7 +49,8 @@
         outline-color: transparent;
         transition: background var(--p-slider-transition-duration), color var(--p-slider-transition-duration),
             border-color var(--p-slider-transition-duration), box-shadow var(--p-slider-transition-duration),
-            outline-color var(--p-slider-transition-duration);
+            outline-color var(--p-slider-transition-duration),
+            scale var(--p-slider-transition-duration) var(--p-transition-easing);
 
         /* inner knob */
         &::before {
@@ -52,16 +75,23 @@
         }
     }
 
-    &.p-state-disabled .p-slider-handle {
+    /* readonly keeps the focus (aria-readonly), but nothing to grab */
+    &:is(.p-state-disabled, .p-state-readonly) .p-slider-handle {
         cursor: default;
     }
 
-    &:not(.p-state-disabled) .p-slider-handle:hover {
+    /* the dragged handle has the focus, the pointer may have left it */
+    &:not(.p-state-disabled, .p-state-readonly) .p-slider-handle:hover,
+    &.p-slider-dragging .p-slider-handle:focus {
         background: var(--p-slider-handle-hover-background);
+
+        &::before {
+            background: var(--p-slider-handle-content-hover-background);
+        }
     }
 
-    &:not(.p-state-disabled) .p-slider-handle:hover::before {
-        background: var(--p-slider-handle-content-hover-background);
+    &.p-slider-dragging .p-slider-handle:focus {
+        scale: var(--p-slider-handle-active-scale);
     }
 
     &.p-slider-horizontal {
@@ -69,6 +99,10 @@
         /* room for the handle, which is taller than the track: it does not overlap the neighbors */
         margin-block: calc((var(--p-slider-handle-height) - var(--p-slider-track-size)) / 2);
         touch-action: pan-y;
+
+        &::before {
+            inset-block: calc((var(--p-slider-track-size) - var(--p-slider-handle-height)) / 2);
+        }
 
         .p-slider-range {
             top: 0;
@@ -94,6 +128,10 @@
         height: 100px;
         margin-inline: calc((var(--p-slider-handle-width) - var(--p-slider-track-size)) / 2);
         touch-action: pan-x;
+
+        &::before {
+            inset-inline: calc((var(--p-slider-track-size) - var(--p-slider-handle-width)) / 2);
+        }
 
         .p-slider-range {
             left: 0;
@@ -131,7 +169,7 @@
 .p-slider.p-slider-animate {
     .p-slider-handle,
     .p-slider-range {
-        transition-property: left, bottom, width, height, background, color, border-color, box-shadow, outline-color;
+        transition-property: left, bottom, width, height, background, color, border-color, box-shadow, outline-color, scale;
         transition-duration: var(--p-slider-transition-duration);
     }
 }

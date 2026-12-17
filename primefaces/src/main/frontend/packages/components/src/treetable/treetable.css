@@ -338,6 +338,10 @@
     }
 
     /* in-cell editing */
+    &.p-treetable-cell-edit .p-editable-column:not(.p-cell-editing) {
+        cursor: pointer;
+    }
+
     .p-editable-column .p-cell-editor {
         display: inline-block;
         vertical-align: middle;
@@ -503,6 +507,12 @@
         cursor: col-resize;
         border: 1px solid transparent;
         box-sizing: border-box;
+        transition: border-color var(--p-treetable-transition-duration);
+
+        /* not while dragging, then the resizer helper shows the position */
+        &:hover:not(.p-draggable-dragging) {
+            border-inline-end-color: var(--p-treetable-resize-indicator-color);
+        }
     }
 
     .p-column-resizer-helper {

@@ -62,7 +62,8 @@
         height: var(--p-chip-remove-icon-size);
         border-radius: 50%;
         outline-color: transparent;
-        transition: outline-color var(--p-chip-transition-duration), box-shadow var(--p-chip-transition-duration);
+        transition: background var(--p-chip-transition-duration), outline-color var(--p-chip-transition-duration),
+            box-shadow var(--p-chip-transition-duration);
 
         &:focus-visible {
             outline: var(--p-chip-remove-icon-focus-ring-width) var(--p-chip-remove-icon-focus-ring-style) var(--p-chip-remove-icon-focus-ring-color);
@@ -73,5 +74,18 @@
 
     &:has(> .p-chip-remove-icon:focus-visible) {
         background-color: var(--p-chip-focus-background);
+    }
+}
+
+/* hover of the remove icon, shared with the tokens of p:chips, p:autoComplete and p:selectCheckboxMenu */
+.p-chip-remove-icon,
+.p-chips-token-icon,
+.p-autocomplete-token-icon,
+.p-selectcheckboxmenu-token-icon {
+    border-radius: 50%;
+    transition: background var(--p-chip-transition-duration);
+
+    &:hover {
+        background: var(--p-chip-remove-icon-hover-background);
     }
 }

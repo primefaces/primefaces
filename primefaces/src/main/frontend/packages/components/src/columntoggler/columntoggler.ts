@@ -211,17 +211,20 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
 
         //select all
         if (this.selectAllCheckbox) {
-            this.selectAllCheckbox.on('mouseenter.columnToggler', (e) => {
-                $(e.currentTarget).addClass('p-state-hover');
-            }).on('mouseleave.columnToggler', (e) => {
-                $(e.currentTarget).removeClass('p-state-hover');
-            }).on('focus.columnToggler', (e) => {
-                $(e.currentTarget).addClass('p-state-focus');
-            }).on('blur.columnToggler', (e) => {
-                $(e.currentTarget).removeClass('p-state-focus');
+            // it has no label, so the whole row is clickable
+            this.selectAllCheckbox.closest('li').on('mouseenter.columnToggler', () => {
+                this.selectAllCheckbox!.addClass('p-state-hover');
+            }).on('mouseleave.columnToggler', () => {
+                this.selectAllCheckbox!.removeClass('p-state-hover');
             }).on('click.columnToggler', (e) => {
                 this.toggleAll();
                 e.preventDefault();
+            });
+
+            this.selectAllCheckbox.on('focus.columnToggler', (e) => {
+                $(e.currentTarget).addClass('p-state-focus');
+            }).on('blur.columnToggler', (e) => {
+                $(e.currentTarget).removeClass('p-state-focus');
             }).on('keydown.columnToggler', (e) => {
                 switch ((e as JQuery.TriggeredEvent & { code?: string }).code) {
                     case 'Tab': {

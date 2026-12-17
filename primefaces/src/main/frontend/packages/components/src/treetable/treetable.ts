@@ -833,6 +833,8 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
                 });
         }
         else if (this.cfg.editMode === 'cell') {
+            this.jq.addClass('p-treetable-cell-edit');
+
             const cellSelector = '> tr > td.p-editable-column';
             const editEvent = (this.cfg.editInitEvent !== 'click') ? this.cfg.editInitEvent + '.treetable-cell click.treetable-cell' : 'click.treetable-cell';
 

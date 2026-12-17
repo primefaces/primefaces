@@ -89,6 +89,12 @@
             border: 0 none;
             border-bottom: 1px solid var(--p-columntoggler-header-border-color);
             border-radius: 0;
+            transition: background var(--p-columntoggler-transition-duration);
+
+            /* hover only: it gets the focus when the overlay opens */
+            &:hover {
+                background: var(--p-columntoggler-option-focus-background);
+            }
         }
     }
 }

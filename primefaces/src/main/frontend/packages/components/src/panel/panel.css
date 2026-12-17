@@ -121,6 +121,11 @@
         cursor: pointer;
     }
 
+    /* toggleableHeader: the toggler reacts to the whole header */
+    .p-panel-titlebar-toggleable:hover > .p-panel-titlebar-icon[id$="_toggler"] {
+        color: var(--p-text-color);
+    }
+
     .p-panel-content {
         padding: var(--p-panel-content-padding);
         background: transparent;

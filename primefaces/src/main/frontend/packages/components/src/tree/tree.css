@@ -414,9 +414,33 @@
             color: var(--p-tree-node-selected-color);
         }
 
+        /* the size of the toggle button in the vertical tree, the negative margin keeps the size of the node */
         .p-tree-toggler {
-            margin-inline-end: var(--p-tree-node-gap);
+            --_offset: calc((1em - var(--p-tree-node-toggle-button-size)) / 2);
+            width: var(--p-tree-node-toggle-button-size);
+            height: var(--p-tree-node-toggle-button-size);
+            line-height: var(--p-tree-node-toggle-button-size);
+            text-align: center;
+            margin: var(--_offset);
+            margin-inline-end: calc(var(--_offset) + var(--p-tree-node-gap));
             vertical-align: middle;
+            color: var(--p-tree-node-toggle-button-color);
+            border-radius: var(--p-tree-node-toggle-button-border-radius);
+            transition: background var(--p-tree-transition-duration), color var(--p-tree-transition-duration);
+
+            &:hover {
+                background: var(--p-tree-node-toggle-button-hover-background);
+                color: var(--p-tree-node-toggle-button-hover-color);
+            }
+        }
+
+        &.p-state-highlight .p-tree-toggler {
+            color: var(--p-tree-node-icon-selected-color);
+
+            &:hover {
+                background: var(--p-tree-node-toggle-button-selected-hover-background);
+                color: var(--p-tree-node-toggle-button-selected-hover-color);
+            }
         }
 
         .p-tree-horizontal-toggle-icon {

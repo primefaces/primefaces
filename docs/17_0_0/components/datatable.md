@@ -1412,4 +1412,5 @@ structural style classes;
 | .p-datatable-scrollable-footer | Footer wrapper of a scrollable table.
 | .p-datatable-scrollable-footer-box | Footer container of a scrollable table.
 | .p-datatable-resizable | Main container element of a resizable table.
+| .p-datatable-cell-edit | Main container element of a table with cell editing.
 | .p-datatable-frozencolumn | Frozen columns. 

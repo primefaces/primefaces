@@ -155,18 +155,19 @@ export class SelectOneRadio<Cfg extends SelectOneRadioCfg = SelectOneRadioCfg> e
                 e.preventDefault();
             });
 
-            this.labels.filter(':not(.p-state-disabled)').off('click.selectOneRadio')
+            this.labels.filter(':not(.p-state-disabled)')
+            .off('mouseenter.selectOneRadio mouseleave.selectOneRadio click.selectOneRadio')
+            .on('mouseenter.selectOneRadio', (e) => {
+                this.findRadio($(e.currentTarget))
+                    .not('.p-state-disabled')
+                    .addClass('p-state-hover');
+            })
+            .on('mouseleave.selectOneRadio', (e) => {
+                this.findRadio($(e.currentTarget))
+                    .removeClass('p-state-hover');
+            })
             .on('click.selectOneRadio', (e) => {
-                const target = $(PrimeFaces.escapeClientId($(e.currentTarget).attr('for') ?? ''));
-                let radio: JQuery;
-
-                // checks if target is input or not(custom labels)
-                if (target.is(':input')) {
-                    radio = target.parent().next();
-                }
-                else {
-                    radio = target.children('.p-radiobutton-box'); // custom layout
-                }
+                const radio = this.findRadio($(e.currentTarget));
 
                 // #13546 only trigger radio if its not already active
                 if (!radio.hasClass('p-state-active')) {
@@ -235,6 +236,18 @@ export class SelectOneRadio<Cfg extends SelectOneRadioCfg = SelectOneRadioCfg> e
                     break;
             }
         });
+    }
+
+    /**
+     * Finds the visible radio button of the given label.
+     * @param label A label of a radio button.
+     * @returns The visible radio button the label belongs to.
+     */
+    private findRadio(label: JQuery): JQuery {
+        const target = $(PrimeFaces.escapeClientId(label.attr('for') ?? ''));
+
+        // checks if target is input or not(custom labels)
+        return target.is(':input') ? target.parent().next() : target.children('.p-radiobutton-box');
     }
 
     /**

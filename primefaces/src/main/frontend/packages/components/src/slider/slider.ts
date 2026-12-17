@@ -266,6 +266,7 @@ export class Slider<Cfg extends SliderCfg = SliderCfg> extends PrimeFaces.compon
             return;
         }
         this.dragIndex = index;
+        this.jq.addClass('p-slider-dragging');
         try {
             this.jq[0]?.setPointerCapture(event.pointerId);
         }
@@ -285,6 +286,7 @@ export class Slider<Cfg extends SliderCfg = SliderCfg> extends PrimeFaces.compon
         if (this.dragIndex !== null) {
             const index = this.dragIndex;
             this.dragIndex = null;
+            this.jq.removeClass('p-slider-dragging');
             this.onSlideEnd(e, this.data(index));
         }
     }

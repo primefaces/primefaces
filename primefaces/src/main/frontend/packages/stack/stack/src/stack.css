@@ -28,6 +28,8 @@
 
         li {
             position: absolute;
+            /* the list has no width of its own, an img { max-width: 100% } of the page would shrink the images */
+            width: max-content;
 
             span {
                 display: none;
@@ -37,6 +39,14 @@
                 display: block;
                 text-decoration: none;
                 outline-color: transparent;
+
+                > img {
+                    transition: scale var(--p-transition-duration) var(--p-transition-easing);
+                }
+
+                &:hover > img {
+                    scale: 1.1;
+                }
 
                 &:focus-visible {
                     outline: var(--p-stack-item-focus-ring-width) var(--p-stack-item-focus-ring-style) var(--p-stack-item-focus-ring-color);
