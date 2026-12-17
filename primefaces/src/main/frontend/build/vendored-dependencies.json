@@ -1,0 +1,53 @@
+{
+    "$comment": "Third-party code copied into packages/ instead of installed from npm. Listed in the SBOM of the frontend (build/scripts/sbom.mjs). Each file must be part of a bundle, else the build fails. Update the version here when updating such a file.",
+    "components": [
+        {
+            "name": "jquery.hotkeys",
+            "version": "0.2.0",
+            "purl": "pkg:github/jeresig/jquery.hotkeys@0.2.0",
+            "license": "MIT OR GPL-2.0-only",
+            "url": "https://github.com/jeresig/jquery.hotkeys",
+            "files": ["packages/hotkey/hotkey/src/jquery.hotkey.js"]
+        },
+        {
+            "name": "jquery-idletimer",
+            "version": "1.1.1",
+            "purl": "pkg:github/thorst/jquery-idletimer@1.1.1",
+            "license": "MIT",
+            "url": "https://github.com/thorst/jquery-idletimer",
+            "files": ["packages/idlemonitor/idlemonitor/src/jquery.idletimer.js"]
+        },
+        {
+            "name": "juxtapose",
+            "version": "1.2.2",
+            "purl": "pkg:github/nuknightlab/juxtapose@1.2.2",
+            "license": "MPL-2.0",
+            "url": "https://github.com/NUKnightLab/juxtapose",
+            "files": ["packages/imagecompare/imagecompare/src/juxtapose.js"]
+        },
+        {
+            "name": "jquery-cycle",
+            "version": "2.88",
+            "purl": "pkg:github/malsup/cycle@2.88",
+            "license": "MIT OR GPL-2.0-only",
+            "url": "https://github.com/malsup/cycle",
+            "files": ["packages/imageswitch/imageswitch/src/jquery.cycle.js"]
+        },
+        {
+            "name": "jquery.keypad",
+            "version": "2.1.1",
+            "purl": "pkg:github/kbwood/keypad@2.1.1",
+            "license": "MIT",
+            "url": "https://github.com/kbwood/keypad",
+            "files": ["packages/keyboard/keyboard/src/jquery.keypad.js"]
+        },
+        {
+            "name": "jquery.print",
+            "version": "1.6.2",
+            "purl": "pkg:github/doersguild/jquery.print@1.6.2",
+            "license": "CC-BY-3.0",
+            "url": "https://github.com/DoersGuild/jQuery.print",
+            "files": ["packages/printer/printer/src/jquery.print.js"]
+        }
+    ]
+}
