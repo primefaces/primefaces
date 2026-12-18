@@ -63,7 +63,7 @@
         border: 0 none;
         border-radius: var(--p-panelmenu-item-border-radius);
         font-size: var(--p-panelmenu-item-label-font-size);
-        font-weight: var(--p-panelmenu-item-label-font-weight);
+        font-weight: var(--p-panelmenu-header-label-font-weight);
         -webkit-user-select: none;
         user-select: none;
         /* also hides the p-menuitem-outline the component sets on every focus (click too), :focus-visible marks keyboard focus */
@@ -145,6 +145,11 @@
             padding-inline-start: var(--p-panelmenu-submenu-indent);
             margin: 0;
         }
+    }
+
+    /* the items of a panel are indented below its header, like the nested submenus */
+    .p-panelmenu-content > .p-menu-list {
+        padding-inline-start: var(--p-panelmenu-submenu-indent);
     }
 
     .p-menuitem {

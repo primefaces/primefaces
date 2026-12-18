@@ -2703,6 +2703,7 @@
         --p-panelmenu-item-icon-size: var(--p-navigation-item-icon-size);
         --p-panelmenu-item-label-font-weight: var(--p-navigation-item-label-font-weight);
         --p-panelmenu-item-label-font-size: var(--p-navigation-item-label-font-size);
+        --p-panelmenu-header-label-font-weight: var(--p-navigation-submenu-label-font-weight);
         --p-panelmenu-submenu-indent: 1rem;
         --p-panelmenu-submenu-icon-color: var(--p-navigation-submenu-icon-color);
         --p-panelmenu-submenu-icon-focus-color: var(--p-navigation-submenu-icon-focus-color);
