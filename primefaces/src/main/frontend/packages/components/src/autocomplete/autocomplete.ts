@@ -687,6 +687,11 @@ export class AutoComplete<Cfg extends AutoCompleteCfg = AutoCompleteCfg> extends
 
             this.currentInputValue = this.cfg.forceSelection && !valid ? '' : value;
             this.preventInputChangeEvent = false;
+        }).on('blur.autoComplete', () => {
+            // #15689 once the input loses focus, the suggestions can no longer be used, so a pending debounced
+            // search is obsolete. If it fired now, its response would re-render auto updated components without
+            // the state of a request triggered after the input was left, e.g. by clicking a nearby button.
+            this.deleteTimeout();
         });
     }
 
