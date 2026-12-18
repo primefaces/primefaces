@@ -4,17 +4,29 @@
  * by theme.js (primefaces.THEME_CONFIGURATOR, before the first paint), so this script may run late. Preset and
  * direction are rendered by the server: stored as cookies, then the page is reloaded.
  *
- * Works by event delegation on the data-tc-* attributes of the markup, for every configurator of the page (also after
- * an AJAX update). Dispatches p-theme-change on the document after each change.
+ * The settings are PrimeFaces inputs, shown and listened to with their client API: the p:selectOneButton of a setting
+ * (data-tc-setting), the p:slider of a token field (data-tc-token), the p:selectOneMenu of the font (data-tc-font) and the
+ * p:colorPicker of the primary color (data-tc-color). The other buttons are actions (data-tc-<action>), handled by event
+ * delegation. Works for every configurator of the page, also after an AJAX update. Dispatches p-theme-change on the
+ * document after each change.
  */
 
 type ThemeSettings = ReturnType<Window["PrimeFacesTheme"]["load"]>;
+
+/** A setting of a p:selectOneButton: the value it shows and how the value the user chose is applied. */
+interface Setting {
+    value(): string;
+    apply(value: string): void;
+}
+
+/** An action of a button: data-tc-<action>="<value>". */
+type Action = (value: string, button: HTMLElement, configurator: HTMLElement) => void;
 
 const ROOT = ".p-themeconfigurator";
 const SURFACE = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
 const RADIUS = ["sm", "md", "lg", "xl"];
 
-// segmented token settings (the values of "theme" are the preset's own)
+// the token values of the settings (the values of "theme" are the preset's own)
 const SHAPES: Record<string, string> = { pill: "999px", square: "0" };
 const RIPPLE: Record<string, string> = { on: "0.12", off: "0" };
 const POPOVER_SHADOW = "0 12px 32px -8px rgb(0 0 0 / 0.28), 0 4px 10px -4px rgb(0 0 0 / 0.18)";
@@ -26,17 +38,16 @@ const DEEP_SHADOWS: Record<string, string> = {
     "--p-card-shadow": "0 8px 24px -6px rgb(0 0 0 / 0.18), 0 2px 6px rgb(0 0 0 / 0.1)",
     "--p-button-raised-shadow": "0 6px 16px -4px rgb(0 0 0 / 0.35)",
 };
+const MOTION_TOKENS = ["--p-transition-duration", "--p-form-field-transition-duration", "--p-mask-transition-duration"];
 const MOTION: Record<string, Record<string, string>> = {
     slow: { "--p-transition-duration": "0.6s", "--p-form-field-transition-duration": "0.6s", "--p-mask-transition-duration": "0.8s" },
     off: { "--p-transition-duration": "0s", "--p-form-field-transition-duration": "0s", "--p-mask-transition-duration": "0s" },
 };
-const EXTRA = ["--p-button-border-radius", "--p-ripple-opacity", "--p-typography-font-family"]
-    .concat(Object.keys(DEEP_SHADOWS), Object.keys(MOTION["slow"] ?? {}), SURFACE.map(s => `--p-surface-${s}`));
-
-// the click actions: data-tc-<action>="<value>"
-const ACTIONS = ["preset", "scheme", "input", "density", "dir", "shape", "shadow", "motion", "ripple", "primary", "surface", "radius",
-    "reset", "toggle", "close", "copy"];
-const ACTION_SELECTOR = ACTIONS.map(a => `[data-tc-${a}]`).join(",");
+const FONT = "--p-typography-font-family";
+const PRIMARY = "--p-primary-base";
+// the tokens the configurator shows besides the token fields of the markup
+const EXTRA = ["--p-button-border-radius", "--p-ripple-opacity", FONT]
+    .concat(Object.keys(DEEP_SHADOWS), MOTION_TOKENS, SURFACE.map(s => `--p-surface-${s}`));
 
 const root = document.documentElement;
 let settings: ThemeSettings = {};
@@ -45,9 +56,97 @@ let tokens: Record<string, string> = {};
 const defaults: Record<string, string> = {};
 // the configurators already refreshed, an AJAX update only refreshes new ones
 const refreshed = new WeakSet<HTMLElement>();
+// the PrimeFaces inputs the configurator listens to (new instances after an AJAX update)
+const bound = new WeakSet<object>();
+// the color the configurator shows in the p:colorPicker, which reports it as input like a color of the user
+let shownColor = "";
 let frame = 0;
 // the running cross-fade of a change
 let transition: ViewTransition | null = null;
+
+const SETTINGS: Record<string, Setting> = {
+    scheme: {
+        value: () => settings.scheme ?? "system",
+        apply: value => {
+            settings.scheme = value === "light" || value === "dark" ? value : undefined;
+            withTransition(change);
+        }
+    },
+    input: {
+        value: () => root.classList.contains("p-input-filled") ? "filled" : "outlined",
+        // explicit, also "outlined": the page itself may set p-input-filled
+        apply: value => {
+            settings.input = value === "outlined" || value === "filled" ? value : undefined;
+            change();
+        }
+    },
+    density: {
+        value: () => root.getAttribute("data-p-density") ?? "normal",
+        // explicit, also "normal": the page itself may set another density
+        apply: value => {
+            settings.density = value === "normal" || value === "compact" || value === "comfortable" ? value : undefined;
+            change();
+        }
+    },
+    dir: {
+        value: () => root.getAttribute("dir") === "rtl" ? "rtl" : "ltr",
+        apply: value => reloadWith("primefaces.dir", value)
+    },
+    shape: {
+        value: () => Object.keys(SHAPES).find(shape => SHAPES[shape] === tokens["--p-button-border-radius"]) ?? "theme",
+        apply: value => {
+            setToken("--p-button-border-radius", SHAPES[value]);
+            change();
+        }
+    },
+    shadow: {
+        value: () => {
+            const shadow = tokens["--p-card-shadow"];
+            return shadow === "none" ? "none" : shadow ? "deep" : "theme";
+        },
+        apply: value => {
+            Object.keys(DEEP_SHADOWS).forEach(name => setToken(name, value === "none" ? "none" : value === "deep" ? DEEP_SHADOWS[name] : null));
+            change();
+        }
+    },
+    motion: {
+        value: () => Object.keys(MOTION).find(motion => MOTION[motion]?.["--p-transition-duration"] === tokens["--p-transition-duration"]) ?? "normal",
+        apply: value => {
+            MOTION_TOKENS.forEach(name => setToken(name, MOTION[value]?.[name]));
+            applyMotion();
+            change();
+        }
+    },
+    ripple: {
+        value: () => Object.keys(RIPPLE).find(ripple => RIPPLE[ripple] === tokens["--p-ripple-opacity"]) ?? "theme",
+        apply: value => {
+            setToken("--p-ripple-opacity", RIPPLE[value]);
+            change();
+        }
+    },
+};
+
+const ACTIONS: Record<string, Action> = {
+    preset: value => reloadWith("primefaces.theme", value),
+    primary: value => {
+        setToken(PRIMARY, value);
+        change();
+    },
+    surface: value => {
+        SURFACE.forEach(s => setToken(`--p-surface-${s}`, value ? `var(--p-${value}-${s})` : null));
+        change();
+    },
+    radius: value => {
+        const values = value === "theme" ? [] : value.split(",");
+        RADIUS.forEach((size, i) => setToken(`--p-border-radius-${size}`, values[i] ? `${values[i]}px` : null));
+        change();
+    },
+    reset: () => reset(),
+    toggle: (_value, _button, configurator) => toggle(configurator),
+    close: (_value, _button, configurator) => toggle(configurator, false),
+    copy: (_value, button) => copy(button),
+};
+const ACTION_SELECTOR = Object.keys(ACTIONS).map(action => `[data-tc-${action}]`).join(",");
 
 export function setup(): void {
     if (!window.PrimeFacesTheme) {
@@ -58,12 +157,10 @@ export function setup(): void {
     tokens = settings.tokens = settings.tokens ?? {};
 
     document.addEventListener("click", onClick);
-    document.addEventListener("input", onInput);
-    document.addEventListener("change", onChange);
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
     // a configurator updated by AJAX shows the current values again, other updates need no refresh
-    window.$?.(document).on("pfAjaxComplete", () => {
+    window.$(document).on("pfAjaxComplete", () => {
         if (Array.from(document.querySelectorAll<HTMLElement>(ROOT)).some(c => !refreshed.has(c))) {
             refresh();
         }
@@ -73,6 +170,8 @@ export function setup(): void {
     refresh();
     restoreScroll();
 }
+
+// ---- settings and tokens
 
 function save(): void {
     window.PrimeFacesTheme.save(settings);
@@ -87,187 +186,25 @@ function setToken(name: string, value: string | null | undefined): void {
     }
 }
 
-function setTokens(values: Record<string, string> | undefined, names: string[]): void {
-    names.forEach(name => setToken(name, values?.[name]));
-}
-
 // "Animations: off" also switches off the jQuery effects
 function applyMotion(): void {
-    if (window.$) {
-        window.$.fx.off = tokens["--p-transition-duration"] === "0s";
-    }
+    window.$.fx.off = tokens["--p-transition-duration"] === "0s";
 }
 
-// a button outside of the configurator opens it with data-tc-toggle="<client id>", or the first overlay without an id
-function external(button: HTMLElement): HTMLElement | null {
-    const id = button.getAttribute("data-tc-toggle");
-    const configurator = id ? document.getElementById(id) : document.querySelector<HTMLElement>(`${ROOT}.p-themeconfigurator-overlay`);
-    return configurator?.matches(ROOT) ? configurator : null;
+function change(): void {
+    save();
+    refresh();
 }
 
-function onClick(event: MouseEvent): void {
-    // a click that started during a cross-fade hit <html>: the element below in a configurator gets it
-    if (event.target === root) {
-        const below = document.elementFromPoint(event.clientX, event.clientY);
-        if (below instanceof HTMLElement && below !== root && below.closest(ROOT)) {
-            below.click();
-        }
-        return;
+// a continuous change (slider, color picker): applied at once, the configurator refreshed at most once per frame
+function changeLater(): void {
+    save();
+    if (!frame) {
+        frame = requestAnimationFrame(() => {
+            frame = 0;
+            refresh();
+        });
     }
-    const target = event.target instanceof Element ? event.target.closest<HTMLElement>(ACTION_SELECTOR) : null;
-    const configurator = target?.closest<HTMLElement>(ROOT) ?? (target?.hasAttribute("data-tc-toggle") ? external(target) : null);
-    if (!target || !configurator) {
-        return;
-    }
-    const action = ACTIONS.find(a => target.hasAttribute(`data-tc-${a}`));
-    const value = target.getAttribute(`data-tc-${action}`) ?? "";
-    switch (action) {
-        case "preset":
-            reloadWith("primefaces.theme", value);
-            break;
-        case "dir":
-            reloadWith("primefaces.dir", value);
-            break;
-        case "scheme":
-            settings.scheme = value === "light" || value === "dark" ? value : undefined;
-            withTransition(() => change());
-            break;
-        case "input":
-            // explicit, also "outlined" and "normal": the page itself may set p-input-filled or another density
-            settings.input = value === "outlined" || value === "filled" ? value : undefined;
-            change();
-            break;
-        case "density":
-            settings.density = value === "normal" || value === "compact" || value === "comfortable" ? value : undefined;
-            change();
-            break;
-        case "shape":
-            setToken("--p-button-border-radius", SHAPES[value]);
-            change();
-            break;
-        case "shadow":
-            Object.keys(DEEP_SHADOWS).forEach(name => setToken(name, value === "none" ? "none" : value === "deep" ? DEEP_SHADOWS[name] : null));
-            change();
-            break;
-        case "motion":
-            setTokens(MOTION[value], Object.keys(MOTION["slow"] ?? {}));
-            applyMotion();
-            change();
-            break;
-        case "ripple":
-            setToken("--p-ripple-opacity", RIPPLE[value]);
-            change();
-            break;
-        case "primary":
-            setToken("--p-primary-base", value);
-            change();
-            break;
-        case "surface":
-            SURFACE.forEach(s => setToken(`--p-surface-${s}`, value ? `var(--p-${value}-${s})` : null));
-            change();
-            break;
-        case "radius": {
-            const values = value ? value.split(",") : [];
-            RADIUS.forEach((size, i) => setToken(`--p-border-radius-${size}`, values[i] ? `${values[i]}px` : null));
-            change();
-            break;
-        }
-        case "reset":
-            reset();
-            break;
-        case "toggle":
-            toggle(configurator);
-            break;
-        case "close":
-            toggle(configurator, false);
-            break;
-        case "copy":
-            copy(target);
-            break;
-    }
-}
-
-function onInput(event: Event): void {
-    const input = event.target;
-    if (!(input instanceof HTMLInputElement) || !input.closest(ROOT)) {
-        return;
-    }
-    if (input.type === "color") {
-        // continuous: refreshes at most once per frame
-        setToken("--p-primary-base", input.value);
-        save();
-        refreshLater();
-    }
-    else if (input.type === "range") {
-        // continuous like the color: applied at once, the configurator refreshed at most once per frame
-        const field = input.closest<HTMLElement>("[data-tc-token]");
-        if (field) {
-            setToken(field.dataset["tcToken"] ?? "", input.value + (field.dataset["tcUnit"] ?? ""));
-            save();
-            refreshLater();
-        }
-    }
-}
-
-function onChange(event: Event): void {
-    const select = event.target;
-    if (!(select instanceof HTMLSelectElement) || !select.closest(ROOT)) {
-        return;
-    }
-    if (select.hasAttribute("data-tc-font")) {
-        setToken("--p-typography-font-family", select.value);
-        change();
-    }
-}
-
-// closes an overlay on a click outside of it (the page itself stays usable while it is open)
-function onPointerDown(event: PointerEvent): void {
-    // during the cross-fade of a change the pointer hits <html>: the cross-fade ends, the click goes on in onClick
-    if (transition) {
-        transition.skipTransition();
-        return;
-    }
-    const target = event.target instanceof Element ? event.target : null;
-    // an external toggle button toggles it on click itself
-    if (!target || target.closest("[data-tc-toggle]")) {
-        return;
-    }
-    document.querySelectorAll<HTMLElement>(`${ROOT}.p-themeconfigurator-open`).forEach(configurator => {
-        if (!configurator.contains(target) && toggle(configurator, false)) {
-            // the click itself may blur the toggle button again: keep it unless the click focused another element
-            setTimeout(() => {
-                if (!document.activeElement || document.activeElement === document.body) {
-                    configurator.querySelector<HTMLElement>("[data-tc-toggle]")?.focus({ preventScroll: true });
-                }
-            });
-        }
-    });
-}
-
-function onKeyDown(event: KeyboardEvent): void {
-    if (event.key === "Escape") {
-        document.querySelectorAll<HTMLElement>(`${ROOT}.p-themeconfigurator-open`).forEach(c => toggle(c, false));
-    }
-}
-
-/**
- * Opens or closes the overlay of a configurator.
- * @returns whether the focus was inside of the panel and went back to the toggle button
- */
-function toggle(configurator: HTMLElement, open?: boolean): boolean {
-    const value = open ?? !configurator.classList.contains("p-themeconfigurator-open");
-    const panel = configurator.querySelector<HTMLElement>(".p-themeconfigurator-panel");
-    const button = configurator.querySelector<HTMLElement>("[data-tc-toggle]");
-    const restore = !value && !!panel && panel.contains(document.activeElement);
-    configurator.classList.toggle("p-themeconfigurator-open", value);
-    button?.setAttribute("aria-expanded", String(value));
-    if (restore) {
-        button?.focus({ preventScroll: true });
-    }
-    if (value) {
-        panel?.focus({ preventScroll: true });
-    }
-    return restore;
 }
 
 function reset(): void {
@@ -276,12 +213,7 @@ function reset(): void {
     settings.input = undefined;
     settings.scheme = undefined;
     applyMotion();
-    withTransition(() => change());
-}
-
-function change(): void {
-    save();
-    refresh();
+    withTransition(change);
 }
 
 // stores the preset or the direction for the server and reloads the page, keeps the scroll position
@@ -335,74 +267,247 @@ function withTransition(apply: () => void): void {
     }
 }
 
-function refreshLater(): void {
-    if (!frame) {
-        frame = requestAnimationFrame(() => {
-            frame = 0;
-            refresh();
-        });
+// ---- actions and the overlay
+
+function onClick(event: MouseEvent): void {
+    // a click that started during a cross-fade hit <html>: the element below in a configurator gets it
+    if (event.target === root) {
+        const below = document.elementFromPoint(event.clientX, event.clientY);
+        if (below instanceof HTMLElement && below !== root && below.closest(ROOT)) {
+            below.click();
+        }
+        return;
+    }
+    const button = event.target instanceof Element ? event.target.closest<HTMLElement>(ACTION_SELECTOR) : null;
+    const configurator = button?.closest<HTMLElement>(ROOT) ?? (button?.hasAttribute("data-tc-toggle") ? external(button) : null);
+    const action = button && Object.keys(ACTIONS).find(a => button.hasAttribute(`data-tc-${a}`));
+    if (button && configurator && action) {
+        ACTIONS[action]?.(button.getAttribute(`data-tc-${action}`) ?? "", button, configurator);
     }
 }
 
+// a button outside of the configurator opens it with data-tc-toggle="<client id>", or the first overlay without an id
+function external(button: HTMLElement): HTMLElement | null {
+    const id = button.getAttribute("data-tc-toggle");
+    const configurator = id ? document.getElementById(id) : document.querySelector<HTMLElement>(`${ROOT}.p-themeconfigurator-overlay`);
+    return configurator?.matches(ROOT) ? configurator : null;
+}
+
+// closes an overlay on a click outside of it (the page itself stays usable while it is open)
+function onPointerDown(event: PointerEvent): void {
+    // during the cross-fade of a change the pointer hits <html>: the cross-fade ends, the click goes on in onClick
+    if (transition) {
+        transition.skipTransition();
+        return;
+    }
+    const target = event.target instanceof Element ? event.target : null;
+    // an external toggle button toggles it on click itself; the picker of p:colorPicker (one for the page) is appended
+    // to the body
+    if (!target || target.closest("[data-tc-toggle], #clr-picker")) {
+        return;
+    }
+    // the panel of a p:selectOneMenu is appended to the body, its id is the one of the menu + _panel
+    const panel = target.closest("[id$='_panel']");
+    const owner = panel ? document.getElementById(panel.id.slice(0, -"_panel".length)) : null;
+    document.querySelectorAll<HTMLElement>(`${ROOT}.p-themeconfigurator-open`).forEach(configurator => {
+        if (!configurator.contains(owner ?? target) && toggle(configurator, false)) {
+            // the click itself may blur the toggle button again: keep it unless the click focused another element
+            setTimeout(() => {
+                if (!document.activeElement || document.activeElement === document.body) {
+                    configurator.querySelector<HTMLElement>("[data-tc-toggle]")?.focus({ preventScroll: true });
+                }
+            });
+        }
+    });
+}
+
+function onKeyDown(event: KeyboardEvent): void {
+    if (event.key === "Escape") {
+        document.querySelectorAll<HTMLElement>(`${ROOT}.p-themeconfigurator-open`).forEach(c => toggle(c, false));
+    }
+}
+
+/**
+ * Opens or closes the overlay of a configurator.
+ * @returns whether the focus was inside of the panel and went back to the toggle button
+ */
+function toggle(configurator: HTMLElement, open?: boolean): boolean {
+    const value = open ?? !configurator.classList.contains("p-themeconfigurator-open");
+    const panel = configurator.querySelector<HTMLElement>(".p-themeconfigurator-panel");
+    const button = configurator.querySelector<HTMLElement>("[data-tc-toggle]");
+    const restore = !value && !!panel && panel.contains(document.activeElement);
+    configurator.classList.toggle("p-themeconfigurator-open", value);
+    button?.setAttribute("aria-expanded", String(value));
+    if (restore) {
+        button?.focus({ preventScroll: true });
+    }
+    if (value) {
+        panel?.focus({ preventScroll: true });
+    }
+    return restore;
+}
+
+function copy(button: HTMLElement): void {
+    const text = snippet();
+    const label = button.querySelector(".p-button-text");
+    const done = (): void => {
+        if (label) {
+            const original = label.textContent;
+            label.textContent = "Copied";
+            setTimeout(() => label.textContent = original, 1500);
+        }
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done);
+    }
+    else {
+        const area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        done();
+    }
+}
+
+// ---- refresh: the configurators show the current values
+
 function refresh(): void {
     readDefaults();
-    mark();
-    refreshControls();
+    refreshSettings();
+    refreshTokenFields();
+    refreshFont();
+    refreshColors();
     const css = snippet();
-    document.querySelectorAll<HTMLElement>(`${ROOT} [data-tc-snippet]`).forEach(pre => pre.textContent = css);
+    all("[data-tc-snippet]").forEach(pre => pre.textContent = css);
     document.querySelectorAll<HTMLElement>(ROOT).forEach(c => refreshed.add(c));
     // lets pages (e.g. a token reference) react to changes
     document.dispatchEvent(new CustomEvent("p-theme-change"));
 }
 
-// the tokens the configurator shows: the ranges of the markup and the fixed ones
-function names(): string[] {
-    const ranges = Array.from(document.querySelectorAll<HTMLElement>(`${ROOT} [data-tc-token]`), f => f.dataset["tcToken"] ?? "");
-    return ranges.concat(EXTRA).filter((name, i, all) => name && all.indexOf(name) === i);
+// the elements of all configurators
+function all(selector: string): HTMLElement[] {
+    return Array.from(document.querySelectorAll<HTMLElement>(`${ROOT} ${selector}`));
 }
 
-// the theme values: computed without the inline overrides of the configurator
-function readDefaults(): void {
-    const all = names();
-    const inline: Record<string, string> = {};
-    all.forEach(name => {
-        inline[name] = root.style.getPropertyValue(name);
-        root.style.removeProperty(name);
-    });
-    const style = getComputedStyle(root);
-    all.forEach(name => defaults[name] = style.getPropertyValue(name).trim());
-    all.forEach(name => {
-        if (inline[name]) {
-            root.style.setProperty(name, inline[name]);
+// the PrimeFaces component of an element
+function component<N extends keyof PrimeFaces.ComponentRegistry>(element: Element | null): PrimeFaces.Component<N> | null {
+    return element?.id ? PrimeFaces.getComponentById(element.id) as PrimeFaces.Component<N> | null : null;
+}
+
+// listens to a PrimeFaces input once, a new instance (AJAX update) again
+function bind<C extends object>(input: C | null, listen: (input: C) => void): C | null {
+    if (input && !bound.has(input)) {
+        bound.add(input);
+        listen(input);
+    }
+    return input;
+}
+
+function refreshSettings(): void {
+    all("[data-tc-setting]").forEach(element => {
+        const setting = SETTINGS[element.dataset["tcSetting"] ?? ""];
+        const buttons = bind(component<"SelectOneButton">(element), input => {
+            input.cfg.change = () => setting?.apply(input.getSelectedValue() ?? "");
+        });
+        if (buttons && setting && buttons.getSelectedValue() !== setting.value()) {
+            buttons.selectValue(setting.value());
         }
     });
 }
 
-function markSegment(action: string, value: string): void {
-    document.querySelectorAll<HTMLElement>(`${ROOT} [data-tc-${action}]`).forEach(button => {
-        const active = button.getAttribute(`data-tc-${action}`) === value;
-        button.classList.toggle("p-state-active", active);
-        button.setAttribute("aria-pressed", String(active));
+// the numeric tokens: a p:slider, the value as output; marked when changed
+function refreshTokenFields(): void {
+    all("[data-tc-token]").forEach(field => {
+        const token = field.dataset["tcToken"] ?? "";
+        const unit = field.dataset["tcUnit"] ?? "";
+        const value = tokens[token] ?? defaults[token] ?? "";
+        const slider = bind(component<"Slider">(field.querySelector(".p-slider")), input => {
+            input.cfg.onSlide = (_event, data) => {
+                setToken(token, data.value + unit);
+                changeLater();
+            };
+        });
+        // the slider being dragged or moved by keyboard keeps its own value
+        if (slider && !slider.jq[0]?.contains(document.activeElement)) {
+            slider.setValue(toUnit(value, unit));
+        }
+        const output = field.querySelector("output");
+        if (output) {
+            output.textContent = value;
+        }
+        field.classList.toggle("p-themeconfigurator-changed", token in tokens);
     });
 }
 
-function mark(): void {
-    const shape = tokens["--p-button-border-radius"];
-    const shadow = tokens["--p-card-shadow"];
-    const motion = tokens["--p-transition-duration"];
-    const ripple = tokens["--p-ripple-opacity"];
-    markSegment("scheme", settings.scheme ?? "system");
-    markSegment("input", root.classList.contains("p-input-filled") ? "filled" : "outlined");
-    markSegment("density", root.getAttribute("data-p-density") ?? "normal");
-    markSegment("dir", root.getAttribute("dir") === "rtl" ? "rtl" : "ltr");
-    markSegment("shape", shape === SHAPES["pill"] ? "pill" : shape === SHAPES["square"] ? "square" : "theme");
-    markSegment("shadow", shadow === "none" ? "none" : shadow ? "deep" : "theme");
-    markSegment("motion", motion === "0s" ? "off" : motion ? "slow" : "normal");
-    markSegment("ripple", ripple === RIPPLE["off"] ? "off" : ripple ? "on" : "theme");
-    document.querySelectorAll<HTMLElement>(`${ROOT} .p-themeconfigurator-swatch[data-tc-primary]`).forEach(swatch => {
-        swatch.setAttribute("aria-pressed", String(swatch.getAttribute("data-tc-primary") === tokens["--p-primary-base"]));
+function refreshFont(): void {
+    const font = tokens[FONT] ?? "";
+    all("[data-tc-font]").forEach(field => {
+        const menu = bind(component<"SelectOneMenu">(field.querySelector(".p-selectonemenu")), input => {
+            input.jq.on("change", () => {
+                setToken(FONT, input.getSelectedValue());
+                change();
+            });
+        });
+        if (menu && menu.getSelectedValue() !== font) {
+            menu.selectValue(font);
+        }
+        field.classList.toggle("p-themeconfigurator-changed", !!font);
     });
-    markSegment("surface", tokens["--p-surface-500"]?.match(/--p-([a-z]+)-500/)?.[1] ?? "");
+}
+
+// the swatches of the chosen colors, the color picker shows the primary color (also of a swatch or the preset)
+function refreshColors(): void {
+    const surface = tokens["--p-surface-500"]?.match(/--p-([a-z]+)-500/)?.[1] ?? "";
+    all(".p-themeconfigurator-swatch").forEach(swatch => {
+        const primary = swatch.getAttribute("data-tc-primary");
+        const pressed = primary !== null ? primary === tokens[PRIMARY] : swatch.getAttribute("data-tc-surface") === surface;
+        swatch.setAttribute("aria-pressed", String(pressed));
+    });
+    // the swatch of the preset's own surface
+    all('[data-tc-surface=""]').forEach(swatch => swatch.style.background = defaults["--p-surface-500"] ?? "");
+
+    const fields = all("[data-tc-color]");
+    const hex = fields.length ? toHex(getComputedStyle(root).getPropertyValue("--p-primary-500").trim()) : null;
+    fields.forEach(field => {
+        const picker = bind(component<"ColorPicker">(field.querySelector(".p-colorpicker")), input => {
+            input.jq.on("input", () => {
+                if (input.getColor() !== shownColor) {
+                    setToken(PRIMARY, input.getColor());
+                    changeLater();
+                }
+            });
+        });
+        if (hex && picker && picker.getColor() !== hex) {
+            shownColor = hex;
+            picker.setColor(hex);
+        }
+    });
+}
+
+// the tokens the configurator shows: the token fields of the markup and the fixed ones
+function names(): string[] {
+    return all("[data-tc-token]").map(field => field.dataset["tcToken"] ?? "")
+        .concat(EXTRA)
+        .filter((name, i, list) => name && list.indexOf(name) === i);
+}
+
+// the theme values: computed without the inline overrides of the configurator
+function readDefaults(): void {
+    const list = names();
+    const inline: Record<string, string> = {};
+    list.forEach(name => {
+        inline[name] = root.style.getPropertyValue(name);
+        root.style.removeProperty(name);
+    });
+    const style = getComputedStyle(root);
+    list.forEach(name => defaults[name] = style.getPropertyValue(name).trim());
+    list.forEach(name => {
+        if (inline[name]) {
+            root.style.setProperty(name, inline[name]);
+        }
+    });
 }
 
 function toUnit(value: string, unit: string): number {
@@ -432,38 +537,6 @@ function toHex(color: string): string | null {
         : null;
 }
 
-function refreshControls(): void {
-    document.querySelectorAll<HTMLElement>(`${ROOT} [data-tc-token]`).forEach(field => {
-        const token = field.dataset["tcToken"] ?? "";
-        const value = tokens[token] ?? defaults[token] ?? "";
-        const range = field.querySelector<HTMLInputElement>("input[type=range]");
-        // the range being dragged keeps its own value
-        if (range && range !== document.activeElement) {
-            range.value = String(toUnit(value, field.dataset["tcUnit"] ?? ""));
-        }
-        range?.setAttribute("aria-valuetext", value);
-        const output = field.querySelector("output");
-        if (output) {
-            output.textContent = value;
-        }
-        field.classList.toggle("p-themeconfigurator-changed", token in tokens);
-    });
-    const font = tokens["--p-typography-font-family"] ?? "";
-    document.querySelectorAll<HTMLSelectElement>(`${ROOT} select[data-tc-font]`).forEach(select => {
-        select.value = font;
-        select.parentElement?.classList.toggle("p-themeconfigurator-changed", !!font);
-    });
-    // the swatch of the preset's own surface
-    document.querySelectorAll<HTMLElement>(`${ROOT} [data-tc-surface=""]`).forEach(swatch => {
-        swatch.style.background = defaults["--p-surface-500"] ?? "";
-    });
-    const pickers = document.querySelectorAll<HTMLInputElement>(`${ROOT} input[type=color]`);
-    const hex = pickers.length ? toHex(getComputedStyle(root).getPropertyValue("--p-primary-500").trim()) : null;
-    if (hex) {
-        pickers.forEach(picker => picker.value = hex);
-    }
-}
-
 /**
  * The CSS of the changes, split like the theme build: literal values on :root, values with var() also on
  * [data-p-scope] (resolved per scope).
@@ -474,9 +547,9 @@ function snippet(): string {
     const add = (name: string, value: string): void => {
         (/var\(/.test(value) ? referencing : literal).push(`    ${name}: ${value};`);
     };
-    const primary = tokens["--p-primary-base"];
+    const primary = tokens[PRIMARY];
     if (primary) {
-        add("--p-primary-base", primary);
+        add(PRIMARY, primary);
     }
     names().forEach(name => {
         const value = tokens[name];
@@ -501,28 +574,4 @@ function snippet(): string {
         css.push((css.length ? "\n" : "") + `/* density: <html data-p-density="${settings.density}"> */`);
     }
     return css.length ? css.join("\n") : "/* no changes: the theme defaults are used */";
-}
-
-function copy(button: HTMLElement): void {
-    const text = snippet();
-    const label = button.querySelector(".p-button-text");
-    const done = (): void => {
-        if (label) {
-            const original = label.textContent;
-            label.textContent = "Copied";
-            setTimeout(() => label.textContent = original, 1500);
-        }
-    };
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done);
-    }
-    else {
-        const area = document.createElement("textarea");
-        area.value = text;
-        document.body.appendChild(area);
-        area.select();
-        document.execCommand("copy");
-        area.remove();
-        done();
-    }
 }

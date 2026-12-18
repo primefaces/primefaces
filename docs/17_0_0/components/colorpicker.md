@@ -114,7 +114,7 @@ Component: _PrimeFaces.component.ColorPicker_
 | show() | - | void | Shows the popup panel only in popup mode |
 | hide(revert) | boolean | void | Hides the popup panel only in popup mode. If revert is true revert back to original color |
 | getColor() | - | String | Gets the current color value |
-| setColor(color) | String | void | Sets the current color value |
+| setColor(color) | String | void | Sets the current color value; before document ready it is set on ready |
 
 ## Skinning
 ColorPicker resides in a container element which _style_ and _styleClass_ options apply. Following is

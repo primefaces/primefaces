@@ -103,6 +103,8 @@ Component: _PrimeFaces.component.SelectOneButton_
 | --- | --- | --- | --- | 
 enable() | - | void | Enables the component.
 disable() | - | void | Disables the component.
+getSelectedValue() | - | String | Returns the value of the selected button, `null` without selection.
+selectValue(value) | value: itemValue | void | Selects the button with the given value, without the change callback and behavior.
 
 ## Disabled Items
 A disabled select item (`itemDisabled="true"`) cannot be selected, submitting it fails validation. See

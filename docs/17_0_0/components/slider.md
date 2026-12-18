@@ -74,6 +74,11 @@ Following sample demonstrates a range slider along with the display template fea
 <h:inputHidden id="min" value="#{sliderBean.min}" />
 <h:inputHidden id="max" value="#{sliderBean.max}" />
 ```
+## Accessibility
+Each handle is a `slider` with `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. A label of the slider
+(`p:outputLabel for` referencing the slider) labels the handles. A _displayTemplate_ with `{value}` also gives the
+value with its unit to screen readers (`aria-valuetext`), e.g. `displayTemplate="{value} px"`.
+
 ## Client Side Callbacks
 Slider provides three callbacks to hook-in your custom javascript, onSlideStart, onSlide and
 onSlideEnd. All of these callbacks receive two parameters; slide event and the ui object containing

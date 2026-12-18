@@ -8,6 +8,8 @@
 			"../../types/dist",
 			"../../jquery/jquery/dist",
 			"../../core/dist",
+			"../../components/dist",
+			"../../colorpicker/colorpicker/dist",
 			"../../theme/dist"
 		],
 	},
@@ -16,6 +18,8 @@
 		{ "path": "../../types" },
 		{ "path": "../../jquery/jquery" },
 		{ "path": "../../core" },
+		{ "path": "../../components" },
+		{ "path": "../../colorpicker/colorpicker" },
 		{ "path": "../../theme" }
 	]
 }

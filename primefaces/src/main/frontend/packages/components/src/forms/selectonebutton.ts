@@ -196,6 +196,33 @@ export class SelectOneButton<Cfg extends SelectOneButtonCfg = SelectOneButtonCfg
     }
 
     /**
+     * Finds the value of the selected button.
+     * @returns The value of the selected button, `null` if no button is selected.
+     */
+    getSelectedValue(): string | null {
+        const input = this.inputs.filter(':checked');
+        return input.length ? String(input.val()) : null;
+    }
+
+    /**
+     * Selects the button with the given value, without the `change` callback and behavior (like
+     * `SelectOneMenu.selectValue`). A value without button clears the selection.
+     * @param value The value of the button to select.
+     */
+    selectValue(value: string | null): void {
+        const index = this.inputs.toArray().findIndex((input) => input.value === value);
+        this.inputs.each((i, input) => {
+            input.checked = i === index;
+        });
+        this.buttons.each((i, button) => {
+            $(button).toggleClass('p-state-active', i === index);
+            if (this.cfg.custom) {
+                $(button).attr('aria-checked', String(i === index));
+            }
+        });
+    }
+
+    /**
      * Calls the `change` callback and behavior.
      */
     private triggerChange(): void {

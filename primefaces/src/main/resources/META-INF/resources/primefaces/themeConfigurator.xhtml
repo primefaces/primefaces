@@ -1,5 +1,6 @@
 <ui:composition xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:ui="jakarta.faces.facelets"
-                xmlns:cc="jakarta.faces.composite" xmlns:c="jakarta.tags.core" xmlns:p="primefaces">
+                xmlns:cc="jakarta.faces.composite" xmlns:c="jakarta.tags.core" xmlns:p="primefaces"
+                xmlns:f="jakarta.faces.core" xmlns:pt="jakarta.faces.passthrough">
     <!--
         Theme configurator: preset, color scheme, input style, density, direction, primary color and the main tokens of
         the theme, changed live by the user. Needs primefaces.THEME_CONFIGURATOR=true: the settings are applied before
@@ -9,8 +10,10 @@
         <pc:themeConfigurator/>                  a button at the edge of the window opens it
         <pc:themeConfigurator mode="inline"/>    in the page, e.g. a settings page
 
-        Plain HTML controls without inline handlers (themeconfigurator.js works by event delegation on the data-tc-*
-        attributes), so it needs no form and can be placed inside of one.
+        The settings are PrimeFaces inputs (selectOneButton, slider, selectOneMenu, colorPicker), themeconfigurator.js
+        shows the current values and listens to them with their client API; the other buttons are plain HTML, handled by
+        event delegation on the data-tc-* attributes. No value is bound: the configurator can be placed inside or outside
+        of a form.
     -->
     <cc:interface shortDescription="Lets the user change the theme: preset, color scheme, density, primary color and tokens.">
         <cc:attribute name="mode" type="java.lang.String" default="overlay"
@@ -83,41 +86,28 @@
                     </ui:fragment>
 
                     <div class="p-themeconfigurator-label">Color scheme <span class="p-themeconfigurator-hint">color-scheme</span></div>
-                    <fieldset class="p-themeconfigurator-segments p-selectonebutton p-buttonset p-component" aria-label="Color scheme">
-                        <ui:repeat value="#{[['light', 'Light'], ['dark', 'Dark'], ['system', 'System']]}" var="s">
-                            <button type="button" class="p-button p-component p-state-default p-button-text-icon-left" data-tc-scheme="#{s[0]}">
-                                <span class="p-button-icon-left p-c p-icon p-#{s[0]}-icon p-themeconfigurator-#{s[0]}-icon"></span><span class="p-button-text p-c">#{s[1]}</span>
-                            </button>
-                        </ui:repeat>
-                    </fieldset>
+                    <!-- the label of an option is HTML: the icon of the color scheme in front of the text -->
+                    <p:selectOneButton id="scheme" label="Color scheme" unselectable="false" styleClass="p-themeconfigurator-segments" pt:data-tc-setting="scheme">
+                        <f:selectItems value="#{[['light', 'Light'], ['dark', 'Dark'], ['system', 'System']]}" var="s" itemValue="#{s[0]}"
+                                       itemLabel="&lt;span class=&quot;p-icon p-#{s[0]}-icon p-themeconfigurator-scheme-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;#{s[1]}"
+                                       itemLabelEscaped="false"/>
+                    </p:selectOneButton>
 
                     <div class="p-themeconfigurator-label">Input style <span class="p-themeconfigurator-hint">p-input-filled</span></div>
-                    <fieldset class="p-themeconfigurator-segments p-selectonebutton p-buttonset p-component" aria-label="Input style">
-                        <ui:repeat value="#{[['outlined', 'Outlined'], ['filled', 'Filled']]}" var="i">
-                            <button type="button" class="p-button p-component p-state-default p-button-text-only" data-tc-input="#{i[0]}">
-                                <span class="p-button-text p-c">#{i[1]}</span>
-                            </button>
-                        </ui:repeat>
-                    </fieldset>
+                    <p:selectOneButton id="input" label="Input style" unselectable="false" styleClass="p-themeconfigurator-segments" pt:data-tc-setting="input">
+                        <f:selectItems value="#{[['outlined', 'Outlined'], ['filled', 'Filled']]}" var="o" itemValue="#{o[0]}" itemLabel="#{o[1]}"/>
+                    </p:selectOneButton>
 
                     <div class="p-themeconfigurator-label">Density <span class="p-themeconfigurator-hint">data-p-density</span></div>
-                    <fieldset class="p-themeconfigurator-segments p-selectonebutton p-buttonset p-component" aria-label="Density">
-                        <ui:repeat value="#{[['normal', 'Normal'], ['compact', 'Compact'], ['comfortable', 'Comfortable']]}" var="d">
-                            <button type="button" class="p-button p-component p-state-default p-button-text-only" data-tc-density="#{d[0]}">
-                                <span class="p-button-text p-c">#{d[1]}</span>
-                            </button>
-                        </ui:repeat>
-                    </fieldset>
+                    <p:selectOneButton id="density" label="Density" unselectable="false" styleClass="p-themeconfigurator-segments" pt:data-tc-setting="density">
+                        <f:selectItems value="#{[['normal', 'Normal'], ['compact', 'Compact'], ['comfortable', 'Comfortable']]}" var="o" itemValue="#{o[0]}" itemLabel="#{o[1]}"/>
+                    </p:selectOneButton>
 
                     <ui:fragment rendered="#{cc.attrs.direction}">
                         <div class="p-themeconfigurator-label">Direction <span class="p-themeconfigurator-hint">primefaces.DIR</span></div>
-                        <fieldset class="p-themeconfigurator-segments p-selectonebutton p-buttonset p-component" aria-label="Direction">
-                            <ui:repeat value="#{[['ltr', 'LTR'], ['rtl', 'RTL']]}" var="d">
-                                <button type="button" class="p-button p-component p-state-default p-button-text-only" data-tc-dir="#{d[0]}">
-                                    <span class="p-button-text p-c">#{d[1]}</span>
-                                </button>
-                            </ui:repeat>
-                        </fieldset>
+                        <p:selectOneButton id="dir" label="Direction" unselectable="false" styleClass="p-themeconfigurator-segments" pt:data-tc-setting="dir">
+                            <f:selectItems value="#{[['ltr', 'LTR'], ['rtl', 'RTL']]}" var="o" itemValue="#{o[0]}" itemLabel="#{o[1]}"/>
+                        </p:selectOneButton>
                     </ui:fragment>
                 </details>
 
@@ -130,9 +120,9 @@
                                     style="background: var(--p-#{color}-500)" data-tc-primary="var(--p-#{color}-500)"></button>
                         </ui:repeat>
                     </div>
-                    <div class="p-themeconfigurator-field">
-                        <label for="#{tcId}_primary">Custom</label>
-                        <input type="color" id="#{tcId}_primary"/>
+                    <div class="p-themeconfigurator-field" data-tc-color="">
+                        <p:outputLabel for="primary" value="Custom"/>
+                        <p:colorPicker id="primary" format="hex"/>
                         <button type="button" class="p-button p-component p-button-text-only p-button-flat p-button-sm"
                                 title="Primary color of the preset" data-tc-primary="">
                             <span class="p-button-text p-c">Theme</span>
@@ -152,47 +142,32 @@
                 <details class="p-themeconfigurator-group" open="open">
                     <summary>Shape and motion</summary>
                     <div class="p-themeconfigurator-label">Button shape <span class="p-themeconfigurator-hint">--p-button-border-radius</span></div>
-                    <fieldset class="p-themeconfigurator-segments p-selectonebutton p-buttonset p-component" aria-label="Button shape">
-                        <ui:repeat value="#{[['theme', 'Theme'], ['pill', 'Pill'], ['square', 'Square']]}" var="o">
-                            <button type="button" class="p-button p-component p-state-default p-button-text-only" data-tc-shape="#{o[0]}">
-                                <span class="p-button-text p-c">#{o[1]}</span>
-                            </button>
-                        </ui:repeat>
-                    </fieldset>
+                    <p:selectOneButton id="shape" label="Button shape" unselectable="false" styleClass="p-themeconfigurator-segments" pt:data-tc-setting="shape">
+                        <f:selectItems value="#{[['theme', 'Theme'], ['pill', 'Pill'], ['square', 'Square']]}" var="o" itemValue="#{o[0]}" itemLabel="#{o[1]}"/>
+                    </p:selectOneButton>
 
                     <div class="p-themeconfigurator-label">Shadows <span class="p-themeconfigurator-hint">--p-*-shadow</span></div>
-                    <fieldset class="p-themeconfigurator-segments p-selectonebutton p-buttonset p-component" aria-label="Shadows">
-                        <ui:repeat value="#{[['none', 'None'], ['theme', 'Theme'], ['deep', 'Deep']]}" var="o">
-                            <button type="button" class="p-button p-component p-state-default p-button-text-only" data-tc-shadow="#{o[0]}">
-                                <span class="p-button-text p-c">#{o[1]}</span>
-                            </button>
-                        </ui:repeat>
-                    </fieldset>
+                    <p:selectOneButton id="shadow" label="Shadows" unselectable="false" styleClass="p-themeconfigurator-segments" pt:data-tc-setting="shadow">
+                        <f:selectItems value="#{[['none', 'None'], ['theme', 'Theme'], ['deep', 'Deep']]}" var="o" itemValue="#{o[0]}" itemLabel="#{o[1]}"/>
+                    </p:selectOneButton>
 
                     <div class="p-themeconfigurator-label">Animations <span class="p-themeconfigurator-hint">--p-transition-duration</span></div>
-                    <fieldset class="p-themeconfigurator-segments p-selectonebutton p-buttonset p-component" aria-label="Animations">
-                        <ui:repeat value="#{[['normal', 'Normal'], ['slow', 'Slow'], ['off', 'Off']]}" var="o">
-                            <button type="button" class="p-button p-component p-state-default p-button-text-only" data-tc-motion="#{o[0]}">
-                                <span class="p-button-text p-c">#{o[1]}</span>
-                            </button>
-                        </ui:repeat>
-                    </fieldset>
+                    <p:selectOneButton id="motion" label="Animations" unselectable="false" styleClass="p-themeconfigurator-segments" pt:data-tc-setting="motion">
+                        <f:selectItems value="#{[['normal', 'Normal'], ['slow', 'Slow'], ['off', 'Off']]}" var="o" itemValue="#{o[0]}" itemLabel="#{o[1]}"/>
+                    </p:selectOneButton>
 
                     <div class="p-themeconfigurator-label">Ripple <span class="p-themeconfigurator-hint">--p-ripple-opacity</span></div>
-                    <fieldset class="p-themeconfigurator-segments p-selectonebutton p-buttonset p-component" aria-label="Ripple">
-                        <ui:repeat value="#{[['theme', 'Theme'], ['on', 'On'], ['off', 'Off']]}" var="o">
-                            <button type="button" class="p-button p-component p-state-default p-button-text-only" data-tc-ripple="#{o[0]}">
-                                <span class="p-button-text p-c">#{o[1]}</span>
-                            </button>
-                        </ui:repeat>
-                    </fieldset>
+                    <p:selectOneButton id="ripple" label="Ripple" unselectable="false" styleClass="p-themeconfigurator-segments" pt:data-tc-setting="ripple">
+                        <f:selectItems value="#{[['theme', 'Theme'], ['on', 'On'], ['off', 'Off']]}" var="o" itemValue="#{o[0]}" itemLabel="#{o[1]}"/>
+                    </p:selectOneButton>
                 </details>
 
-                <!-- the numeric tokens: [token, label, min, max, step, unit] -->
+                <!-- the numeric tokens: [token, label, min, max, step, unit]; the radius chips: "theme" (an attribute of an empty EL
+                     value is not rendered) or the px values of sm, md, lg, xl -->
                 <details class="p-themeconfigurator-group" open="open">
                     <summary>Border radius <span class="p-themeconfigurator-hint">--p-border-radius-*</span></summary>
                     <div class="p-themeconfigurator-chips">
-                        <ui:repeat value="#{[['0,0,0,0', 'Sharp'], ['', 'Theme'], ['6,10,14,20', 'Soft'], ['10,16,22,28', 'Round']]}" var="o">
+                        <ui:repeat value="#{[['0,0,0,0', 'Sharp'], ['theme', 'Theme'], ['6,10,14,20', 'Soft'], ['10,16,22,28', 'Round']]}" var="o">
                             <button type="button" class="p-button p-component p-button-text-only p-button-flat p-button-sm" data-tc-radius="#{o[0]}">
                                 <span class="p-button-text p-c">#{o[1]}</span>
                             </button>
@@ -200,30 +175,34 @@
                     </div>
                     <ui:repeat value="#{[['--p-border-radius-sm', 'sm', 0, 32, 1, 'px'], ['--p-border-radius-md', 'md', 0, 32, 1, 'px'], ['--p-border-radius-lg', 'lg', 0, 32, 1, 'px'], ['--p-border-radius-xl', 'xl', 0, 40, 1, 'px']]}" var="r">
                         <div class="p-themeconfigurator-field" data-tc-token="#{r[0]}" data-tc-unit="#{r[5]}">
-                            <label for="#{tcId}_#{r[0]}" title="#{r[0]}">#{r[1]}</label>
-                            <input type="range" id="#{tcId}_#{r[0]}" min="#{r[2]}" max="#{r[3]}" step="#{r[4]}"/>
-                            <output for="#{tcId}_#{r[0]}"></output>
+                            <p:outputLabel for="slider" value="#{r[1]}" title="#{r[0]}"/>
+                            <h:inputHidden id="value"/>
+                            <p:slider id="slider" for="value" minValue="#{r[2]}" maxValue="#{r[3]}" step="#{r[4]}" animate="false"
+                                      displayTemplate="{value}#{r[5]}"/>
+                            <output></output>
                         </div>
                     </ui:repeat>
                 </details>
 
                 <details class="p-themeconfigurator-group" open="open">
                     <summary>Typography</summary>
-                    <div class="p-themeconfigurator-field">
-                        <label for="#{tcId}_font">Font family</label>
-                        <select id="#{tcId}_font" data-tc-font="">
-                            <option value="">Theme default</option>
-                            <option value="&quot;Inter var&quot;, Inter, ui-sans-serif, system-ui, sans-serif">Inter</option>
-                            <option value="system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif">System UI</option>
-                            <option value="Georgia, &quot;Times New Roman&quot;, serif">Serif</option>
-                            <option value="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">Monospace</option>
-                        </select>
+                    <div class="p-themeconfigurator-field" data-tc-font="">
+                        <p:outputLabel for="font" value="Font family"/>
+                        <p:selectOneMenu id="font">
+                            <f:selectItem itemValue="" itemLabel="Theme default"/>
+                            <f:selectItem itemValue="&quot;Inter var&quot;, Inter, ui-sans-serif, system-ui, sans-serif" itemLabel="Inter"/>
+                            <f:selectItem itemValue="system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, sans-serif" itemLabel="System UI"/>
+                            <f:selectItem itemValue="Georgia, &quot;Times New Roman&quot;, serif" itemLabel="Serif"/>
+                            <f:selectItem itemValue="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" itemLabel="Monospace"/>
+                        </p:selectOneMenu>
                     </div>
                     <ui:repeat value="#{[['--p-typography-font-size', 'Font size', 0.75, 1.125, 0.0625, 'rem']]}" var="r">
                         <div class="p-themeconfigurator-field" data-tc-token="#{r[0]}" data-tc-unit="#{r[5]}">
-                            <label for="#{tcId}_#{r[0]}" title="#{r[0]}">#{r[1]}</label>
-                            <input type="range" id="#{tcId}_#{r[0]}" min="#{r[2]}" max="#{r[3]}" step="#{r[4]}"/>
-                            <output for="#{tcId}_#{r[0]}"></output>
+                            <p:outputLabel for="slider" value="#{r[1]}" title="#{r[0]}"/>
+                            <h:inputHidden id="value"/>
+                            <p:slider id="slider" for="value" minValue="#{r[2]}" maxValue="#{r[3]}" step="#{r[4]}" animate="false"
+                                      displayTemplate="{value}#{r[5]}"/>
+                            <output></output>
                         </div>
                     </ui:repeat>
                 </details>
@@ -232,9 +211,11 @@
                     <summary>Focus ring</summary>
                     <ui:repeat value="#{[['--p-focus-ring-width', 'Width', 0, 4, 1, 'px'], ['--p-focus-ring-offset', 'Offset', -2, 6, 1, 'px']]}" var="r">
                         <div class="p-themeconfigurator-field" data-tc-token="#{r[0]}" data-tc-unit="#{r[5]}">
-                            <label for="#{tcId}_#{r[0]}" title="#{r[0]}">#{r[1]}</label>
-                            <input type="range" id="#{tcId}_#{r[0]}" min="#{r[2]}" max="#{r[3]}" step="#{r[4]}"/>
-                            <output for="#{tcId}_#{r[0]}"></output>
+                            <p:outputLabel for="slider" value="#{r[1]}" title="#{r[0]}"/>
+                            <h:inputHidden id="value"/>
+                            <p:slider id="slider" for="value" minValue="#{r[2]}" maxValue="#{r[3]}" step="#{r[4]}" animate="false"
+                                      displayTemplate="{value}#{r[5]}"/>
+                            <output></output>
                         </div>
                     </ui:repeat>
                 </details>
@@ -243,9 +224,11 @@
                     <summary>Form field</summary>
                     <ui:repeat value="#{[['--p-form-field-padding-x', 'Padding x', 0.25, 1.25, 0.0625, 'rem'], ['--p-form-field-padding-y', 'Padding y', 0.125, 1, 0.0625, 'rem']]}" var="r">
                         <div class="p-themeconfigurator-field" data-tc-token="#{r[0]}" data-tc-unit="#{r[5]}">
-                            <label for="#{tcId}_#{r[0]}" title="#{r[0]}">#{r[1]}</label>
-                            <input type="range" id="#{tcId}_#{r[0]}" min="#{r[2]}" max="#{r[3]}" step="#{r[4]}"/>
-                            <output for="#{tcId}_#{r[0]}"></output>
+                            <p:outputLabel for="slider" value="#{r[1]}" title="#{r[0]}"/>
+                            <h:inputHidden id="value"/>
+                            <p:slider id="slider" for="value" minValue="#{r[2]}" maxValue="#{r[3]}" step="#{r[4]}" animate="false"
+                                      displayTemplate="{value}#{r[5]}"/>
+                            <output></output>
                         </div>
                     </ui:repeat>
                 </details>

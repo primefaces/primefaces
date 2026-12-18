@@ -307,20 +307,23 @@ export class ColorPicker<Cfg extends ColorPickerCfg = ColorPickerCfg> extends Pr
                 this.callBehavior('change');
             });
         }
-        if (this.hasBehavior('open') || this.cfg.parent) {
-            input.on('open.colorpicker', () => {
-                this.callBehavior('open', undefined, false);
+        input.on('open.colorpicker', () => {
+            // the picker of Coloris is one for the page: above the overlays opened before, like the other overlays
+            $('#clr-picker').zIndex(PrimeFaces.nextZindex());
 
-                if (this.cfg.parent) {
-                    // #11076 dialog support of input
-                    const dialog = $(this.cfg.parent);
-                    const colorInput = dialog.find('#clr-color-value');
-                    const newZIndex = PrimeFaces.nextZindex();
-                    colorInput.zIndex(newZIndex);
-                    colorInput.parent().zIndex(newZIndex);
-                }
-            });
-        }
+            if (this.hasBehavior('open')) {
+                this.callBehavior('open', undefined, false);
+            }
+
+            if (this.cfg.parent) {
+                // #11076 dialog support of input
+                const dialog = $(this.cfg.parent);
+                const colorInput = dialog.find('#clr-color-value');
+                const newZIndex = PrimeFaces.nextZindex();
+                colorInput.zIndex(newZIndex);
+                colorInput.parent().zIndex(newZIndex);
+            }
+        });
 
         input.on('close.colorpicker', () => {
             if (this.hasBehavior('close')) {
@@ -370,8 +373,17 @@ export class ColorPicker<Cfg extends ColorPickerCfg = ColorPickerCfg> extends Pr
             return;
         }
         const newColor = color.toLowerCase();
-        const input = this.popup ? this.input! : this.jq.find('#clr-color-value');
-        ColorisApi.setColor(newColor, input[0]);
+        const apply = () => {
+            const input = this.popup ? this.input! : this.jq.find('#clr-color-value');
+            ColorisApi.setColor(newColor, input[0]);
+        };
+        // Coloris builds its picker on document ready (see init): a color set before waits for it
+        if (document.getElementById('clr-picker')) {
+            apply();
+        }
+        else {
+            $(apply);
+        }
     }
 
     /**

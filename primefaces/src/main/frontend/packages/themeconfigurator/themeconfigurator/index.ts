@@ -1,8 +1,5 @@
 import { setup } from "./src/themeconfigurator.js";
 
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", setup);
-}
-else {
-    setup();
-}
+// on jQuery ready, after DOMContentLoaded: the components of the page are complete then (p:colorPicker builds its
+// picker on DOMContentLoaded)
+window.$(setup);

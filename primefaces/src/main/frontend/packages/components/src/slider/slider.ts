@@ -94,6 +94,8 @@ export class Slider<Cfg extends SliderCfg = SliderCfg> extends PrimeFaces.compon
     private clickOffset: number = 0;
     /** Whether a handle is being moved with the keyboard, so `onSlideEnd` is fired on key up. */
     private keySliding: boolean = false;
+    /** The template of the `aria-valuetext` of a handle: an own `displayTemplate` with `{value}`, else `null`. */
+    private valueText: string | null = null;
 
     /**
      * Initializes the slider: reads the bounds, the step and the initial value(s) from the configuration, renders the
@@ -106,6 +108,8 @@ export class Slider<Cfg extends SliderCfg = SliderCfg> extends PrimeFaces.compon
         this.min = Number(this.cfg.min) || 0;
         this.max = PrimeFaces.utils.defaultNumeric(Number(this.cfg.max), 100);
         this.step = Number(this.cfg.step) > 0 ? Number(this.cfg.step) : 1;
+        // an own display template with the value (e.g. "{value} px") also tells screen readers the value with its unit
+        this.valueText = this.cfg.displayTemplate?.includes('{value}') ? this.cfg.displayTemplate : null;
         this.cfg.displayTemplate = this.cfg.displayTemplate || (this.cfg.range === true ? '{min} - {max}' : '{value}');
 
         const inputIds = (this.cfg.input ?? '').split(',');
@@ -137,8 +141,13 @@ export class Slider<Cfg extends SliderCfg = SliderCfg> extends PrimeFaces.compon
             ? $('<div class="p-slider-range"></div>').addClass(this.cfg.range === true ? '' : 'p-slider-range-' + this.cfg.range).appendTo(this.jq)
             : null;
 
+        // labelled by the labels of the slider, e.g. p:outputLabel for="slider"
+        const labels = $(document.querySelectorAll<HTMLLabelElement>('label[for="' + CSS.escape(this.jq.attr('id') ?? '') + '"]'));
+        const labelledBy = labels.map((_, label) => label.id || null).get().join(' ');
+
         this.handles = $(this.values.map((_, i) => $('<span class="p-slider-handle" role="slider" tabindex="0"></span>')
             .attr({ 'aria-orientation': vertical ? 'vertical' : 'horizontal', 'aria-valuemin': this.min, 'aria-valuemax': this.max })
+            .attr('aria-labelledby', labelledBy || null)
             .attr('aria-readonly', this.readonlyState ? 'true' : null)
             .data('index', i)[0]!)).appendTo(this.jq);
 
@@ -377,7 +386,9 @@ export class Slider<Cfg extends SliderCfg = SliderCfg> extends PrimeFaces.compon
 
         this.jq.toggleClass('p-slider-animate', animate && !!this.cfg.animate);
         this.handles.each((i, handle) => {
-            $(handle).css(vertical ? 'bottom' : 'left', percents[i] + '%').attr('aria-valuenow', this.values[i]!);
+            $(handle).css(vertical ? 'bottom' : 'left', percents[i] + '%')
+                .attr('aria-valuenow', this.values[i]!)
+                .attr('aria-valuetext', this.valueText?.replace('{value}', this.format(this.values[i]!)) ?? null);
         });
 
         if (this.range) {
@@ -489,18 +500,25 @@ export class Slider<Cfg extends SliderCfg = SliderCfg> extends PrimeFaces.compon
      * @param data The data of the moved handle.
      */
     private updateInputs(data: SliderEventData): void {
-        const decimals = this.step % 1 !== 0 ? String(this.step).split('.')[1]?.length ?? 0 : 0;
-        const format = (value: number) => value.toFixed(decimals);
-
         if (this.cfg.range === true && data.values) {
             this.setInputValue(this.input.eq(0), data.values[0]!);
             this.setInputValue(this.input.eq(1), data.values[1]!);
-            this.output?.text((this.cfg.displayTemplate ?? '').replace('{min}', format(data.values[0]!)).replace('{max}', format(data.values[1]!)));
+            this.output?.text((this.cfg.displayTemplate ?? '').replace('{min}', this.format(data.values[0]!)).replace('{max}', this.format(data.values[1]!)));
         }
         else {
             this.setInputValue(this.input, data.value);
-            this.output?.text((this.cfg.displayTemplate ?? '').replace('{value}', format(data.value)));
+            this.output?.text((this.cfg.displayTemplate ?? '').replace('{value}', this.format(data.value)));
         }
+    }
+
+    /**
+     * Formats a value for the display and `aria-valuetext`, with the decimals of the step.
+     * @param value The value to format.
+     * @returns The formatted value.
+     */
+    private format(value: number): string {
+        const decimals = this.step % 1 !== 0 ? String(this.step).split('.')[1]?.length ?? 0 : 0;
+        return value.toFixed(decimals);
     }
 
     /**
