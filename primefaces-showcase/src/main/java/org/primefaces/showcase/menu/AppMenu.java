@@ -453,7 +453,7 @@ public class AppMenu {
         photoCamMenuItems.add(new MenuItem("Device Selection", "/multimedia/photocam/deviceSelection"));
         multimediaMenuItems.add(new MenuItem("PhotoCam", photoCamMenuItems));
 
-        multimediaMenuItems.add(new MenuItem("Switch", "/multimedia/switch"));
+        multimediaMenuItems.add(new MenuItem("ImageSwitch", "/multimedia/imageSwitch"));
         multimediaMenuItems.add(new MenuItem("Video", "/multimedia/video"));
         menuCategories.add(new MenuCategory("Multimedia", multimediaMenuItems));
         //MULTIMEDIA CATEGORY END
