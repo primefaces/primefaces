@@ -21,6 +21,8 @@ export const Env = {
     
     get TargetResourceDir() { return path.resolve(this.RootDir, "..", "..", "..", "target", "generated-resources", "META-INF", "resources") },
     get TargetPrimeFacesResourceDir() { return path.join(this.TargetResourceDir, "primefaces") },
+    get TargetSbomPath() { return path.resolve(this.TargetResourceDir, "..", "sbom", "primefaces-frontend.cdx.json") },
+    get VendoredDependenciesPath() { return path.resolve(this.RootDir, "build", "vendored-dependencies.json") },
     
     get TarBall() { return path.resolve(this.RootDir, "package.tgz") },
     

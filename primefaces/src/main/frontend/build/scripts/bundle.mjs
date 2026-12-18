@@ -12,6 +12,7 @@ import { loadFromExpressionPlugin } from "@xenorange/esbuild-plugin-load-from-ex
 import * as esbuild from "esbuild";
 
 import { Env, findFrontendProjects } from "./common.mjs";
+import { writeSbom } from "./sbom.mjs";
 
 /**
  * List of dependencies that are banned from being imported in the source code.
@@ -23,6 +24,13 @@ const BannedDependencies = [
         reason: "Do not use vis packages directly, use their ESM variant, e.g. 'vis-data/esnext/esm/vis-data.js'. Only these match the (peer) dependencies declared in their respective package.json.",
     }
 ];
+
+/**
+ * Names of npm packages that are bundled without being an esbuild input, e.g. icons inlined as data URIs. They are
+ * added to the SBOM, see {@link writeSbom}.
+ * @type {Set<string>}
+ */
+const InlinedPackages = new Set();
 
 main().catch(e => {
     console.error(e);
@@ -70,6 +78,9 @@ async function main() {
 
     // Each NPM dependency should be included only in one bundle file to avoid duplicates
     failOnDuplicateModulesInOutputs(finalMetaFile)
+
+    // The third-party code in the bundles, for the SBOM of applications using PrimeFaces
+    await writeSbom(finalMetaFile, InlinedPackages);
 }
 
 /**
