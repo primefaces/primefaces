@@ -933,7 +933,12 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
         List<MatchMode> options = filterMeta == null ? Collections.emptyList() : filterMeta.getMatchModeOptions();
         boolean range = options.stream().anyMatch(MatchMode::isRange);
         Object filterValueTo = null;
-        if (!options.isEmpty() && filterValue instanceof List<?> values) {
+        // empty / notEmpty: the input is empty and disabled (not submitted)
+        boolean valueless = !options.isEmpty() && !filterMeta.getMatchMode().requiresValue();
+        if (valueless) {
+            filterValue = Constants.EMPTY_STRING;
+        }
+        else if (!options.isEmpty() && filterValue instanceof List<?> values) {
             if (filterMeta.getMatchMode().isRange()) {
                 // e.g. an empty List from the filterValue binding: both inputs empty
                 boolean complete = values.size() == 2;
@@ -948,7 +953,12 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
             writer.writeAttribute("class", DataTable.FILTER_RANGE_CLASS, null);
         }
 
-        encodeFilterInput(column, writer, disableTabbing, filterId, filterStyleClass, filterValue);
+        if (valueless) {
+            encodeFilterInput(column, writer, disableTabbing, filterId, filterStyleClass, filterValue, true);
+        }
+        else {
+            encodeFilterInput(column, writer, disableTabbing, filterId, filterStyleClass, filterValue);
+        }
 
         if (range) {
             boolean hidden = !filterMeta.getMatchMode().isRange();
@@ -997,10 +1007,21 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
 
     protected void encodeFilterInput(UIColumn column, ResponseWriter writer, boolean disableTabbing,
         String filterId, String filterStyleClass, Object filterValue) throws IOException {
+        encodeFilterInput(column, writer, disableTabbing, filterId, filterStyleClass, filterValue, false);
+    }
+
+    /**
+     * Encodes the filter input of a column, disabled while a match mode without a value (e.g. {@code empty}) is picked.
+     */
+    protected void encodeFilterInput(UIColumn column, ResponseWriter writer, boolean disableTabbing,
+        String filterId, String filterStyleClass, Object filterValue, boolean disabled) throws IOException {
 
         filterStyleClass = filterStyleClass == null
                            ? DataTable.COLUMN_INPUT_FILTER_CLASS
                            : DataTable.COLUMN_INPUT_FILTER_CLASS + " " + filterStyleClass;
+        if (disabled) {
+            filterStyleClass += " p-state-disabled";
+        }
 
         writer.startElement("input", null);
         writer.writeAttribute("id", filterId, null);
@@ -1024,6 +1045,10 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
 
         if (LangUtils.isNotBlank(column.getFilterPlaceholder())) {
             writer.writeAttribute("placeholder", column.getFilterPlaceholder(), null);
+        }
+
+        if (disabled) {
+            writer.writeAttribute("disabled", "disabled", null);
         }
 
         writer.endElement("input");

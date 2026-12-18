@@ -28,6 +28,7 @@ import org.primefaces.component.columns.Columns;
 import org.primefaces.context.PrimeApplicationContext;
 import org.primefaces.el.ValueExpressionAnalyzer;
 import org.primefaces.model.FilterMeta;
+import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.MatchMode;
 import org.primefaces.model.filter.FilterConstraints;
 import org.primefaces.util.ComponentUtils;
@@ -49,6 +50,7 @@ import jakarta.el.ValueExpression;
 import jakarta.el.ValueReference;
 import jakarta.faces.FacesException;
 import jakarta.faces.component.UIComponent;
+import jakarta.faces.component.UIData;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.convert.ConverterException;
 
@@ -67,7 +69,11 @@ import jakarta.faces.convert.ConverterException;
  * state) always knows the picked match mode.
  * <p>
  * {@code between} / {@code notBetween} get a {@link java.util.List} as filter value (see {@link #convertFilterValue}): the
- * values of the filter input and of a second input {@code <column clientId>:filter_to}.
+ * values of the filter input and of a second input {@code <column clientId>:filter_to}. {@code empty} / {@code notEmpty} get
+ * no filter value, the filter is active without one ({@link FilterMeta#isActive()}).
+ * <p>
+ * A table with a {@link LazyDataModel} only offers the match modes the model supports
+ * ({@link LazyDataModel#getSupportedMatchModes()}).
  */
 final class FilterMatchModeOptions {
 
@@ -78,11 +84,13 @@ final class FilterMatchModeOptions {
 
     static final List<MatchMode> TEXT = List.of(
             MatchMode.STARTS_WITH, MatchMode.NOT_STARTS_WITH, MatchMode.ENDS_WITH, MatchMode.NOT_ENDS_WITH,
-            MatchMode.CONTAINS, MatchMode.NOT_CONTAINS, MatchMode.EXACT, MatchMode.NOT_EXACT);
+            MatchMode.CONTAINS, MatchMode.NOT_CONTAINS, MatchMode.EXACT, MatchMode.NOT_EXACT,
+            MatchMode.EMPTY, MatchMode.NOT_EMPTY);
 
     static final List<MatchMode> NUMERIC = List.of(
             MatchMode.EQUALS, MatchMode.NOT_EQUALS, MatchMode.LESS_THAN, MatchMode.LESS_THAN_EQUALS,
-            MatchMode.GREATER_THAN, MatchMode.GREATER_THAN_EQUALS, MatchMode.BETWEEN, MatchMode.NOT_BETWEEN);
+            MatchMode.GREATER_THAN, MatchMode.GREATER_THAN_EQUALS, MatchMode.BETWEEN, MatchMode.NOT_BETWEEN,
+            MatchMode.EMPTY, MatchMode.NOT_EMPTY);
 
     static final List<MatchMode> DATE = NUMERIC;
 
@@ -166,9 +174,12 @@ final class FilterMatchModeOptions {
      * @param value the submitted filter value
      * @param valueTo the submitted second filter value, only used by {@code between} / {@code notBetween}
      * @return the filter value, {@code null} if it is empty or does not convert (a range is only active if both of its values
-     *         convert)
+     *         convert) or if the match mode needs no value
      */
     static Object convertFilterValue(FacesContext context, UIColumn column, MatchMode matchMode, String value, String valueTo) {
+        if (!matchMode.requiresValue()) {
+            return null;
+        }
         try {
             if (matchMode.isRange()) {
                 if (LangUtils.isBlank(value) || LangUtils.isBlank(valueTo)) {
@@ -193,11 +204,15 @@ final class FilterMatchModeOptions {
      * Whether the {@code filterValue} binding of a column is synced with the filter (written and read back): with a match mode
      * picker only while its type can take the value of the picked match mode, a {@code List} of between / notBetween an
      * {@code Object} or {@code List} binding, the single value of the other match modes a binding that is not a collection.
-     * Without a picker always, as before.
+     * Never while a match mode without a value (e.g. empty) is picked: the binding keeps its value. Without a picker always,
+     * as before.
      */
     static boolean isFilterValueBindingSynced(ELContext elContext, ValueExpression filterValueVE, FilterMeta filterMeta) {
         if (filterMeta.getMatchModeOptions().isEmpty()) {
             return true;
+        }
+        if (!filterMeta.getMatchMode().requiresValue()) {
+            return false;
         }
         Class<?> type = filterValueVE.getType(elContext);
         if (type == null || type == Object.class) {
@@ -249,6 +264,16 @@ final class FilterMatchModeOptions {
      * @throws FacesException if the configured value is invalid
      */
     static List<MatchMode> resolve(FacesContext context, UITable<?> table, UIColumn column) {
+        List<MatchMode> options = resolveConfigured(context, table, column);
+        if (!options.isEmpty() && table instanceof UIData data && data.getValue() instanceof LazyDataModel<?> model) {
+            // e.g. empty / notEmpty, which a custom LazyDataModel has to support explicitly
+            Set<MatchMode> supported = model.getSupportedMatchModes();
+            return options.stream().filter(supported::contains).toList();
+        }
+        return options;
+    }
+
+    private static List<MatchMode> resolveConfigured(FacesContext context, UITable<?> table, UIColumn column) {
         // a custom filter (facet or function) does not filter by match mode, same check as the renderer
         if (FacetUtils.shouldRenderFacet(column.getFilterFacet(), table.isRenderEmptyFacets()) || column.getFilterFunction() != null) {
             return Collections.emptyList();

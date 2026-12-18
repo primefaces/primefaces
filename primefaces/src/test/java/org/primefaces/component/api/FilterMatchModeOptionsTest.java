@@ -26,14 +26,18 @@ package org.primefaces.component.api;
 import org.primefaces.component.column.Column;
 import org.primefaces.component.datatable.DataTable;
 import org.primefaces.mock.FacesContextMock;
+import org.primefaces.model.DefaultLazyDataModel;
 import org.primefaces.model.FilterMeta;
+import org.primefaces.model.LazyDataModel;
 import org.primefaces.model.MatchMode;
+import org.primefaces.model.SortMeta;
 import org.primefaces.model.filter.GreaterThanEqualsFilterConstraint;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -148,6 +152,42 @@ class FilterMatchModeOptionsTest {
         assertFalse(FilterMatchModeOptions.TEXT.contains(MatchMode.BETWEEN));
         assertEquals(List.of(MatchMode.BETWEEN, MatchMode.NOT_BETWEEN),
                 Arrays.stream(MatchMode.values()).filter(MatchMode::isRange).collect(Collectors.toList()));
+    }
+
+    @Test
+    void emptyMatchModes() {
+        assertEquals(List.of(MatchMode.EQUALS, MatchMode.EMPTY, MatchMode.NOT_EMPTY),
+                FilterMatchModeOptions.resolve(context, table, column("equals,empty,notEmpty", null)));
+        for (List<MatchMode> preset : List.of(FilterMatchModeOptions.TEXT, FilterMatchModeOptions.NUMERIC, FilterMatchModeOptions.DATE)) {
+            assertTrue(preset.containsAll(List.of(MatchMode.EMPTY, MatchMode.NOT_EMPTY)), preset.toString());
+        }
+        Column column = integerColumn();
+        assertNull(FilterMatchModeOptions.convertFilterValue(context, column, MatchMode.EMPTY, "42", null));
+        assertNull(FilterMatchModeOptions.convertFilterValue(context, column, MatchMode.NOT_EMPTY, "42", null));
+    }
+
+    /**
+     * A lazy table only offers the match modes its model supports: a custom LazyDataModel no empty / notEmpty by default.
+     */
+    @Test
+    void lazyModelSupportedMatchModes() {
+        table.setValue(new LazyDataModel<Object>() {
+            @Override
+            public int count(Map<String, FilterMeta> filterBy) {
+                return 0;
+            }
+
+            @Override
+            public List<Object> load(int first, int pageSize, Map<String, SortMeta> sortBy, Map<String, FilterMeta> filterBy) {
+                return Collections.emptyList();
+            }
+        });
+        assertEquals(List.of(MatchMode.EQUALS), FilterMatchModeOptions.resolve(context, table, column("equals,empty,notEmpty", null)));
+        assertFalse(FilterMatchModeOptions.resolve(context, table, column("text", null)).contains(MatchMode.EMPTY));
+        assertTrue(FilterMatchModeOptions.resolve(context, table, column("empty", null)).isEmpty());
+
+        table.setValue(new DefaultLazyDataModel<>());
+        assertEquals(FilterMatchModeOptions.TEXT, FilterMatchModeOptions.resolve(context, table, column("text", null)));
     }
 
     @Test
@@ -295,6 +335,11 @@ class FilterMatchModeOptionsTest {
         assertTrue(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(int.class), gte));
         assertFalse(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(List.class), gte));
         assertFalse(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Integer[].class), gte));
+
+        // empty / notEmpty have no value: the binding keeps its value
+        FilterMeta empty = filterMeta(MatchMode.EMPTY, FilterMatchModeOptions.NUMERIC);
+        assertFalse(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Object.class), empty));
+        assertFalse(FilterMatchModeOptions.isFilterValueBindingSynced(null, valueExpression(Integer.class), empty));
 
         // without a picker as before, e.g. between with a datePicker range facet and a List binding, or in with any binding
         FilterMeta fixed = filterMeta(MatchMode.BETWEEN, Collections.emptyList());

@@ -367,6 +367,8 @@ for this attribute are;
 - **notIn** : Checks if column value is not in the collection of the filter value.
 - **between** : Checks if column value is within a provided range (`p:datePicker` offers this functionality).
 - **notBetween** : Checks if column value is not within a provided range (`p:datePicker` offers this functionality).
+- **empty** : Checks if column value is empty (`null`, a blank string or an empty collection / array), needs no filter value.
+- **notEmpty** : Checks if column value is not empty, needs no filter value.
 
 In case the built-in methods do not suffice, custom filtering can be implemented using
 filterFunction approach.
@@ -400,8 +402,9 @@ column (`p:column`, `p:columns`) or on `p:dataTable` as default for all columns,
 (e.g. with `none`). Valid values are:
 
 - **none** (or not set): no menu.
-- **text**: `startsWith`, `notStartsWith`, `endsWith`, `notEndsWith`, `contains`, `notContains`, `exact`, `notExact`.
-- **numeric** and **date**: `equals`, `notEquals`, `lt`, `lte`, `gt`, `gte`, `between`, `notBetween`.
+- **text**: `startsWith`, `notStartsWith`, `endsWith`, `notEndsWith`, `contains`, `notContains`, `exact`, `notExact`,
+  `empty`, `notEmpty`.
+- **numeric** and **date**: `equals`, `notEquals`, `lt`, `lte`, `gt`, `gte`, `between`, `notBetween`, `empty`, `notEmpty`.
 - **auto**: `text`, `numeric` or `date`, derived from the type of the column's `field`. Other types (e.g. boolean, enum) get no menu.
 - a comma-separated list of match modes, e.g. `contains,startsWith,exact`, or a `Collection<MatchMode>`.
 
@@ -421,6 +424,14 @@ modes any binding that is not a collection. An empty value (`null`, an empty `Li
 filter. A value the bean puts into an `Object` binding (e.g. a `Map` for `p:columns`) that doesn't fit the picked match
 mode is ignored. For date columns, both dates are typed in the format of the column's converter; for a calendar, use a
 `filter` facet with a `p:datePicker selectionMode="range"` instead.
+
+With **empty** / **notEmpty**, the filter input is cleared and disabled: the filter needs no value and is active without
+one (`FilterMeta#isActive()`, `MatchMode#requiresValue()`). Empty means `null`, a blank string or an empty collection /
+array; `JPALazyDataModel` checks `IS NULL`, for a `String` property also a blank value. A `filterValue` binding is not
+synced while one of them is picked, it keeps its value. A lazy table only offers the match modes its `LazyDataModel`
+supports (`LazyDataModel#getSupportedMatchModes()`): by default all except `empty` / `notEmpty`, since a model that skips
+filters without a value would silently ignore them. `DefaultLazyDataModel` and `JPALazyDataModel` support them, a custom
+model overrides `getSupportedMatchModes()` once it handles them.
 
 The initial match mode is `filterMatchMode` if it is set, otherwise the first option. A `filterMatchMode`, or the match mode
 of a `FilterMeta` passed with `filterBy`, which is not one of the options fails with a `FacesException`. `clearFilters()`
