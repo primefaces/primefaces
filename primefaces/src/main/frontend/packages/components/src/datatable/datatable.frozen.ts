@@ -144,9 +144,10 @@ export class FrozenDataTable<Cfg extends FrozenDataTableCfg = FrozenDataTableCfg
         if(this.cfg.virtualScroll) {
             var row = this.scrollTbody.children('tr.p-component-content');
             if(row) {
-                this.rowHeight = row.outerHeight();
+                this.rowHeight = row.parent().outerHeight()! / row.length;
                 this.scrollBody.children('div').css('height', parseFloat((this.cfg.scrollLimit! * this.rowHeight!) + 'px'));
                 this.frozenBody.children('div').css('height', parseFloat((this.cfg.scrollLimit! * this.rowHeight!) + 'px'));
+                this.jq.css('--virtualscroll-row-height', this.rowHeight + 'px');
             }
 
             if(!this.cfg.scrollHeight) {
@@ -169,24 +170,7 @@ export class FrozenDataTable<Cfg extends FrozenDataTableCfg = FrozenDataTableCfg
             this.frozenBody!.scrollTop(this.scrollBody!.scrollTop()!);
 
             if(this.cfg.virtualScroll) {
-                var virtualScrollBody = e.currentTarget as HTMLElement;
-
-                clearTimeout(this.scrollTimeout);
-                this.scrollTimeout = setTimeout(() => {
-                    var viewportHeight = this.scrollBody!.outerHeight()!,
-                    tableHeight = this.scrollBodyTable!.outerHeight()!,
-                    pageHeight = this.rowHeight! * this.cfg.scrollStep!,
-                    virtualTableHeight = parseFloat((this.cfg.scrollLimit! * this.rowHeight!) + 'px'),
-                    pageCount = (virtualTableHeight / pageHeight)||1;
-
-                    if(virtualScrollBody.scrollTop + viewportHeight > parseFloat(this.scrollBodyTable!.css('top')) + tableHeight || virtualScrollBody.scrollTop < parseFloat(this.scrollBodyTable!.css('top'))) {
-                        var page = Math.floor((virtualScrollBody.scrollTop * pageCount) / (virtualScrollBody.scrollHeight)) + 1;
-                        this.loadRowsWithVirtualScroll(page, () => {
-                            this.scrollBodyTable!.css('top', ((page - 1) * pageHeight) + 'px');
-                            this.frozenBodyTable!.css('top', ((page - 1) * pageHeight) + 'px');
-                        });
-                    }
-                }, 200);
+                this.checkVirtualScrollWhileScrolling();
             }
             else if(this.shouldLiveScroll) {
                 var scrollTop = Math.ceil((e.currentTarget as HTMLElement).scrollTop),
@@ -223,6 +207,17 @@ export class FrozenDataTable<Cfg extends FrozenDataTableCfg = FrozenDataTableCfg
                 this.adjustScrollWidth();
             }
         });
+    }
+
+    protected override getVirtualScrollTable(): JQuery {
+        return this.scrollBodyTable!;
+    }
+
+    protected override setVirtualScrollTop(top: number, height?: number): void {
+        this.scrollBodyTable!.add(this.frozenBodyTable!).css('top', top + 'px');
+        if(height) {
+            this.scrollBody!.add(this.frozenBody!).children('div').css('height', height + 'px');
+        }
     }
 
     override cloneHead(): void {

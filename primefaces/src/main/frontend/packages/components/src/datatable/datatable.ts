@@ -384,6 +384,16 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
     virtualScrollActive?: boolean;
 
     /**
+     * Whether the user last scrolled down, then virtual scrolling loads more rows below the viewport than above it.
+     */
+    private virtualScrollDown: boolean = true;
+
+    /**
+     * The scroll position of the last check of virtual scrolling, to determine the scroll direction.
+     */
+    private virtualScrollLastTop: number = 0;
+
+    /**
      * Builds a selector for body cells, which are `td` elements or `th` row headers (`rowHeader="true"`).
      * @param suffix Selector part appended to each cell type, e.g. `.p-editable-column`.
      * @return The cell selector.
@@ -1992,8 +2002,9 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
                     this.bodyTable.css('top', '0px');
                 }
 
-                this.rowHeight = row.outerHeight();
+                this.rowHeight = row.parent().outerHeight()! / row.length;
                 this.scrollBody.children('div').css('height', parseFloat((scrollLimit! * this.rowHeight! + 1) + 'px'));
+                this.jq.css('--virtualscroll-row-height', this.rowHeight + 'px');
 
                 if(hasEmptyMessage && this.cfg.scrollHeight && this.percentageScrollHeight) {
                     PrimeFaces.queueTask(() => {
@@ -2020,23 +2031,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             }
 
             if(this.cfg.virtualScroll) {
-                var virtualScrollBody = e.currentTarget as HTMLElement;
-
-                clearTimeout(this.scrollTimeout);
-                this.scrollTimeout = PrimeFaces.queueTask(() => {
-                    var viewportHeight = this.scrollBody!.outerHeight()!,
-                    tableHeight = this.bodyTable!.outerHeight()!,
-                    pageHeight = this.rowHeight! * this.cfg.scrollStep!,
-                    virtualTableHeight = parseFloat((this.cfg.scrollLimit! * this.rowHeight!) + 'px'),
-                    pageCount = (virtualTableHeight / pageHeight)||1;
-
-                    if(virtualScrollBody.scrollTop + viewportHeight > parseFloat(this.bodyTable!.css('top')) + tableHeight || virtualScrollBody.scrollTop < parseFloat(this.bodyTable!.css('top'))) {
-                        var page = Math.floor((virtualScrollBody.scrollTop * pageCount) / (virtualScrollBody.scrollHeight)) + 1;
-                        this.loadRowsWithVirtualScroll(page, () => {
-                            this.bodyTable!.css('top', ((page - 1) * pageHeight) + 'px');
-                        });
-                    }
-                }, 200);
+                this.checkVirtualScrollWhileScrolling();
             }
             else if(this.shouldLiveScroll) {
                 var scrollTop = Math.ceil((e.currentTarget as HTMLElement).scrollTop),
@@ -2551,19 +2546,144 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
     }
 
     /**
+     * When virtual scrolling is enabled: checks the loaded rows at most every 200ms while the user scrolls, so that
+     * rows are loaded already during a long scroll, not only when the scrolling stops.
+     */
+    protected checkVirtualScrollWhileScrolling(): void {
+        if(this.scrollTimeout === undefined) {
+            this.scrollTimeout = window.setTimeout(() => {
+                this.scrollTimeout = undefined;
+                this.loadVirtualScrollRowsInView();
+            }, 200);
+        }
+    }
+
+    /**
+     * When virtual scrolling is enabled: the table with the loaded rows, positioned at their place in the scroll body.
+     * @returns The table with the loaded rows.
+     */
+    protected getVirtualScrollTable(): JQuery {
+        return this.bodyTable!;
+    }
+
+    /**
+     * When virtual scrolling is enabled: positions the table with the loaded rows at their place in the scroll body.
+     * @param top The offset of the table from the top of the scroll body, in pixels.
+     * @param height The height of all rows, when it is known, in pixels.
+     */
+    protected setVirtualScrollTop(top: number, height?: number): void {
+        this.bodyTable!.css('top', top + 'px');
+        if(height) {
+            this.scrollBody!.children('div').css('height', height + 'px');
+        }
+    }
+
+    /**
+     * When virtual scrolling is enabled: the loaded row nearest to the top of the viewport.
+     * @returns The index of the row and the offset of its top from the top of the viewport, in pixels.
+     */
+    private getVirtualScrollAnchor(): { index: number, offset: number } {
+        var scrollTop = this.scrollBody![0]!.scrollTop,
+        table = this.getVirtualScrollTable(),
+        rows = table.children('tbody').children('tr[data-ri]').get(),
+        tableTop = parseFloat(table.css('top')) || 0,
+        row = rows.find((r) => tableTop + r.offsetTop + r.offsetHeight > scrollTop) ?? rows[rows.length - 1];
+
+        return row ? { index: Number(row.dataset['ri']), offset: tableTop + row.offsetTop - scrollTop } : { index: 0, offset: 0 };
+    }
+
+    /**
+     * When virtual scrolling is enabled: positions the loaded rows so that the given row stays at its place in the
+     * viewport. Rows can have different heights, so their place is not their index times the row height.
+     * @param anchor The row nearest to the top of the viewport before the rows were loaded.
+     */
+    private alignVirtualScrollRows(anchor: { index: number, offset: number }): void {
+        var scrollBody = this.scrollBody![0]!,
+        table = this.getVirtualScrollTable(),
+        rows = table.children('tbody').children('tr[data-ri]').get(),
+        first = Number(rows[0]?.dataset['ri']),
+        row = rows[anchor.index - first],
+        top = scrollBody.scrollTop + anchor.offset - (row ? row.offsetTop : (anchor.index - first) * this.rowHeight!),
+        // the first row at the top of the scroll body, the viewport moves with it
+        shift = first === 0 ? top : 0;
+
+        // with the last row, the height of all rows is known
+        this.setVirtualScrollTop(top - shift,
+            first + rows.length >= this.cfg.scrollLimit! ? top - shift + table.outerHeight()! : undefined);
+        scrollBody.scrollTop -= shift;
+    }
+
+    /**
+     * When virtual scrolling is enabled: loads the rows around the viewport before the user scrolls past the loaded
+     * rows. The server loads twice the `scrollRows`: besides the visible rows, three quarters of them are rows ahead
+     * in the scroll direction and one quarter behind. They are loaded again when less than half of the rows ahead are
+     * left.
+     */
+    protected loadVirtualScrollRowsInView(): void {
+        if(this.isEmpty() || this.virtualScrollActive || !this.rowHeight) {
+            return;
+        }
+
+        var scrollBody = this.scrollBody![0]!,
+        viewportTop = scrollBody.scrollTop,
+        viewportBottom = viewportTop + scrollBody.clientHeight;
+
+        if(viewportTop !== this.virtualScrollLastTop) {
+            this.virtualScrollDown = viewportTop > this.virtualScrollLastTop;
+            this.virtualScrollLastTop = viewportTop;
+        }
+
+        var table = this.getVirtualScrollTable(),
+        rows = table.children('tbody').children('tr[data-ri]'),
+        rowHeight = this.rowHeight,
+        scrollLimit = this.cfg.scrollLimit!,
+        loadedRowCount = this.cfg.scrollStep! * 2,
+        bufferRowCount = Math.max(0, loadedRowCount - Math.ceil(scrollBody.clientHeight / rowHeight)),
+        behindRowCount = Math.floor(bufferRowCount / 4),
+        aheadRowCount = bufferRowCount - behindRowCount,
+        threshold = Math.floor(aheadRowCount / 2) * rowHeight,
+        tableTop = parseFloat(table.css('top')) || 0,
+        tableBottom = tableTop + table.outerHeight()!,
+        firstLoaded = Number(rows.first().attr('data-ri')) || 0,
+        lastLoaded = firstLoaded + rows.length - 1,
+        rowsMissingAhead = this.virtualScrollDown
+            ? lastLoaded < scrollLimit - 1 && viewportBottom > tableBottom - threshold
+            : firstLoaded > 0 && viewportTop < tableTop + threshold;
+
+        if(!rowsMissingAhead && viewportTop >= tableTop && viewportBottom <= tableBottom) {
+            return;
+        }
+
+        var anchor = this.getVirtualScrollAnchor(),
+        first = Math.floor(anchor.index - anchor.offset / rowHeight) - (this.virtualScrollDown ? behindRowCount : aheadRowCount);
+        first = Math.max(0, Math.min(first, scrollLimit - loadedRowCount));
+        if(first !== firstLoaded) {
+            this.loadVirtualScrollRows(first);
+        }
+    }
+
+    /**
      * When live scrolling is enabled: Loads the next set of rows via AJAX.
      * @param page 0-based index of the page to load.
      * @param callback Callback that is invoked after the rows have been loaded and inserted into the DOM.
      */
     loadRowsWithVirtualScroll(page: number, callback: () => void): void {
+        this.loadVirtualScrollRows((page - 1) * this.cfg.scrollStep!, callback);
+    }
+
+    /**
+     * When virtual scrolling is enabled: loads twice the `scrollRows` rows via AJAX.
+     * @param first Index of the first row to load.
+     * @param callback Callback that is invoked after the rows have been loaded and inserted into the DOM.
+     */
+    private loadVirtualScrollRows(first: number, callback?: () => void): void {
         if(this.virtualScrollActive) {
             return;
         }
 
         this.virtualScrollActive = true;
 
-        var first = (page - 1) * this.cfg.scrollStep!,
-        options: PrimeFaces.ajax.Configuration = {
+        var options: PrimeFaces.ajax.Configuration = {
             source: this.getId(),
             process: this.getId(),
             update: this.getId(),
@@ -2576,10 +2696,16 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
                 PrimeFaces.ajax.Response.handle(responseXML, status, xhr, {
                     component: this,
                     handle: (content) => {
+                        var anchor = this.getVirtualScrollAnchor();
+
                         //insert new rows
                         this.updateData(content);
-                        callback();
+                        callback?.();
+                        this.alignVirtualScrollRows(anchor);
                         this.virtualScrollActive = false;
+
+                        // scrolling while the rows were loaded did not load other rows
+                        this.loadVirtualScrollRowsInView();
                     }
                 });
 
@@ -3014,8 +3140,9 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
 
                         this.resetVirtualScrollBody();
 
-                        this.rowHeight = row.outerHeight();
+                        this.rowHeight = row.parent().outerHeight()! / row.length;
                         this.scrollBody!.children('div').css({'height': parseFloat((scrollLimit! * this.rowHeight! + 1) + 'px')});
+                        this.jq.css('--virtualscroll-row-height', this.rowHeight + 'px');
 
                         if(hasEmptyMessage && this.cfg.scrollHeight && this.percentageScrollHeight) {
                             PrimeFaces.queueTask(() => {

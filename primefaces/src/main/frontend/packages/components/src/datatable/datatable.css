@@ -872,6 +872,21 @@
     animation: p-loading-fade var(--p-transition-duration) 0.25s forwards;
 }
 
+/* virtual scroll: where no rows are loaded yet, skeleton rows in the row height (measured by datatable.ts) show the
+   rows that are loading, after the same delay as the table loading state */
+.p-datatable-scrollable-body.p-state-loading > .p-datatable-virtualscroll-wrapper {
+    animation: p-datatable-virtualscroll-skeleton 0s 0.25s forwards;
+}
+
+@keyframes p-datatable-virtualscroll-skeleton {
+    to {
+        background-image: repeating-linear-gradient(to bottom,
+            transparent 0 calc(var(--virtualscroll-row-height) * 0.3),
+            var(--p-skeleton-background) 0 calc(var(--virtualscroll-row-height) * 0.7),
+            transparent 0 var(--virtualscroll-row-height));
+    }
+}
+
 /* row expansion loads its content (p-state-loading on the row): the toggler becomes the spinner, after the same delay
    as the table loading state; reduced motion stops the rotation (base/document.css) */
 .p-datatable-data > tr.p-state-loading > td > .p-row-toggler.p-icon {
