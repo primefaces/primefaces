@@ -5,9 +5,6 @@ Tailwind for the layout of the page, PrimeFaces for the components, both with th
 PrimeFaces preset. Switching the preset, the primary color or light / dark mode changes both at once, at runtime,
 without rebuilding the CSS.
 
-A complete Maven project (Jetty, Tailwind built by Maven, no local Node needed) is the
-[tailwind sample](https://github.com/primefaces/primefaces-samples/tree/master/tailwind) in `primefaces-samples`.
-
 ?> Tailwind CSS v4 is required (cascade layers, `@theme inline`, `@source inline`).
 
 ## Setup
@@ -22,7 +19,7 @@ npx @tailwindcss/cli -i src/main/tailwind/app.css -o src/main/webapp/resources/a
 ```
 
 In a Maven build, run it with the [frontend-maven-plugin](https://github.com/eirslett/frontend-maven-plugin) in the
-`generate-resources` phase (see the sample). During development use `--watch` instead of `--minify`.
+`generate-resources` phase. During development use `--watch` instead of `--minify`.
 
 ### 2. The input file
 
