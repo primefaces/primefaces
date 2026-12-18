@@ -1,0 +1,84 @@
+/*
+ * Press feedback: an element that reacts to hover also reacts while it is pressed, with --p-press-overlay over its
+ * (hover) background, like the active background of the buttons; the buttons, the icons of panel, dialog and sidebar
+ * and the knobs have their own press colors. No border or outline: only the background gets a little darker (lighter
+ * in dark mode, the overlay is a shade of the text color). The tabs have their own overlay, --p-tabs-tab-press-overlay.
+ *
+ * The elements with a ripple (ripple/ripple.ts) show the ripple instead while the theme draws one (--p-ripple-opacity
+ * above 0, e.g. Material): their overlay is transparent then, so the two do not add up.
+ *
+ * In the behaviors layer: the background-image wins over the background shorthand of the components (their hover
+ * backgrounds are colors in all presets). Checkbox and radio button keep their background (Metal: a gradient), the
+ * overlay is their ::after (::before is the state layer).
+ *
+ * One :where() per class, not :where(.a, .b): with a list as the rightmost compound Chrome tests the rule against
+ * every element on every style recalc (about 5 ms more per full recalc of a page with 6000 elements).
+ */
+:root, [data-p-scope] {
+    --_press: var(--p-press-overlay);
+    /* 100% of the overlay without ripple (opacity 0), 0% with one (the number times a large percentage) */
+    --_press-ripple: color-mix(in srgb, var(--p-press-overlay) max(0%, 100% - var(--p-ripple-opacity) * 100000%), transparent);
+}
+
+/* with a ripple: lists, menus, paginator, accordion, tree, date picker */
+:where(.p-menuitem-link):not(.p-disabled, .p-state-disabled):active,
+:where(.p-accordion-header):not(.p-disabled, .p-state-disabled):active,
+:where(.p-panelmenu-header):not(.p-disabled, .p-state-disabled):active,
+:where(.p-paginator-page):not(.p-disabled, .p-state-disabled):active,
+:where(.p-paginator-first):not(.p-disabled, .p-state-disabled):active,
+:where(.p-paginator-prev):not(.p-disabled, .p-state-disabled):active,
+:where(.p-paginator-next):not(.p-disabled, .p-state-disabled):active,
+:where(.p-paginator-last):not(.p-disabled, .p-state-disabled):active,
+:where(.p-selectonemenu-item):not(.p-disabled, .p-state-disabled):active,
+:where(.p-selectcheckboxmenu-item):not(.p-disabled, .p-state-disabled):active,
+:where(.p-autocomplete-item):not(.p-disabled, .p-state-disabled):active,
+:where(.p-selectlistbox-item):not(.p-disabled, .p-state-disabled):active,
+:where(.p-cascadeselect-item):not(.p-disabled, .p-state-disabled):active,
+:where(.p-orderlist-item):not(.p-disabled, .p-state-disabled):active,
+:where(.p-picklist-item):not(.p-disabled, .p-state-disabled):active,
+:where(.p-treenode-content.p-tree-selectable):not(.p-disabled, .p-state-disabled):active,
+:where(.p-datepicker-calendar td) > a:not(.p-disabled, .p-state-disabled):active,
+:where(.p-monthpicker-month):not(.p-disabled, .p-state-disabled):active,
+:where(.p-yearpicker-year):not(.p-disabled, .p-state-disabled):active {
+    background-image: linear-gradient(var(--_press-ripple), var(--_press-ripple));
+}
+
+/* tabs (with a ripple): their own overlay, transparent in the presets whose tabs have no hover background (only the
+   underline: Aura, Glass, Metal) */
+:where(.p-tabs-header):not(.p-state-disabled):active {
+    --_press-tab: color-mix(in srgb, var(--p-tabs-tab-press-overlay) max(0%, 100% - var(--p-ripple-opacity) * 100000%), transparent);
+    background-image: linear-gradient(var(--_press-tab), var(--_press-tab));
+}
+
+/* without a ripple: togglers, remove and close icons */
+:where(.p-tree-toggler):not(.p-disabled, .p-state-disabled):active,
+:where(.p-treetable-toggler):not(.p-disabled, .p-state-disabled):active,
+:where(.p-row-toggler):not(.p-disabled, .p-state-disabled):active,
+:where(.p-rowgroup-toggler-icon):not(.p-disabled, .p-state-disabled):active,
+:where(.p-fieldset-toggleable) :where(.p-fieldset-legend):not(.p-disabled, .p-state-disabled):active,
+:where(.p-tabs-close-icon):not(.p-disabled, .p-state-disabled):active,
+:where(.p-chip-remove-icon):not(.p-disabled, .p-state-disabled):active,
+:where(.p-chips-token-icon):not(.p-disabled, .p-state-disabled):active,
+:where(.p-autocomplete-token-icon):not(.p-disabled, .p-state-disabled):active,
+:where(.p-selectcheckboxmenu-token-icon):not(.p-disabled, .p-state-disabled):active,
+:where(.p-overlaypanel-close):not(.p-disabled, .p-state-disabled):active {
+    background-image: linear-gradient(var(--_press), var(--_press));
+}
+
+/* checkbox and radio button (with a ripple): not when read-only */
+:where(.p-chkbox-box):not(.p-state-disabled, .p-chkbox-readonly, .p-state-readonly, .p-state-readonly *):active::after,
+:where(.p-radiobutton-box):not(.p-state-disabled, .p-chkbox-readonly, .p-state-readonly, .p-state-readonly *):active::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--_press-ripple);
+    pointer-events: none;
+}
+
+@media (forced-colors: active) {
+    :where(.p-chkbox-box):active::after,
+    :where(.p-radiobutton-box):active::after {
+        display: none;
+    }
+}

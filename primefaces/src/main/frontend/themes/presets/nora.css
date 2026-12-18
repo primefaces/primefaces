@@ -2856,6 +2856,11 @@
         --p-ripple-duration: 0.45s;
     }
 
+    /* press (base/press.css): over the background of a pressed list option, tab, toggler, ... */
+    :root, [data-p-scope] {
+        --p-press-overlay: color-mix(in srgb, var(--p-text-color) 6%, transparent);
+    }
+
     /* resizable */
     :root, [data-p-scope] {
         --p-resizable-handle-color: var(--p-text-muted-color);
@@ -3254,6 +3259,7 @@
         --p-tabs-tablist-border-color: var(--p-content-border-color);
         --p-tabs-tab-background: var(--p-content-background);
         --p-tabs-tab-hover-background: var(--p-content-hover-background);
+        --p-tabs-tab-press-overlay: var(--p-press-overlay);
         --p-tabs-tab-active-background: var(--p-primary-color);
         --p-tabs-tab-border-width: 0;
         --p-tabs-tab-border-color: transparent;

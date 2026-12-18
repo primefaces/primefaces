@@ -84,8 +84,12 @@
 .p-selectcheckboxmenu-token-icon {
     border-radius: 50%;
     transition: background var(--p-chip-transition-duration);
+}
 
-    &:hover {
-        background: var(--p-chip-remove-icon-hover-background);
-    }
+/* not nested (&:hover would be :is() of the list, which Chrome tests against every element) */
+.p-chip-remove-icon:hover,
+.p-chips-token-icon:hover,
+.p-autocomplete-token-icon:hover,
+.p-selectcheckboxmenu-token-icon:hover {
+    background: var(--p-chip-remove-icon-hover-background);
 }

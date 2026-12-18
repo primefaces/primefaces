@@ -149,7 +149,8 @@ export class Paginator<Cfg extends PaginatorCfg = PaginatorCfg> extends PrimeFac
         })
         .on('focus.paginator', (e) => {
             const item = $(e.currentTarget);
-            if(!item.hasClass('p-state-disabled')) {
+            // the focus ring only for keyboard focus, not on a click
+            if(!item.hasClass('p-state-disabled') && e.currentTarget.matches(':focus-visible')) {
                 item.addClass('p-state-focus');
             }
         })
@@ -278,7 +279,10 @@ export class Paginator<Cfg extends PaginatorCfg = PaginatorCfg> extends PrimeFac
             $(e.currentTarget).removeClass('p-state-hover');
         })
         .on('focus.paginator', (e) => {
-            $(e.currentTarget).addClass('p-state-focus');
+            // the focus ring only for keyboard focus, not on a click
+            if(e.currentTarget.matches(':focus-visible')) {
+                $(e.currentTarget).addClass('p-state-focus');
+            }
         })
         .on('blur.paginator', (e) => {
             $(e.currentTarget).removeClass('p-state-focus');

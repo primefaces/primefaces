@@ -84,10 +84,12 @@
     &:not(.p-state-disabled, .p-state-readonly) .p-slider-handle:hover,
     &.p-slider-dragging .p-slider-handle:focus {
         background: var(--p-slider-handle-hover-background);
+    }
 
-        &::before {
-            background: var(--p-slider-handle-content-hover-background);
-        }
+    /* not nested (&::before would be :is() of the list, which Chrome tests against every element) */
+    &:not(.p-state-disabled, .p-state-readonly) .p-slider-handle:hover::before,
+    &.p-slider-dragging .p-slider-handle:focus::before {
+        background: var(--p-slider-handle-content-hover-background);
     }
 
     &.p-slider-dragging .p-slider-handle:focus {

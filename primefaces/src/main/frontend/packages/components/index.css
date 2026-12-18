@@ -110,6 +110,7 @@
 
 /* behaviors */
 @import url("./src/base/hidden.css") layer(primefaces.behaviors);
+@import url("./src/base/press.css") layer(primefaces.behaviors);
 @import url("./src/dragdrop/dragdrop.css") layer(primefaces.behaviors);
 @import url("./src/resizable/resizable.css") layer(primefaces.behaviors);
 @import url("./src/sticky/sticky.css") layer(primefaces.behaviors);
