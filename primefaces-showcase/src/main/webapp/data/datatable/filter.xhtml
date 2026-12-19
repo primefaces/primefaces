@@ -144,6 +144,27 @@
             </h:form>
         </div>
         <div class="card">
+            <h5>Typed Filter</h5>
+            <p>
+                A column with <strong>field</strong> and without a filter facet gets the filter for its value type: a select
+                with <i>All</i>, <i>Yes</i> and <i>No</i> for a boolean, a select with <i>All</i> and the constants for an enum
+                and a date input for a LocalDate, all matched with <i>equals</i> unless <strong>filterMatchMode</strong> is set.
+                These are native HTML elements, the browser shows the date in the user's language. For PrimeFaces components
+                (e.g. p:selectOneMenu, p:datePicker, p:triStateCheckbox) use the filter facet.
+            </p>
+            <h:form>
+                <p:dataTable var="customer" value="#{dtFilterView.customers5}" emptyMessage="No customers found with given criteria"
+                    paginator="true" rows="10">
+
+                    <p:column field="name" headerText="Name" />
+                    <p:column field="country.rtl" headerText="Right-to-Left Country" />
+                    <p:column field="status" headerText="Status" />
+                    <p:column field="date" headerText="Join Date" />
+
+                </p:dataTable>
+            </h:form>
+        </div>
+        <div class="card">
             <h5>Default Filter</h5>
             <h:form>
                 <p:dataTable var="customer" value="#{dtFilterView.customers2}" ref="customersTable2"

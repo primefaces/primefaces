@@ -156,6 +156,10 @@ public interface UITable<T extends UITableState> extends ColumnAware, MultiViewS
         AtomicBoolean changed = new AtomicBoolean();
         forEachFilterValueBinding(elContext, (filter, ve) -> {
             Object value = ve.getValue(elContext);
+            if (filter.getFilterType() != null) {
+                // #13119 e.g. a String binding of a typed filter: equals needs the type of the column
+                value = FilterMatchModeOptions.convertTypedFilterValue(context, findColumn(filter.getColumnKey()), filter.getFilterType(), value);
+            }
             // #7427 e.g. a single value an Object binding (a Map for p:columns) got from the bean while between is picked
             if (!FilterMatchModeOptions.fitsMatchMode(filter, value)) {
                 return;
@@ -228,7 +232,13 @@ public interface UITable<T extends UITableState> extends ColumnAware, MultiViewS
             // like filterMatchMode, the match mode must be one of the column's filterMatchModeOptions
             FilterMatchModeOptions.validateFilterByMatchMode(intlFM, userFM.getMatchMode());
 
-            intlFM.setFilterValue(userFM.getFilterValue());
+            Object filterValue = userFM.getFilterValue();
+            if (intlFM.getFilterType() != null) {
+                // #13119 e.g. "true" for a typed filter: equals needs the type of the column
+                filterValue = FilterMatchModeOptions.convertTypedFilterValue(context, findColumn(intlFM.getColumnKey()), intlFM.getFilterType(),
+                        filterValue);
+            }
+            intlFM.setFilterValue(filterValue);
             intlFM.setConstraint(userFM.getConstraint());
             intlFM.setMatchMode(userFM.getMatchMode());
         }
@@ -321,6 +331,10 @@ public interface UITable<T extends UITableState> extends ColumnAware, MultiViewS
                     filterValue = FilterMatchModeOptions.convertFilterValue(context, column, filterMeta.getMatchMode(), (String) filterValue,
                             params.get(columnClientId + separator + "filter_to"));
                 }
+                else if (filterMeta.getFilterType() != null) {
+                    // the typed default filter (#13119): the converter the options are rendered with, yyyy-MM-dd for a date
+                    filterValue = FilterMatchModeOptions.convertTypedFilterValue(context, column, filterMeta.getFilterType(), filterValue);
+                }
                 else {
                     try {
                         // if no custom filter provided and conversion necessary, use UIColumn#converter instead
@@ -356,6 +370,8 @@ public interface UITable<T extends UITableState> extends ColumnAware, MultiViewS
     private void applyFilterMatchModeOptions(FacesContext context, UIColumn column, FilterMeta filterMeta) {
         if (isFilterMatchModeOptionsSupported()) {
             FilterMatchModeOptions.apply(context, this, column, filterMeta);
+            // the typed default filter (#13119) is rendered by the same tables as the match mode picker
+            FilterMatchModeOptions.applyFilterType(context, this, column, filterMeta);
         }
     }
 

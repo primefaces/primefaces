@@ -137,6 +137,11 @@ public class DataTable extends DataTableBaseImpl {
     public static final String COLUMN_TITLE_CLASS = "p-column-title";
     public static final String COLUMN_FILTER_CLASS = "p-column-filter p-component p-state-default";
     public static final String COLUMN_INPUT_FILTER_CLASS = "p-column-filter p-inputfield p-inputtext p-component p-state-default";
+    /**
+     * The native select / date input of a typed filter (#13119): without p-component / p-inputfield, the style of native form
+     * elements (base/common.css) applies, which keeps the arrow of the select.
+     */
+    public static final String COLUMN_NATIVE_FILTER_CLASS = "p-column-filter";
     public static final String COLUMN_CUSTOM_FILTER_CLASS = "p-column-customfilter";
     public static final String FILTER_MATCH_MODE_INPUT_CLASS = "p-datatable-filter-matchmode-input";
     public static final String FILTER_MATCH_MODE_TRIGGER_CLASS = "p-datatable-filter-matchmode-trigger";

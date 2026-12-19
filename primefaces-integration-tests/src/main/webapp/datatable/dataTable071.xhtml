@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head/>
+
+    <h:body>
+
+        <h:form id="form">
+            <p:dataTable id="languages" value="#{dataTable071.languages}" var="lang">
+                <p:column id="name" field="name" headerText="Name"/>
+                <p:column id="type" field="type" headerText="Type"/>
+                <p:column id="selectable" field="selectable" headerText="Selectable"/>
+            </p:dataTable>
+
+            <p:dataTable id="lazy" value="#{dataTable071.lazyLanguages}" var="lang">
+                <p:column id="name" field="name" headerText="Name"/>
+                <p:column id="type" field="type" headerText="Type"/>
+                <p:column id="selectable" field="selectable" headerText="Selectable"/>
+            </p:dataTable>
+
+            <p:dataTable id="employees" value="#{dataTable071.employees}" var="employee">
+                <p:column id="firstName" field="firstName" headerText="First Name"/>
+                <p:column id="birthDate" field="birthDate" headerText="Birth Date"/>
+            </p:dataTable>
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>

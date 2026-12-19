@@ -61,6 +61,7 @@ public class FilterMeta implements Serializable {
     private FilterConstraint constraint;
     private boolean normalize = false;
     private boolean filterByGenerated;
+    private Class<?> filterType;
 
     public FilterMeta() {
         // NOOP
@@ -201,6 +202,20 @@ public class FilterMeta implements Serializable {
 
     public void setFilterValue(Object filterValue) {
         this.filterValue = resetToNullIfEmpty(LangUtils.normalize(filterValue, isNormalize()));
+    }
+
+    /**
+     * The type of the typed default filter of this column (#13119): {@link Boolean}, an {@link Enum} or
+     * {@link java.time.LocalDate}, resolved from the column's {@code field}. The filter value is of this type.
+     *
+     * @return the type or {@code null} if the column has the text filter (or a custom one)
+     */
+    public Class<?> getFilterType() {
+        return filterType;
+    }
+
+    public void setFilterType(Class<?> filterType) {
+        this.filterType = filterType;
     }
 
     public FilterConstraint getConstraint() {

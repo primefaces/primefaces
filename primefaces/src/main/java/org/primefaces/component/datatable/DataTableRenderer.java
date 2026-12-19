@@ -52,6 +52,7 @@ import org.primefaces.util.LangUtils;
 import org.primefaces.util.MessageFactory;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -925,11 +926,19 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
         String separator = String.valueOf(UINamingContainer.getSeparatorChar(context));
         boolean disableTabbing = component.getScrollWidth() != null;
         String filterId = column.getContainerClientId(context) + separator + "filter";
-        Object filterValue = findFilterValueForColumn(context, component, column, filterId);
         String filterStyleClass = column.getFilterStyleClass();
 
-        // match mode picker with between: the two values of the List in two inputs
         FilterMeta filterMeta = component.getFilterByAsMap().get(column.getColumnKey());
+        if (filterMeta != null && filterMeta.getFilterType() != null) {
+            // the typed value: FilterMeta converts every value it gets (request, filterValue attribute / binding, filterBy)
+            Object typedValue = component.isReset() ? null : filterMeta.getFilterValue();
+            encodeTypedFilter(context, column, writer, disableTabbing, filterId, filterStyleClass, filterMeta.getFilterType(), typedValue);
+            return;
+        }
+
+        Object filterValue = findFilterValueForColumn(context, component, column, filterId);
+
+        // match mode picker with between: the two values of the List in two inputs
         List<MatchMode> options = filterMeta == null ? Collections.emptyList() : filterMeta.getMatchModeOptions();
         boolean range = options.stream().anyMatch(MatchMode::isRange);
         Object filterValueTo = null;
@@ -993,6 +1002,72 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
             writer.writeAttribute("maxlength", column.getFilterMaxLength(), null);
         }
         writer.endElement("input");
+    }
+
+    /**
+     * Encodes the typed default filter of a column (#13119): a select with all / yes / no for {@link Boolean}, with all and
+     * the constants for an {@link Enum}, a native date input for {@link LocalDate}. The client binds them like any non-text
+     * filter, it filters on change.
+     */
+    protected void encodeTypedFilter(FacesContext context, UIColumn column, ResponseWriter writer, boolean disableTabbing,
+            String filterId, String filterStyleClass, Class<?> filterType, Object filterValue) throws IOException {
+        UIComponent columnComponent = column.asUIComponent();
+        Object converter = column.getConverter();
+        String styleClass = filterStyleClass == null
+                ? DataTable.COLUMN_NATIVE_FILTER_CLASS
+                : DataTable.COLUMN_NATIVE_FILTER_CLASS + " " + filterStyleClass;
+
+        boolean date = filterType == LocalDate.class;
+        writer.startElement(date ? "input" : "select", null);
+        writer.writeAttribute("id", filterId, null);
+        writer.writeAttribute("name", filterId, null);
+        writer.writeAttribute("class", styleClass, null);
+        if (disableTabbing) {
+            writer.writeAttribute("tabindex", "-1", null);
+        }
+        if (column.getFilterStyle() != null) {
+            writer.writeAttribute("style", column.getFilterStyle(), null);
+        }
+
+        if (date) {
+            // the browser shows the date in the user's locale and submits yyyy-MM-dd: never the column's converter
+            writer.writeAttribute("type", "date", null);
+            writer.writeAttribute("value", filterValue == null ? Constants.EMPTY_STRING : filterValue.toString(), null);
+            writer.endElement("input");
+            return;
+        }
+
+        // the value of an option is the value converted by the column's converter, or by the converter of the type
+        String selected = ComponentUtils.getConvertedAsString(context, columnComponent, converter, filterValue);
+        encodeTypedFilterOption(writer, Constants.EMPTY_STRING,
+                MessageFactory.getMessage(context, "primefaces.datatable.FILTER_ALL"), selected);
+        Object[] values = filterType == Boolean.class ? new Object[] {Boolean.TRUE, Boolean.FALSE} : filterType.getEnumConstants();
+        for (Object value : values) {
+            String optionValue = ComponentUtils.getConvertedAsString(context, columnComponent, converter, value);
+            encodeTypedFilterOption(writer, optionValue, getFieldValueLabel(context, column, value, optionValue), selected);
+        }
+        writer.endElement("select");
+    }
+
+    private void encodeTypedFilterOption(ResponseWriter writer, String value, String label, String selected) throws IOException {
+        writer.startElement("option", null);
+        writer.writeAttribute("value", value, null);
+        if (Objects.equals(value, selected) || value.isEmpty() && LangUtils.isEmpty(selected)) {
+            writer.writeAttribute("selected", "selected", null);
+        }
+        writer.writeText(label, null);
+        writer.endElement("option");
+    }
+
+    /**
+     * The text of a field value in a cell and in the options of the typed default filter: yes / no for a {@link Boolean}
+     * without converter (#13119), otherwise the converted value.
+     */
+    protected String getFieldValueLabel(FacesContext context, UIColumn column, Object value, String convertedValue) {
+        if (value instanceof Boolean bool && column.getConverter() == null) {
+            return MessageFactory.getMessage(context, bool ? "primefaces.datatable.BOOLEAN_TRUE" : "primefaces.datatable.BOOLEAN_FALSE");
+        }
+        return convertedValue;
     }
 
     protected void encodeFilterInput(UIColumn column, ResponseWriter writer, boolean disableTabbing,
@@ -1558,9 +1633,11 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
     }
 
     protected void encodeDefaultFieldCell(FacesContext context, DataTable table, UIColumn column, ResponseWriter writer) throws IOException {
-        Object value = table.getConvertedFieldValue(context, column);
-        if (value != null) {
-            writer.writeText(value, null);
+        Object value = table.getFieldValue(context, column);
+        String text = getFieldValueLabel(context, column, value,
+                ComponentUtils.getConvertedAsString(context, column.asUIComponent(), column.getConverter(), value));
+        if (text != null) {
+            writer.writeText(text, null);
         }
     }
 

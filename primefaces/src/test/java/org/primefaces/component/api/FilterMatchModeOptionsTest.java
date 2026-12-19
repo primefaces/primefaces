@@ -28,8 +28,11 @@ import org.primefaces.component.datatable.DataTable;
 import org.primefaces.mock.FacesContextMock;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.MatchMode;
+import org.primefaces.model.filter.EqualsFilterConstraint;
 import org.primefaces.model.filter.GreaterThanEqualsFilterConstraint;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
@@ -232,6 +235,75 @@ class FilterMatchModeOptionsTest {
         FilterMeta implicitMeta = FilterMeta.of(context, "row", implicit, false);
         FilterMatchModeOptions.apply(context, table, implicit, implicitMeta);
         assertEquals(MatchMode.EQUALS, implicitMeta.getMatchMode());
+    }
+
+    enum Color { RED, GREEN }
+
+    /**
+     * #13119 boolean, enum and LocalDate columns get the typed default filter, matched with equals unless filterMatchMode is
+     * set.
+     */
+    @Test
+    void filterType() {
+        for (Class<?> type : List.of(boolean.class, Boolean.class, Color.class, LocalDate.class)) {
+            Column column = column(null, null);
+            FilterMeta filterMeta = FilterMeta.of(context, "row", column, false);
+            FilterMatchModeOptions.applyFilterType(column, filterMeta, type);
+
+            assertEquals(type == boolean.class ? Boolean.class : type, filterMeta.getFilterType(), type.getName());
+            assertEquals(MatchMode.EQUALS, filterMeta.getMatchMode(), type.getName());
+            assertInstanceOf(EqualsFilterConstraint.class, filterMeta.getConstraint(), type.getName());
+        }
+
+        Column notEquals = column(null, "notEquals");
+        FilterMeta notEqualsMeta = FilterMeta.of(context, "row", notEquals, false);
+        FilterMatchModeOptions.applyFilterType(notEquals, notEqualsMeta, Boolean.class);
+        assertEquals(Boolean.class, notEqualsMeta.getFilterType());
+        assertEquals(MatchMode.NOT_EQUALS, notEqualsMeta.getMatchMode());
+    }
+
+    @Test
+    void noFilterType() {
+        for (Class<?> type : Arrays.asList(null, String.class, Integer.class, int.class, LocalDateTime.class, Object.class)) {
+            Column column = column(null, null);
+            FilterMeta filterMeta = FilterMeta.of(context, "row", column, false);
+            FilterMatchModeOptions.applyFilterType(column, filterMeta, type);
+
+            assertNull(filterMeta.getFilterType(), String.valueOf(type));
+            assertEquals(MatchMode.STARTS_WITH, filterMeta.getMatchMode(), String.valueOf(type));
+        }
+    }
+
+    /**
+     * #13119 a String filter value of a typed filter is converted with the column's converter (else the converter of the
+     * type), a date from yyyy-MM-dd; a value that does not convert is no filter.
+     */
+    @Test
+    void convertTypedFilterValue() {
+        Column column = column(null, null);
+        assertEquals(LocalDate.of(2026, 12, 19),
+                FilterMatchModeOptions.convertTypedFilterValue(context, column, LocalDate.class, " 2026-12-19 "));
+        assertNull(FilterMatchModeOptions.convertTypedFilterValue(context, column, LocalDate.class, "19.12.2026"));
+        assertNull(FilterMatchModeOptions.convertTypedFilterValue(context, column, Color.class, " "));
+        assertEquals(Color.GREEN, FilterMatchModeOptions.convertTypedFilterValue(context, column, Color.class, Color.GREEN));
+
+        // the column's converter, e.g. with translated constants: not the name()
+        column.setConverter(new Converter<Color>() {
+            @Override
+            public Color getAsObject(FacesContext context, UIComponent component, String value) {
+                if ("Rot".equals(value)) {
+                    return Color.RED;
+                }
+                throw new ConverterException("unknown color " + value);
+            }
+
+            @Override
+            public String getAsString(FacesContext context, UIComponent component, Color value) {
+                return value == Color.RED ? "Rot" : "Grün";
+            }
+        });
+        assertEquals(Color.RED, FilterMatchModeOptions.convertTypedFilterValue(context, column, Color.class, "Rot"));
+        assertNull(FilterMatchModeOptions.convertTypedFilterValue(context, column, Color.class, "RED"));
     }
 
     private Column integerColumn() {

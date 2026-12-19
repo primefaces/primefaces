@@ -282,9 +282,49 @@ Following is a basic filtering datatable with these options demonstrated:
 ```
 The filter in the header acts as a global filter that searches across all fields. This is achieved by calling the client-side API method `filter()`. The input text must have the id `globalFilter`, which is a special reserved identifier for DataTable. Note the use of `PrimeFaces.debounce(() => PF('carsTable').filter())` - this debounces the filter method to prevent excessive server requests by only triggering 400ms after the last keyup event.
 
+### Typed filters
+
+A column with `field` (or a `filterBy` resolving to a property) and without a `filter` facet, a `filterFunction` or a match
+mode menu (`filterMatchModeOptions`) gets the filter for the type of its property:
+
+| Type | Filter | Filter value |
+| --- | --- | --- |
+| `boolean` / `Boolean` | select with *All*, *Yes*, *No* | `Boolean` |
+| `enum` | select with *All* and the constants | the constant |
+| `LocalDate` | date input | `LocalDate` |
+| other types | text input | `String`, or the value converted by the column's `converter` |
+
+Typed filters match with `equals`, unless `filterMatchMode` is set (e.g. `notEquals`, or `lt` / `gt` for a date). *All*
+means no filter. The options of an enum and their labels are the constants converted by the column's `converter`, without
+one by the converter registered for the enum's type (the standard one returns `name()`), like the cell of the column; the
+selected option is converted back with the same converter. The cell of a `Boolean` without `converter` shows *Yes* / *No*. *All*,
+*Yes* and *No* are translated (keys `primefaces.datatable.FILTER_ALL`, `primefaces.datatable.BOOLEAN_TRUE` and
+`primefaces.datatable.BOOLEAN_FALSE`, see [Localization](/core/localization.md)). The date input always uses the browser's
+date format of the user's language and submits `yyyy-MM-dd`: the column's `converter` does not apply to it.
+
+The type is resolved from the table's `value` without row data, e.g. a `List<Car>` or `LazyDataModel<Car>` property. If
+it cannot be resolved, the column gets the text input. The filter value is of the type, so a `LazyDataModel` gets e.g. a
+`Boolean`; a `String` of the `filterValue` attribute or binding, or of a `FilterMeta` passed with `filterBy`, is converted
+like the selected option.
+
+The typed filters are native HTML elements (`<select>`, `<input type="date">`) with the theme's style of native form
+elements (colors, border, padding, focus ring), the browser draws the arrow of the select and the calendar of the date
+input. For
+PrimeFaces components, e.g. `p:selectOneMenu`, `p:selectCheckboxMenu` (several constants with `filterMatchMode="in"`),
+`p:datePicker` or `p:triStateCheckbox`, use a `filter` facet.
+
+```xhtml
+<p:dataTable var="car" value="#{carBean.cars}">
+    <p:column field="brand" headerText="Brand" />
+    <p:column field="sold" headerText="Sold" />          <!-- boolean: All / Yes / No -->
+    <p:column field="color" headerText="Color" />        <!-- enum: All / constants -->
+    <p:column field="registered" headerText="Registered" /> <!-- LocalDate: date input -->
+</p:dataTable>
+```
+
 ### Custom filters
 
-By default, `<input type="text" />` are used as filters, but you can display your own filters using `filter` facet _(see example below)_.
+By default, `<input type="text" />` (or a [typed filter](#typed-filters)) are used as filters, but you can display your own filters using `filter` facet _(see example below)_.
 When a custom filter is used, filtering needs to be called manually from a
 preferred event such as `onchange="PF('carsTable').filter()"`. Also defining a converter might be
 necessary if the value of the filter facet is not defined.
@@ -402,7 +442,7 @@ column (`p:column`, `p:columns`) or on `p:dataTable` as default for all columns,
 - **none** (or not set): no menu.
 - **text**: `startsWith`, `notStartsWith`, `endsWith`, `notEndsWith`, `contains`, `notContains`, `exact`, `notExact`.
 - **numeric** and **date**: `equals`, `notEquals`, `lt`, `lte`, `gt`, `gte`, `between`, `notBetween`.
-- **auto**: `text`, `numeric` or `date`, derived from the type of the column's `field`. Other types (e.g. boolean, enum) get no menu.
+- **auto**: `text`, `numeric` or `date`, derived from the type of the column's `field`. Other types (e.g. boolean, enum) get no menu, but a [typed filter](#typed-filters).
 - a comma-separated list of match modes, e.g. `contains,startsWith,exact`, or a `Collection<MatchMode>`.
 
 `in` and `notIn` cannot be selected, they need a collection as filter value, e.g. from a `filter` facet with a

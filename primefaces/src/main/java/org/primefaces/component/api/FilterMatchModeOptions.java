@@ -34,6 +34,8 @@ import org.primefaces.util.ComponentUtils;
 import org.primefaces.util.FacetUtils;
 import org.primefaces.util.LangUtils;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.time.temporal.Temporal;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -181,6 +183,36 @@ final class FilterMatchModeOptions {
             return convert(context, column, value);
         }
         catch (ConverterException e) {
+            return null;
+        }
+    }
+
+    /**
+     * Converts a String filter value of a typed default filter (#13119) to its {@link FilterMeta#getFilterType() type}: a
+     * {@link LocalDate} from yyyy-MM-dd (the format of the date input), a {@link Boolean} or an {@link Enum} with the
+     * column's converter, otherwise with the converter of the type, like the options of the select are rendered.
+     *
+     * @param context the {@link FacesContext}
+     * @param column the column
+     * @param filterType the type of the typed filter
+     * @param value the filter value, only a String is converted
+     * @return the converted value, {@code null} if it is empty or does not convert
+     */
+    static Object convertTypedFilterValue(FacesContext context, UIColumn column, Class<?> filterType, Object value) {
+        if (!(value instanceof String string)) {
+            return value;
+        }
+        if (LangUtils.isBlank(string)) {
+            return null;
+        }
+        try {
+            if (filterType == LocalDate.class) {
+                return LocalDate.parse(string.trim());
+            }
+            Object converter = column.getConverter() != null ? column.getConverter() : ComponentUtils.getConverter(context, filterType);
+            return ComponentUtils.getConvertedValue(context, column.asUIComponent(), converter, string);
+        }
+        catch (ConverterException | DateTimeParseException e) {
             return null;
         }
     }
@@ -353,6 +385,50 @@ final class FilterMatchModeOptions {
             return Collections.emptyList();
         }
         return column.getConverter() == null ? Collections.emptyList() : preset;
+    }
+
+    /**
+     * Sets the typed default filter of a column without a custom filter (facet or function) and without a match mode picker:
+     * a column whose type resolves to {@code boolean} / {@link Boolean}, an {@link Enum} or {@link LocalDate} gets a select
+     * (all / yes / no, all / constants) or a native date input instead of the text input (#13119). Its match mode is
+     * {@code equals}, unless {@code filterMatchMode} is set.
+     *
+     * @param context the {@link FacesContext}
+     * @param table the table
+     * @param column the column
+     * @param filterMeta the column's {@link FilterMeta}, its match mode options already resolved
+     */
+    static void applyFilterType(FacesContext context, UITable<?> table, UIColumn column, FilterMeta filterMeta) {
+        if (!filterMeta.getMatchModeOptions().isEmpty()
+                || FacetUtils.shouldRenderFacet(column.getFilterFacet(), table.isRenderEmptyFacets())
+                || column.getFilterFunction() != null) {
+            return;
+        }
+        applyFilterType(column, filterMeta, resolveColumnType(context, table, column));
+        if (filterMeta.getFilterType() != null) {
+            // e.g. filterValue="true" on the column
+            filterMeta.setFilterValue(convertTypedFilterValue(context, column, filterMeta.getFilterType(), filterMeta.getFilterValue()));
+        }
+    }
+
+    /**
+     * Sets the typed default filter for the resolved type, see {@link #applyFilterType(FacesContext, UITable, UIColumn, FilterMeta)}.
+     *
+     * @param column the column
+     * @param filterMeta the column's {@link FilterMeta}
+     * @param type the resolved type of the column, {@code null} if it cannot be resolved
+     */
+    static void applyFilterType(UIColumn column, FilterMeta filterMeta, Class<?> type) {
+        Class<?> filterType = type == boolean.class ? Boolean.class : type;
+        if (filterType != Boolean.class && filterType != LocalDate.class && (filterType == null || !filterType.isEnum())) {
+            return;
+        }
+
+        filterMeta.setFilterType(filterType);
+        if (!isFilterMatchModeSet(column)) {
+            filterMeta.setMatchMode(MatchMode.EQUALS);
+            filterMeta.setConstraint(FilterConstraints.of(MatchMode.EQUALS));
+        }
     }
 
     /**
