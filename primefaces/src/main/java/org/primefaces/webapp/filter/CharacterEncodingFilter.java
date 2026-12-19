@@ -34,6 +34,13 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
 
+/**
+ * Sets the character encoding of the request (UTF-8 by default).
+ *
+ * @deprecated since Servlet 4.0 the container does this without a filter: set
+ * {@code <request-character-encoding>UTF-8</request-character-encoding>} in {@code web.xml}.
+ */
+@Deprecated(since = "17.0.0", forRemoval = true)
 public class CharacterEncodingFilter implements Filter {
 
     private Charset encoding = StandardCharsets.UTF_8;

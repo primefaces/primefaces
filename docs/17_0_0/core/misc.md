@@ -4,6 +4,13 @@
 
 ### CharacterEncodingFilter
 
+!> Deprecated since 17.0.0 and will be removed in the next major release. Since Servlet 4.0 the container sets the
+request encoding without a filter, before any filter runs:
+
+```xml
+<request-character-encoding>UTF-8</request-character-encoding>
+```
+
 PrimeFaces provides a CharacterEncodingFilter with default encoding UTF-8.
 
 ```xml
