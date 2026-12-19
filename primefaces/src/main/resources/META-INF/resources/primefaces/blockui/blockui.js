@@ -103,10 +103,14 @@ PrimeFaces.widget.BlockUI = PrimeFaces.widget.BaseWidget.extend({
       */
     bindTriggers: function() {
         var $this = this;
+        // #15693 the requests which showed the blocker: decided once on send, as the update may remove the source
+        // from the DOM while other elements still match the trigger, and the settings object is the same on complete
+        var triggeredRequests = new WeakSet();
 
         //listen global ajax send and complete callbacks
         $(document).on('pfAjaxSend.' + this.id, function(e, xhr, settings) {
             if (!$this.cfg.blocked && PrimeFaces.ajax.Utils.isXhrSourceATrigger($this, settings, true)) {
+                triggeredRequests.add(settings);
                 $this.show();
             }
             else {
@@ -114,12 +118,14 @@ PrimeFaces.widget.BlockUI = PrimeFaces.widget.BaseWidget.extend({
                 PrimeFaces.queueTask(function() { $this.alignOverlay() });
             }
         }).on('pfAjaxComplete.' + this.id, function(e, xhr, settings) {
-            if (!$this.cfg.blocked && PrimeFaces.ajax.Utils.isXhrSourceATrigger($this, settings, false)) {
+            var triggered = triggeredRequests.delete(settings);
+            if (!$this.cfg.blocked && (triggered || PrimeFaces.ajax.Utils.isXhrSourceATrigger($this, settings, false))) {
                 $this.hide();
             }
         }).on('pfAjaxUpdated.' + this.id, function(e, xhr, settings) {
             // subscribe to all DOM update events so we can resize even if another DOM element changed
-            if (!$this.cfg.blocked && !PrimeFaces.ajax.Utils.isXhrSourceATrigger($this, settings, true)) {
+            if (!$this.cfg.blocked && !triggeredRequests.has(settings)
+                    && !PrimeFaces.ajax.Utils.isXhrSourceATrigger($this, settings, true)) {
                 PrimeFaces.queueTask(function() { $this.alignOverlay() });
             }
         });

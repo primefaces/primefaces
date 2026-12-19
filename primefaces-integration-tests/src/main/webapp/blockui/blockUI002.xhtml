@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+
+        <p:panel id="panel">Panel</p:panel>
+
+        <p:blockUI id="blockui" block="panel" trigger="@(.ajax-block)" animate="false"/>
+
+        <h:form id="form">
+            <h:outputText id="editMode" value="#{blockUI002.editMode}"/>
+
+            <p:commandButton id="stay" value="Stay" action="#{blockUI002.stay()}"
+                             styleClass="ajax-block" process="@this" update="@form"/>
+            <p:commandButton id="edit" value="Edit" action="#{blockUI002.edit()}"
+                             styleClass="ajax-block" process="@this" update="@form"
+                             rendered="#{not blockUI002.editMode}"/>
+            <p:commandButton id="cancel" value="Cancel" action="#{blockUI002.cancel()}"
+                             styleClass="ajax-block" process="@this" update="@form"
+                             rendered="#{blockUI002.editMode}"/>
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>
