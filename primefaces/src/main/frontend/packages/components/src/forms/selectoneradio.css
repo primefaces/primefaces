@@ -23,8 +23,11 @@
     }
 
     &.ui-grid-responsive {
+        /* min-width: 0 lets a long label wrap inside its cell instead of overflowing into the next one */
         label {
             display: inline;
+            min-width: 0;
+            overflow-wrap: anywhere;
         }
 
         > div > div {
@@ -37,11 +40,12 @@
         padding: var(--p-selectoneradio-cell-padding);
     }
 
-    &.layout-line-direction {
-        > div,
-        > div label {
-            display: inline;
-        }
+    /* an option (box + label) wraps as one unit */
+    &.layout-line-direction > div {
+        display: inline-flex;
+        align-items: center;
+        max-width: 100%;
+        vertical-align: top;
     }
 }
 
