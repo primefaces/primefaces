@@ -276,15 +276,18 @@
                        </includes>
                     </configuration>
                 </plugin>
+                <!-- Maven SBOM, deployed with classifier "cyclonedx". Runs in prepare-package so that the sbom-merge
+                     execution of frontend-maven-plugin (package) can add the frontend components to target/bom.json -->
                 <plugin>
                     <groupId>org.cyclonedx</groupId>
                     <artifactId>cyclonedx-maven-plugin</artifactId>
                     <version>2.9.3</version>
                     <executions>
                         <execution>
-                            <phase>package</phase>
+                            <id>sbom-maven</id>
+                            <phase>prepare-package</phase>
                             <goals>
-                                <goal>makeAggregateBom</goal>
+                                <goal>makeBom</goal>
                             </goals>
                         </execution>
                     </executions>
@@ -611,6 +614,18 @@
                             </environmentVariables>
                         </configuration>
                     </execution>
+                    <!-- Adds the frontend components to the Maven SBOM (target/bom.json) deployed to Maven Central -->
+                    <execution>
+                        <id>sbom-merge</id>
+                        <goals>
+                            <goal>yarn</goal>
+                        </goals>
+                        <phase>package</phase>
+                        <configuration>
+                            <skip>${cyclonedx.skip}</skip>
+                            <arguments>run build:sbom:merge --merge ${project.build.outputDirectory}/META-INF/sbom/primefaces-frontend.cdx.json --into ${project.build.directory}/bom.json</arguments>
+                        </configuration>
+                    </execution>
                     <execution>
                         <id>verify</id>
                         <goals>
@@ -795,8 +810,8 @@
                     <includeSystemScope>true</includeSystemScope>
                     <includeTestScope>false</includeTestScope>
                     <includeLicenseText>false</includeLicenseText>
-                    <outputReactorProjects>true</outputReactorProjects>
-                    <outputFormat>all</outputFormat>
+                    <!-- JSON only: sbom.mjs merges the frontend components into bom.json, bom.xml would lack them -->
+                    <outputFormat>json</outputFormat>
                     <verbose>false</verbose><!-- = ${cyclonedx.verbose} -->
                 </configuration>
             </plugin>
