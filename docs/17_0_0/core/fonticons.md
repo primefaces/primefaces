@@ -35,7 +35,7 @@ need no icon font and are not [PrimeIcons](/core/fonticons.md?id=primeicons), wh
 | Objects | `p-file-icon`, `p-list-icon`, `p-grid-icon`, `p-options-icon`, `p-home-icon`, `p-calendar-icon`, `p-star-icon`, `p-star-filled-icon`, `p-palette-icon` |
 | Color scheme | `p-light-icon`, `p-dark-icon`, `p-system-icon` |
 | Messages | `p-info-icon`, `p-success-icon`, `p-warn-icon`, `p-error-icon`, `p-fatal-icon` |
-| Filter | `p-equal-icon`, `p-not-equal-icon`, `p-less-icon`, `p-less-equal-icon`, `p-greater-icon`, `p-greater-equal-icon`, `p-starts-with-icon`, `p-not-starts-with-icon`, `p-ends-with-icon`, `p-not-ends-with-icon`, `p-contains-icon`, `p-not-contains-icon`, `p-between-icon`, `p-not-between-icon` |
+| Filter | `p-equal-icon`, `p-not-equal-icon`, `p-less-icon`, `p-less-equal-icon`, `p-greater-icon`, `p-greater-equal-icon`, `p-starts-with-icon`, `p-not-starts-with-icon`, `p-ends-with-icon`, `p-not-ends-with-icon`, `p-contains-icon`, `p-not-contains-icon`, `p-between-icon`, `p-not-between-icon`, `p-empty-icon`, `p-not-empty-icon` |
 | Loading (rotates) | `p-loading-icon` |
 
 It is the small set the components need, not a general purpose icon library: use an icon font for everything else. The
