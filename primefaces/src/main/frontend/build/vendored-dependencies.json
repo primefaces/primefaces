@@ -48,6 +48,30 @@
             "license": "CC-BY-3.0",
             "url": "https://github.com/DoersGuild/jQuery.print",
             "files": ["packages/printer/printer/src/jquery.print.js"]
+        },
+        {
+            "name": "jquery.browser",
+            "version": "0.1.0",
+            "purl": "pkg:npm/jquery.browser@0.1.0",
+            "license": "MIT",
+            "url": "https://github.com/gabceb/jquery-browser-plugin",
+            "files": ["packages/jquery/jquery-plugins/src/jquery.browser.js"]
+        },
+        {
+            "name": "jquery-knob",
+            "version": "1.2.13",
+            "purl": "pkg:github/aterrien/jquery-knob@1.2.13",
+            "license": "MIT",
+            "url": "https://github.com/aterrien/jQuery-Knob",
+            "files": ["packages/knob/knob/src/jquery.knob.cjs"]
+        },
+        {
+            "name": "jquery.signature",
+            "version": "1.2.1",
+            "purl": "pkg:github/kbwood/signature@1.2.1",
+            "license": "MIT",
+            "url": "https://github.com/kbwood/signature",
+            "files": ["packages/signature/signature/src/jquery.ui.signature.js"]
         }
     ]
 }

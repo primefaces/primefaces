@@ -5,14 +5,34 @@ import * as fsSync from "node:fs";
 import * as fs from "node:fs/promises";
 import { createRequire } from "node:module";
 import * as path from "node:path";
+import { pathToFileURL } from "node:url";
 
 import { Env } from "./common.mjs";
 
+// Run as a script: node sbom.mjs --merge <frontend.cdx.json> --into <target/bom.json>
+if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+    try {
+        const args = process.argv.slice(2);
+        const option = name => {
+            const index = args.indexOf(`--${name}`);
+            if (index < 0 || index + 1 >= args.length) {
+                throw new Error(`Missing option --${name}. Usage: node sbom.mjs --merge <frontend.cdx.json> --into <bom.json>`);
+            }
+            return args[index + 1];
+        };
+        mergeSbom(path.resolve(option("merge")), path.resolve(option("into")));
+    } catch (e) {
+        console.error(e);
+        process.exit(1);
+    }
+}
+
 /**
  * Writes a CycloneDX SBOM of the third-party code bundled into the resources of PrimeFaces, see
- * {@link Env.TargetSbomPath}. The Maven SBOM of PrimeFaces only lists the Java dependencies, the JavaScript and CSS
+ * {@link Env.TargetSbomPath}. cyclonedx-maven-plugin only sees the Java dependencies, the JavaScript and CSS
  * libraries bundled into `META-INF/resources` are invisible to it. Tools that build the SBOM of an application (e.g.
- * Quarkus) can add the components of this file to it.
+ * Quarkus) can add the components of this file to it, and {@link mergeSbom} adds them to the Maven SBOM deployed to
+ * Maven Central.
  *
  * The components are taken from what esbuild actually bundled (the inputs of the meta file), not from the
  * `package.json`: this includes transitive dependencies and excludes build tooling. Code copied into `packages/`
@@ -150,6 +170,61 @@ export async function writeSbom(metaFile, extraPackages) {
     await fs.mkdir(path.dirname(Env.TargetSbomPath), { recursive: true });
     await fs.writeFile(Env.TargetSbomPath, JSON.stringify(sbom, null, 2) + "\n", "utf8");
     console.log(`SBOM with ${components.length} components written to <${path.relative(Env.MavenRootDir, Env.TargetSbomPath)}>`);
+}
+
+/**
+ * Adds the components and dependencies of the frontend SBOM ({@link writeSbom}) to the Maven SBOM that
+ * cyclonedx-maven-plugin wrote, in place, so that the SBOM deployed to Maven Central (classifier `cyclonedx`) lists
+ * the JavaScript/CSS libraries too. Both files must have the same root component (bom-ref) and CycloneDX version; the
+ * dependencies of the root are joined. Components already in the Maven SBOM (same bom-ref) are kept as they are, the
+ * serial number and metadata of the Maven SBOM are kept.
+ * @param {string} frontendPath The frontend SBOM, `META-INF/sbom/primefaces-frontend.cdx.json`.
+ * @param {string} mavenPath The Maven SBOM, `target/bom.json`.
+ */
+export function mergeSbom(frontendPath, mavenPath) {
+    if (!fsSync.existsSync(frontendPath)) {
+        throw new Error(`Frontend SBOM <${frontendPath}> not found: the frontend build (build:bundle) must run before the merge`);
+    }
+    if (!fsSync.existsSync(mavenPath)) {
+        throw new Error(`Maven SBOM <${mavenPath}> not found: cyclonedx-maven-plugin must run before the merge`);
+    }
+    const frontend = JSON.parse(fsSync.readFileSync(frontendPath, "utf8"));
+    const maven = JSON.parse(fsSync.readFileSync(mavenPath, "utf8"));
+    const rootRef = maven.metadata?.component?.["bom-ref"];
+    const frontendRootRef = frontend.metadata?.component?.["bom-ref"];
+    if (rootRef !== frontendRootRef) {
+        throw new Error(`Root component <${frontendRootRef}> of <${frontendPath}> is not <${rootRef}> of <${mavenPath}>`);
+    }
+    if (maven.specVersion !== frontend.specVersion) {
+        throw new Error(`CycloneDX ${frontend.specVersion} of <${frontendPath}> does not match ${maven.specVersion} of <${mavenPath}>`);
+    }
+
+    maven.components = maven.components ?? [];
+    const refs = new Set(maven.components.map(component => component["bom-ref"]));
+    let added = 0;
+    for (const component of frontend.components ?? []) {
+        if (!refs.has(component["bom-ref"])) {
+            refs.add(component["bom-ref"]);
+            maven.components.push(component);
+            added++;
+        }
+    }
+
+    maven.dependencies = maven.dependencies ?? [];
+    /** @type {Map<string, {ref: string, dependsOn?: string[]}>} */
+    const dependencies = new Map(maven.dependencies.map(dependency => [dependency.ref, dependency]));
+    for (const dependency of frontend.dependencies ?? []) {
+        const existing = dependencies.get(dependency.ref);
+        if (existing) {
+            existing.dependsOn = [...new Set([...(existing.dependsOn ?? []), ...(dependency.dependsOn ?? [])])];
+        } else {
+            dependencies.set(dependency.ref, dependency);
+            maven.dependencies.push(dependency);
+        }
+    }
+
+    fsSync.writeFileSync(mavenPath, JSON.stringify(maven, null, 2) + "\n", "utf8");
+    console.log(`SBOM <${mavenPath}>: ${added} components merged from <${frontendPath}>`);
 }
 
 /**
