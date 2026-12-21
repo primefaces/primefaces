@@ -18,6 +18,7 @@
     "build:themes:density": "node build/scripts/themes/generate-density.mjs",
     "build:themes:tokens": "node build/scripts/themes/export-tokens.mjs",
     "build:jsdocs": "node build/scripts/jsdocs.mjs",
+    "build:sbom:merge": "node build/scripts/sbom.mjs",
     "verify": "node build/scripts/verify.mjs && tsc -b"
   },
   "jsdocs": {},
