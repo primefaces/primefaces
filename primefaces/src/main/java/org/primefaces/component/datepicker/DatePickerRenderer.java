@@ -111,11 +111,11 @@ public class DatePickerRenderer extends BaseDatePickerRenderer<DatePicker> {
         }
 
         if (datePicker.isShowSecondsWithoutDefault() == null) {
-            datePicker.setShowSeconds(pattern.contains("s") || pattern.contains("S"));
+            datePicker.setShowSeconds(CalendarUtils.hasSeconds(pattern));
         }
 
         if (datePicker.isShowMillisecondsWithoutDefault() == null) {
-            datePicker.setShowMilliseconds(pattern.contains("S"));
+            datePicker.setShowMilliseconds(CalendarUtils.hasMilliseconds(pattern));
         }
     }
 

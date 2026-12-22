@@ -57,6 +57,8 @@ import jakarta.faces.convert.ConverterException;
 
 public class CalendarUtils {
 
+    private static final String TIME_CHARS = "HKhkms";
+
     private static final PatternConverter PATTERN_CONVERTER = new DateTimePatternConverter();
 
     private CalendarUtils() {
@@ -568,7 +570,7 @@ public class CalendarUtils {
     }
 
     public static String removeTime(String pattern) {
-        int index = indexOfFirstTimeChar(pattern);
+        int index = indexOfUnquoted(pattern, TIME_CHARS);
         if (index >= 0) {
             pattern = pattern.substring(0, index);
         }
@@ -576,25 +578,32 @@ public class CalendarUtils {
     }
 
     public static boolean hasTime(String pattern) {
-        return indexOfFirstTimeChar(pattern) >= 0;
+        return indexOfUnquoted(pattern, TIME_CHARS) >= 0;
     }
 
-    private static int indexOfFirstTimeChar(String pattern) {
+    public static boolean hasSeconds(String pattern) {
+        return indexOfUnquoted(pattern, "sS") >= 0;
+    }
+
+    public static boolean hasMilliseconds(String pattern) {
+        return indexOfUnquoted(pattern, "S") >= 0;
+    }
+
+    /**
+     * Returns the index of the first of the given pattern letters, skipping quoted literals like {@code 'um'}.
+     */
+    private static int indexOfUnquoted(String pattern, String letters) {
         boolean inQuote = false;
         for (int i = 0; i < pattern.length(); i++) {
             char c = pattern.charAt(i);
             if (c == '\'') {
                 inQuote = !inQuote;
             }
-            else if (!inQuote && isTimeChar(c)) {
+            else if (!inQuote && letters.indexOf(c) >= 0) {
                 return i;
             }
         }
         return -1;
-    }
-
-    private static boolean isTimeChar(char c) {
-        return c == 'H' || c == 'K' || c == 'h' || c == 'k' || c == 'm' || c == 's';
     }
 
     /**

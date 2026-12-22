@@ -185,6 +185,22 @@ class CalendarUtilsTest {
     }
 
     @Test
+    void hasSeconds() {
+        assertFalse(CalendarUtils.hasSeconds("dd.MM.yyyy HH:mm"));
+        assertTrue(CalendarUtils.hasSeconds("dd.MM.yyyy HH:mm:ss"));
+        assertTrue(CalendarUtils.hasSeconds("HH:mm:ss.SSS"));
+        assertFalse(CalendarUtils.hasSeconds("dd.MM.yyyy 'des' HH:mm"));
+        assertFalse(CalendarUtils.hasSeconds("dd.MM.yyyy 'it''s' HH:mm"));
+    }
+
+    @Test
+    void hasMilliseconds() {
+        assertFalse(CalendarUtils.hasMilliseconds("dd.MM.yyyy HH:mm:ss"));
+        assertTrue(CalendarUtils.hasMilliseconds("HH:mm:ss.SSS"));
+        assertFalse(CalendarUtils.hasMilliseconds("dd.MM.yyyy 'SOMMER' HH:mm"));
+    }
+
+    @Test
     void now_LocalDate() {
         when(datePicker.hasTime()).thenReturn(false);
         when(datePicker.getTimeZone()).thenReturn(ZoneId.systemDefault());
