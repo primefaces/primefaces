@@ -57,8 +57,6 @@ import jakarta.faces.convert.ConverterException;
 
 public class CalendarUtils {
 
-    private static final String[] TIME_CHARS = {"H", "K", "h", "k", "m", "s"};
-
     private static final PatternConverter PATTERN_CONVERTER = new DateTimePatternConverter();
 
     private CalendarUtils() {
@@ -570,21 +568,33 @@ public class CalendarUtils {
     }
 
     public static String removeTime(String pattern) {
-        for (String timeChar : TIME_CHARS) {
-            if (pattern.contains(timeChar)) {
-                pattern = pattern.substring(0, pattern.indexOf(timeChar));
-            }
+        int index = indexOfFirstTimeChar(pattern);
+        if (index >= 0) {
+            pattern = pattern.substring(0, index);
         }
         return pattern.trim();
     }
 
     public static boolean hasTime(String pattern) {
-        for (String timeChar : TIME_CHARS) {
-            if (pattern.contains(timeChar)) {
-                return true;
+        return indexOfFirstTimeChar(pattern) >= 0;
+    }
+
+    private static int indexOfFirstTimeChar(String pattern) {
+        boolean inQuote = false;
+        for (int i = 0; i < pattern.length(); i++) {
+            char c = pattern.charAt(i);
+            if (c == '\'') {
+                inQuote = !inQuote;
+            }
+            else if (!inQuote && isTimeChar(c)) {
+                return i;
             }
         }
-        return false;
+        return -1;
+    }
+
+    private static boolean isTimeChar(char c) {
+        return c == 'H' || c == 'K' || c == 'h' || c == 'k' || c == 'm' || c == 's';
     }
 
     /**
