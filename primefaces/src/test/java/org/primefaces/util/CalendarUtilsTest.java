@@ -167,6 +167,24 @@ class CalendarUtilsTest {
     }
 
     @Test
+    void removeTime_quotedLiteral() {
+        assertEquals("dd. MMMM yyyy 'um'", CalendarUtils.removeTime("dd. MMMM yyyy 'um' HH:mm"));
+        assertEquals("yyyy 'month' MM dd", CalendarUtils.removeTime("yyyy 'month' MM dd"));
+        assertEquals("yyyy ''", CalendarUtils.removeTime("yyyy '' HH:mm"));
+        assertEquals("dd.MM.yyyy 'it''s'", CalendarUtils.removeTime("dd.MM.yyyy 'it''s' HH:mm"));
+    }
+
+    @Test
+    void hasTime() {
+        assertFalse(CalendarUtils.hasTime("dd/MM/yy"));
+        assertTrue(CalendarUtils.hasTime("MM/dd/yy HH:mm"));
+        assertFalse(CalendarUtils.hasTime("yyyy 'month' MM dd"));
+        assertFalse(CalendarUtils.hasTime("dd.MM.yyyy 'o''clock'"));
+        assertTrue(CalendarUtils.hasTime("dd. MMMM yyyy 'um' HH:mm"));
+        assertTrue(CalendarUtils.hasTime("yyyy '' HH:mm"));
+    }
+
+    @Test
     void now_LocalDate() {
         when(datePicker.hasTime()).thenReturn(false);
         when(datePicker.getTimeZone()).thenReturn(ZoneId.systemDefault());
