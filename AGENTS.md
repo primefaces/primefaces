@@ -161,6 +161,8 @@ yarn tsc -b             # TypeScript type check only
 - ESBuild plugins rewrite CSS image references to JSF EL resource expressions.
 - Set `NODE_ENV=production` for minified output; default is `development`.
 
+**Third-party JS/CSS is listed in a shipped SBOM.** `build/scripts/sbom.mjs` writes `META-INF/sbom/primefaces-frontend.cdx.json` (CycloneDX) into the jar from what esbuild bundled: npm packages via PnP, plus files copied into `packages/`, which must be listed in `build/vendored-dependencies.json`. With `-Pcyclonedx`/`-Prelease` the same components are merged (`yarn run build:sbom:merge`) into the Maven SBOM `primefaces/target/bom.json`, which is deployed to Maven Central with classifier `cyclonedx`. Follow `.claude/skills/updating-third-party-libraries/SKILL.md` when you add, upgrade, patch or remove a library.
+
 Key frontend dependencies: jQuery 4, jQuery UI 1.14, Chart.js 4, FullCalendar 5, Moment.js, Quill 2.
 
 ## Code Generation (CDK)

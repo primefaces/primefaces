@@ -13,6 +13,7 @@
   "scripts": {
     "build": "run build:bundle",
     "build:bundle": "node build/scripts/bundle.mjs",
+    "build:sbom:merge": "node build/scripts/sbom.mjs",
     "verify": "node build/scripts/verify.mjs"
   },
   "jsdocs": {},
