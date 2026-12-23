@@ -467,11 +467,16 @@ mode is ignored. For date columns, both dates are typed in the format of the col
 
 With **empty** / **notEmpty**, the filter input is cleared and disabled: the filter needs no value and is active without
 one (`FilterMeta#isActive()`, `MatchMode#requiresValue()`). Empty means `null`, a blank string or an empty collection /
-array; `JPALazyDataModel` checks `IS NULL`, for a `String` property also a blank value. A `filterValue` binding is not
-synced while one of them is picked, it keeps its value. A lazy table only offers the match modes its `LazyDataModel`
-supports (`LazyDataModel#getSupportedMatchModes()`): by default all except `empty` / `notEmpty`, since a model that skips
-filters without a value would silently ignore them. `DefaultLazyDataModel` and `JPALazyDataModel` support them, a custom
-model overrides `getSupportedMatchModes()` once it handles them.
+array; `JPALazyDataModel` checks `IS NULL`, for a `String` property also a blank value, for a collection property (e.g. an
+`@ElementCollection`) `IS EMPTY`. It joins a nested field (e.g. `company.name`) with a `LEFT JOIN` for them, so a row
+without a `company` is empty (sorting by the field still joins with an `INNER JOIN`). A `filterValue` binding is not
+synced while one of them is picked, it keeps its value. A `LazyDataModel` declares the match modes it supports
+(`LazyDataModel#getSupportedMatchModes()`): by default all except `empty` / `notEmpty`, since a model that skips filters
+without a value would silently ignore them. `DefaultLazyDataModel` and `JPALazyDataModel` support them, a custom model
+overrides `getSupportedMatchModes()` once it handles them. A preset (`text`, `numeric`, `date`, `auto`) of a lazy table only
+offers the supported match modes; a match mode the model does not support in an explicit list (e.g.
+`filterMatchModeOptions="equals,empty"`) or as `filterMatchMode` (also without `filterMatchModeOptions`) fails with a
+`FacesException`.
 
 The initial match mode is `filterMatchMode` if it is set, otherwise the first option. A `filterMatchMode`, or the match mode
 of a `FilterMeta` passed with `filterBy`, which is not one of the options fails with a `FacesException`. `clearFilters()`

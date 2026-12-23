@@ -1106,7 +1106,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
         filter.prop('disabled', valueless).toggleClass('p-state-disabled', valueless);
     }
 
-        /**
+    /**
      * Sets up the event listeners for the text filters on a column.
      * @param filter INPUT element of the text filter.
      */

@@ -24,6 +24,7 @@
 package org.primefaces.integrationtests.datatable;
 
 import org.primefaces.integrationtests.jpa.TrackingJPALazyDataModel;
+import org.primefaces.integrationtests.jpa.entity.CityJpaEntity;
 import org.primefaces.integrationtests.jpa.entity.CountryJpaEntity;
 import org.primefaces.integrationtests.jpa.service.CountryJpaService;
 import org.primefaces.model.DefaultLazyDataModel;
@@ -31,11 +32,14 @@ import org.primefaces.model.LazyDataModel;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.Set;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
 
 import lombok.Data;
 
@@ -50,6 +54,7 @@ public class DataTable061Lazy implements Serializable {
     private final LazyDataModelCallTracker lazyDataModelCallTracker = new LazyDataModelCallTracker();
     private LazyDataModel<Employee> employees;
     private TrackingJPALazyDataModel<CountryJpaEntity> countries;
+    private TrackingJPALazyDataModel<CityJpaEntity> cities;
     // a custom LazyDataModel, which skips filters without a value
     private LazyDataModel<ProgrammingLanguage> languages = new ProgrammingLanguageLazyDataModel();
 
@@ -69,5 +74,37 @@ public class DataTable061Lazy implements Serializable {
         DataTable051.seedData(countryJpaService);
         countries = new TrackingJPALazyDataModel<>(countryJpaService.entityManagerSupplier(), "dataTable061Lazy",
                 CountryJpaEntity.class, CountryJpaEntity::getId);
+
+        seedCities(countryJpaService.entityManagerSupplier().get());
+        cities = new TrackingJPALazyDataModel<>(countryJpaService.entityManagerSupplier(), "dataTable061Lazy",
+                CityJpaEntity.class, CityJpaEntity::getId);
+    }
+
+    /**
+     * Ids 1-5: Vienna (Austria, capital), Graz (Austria, no tags), no name (Austria, no tags), a blank name (no country, river),
+     * an empty name (no country, no tags).
+     */
+    private static void seedCities(EntityManager em) {
+        if (em.createQuery("SELECT COUNT(c) FROM CityJpaEntity c", Long.class).getSingleResult() > 0) {
+            return;
+        }
+        CountryJpaEntity austria = em.createQuery("SELECT c FROM CountryJpaEntity c WHERE c.name = 'Austria'", CountryJpaEntity.class)
+                .getSingleResult();
+        EntityTransaction tx = em.getTransaction();
+        tx.begin();
+        try {
+            em.persist(new CityJpaEntity("Vienna", austria, Set.of("capital")));
+            em.persist(new CityJpaEntity("Graz", austria, Set.of()));
+            em.persist(new CityJpaEntity(null, austria, Set.of()));
+            em.persist(new CityJpaEntity("   ", null, Set.of("river")));
+            em.persist(new CityJpaEntity("", null, Set.of()));
+            tx.commit();
+        }
+        catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+        }
     }
 }
