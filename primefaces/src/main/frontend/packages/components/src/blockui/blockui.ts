@@ -89,9 +89,14 @@ export class BlockUI<Cfg extends BlockUICfg = BlockUICfg> extends PrimeFaces.com
     }
 
     private bindTriggers(): void {
+        // #15693 the requests which showed the blocker: decided once on send, as the update may remove the source
+        // from the DOM while other elements still match the trigger, and the settings object is the same on complete
+        const triggeredRequests = new WeakSet<JQuery.AjaxSettings>();
+
         // listen global ajax send and complete callbacks
         $(document).on('pfAjaxSend.' + this.id, (_e, _xhr, settings) => {
             if (!this.cfg.blocked && PrimeFaces.ajax.Utils.isXhrSourceATrigger(this, settings, true)) {
+                triggeredRequests.add(settings);
                 this.show();
             }
             else {
@@ -99,16 +104,18 @@ export class BlockUI<Cfg extends BlockUICfg = BlockUICfg> extends PrimeFaces.com
                 PrimeFaces.queueTask(() => { this.alignOverlay(); });
             }
         }).on('pfAjaxComplete.' + this.id, (_e, _xhr, settings, args) => {
+            const triggered = triggeredRequests.delete(settings);
             // #14913 if it's redirect don't hide, so the current page stays blocked until the new page is ready
             if (args && args.redirect) {
                 return;
             }
-            if (!this.cfg.blocked && PrimeFaces.ajax.Utils.isXhrSourceATrigger(this, settings, false)) {
+            if (!this.cfg.blocked && (triggered || PrimeFaces.ajax.Utils.isXhrSourceATrigger(this, settings, false))) {
                 this.hide();
             }
         }).on('pfAjaxUpdated.' + this.id, (_e, _xhr, settings) => {
             // subscribe to all DOM update events so we can resize even if another DOM element changed
-            if (!this.cfg.blocked && !PrimeFaces.ajax.Utils.isXhrSourceATrigger(this, settings, true)) {
+            if (!this.cfg.blocked && !triggeredRequests.has(settings)
+                    && !PrimeFaces.ajax.Utils.isXhrSourceATrigger(this, settings, true)) {
                 PrimeFaces.queueTask(() => { this.alignOverlay(); });
             }
         });
