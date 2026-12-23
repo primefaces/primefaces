@@ -58,6 +58,11 @@ mvn verify -f primefaces-integration-tests/pom.xml -Pintegration-tests,headless,
 - Port 8080 is shared with the master showcase and the integration tests' `jetty:run`; only one of them can run.
 - Changes in `primefaces/` need the core install and a showcase restart.
 
+## Documentation
+
+The current docs of all versions live in `docs/` on `master`. Document changes of this branch there, in `docs/13_0_0`,
+never in this branch.
+
 ## Code Style
 
 - Checkstyle (`mvn validate`): `conf/checkstyle.xml`; max line length 160, 4 spaces, MIT license header in all sources.
