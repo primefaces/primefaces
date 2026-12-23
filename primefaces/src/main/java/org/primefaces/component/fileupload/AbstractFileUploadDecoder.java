@@ -29,6 +29,7 @@ import org.primefaces.model.file.UploadedFileWrapper;
 import org.primefaces.model.file.UploadedFiles;
 import org.primefaces.model.file.UploadedFilesWrapper;
 import org.primefaces.util.FileUploadUtils;
+import org.primefaces.util.LangUtils;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -45,6 +46,8 @@ import javax.faces.FacesException;
 import javax.faces.context.FacesContext;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
+
+import org.apache.commons.io.FilenameUtils;
 
 public abstract class AbstractFileUploadDecoder<T extends HttpServletRequest> implements FileUploadDecoder, FileUploadChunkDecoder<T> {
 
@@ -172,11 +175,19 @@ public abstract class AbstractFileUploadDecoder<T extends HttpServletRequest> im
 
     protected UploadedFile processLastChunk(T request, UploadedFile chunk, Path chunksDir, ContentRange contentRange, Long sizeLimit) throws IOException {
         String fileKey = generateFileInfoKey(request);
-        Path whole = Paths.get(getUploadDirectory(request), "[" + fileKey +  "]" + chunk.getFileName());
+        List<Path> chunks = FileUploadUtils.listChunks(chunksDir);
+
+        Path uploadDir = Paths.get(getUploadDirectory(request)).toAbsolutePath().normalize();
+        Path whole = resolveMergedFile(uploadDir, fileKey, chunk.getFileName());
+        // path traversal protection: the merged file must reside directly inside the upload directory
+        if (whole == null || !whole.startsWith(uploadDir) || !uploadDir.equals(whole.getParent())) {
+            deleteChunkFolder(chunksDir, chunks);
+            throw new IOException("Invalid file name for chunked upload");
+        }
+
         Files.deleteIfExists(whole);
         Files.createFile(whole);
 
-        List<Path> chunks = FileUploadUtils.listChunks(chunksDir);
         for (Path p : chunks) {
             Files.write(whole, Files.readAllBytes(p), StandardOpenOption.APPEND);
         }
@@ -189,6 +200,26 @@ public abstract class AbstractFileUploadDecoder<T extends HttpServletRequest> im
         }
 
         return new NIOUploadedFile(whole, chunk.getFileName(), chunk.getContentType(), sizeLimit, FileUploadUtils.getWebkitRelativePath(request));
+    }
+
+    /**
+     * Resolves the normalized merged file inside the upload directory, using only the name part of the given file name.
+     *
+     * @return the merged file or {@code null} if the file name is invalid
+     */
+    protected Path resolveMergedFile(Path uploadDir, String fileKey, String fileName) {
+        try {
+            String name = FilenameUtils.getName(fileName);
+            if (LangUtils.isBlank(name) || ".".equals(name) || "..".equals(name)) {
+                return null;
+            }
+
+            return uploadDir.resolve("[" + fileKey + "]" + name).normalize();
+        }
+        catch (IllegalArgumentException e) {
+            // e.g. null character (FilenameUtils) or invalid characters for the file system (InvalidPathException)
+            return null;
+        }
     }
 
     protected String getContentRange(HttpServletRequest request) {

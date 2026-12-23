@@ -27,6 +27,11 @@ import org.primefaces.model.file.UploadedFile;
 
 import java.io.File;
 import java.io.IOException;
+import java.math.BigInteger;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Arrays;
 
 import javax.faces.FacesException;
 import javax.servlet.ServletContext;
@@ -36,13 +41,28 @@ public interface FileUploadChunkDecoder<T extends HttpServletRequest> {
 
     String MULTIPARTS = "org.primefaces.file.multiParts";
 
+    /**
+     * Generates the key which identifies the chunks of an upload. It is bound to the current session, so that chunks
+     * can't be accessed by other users.
+     *
+     * @param request the current request
+     * @return the key, which is safe to be used as directory name
+     */
     default String generateFileInfoKey(T request) {
         String fileInfo = request.getParameter("X-File-Id");
         if (fileInfo == null) {
             throw new FacesException("Missing X-File-Id header");
         }
 
-        return String.valueOf(fileInfo.hashCode());
+        try {
+            String key = request.getSession().getId() + ":" + fileInfo;
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(key.getBytes(StandardCharsets.UTF_8));
+            // 128 bit are sufficient and keep the name of the merged file short
+            return String.format("%032x", new BigInteger(1, Arrays.copyOf(digest, 16)));
+        }
+        catch (NoSuchAlgorithmException e) {
+            throw new FacesException(e);
+        }
     }
 
     default String getUploadDirectory(T request) {
