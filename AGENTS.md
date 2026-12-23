@@ -21,6 +21,11 @@ PrimeFaces is a JSF/Faces component library for Java web applications. It is a m
 
 See [`primefaces-selenium\AGENTS.md`](primefaces-selenium/AGENTS.md) and [`primefaces-integration-tests\AGENTS.md`](primefaces-integration-tests/AGENTS.md) for details on how to write tests.
 
+## Documentation
+
+The current docs of all versions live in `docs/` on `master`. Document changes of this branch there, in `docs/16_0_0`,
+never in this branch.
+
 ## Instructions for Agents
 
 ### Goal
