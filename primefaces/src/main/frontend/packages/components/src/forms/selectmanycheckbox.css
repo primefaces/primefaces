@@ -7,9 +7,14 @@
  * Supported classes: layout-line-direction, p-selectmanycheckbox-responsive-group, p-state-disabled (on an option label)
  */
 .p-selectmanycheckbox {
-    &.layout-line-direction.ui-grid-responsive > div,
-    &.layout-line-direction.ui-grid-responsive > div label {
-        display: inline;
+    /* an option (box + label) wraps as one unit; width and padding-block undo the .ui-g-12 on each option */
+    &.layout-line-direction.ui-grid-responsive > div {
+        display: inline-flex;
+        align-items: center;
+        width: auto;
+        max-width: 100%;
+        padding-block: 0;
+        vertical-align: top;
     }
 
     &.ui-grid-responsive > div > div {
@@ -17,8 +22,11 @@
         align-items: center;
     }
 
+    /* min-width: 0 lets a long label wrap inside its cell instead of covering the next option's box */
     &.ui-grid-responsive > div label {
         flex-grow: 1;
+        min-width: 0;
+        overflow-wrap: break-word;
     }
 
     &.ui-grid-responsive .ui-g > div {
