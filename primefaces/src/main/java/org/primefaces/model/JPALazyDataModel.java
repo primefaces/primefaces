@@ -267,7 +267,10 @@ public class JPALazyDataModel<T> extends LazyDataModel<T> implements Serializabl
                     convertedFilterValue = ComponentUtils.convertToType(filterValue, pd.getPropertyType(), LOGGER);
                 }
 
-                Expression fieldExpression = resolveFieldExpression(cb, cq, root, filter.getField());
+                // a match mode without a value (e.g. empty) with a LEFT JOIN: a row without e.g. a company has an empty company.name
+                Expression fieldExpression = filter.getMatchMode() != null && !filter.getMatchMode().requiresValue()
+                        ? resolveFieldExpression(cb, cq, root, filter.getField(), JoinType.LEFT)
+                        : resolveFieldExpression(cb, cq, root, filter.getField());
 
                 Predicate predicate = createPredicate(filter, pd, root, cb, fieldExpression, convertedFilterValue, locale);
                 predicates.add(predicate);
@@ -353,15 +356,21 @@ public class JPALazyDataModel<T> extends LazyDataModel<T> implements Serializabl
     }
 
     /**
-     * The predicate of {@link MatchMode#EMPTY}: <code>null</code>, for a String property also blank (like
-     * {@link FilterMeta#isEmpty(Object)}).
+     * The predicate of {@link MatchMode#EMPTY} (like {@link FilterMeta#isEmpty(Object)}): <code>null</code>, for a String
+     * property also blank, for a {@link Collection} property (e.g. an {@code @ElementCollection}) no elements.
      */
     protected Predicate createEmptyPredicate(PropertyDescriptor pd, CriteriaBuilder cb, Expression fieldExpression) {
-        Predicate isNull = cb.isNull(fieldExpression);
-        if (!CharSequence.class.isAssignableFrom(pd.getPropertyType())) {
-            return isNull;
+        Class<?> type = pd.getPropertyType();
+        if (Collection.class.isAssignableFrom(type)) {
+            // isNull() of a collection fails (Hibernate)
+            return cb.isEmpty(fieldExpression);
         }
-        return cb.or(isNull, cb.equal(cb.trim(fieldExpression.as(String.class)), Constants.EMPTY_STRING));
+        if (CharSequence.class.isAssignableFrom(type)) {
+            // the length, not = '': Oracle treats '' as NULL, so TRIM(x) = '' is never true
+            Expression<String> trimmed = cb.trim(fieldExpression.as(String.class));
+            return cb.or(cb.isNull(trimmed), cb.equal(cb.length(trimmed), 0));
+        }
+        return cb.isNull(fieldExpression);
     }
 
     /**
@@ -410,6 +419,13 @@ public class JPALazyDataModel<T> extends LazyDataModel<T> implements Serializabl
     }
 
     protected Expression resolveFieldExpression(CriteriaBuilder cb, CriteriaQuery<?> cq, Root<T> root, String fieldName) {
+        return resolveFieldExpression(cb, cq, root, fieldName, JoinType.INNER);
+    }
+
+    /**
+     * The expression of a field, a nested field (e.g. {@code company.name}) joins with the given {@link JoinType}.
+     */
+    protected Expression resolveFieldExpression(CriteriaBuilder cb, CriteriaQuery<?> cq, Root<T> root, String fieldName, JoinType joinType) {
         Join<?, ?> join = null;
 
         // join if required; e.g. company.name -> join to company and get "name" field from the joined table
@@ -418,10 +434,10 @@ public class JPALazyDataModel<T> extends LazyDataModel<T> implements Serializabl
             fieldName = fieldName.substring(currentName.length() + 1);
 
             if (join == null) {
-                join = root.join(currentName, JoinType.INNER);
+                join = root.join(currentName, joinType);
             }
             else {
-                join = join.join(currentName, JoinType.INNER);
+                join = join.join(currentName, joinType);
             }
         }
 

@@ -964,6 +964,54 @@ class DataTable061Test extends AbstractPrimePageTest {
         assertNoJavascriptErrors();
     }
 
+    @Test
+    @Order(35)
+    @DisplayName("DataTable: GitHub #7427 empty / notEmpty with a JPALazyDataModel: blank String, nested field, collection")
+    void emptyLazyJpaPredicates(LazyPage page) {
+        // Arrange - see DataTable061Lazy#seedCities
+        DataTable dataTable = page.datatableJpaCities;
+        assertEquals(List.of("1", "2", "3", "4", "5"), sorted(ids(dataTable)));
+
+        // Act - null, a blank and an empty String
+        dataTable.filterMatchMode("Name", "empty");
+
+        // Assert
+        assertEquals(List.of("3", "4", "5"), sorted(ids(dataTable)));
+
+        // Act
+        dataTable.filterMatchMode("Name", "notEmpty");
+
+        // Assert
+        assertEquals(List.of("1", "2"), sorted(ids(dataTable)));
+
+        // Act - a nested field: LEFT JOIN, cities without a country are empty
+        dataTable.filterMatchMode("Name", "contains");
+        dataTable.filterMatchMode("Country", "empty");
+
+        // Assert
+        assertEquals(List.of("4", "5"), sorted(ids(dataTable)));
+
+        // Act
+        dataTable.filterMatchMode("Country", "notEmpty");
+
+        // Assert
+        assertEquals(List.of("1", "2", "3"), sorted(ids(dataTable)));
+
+        // Act - an @ElementCollection
+        dataTable.filterMatchMode("Country", "contains");
+        dataTable.filterMatchMode("Tags", "empty");
+
+        // Assert
+        assertEquals(List.of("2", "3", "5"), sorted(ids(dataTable)));
+
+        // Act
+        dataTable.filterMatchMode("Tags", "notEmpty");
+
+        // Assert
+        assertEquals(List.of("1", "4"), sorted(ids(dataTable)));
+        assertNoJavascriptErrors();
+    }
+
     private static WebElement clonedHeader(DataTable dataTable) {
         return dataTable.findElement(By.cssSelector(".p-datatable-tablewrapper > table > thead"));
     }
@@ -1066,6 +1114,9 @@ class DataTable061Test extends AbstractPrimePageTest {
 
         @FindBy(id = "form:datatableJpa")
         DataTable datatableJpa;
+
+        @FindBy(id = "form:datatableJpaCities")
+        DataTable datatableJpaCities;
 
         @FindBy(id = "form:datatableCustom")
         DataTable datatableCustom;

@@ -105,8 +105,9 @@ public abstract class LazyDataModel<T> extends DataModel<T> implements Selectabl
     public abstract List<T> load(int first, int pageSize, Map<String, SortMeta> sortBy, Map<String, FilterMeta> filterBy);
 
     /**
-     * The match modes this model can filter by. The match mode picker of a DataTable column ({@code filterMatchModeOptions})
-     * only offers these.
+     * The match modes this model can filter by. A preset of the match mode picker of a DataTable column
+     * ({@code filterMatchModeOptions}) only offers these; another match mode in an explicit list or as {@code filterMatchMode}
+     * fails with a {@link jakarta.faces.FacesException}.
      * <p>
      * By default all match modes except the ones that need no filter value ({@link MatchMode#requiresValue()}, e.g.
      * {@link MatchMode#EMPTY}): a filter with such a match mode has no filter value, which a model that skips filters
