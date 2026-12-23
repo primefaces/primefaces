@@ -236,19 +236,61 @@ public class MenuItemAwareRenderer extends OutcomeTargetRenderer {
 
         String menuid = params.get(clientId + "_menuid");
         if (menuid != null) {
-            MenuItem menuitem = findMenuitem(((MenuItemAware) component).getElements(), menuid);
-            MenuActionEvent event = new MenuActionEvent(component, menuitem);
+            List<MenuElement> elements = ((MenuItemAware) component).getElements();
+            MenuItem menuitem = findMenuitem(elements, menuid);
 
-            if (menuitem.isImmediate()) {
-                event.setPhaseId(PhaseId.APPLY_REQUEST_VALUES);
-            }
-            else {
-                event.setPhaseId(PhaseId.INVOKE_APPLICATION);
-            }
+            // skip removed/disabled/not rendered menu items
+            if (menuitem != null && !menuitem.isDisabled() && isMenuItemRendered(elements, menuitem)) {
+                MenuActionEvent event = new MenuActionEvent(component, menuitem);
 
-            component.queueEvent(event);
+                if (menuitem.isImmediate()) {
+                    event.setPhaseId(PhaseId.APPLY_REQUEST_VALUES);
+                }
+                else {
+                    event.setPhaseId(PhaseId.INVOKE_APPLICATION);
+                }
+
+                component.queueEvent(event);
+            }
         }
 
         return menuid != null;
+    }
+
+    /**
+     * Checks if the menu item and all groups it is nested in are rendered.
+     * Faces never decodes components which are not rendered, the same must apply to menu items addressed by the "_menuid" parameter.
+     *
+     * @param elements the elements to search the menu item in
+     * @param menuitem the menu item
+     * @return true if the menu item and all its parents are rendered
+     */
+    private boolean isMenuItemRendered(List<MenuElement> elements, MenuItem menuitem) {
+        if (elements == null) {
+            return false;
+        }
+        // the children of a menu are not necessarily menu elements
+        for (Object element : elements) {
+            if (element instanceof MenuElement && isElementRendered((MenuElement) element)
+                    && (element == menuitem || element instanceof MenuGroup && isMenuItemRendered(((MenuGroup) element).getElements(), menuitem))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isElementRendered(MenuElement element) {
+        if (element instanceof UIComponent) {
+            UIComponent component = (UIComponent) element;
+            FacesContext context = FacesContext.getCurrentInstance();
+            component.pushComponentToEL(context, component);
+            try {
+                return component.isRendered();
+            }
+            finally {
+                component.popComponentFromEL(context);
+            }
+        }
+        return element.isRendered();
     }
 }
