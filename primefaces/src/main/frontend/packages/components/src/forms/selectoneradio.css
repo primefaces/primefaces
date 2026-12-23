@@ -27,7 +27,7 @@
         label {
             display: inline;
             min-width: 0;
-            overflow-wrap: anywhere;
+            overflow-wrap: break-word;
         }
 
         > div > div {
@@ -40,10 +40,11 @@
         padding: var(--p-selectoneradio-cell-padding);
     }
 
-    /* an option (box + label) wraps as one unit */
+    /* an option (box + label) wraps as one unit; width: auto undoes a width set through columnClasses */
     &.layout-line-direction > div {
         display: inline-flex;
         align-items: center;
+        width: auto;
         max-width: 100%;
         vertical-align: top;
     }
