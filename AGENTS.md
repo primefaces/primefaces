@@ -176,6 +176,12 @@ yarn tsc -b             # TypeScript type check only
 
 Key frontend dependencies: jQuery 4 (no jQuery UI: drag and drop, sorting and resizing are PrimeFaces' own pointer event interactions `PrimeFaces.interactions` in `packages/core/src/interaction`; components call them directly, there are no jQuery plugins `$.fn.draggable`, ... anymore), Chart.js 4, FullCalendar 5, Moment.js, Quill 2.
 
+## Documentation
+
+The current docs of all versions live in `docs/` on `master` (`docs/<major>_0_0`) and must be changed there, also for
+fixes in maintenance branches (e.g. a 13.0.x fix: `docs/13_0_0` on `master`). Never change the `docs/` folder of a
+maintenance branch, it is outdated or missing.
+
 ## Code Generation (CDK)
 
 The `primefaces-cdk` annotation processor runs at compile time to generate `*Impl` classes from annotations on component classes; the taglib XML is generated afterwards from the compiled classes by the CDK Maven plugin (goal `generate-taglib`, phase `process-classes`). The annotations live in `primefaces-cdk/primefaces-cdk-api`:
