@@ -74,6 +74,11 @@ In both cases, PrimeFaces processes the error through the following chain:
 3. **Error Page Redirect** — If no `p:ajaxExceptionHandler` is found, PrimeFaces attempts to redirect to the matching `error-page` configured in `web.xml` / `web-fragment.xml`.
 4. **Console Log** — If neither a handler nor an error page is configured, the error is logged to the browser console.
 
+If the [PrimeFaces ExceptionHandler](#primefaces-exceptionhandler) is registered, it resolves the error page of an exception
+on the server. Only the default error page (`java.lang.Throwable`, status 500 or an `error-page` without type and code) is
+then passed to the client, so the exception types of the `web.xml` are not disclosed in the page. With any other
+`ExceptionHandler`, all error pages are passed to the client in `PrimeFaces.settings.errorPages`.
+
 ### Jakarta Faces Integration
 
 PrimeFaces hooks into the standard `f:ajax` error handling as well, so errors from both `f:ajax` and `p:ajax` are processed through the same chain described above. This means the standard `faces.ajax.addOnError` listeners are also called.

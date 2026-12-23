@@ -23,7 +23,14 @@
  */
 package org.primefaces.renderkit;
 
+import org.primefaces.application.exceptionhandler.PrimeExceptionHandler;
+
+import java.util.HashMap;
+import java.util.Map;
+
 import jakarta.faces.application.Application;
+import jakarta.faces.context.ExceptionHandler;
+import jakarta.faces.context.ExceptionHandlerWrapper;
 import jakarta.faces.context.ExternalContext;
 import jakarta.faces.context.FacesContext;
 
@@ -54,6 +61,51 @@ class HeadRendererTest {
     void errorPageUrlWithNullLocation() {
         String url = new HeadRenderer().getErrorPageUrl(mockContext("/app"), "#{null}");
         assertEquals("/app", url);
+    }
+
+    @Test
+    void clientErrorPagesWithPrimeExceptionHandlerOnlyContainDefault() {
+        FacesContext context = mockContext(new PrimeExceptionHandler(mock(ExceptionHandler.class)));
+        assertEquals(Map.of("", "/error.xhtml"), clientErrorPages(context, true));
+    }
+
+    @Test
+    void clientErrorPagesWithWrappedPrimeExceptionHandlerOnlyContainDefault() {
+        ExceptionHandler wrapper = new ExceptionHandlerWrapper(new PrimeExceptionHandler(mock(ExceptionHandler.class))) { };
+        assertEquals(Map.of("", "/error.xhtml"), clientErrorPages(mockContext(wrapper), true));
+    }
+
+    @Test
+    void clientErrorPagesWithPrimeExceptionHandlerWithoutDefaultAreEmpty() {
+        FacesContext context = mockContext(new PrimeExceptionHandler(mock(ExceptionHandler.class)));
+        assertEquals(Map.of(), clientErrorPages(context, false));
+    }
+
+    @Test
+    void clientErrorPagesWithOtherExceptionHandlerAreComplete() {
+        FacesContext context = mockContext(mock(ExceptionHandler.class));
+        assertEquals(Map.of("", "/error.xhtml", "com.example.CustomException", "/custom.xhtml"), clientErrorPages(context, true));
+    }
+
+    /**
+     * The default error page has the key null, which is rendered as an empty string.
+     */
+    private static Map<String, String> clientErrorPages(FacesContext context, boolean withDefault) {
+        Map<String, String> errorPages = new HashMap<>();
+        errorPages.put("com.example.CustomException", "/custom.xhtml");
+        if (withDefault) {
+            errorPages.put(null, "/error.xhtml");
+        }
+
+        Map<String, String> result = new HashMap<>();
+        new HeadRenderer().getClientErrorPages(context, errorPages).forEach((k, v) -> result.put(k == null ? "" : k, v));
+        return result;
+    }
+
+    private static FacesContext mockContext(ExceptionHandler exceptionHandler) {
+        FacesContext context = mock(FacesContext.class);
+        when(context.getExceptionHandler()).thenReturn(exceptionHandler);
+        return context;
     }
 
     /**

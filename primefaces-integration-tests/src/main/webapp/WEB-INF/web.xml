@@ -80,4 +80,9 @@
         <exception-type>java.lang.Throwable</exception-type>
         <location>/error.xhtml</location>
     </error-page>
+    <!-- must not be passed to the client, see AjaxExceptionHandler009Test -->
+    <error-page>
+        <exception-type>java.lang.UnsupportedOperationException</exception-type>
+        <location>/error.xhtml</location>
+    </error-page>
 </web-app>
