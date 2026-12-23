@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+        <h:form id="form">
+            <h:outputText id="invoked" value="#{menu003.invoked}" />
+
+            <p:menu id="menu" ref="menu">
+                <p:menuitem id="visible" value="visible" action="#{menu003.invoke('visible')}" update="invoked" />
+                <p:menuitem id="hidden" value="hidden" action="#{menu003.invoke('hidden')}" update="invoked"
+                            rendered="#{menu003.admin}" />
+                <p:submenu id="hiddenSubmenu" label="Hidden Submenu" rendered="#{menu003.admin}">
+                    <p:menuitem id="inHiddenSubmenu" value="inHiddenSubmenu" action="#{menu003.invoke('inHiddenSubmenu')}" update="invoked" />
+                </p:submenu>
+                <p:submenu id="visibleSubmenu" label="Visible Submenu">
+                    <p:menuitem id="inVisibleSubmenu" value="inVisibleSubmenu" action="#{menu003.invoke('inVisibleSubmenu')}" update="invoked" />
+                    <p:menuitem id="hiddenInVisibleSubmenu" value="hiddenInVisibleSubmenu"
+                                action="#{menu003.invoke('hiddenInVisibleSubmenu')}" update="invoked"
+                                rendered="#{menu003.admin}" />
+                </p:submenu>
+            </p:menu>
+
+            <p:menu id="model" ref="model" model="#{menu003.model}" />
+        </h:form>
+    </h:body>
+</f:view>
+
+</html>

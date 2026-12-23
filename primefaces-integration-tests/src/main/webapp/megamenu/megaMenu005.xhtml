@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+        <h:form id="form">
+            <h:outputText id="invoked" value="#{megaMenu005.invoked}" />
+
+            <p:megaMenu id="menu" ref="menu" autoDisplay="false">
+                <p:submenu id="root" label="Root">
+                    <p:column id="visibleColumn">
+                        <p:submenu id="visibleGroup" label="Visible Group">
+                            <p:menuitem id="visible" value="visible" action="#{megaMenu005.invoke('visible')}" update="invoked" />
+                            <p:menuitem id="hidden" value="hidden" action="#{megaMenu005.invoke('hidden')}" update="invoked"
+                                        rendered="#{megaMenu005.admin}" />
+                        </p:submenu>
+                        <p:submenu id="hiddenGroup" label="Hidden Group" rendered="#{megaMenu005.admin}">
+                            <p:menuitem id="inHiddenGroup" value="inHiddenGroup" action="#{megaMenu005.invoke('inHiddenGroup')}" update="invoked" />
+                        </p:submenu>
+                    </p:column>
+                    <p:column id="hiddenColumn" rendered="#{megaMenu005.admin}">
+                        <p:submenu id="groupInHiddenColumn" label="Group in hidden Column">
+                            <p:menuitem id="inHiddenColumn" value="inHiddenColumn" action="#{megaMenu005.invoke('inHiddenColumn')}" update="invoked" />
+                        </p:submenu>
+                    </p:column>
+                </p:submenu>
+            </p:megaMenu>
+        </h:form>
+    </h:body>
+</f:view>
+
+</html>

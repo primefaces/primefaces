@@ -32,6 +32,7 @@ import org.primefaces.selenium.spi.WebDriverProvider;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.Map;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.Capabilities;
@@ -445,6 +446,21 @@ public final class PrimeSelenium {
         else {
             return executeScript(script, args);
         }
+    }
+
+    /**
+     * Sends a PrimeFaces AJAX request like a component does and waits until it has completed.
+     * Useful for requests which are not possible via the UI, e.g. for a component which is disabled or not rendered.
+     *
+     * @param source the client id of the component which sends the request, its enclosing form is submitted
+     * @param process the client ids or search expressions to process, null for the default
+     * @param update the client ids or search expressions to update, null for none
+     * @param params additional request parameters by name, can be null
+     */
+    public static void sendAjaxRequest(String source, String process, String update, Map<String, String> params) {
+        guardAjax("PrimeFaces.ab({s: arguments[0], p: arguments[1] || undefined, u: arguments[2] || undefined,"
+                + " pa: Object.entries(arguments[3] || {}).map(([name, value]) => ({name: name, value: value}))});",
+                source, process, update, params);
     }
 
     /**

@@ -76,9 +76,6 @@ public abstract class AbstractComponentLifecycleTest extends AbstractPrimePageTe
     private static final String HANDLER_COUNT = "var events = jQuery._data(document.getElementById(arguments[0]), 'events') || {};"
                 + "return (events[arguments[1]] || []).length;";
 
-    /** An AJAX request like a click on the source button, which updates the given component. */
-    private static final String AJAX_UPDATE = "PrimeFaces.ab({s: arguments[0], p: arguments[0], u: arguments[1]});";
-
     protected JSONObject globalState() {
         return new JSONObject((String) PrimeSelenium.executeScript(GLOBAL_STATE));
     }
@@ -105,7 +102,7 @@ public abstract class AbstractComponentLifecycleTest extends AbstractPrimePageTe
      * Sends the AJAX request of the source button without clicking it (e.g. while the mouse is held for a drag) and waits for it.
      */
     protected void ajaxUpdate(String source, String update) {
-        PrimeSelenium.executeScript(true, AJAX_UPDATE, source, update);
+        PrimeSelenium.sendAjaxRequest(source, source, update, null);
     }
 
     /**
