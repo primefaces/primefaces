@@ -23,6 +23,7 @@
  */
 package org.primefaces.renderkit;
 
+import org.primefaces.application.exceptionhandler.PrimeExceptionHandler;
 import org.primefaces.clientwindow.PrimeClientWindow;
 import org.primefaces.clientwindow.PrimeClientWindowUtils;
 import org.primefaces.config.PrimeConfiguration;
@@ -36,6 +37,7 @@ import org.primefaces.util.ResourceUtils;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -43,6 +45,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import javax.faces.FacesException;
+import javax.faces.FacesWrapper;
 import javax.faces.application.ProjectStage;
 import javax.faces.component.UIComponent;
 import javax.faces.component.UIViewRoot;
@@ -232,7 +235,7 @@ public class HeadRenderer extends Renderer {
             writer.write(",projectStage:'" + projectStage.toString() + "'");
         }
 
-        Map<String, String> errorPages = PrimeApplicationContext.getCurrentInstance(context).getConfig().getErrorPages();
+        Map<String, String> errorPages = getClientErrorPages(context, configuration.getErrorPages());
         if (!errorPages.isEmpty()) {
             int i = 0;
             writer.write(",errorPages:{");
@@ -323,6 +326,35 @@ public class HeadRenderer extends Renderer {
             if (nameB != null && nameB.endsWith(resource)) return 1;
             return 0;
         });
+    }
+
+    /**
+     * Gets the error pages which are passed to the client. The {@link PrimeExceptionHandler} already resolves the error page of
+     * an exception on the server, so the client only needs the default error page (key <code>null</code>) for errors without a
+     * usable response; the exception types are not disclosed. Other exception handlers leave the lookup to the client.
+     *
+     * @param context The {@link FacesContext}.
+     * @param errorPages All configured error pages, by exception type.
+     * @return The error pages to render.
+     */
+    protected Map<String, String> getClientErrorPages(FacesContext context, Map<String, String> errorPages) {
+        if (!isPrimeExceptionHandlerActive(context)) {
+            return errorPages;
+        }
+
+        String defaultErrorPage = errorPages.get(null);
+        return defaultErrorPage == null ? Collections.emptyMap() : Collections.singletonMap(null, defaultErrorPage);
+    }
+
+    private static boolean isPrimeExceptionHandlerActive(FacesContext context) {
+        Object handler = context.getExceptionHandler();
+        while (handler != null) {
+            if (handler instanceof PrimeExceptionHandler) {
+                return true;
+            }
+            handler = handler instanceof FacesWrapper ? ((FacesWrapper<?>) handler).getWrapped() : null;
+        }
+        return false;
     }
 
     /**

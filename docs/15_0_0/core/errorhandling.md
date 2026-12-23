@@ -60,6 +60,11 @@ PrimeFaces handles client-side error management of both `f:ajax` and `p:ajax`.
 The `error` from the response is passed to the `p:ajaxExceptionHandler`. If no specific `p:ajaxExceptionHandler` or global `p:ajaxExceptionHandler` is defined, PrimeFaces attempts to redirect to the configured `error-page` specified in the `web/web-fragment.xml`.
 If neither a `p:ajaxExceptionHandler` nor an `error-page` is found, the error is simply logged to the console.
 
+If the [PrimeFaces ExceptionHandler](#primefaces-exceptionhandler-implementation) is registered, it resolves the error page of an
+exception on the server. Only the default error page (`java.lang.Throwable`, status 500 or an `error-page` without type and code) is then
+passed to the client, so the exception types of the `web.xml` are not disclosed in the page. With any other
+`ExceptionHandler`, all error pages are passed to the client in `PrimeFaces.settings.errorPages`.
+
 
 ## PrimeFaces ExceptionHandler implementation
 
