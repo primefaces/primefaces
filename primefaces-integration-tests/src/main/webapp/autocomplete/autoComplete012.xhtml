@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+
+        <h:form id="form">
+            <p:messages id="msgs">
+                <p:autoUpdate/>
+            </p:messages>
+
+            <!-- long queryDelay: not to slow down the test, but to widen the race window so that
+                 even a fast browser can click the button while the debounced search is still pending -->
+            <p:autoComplete id="autocomplete" value="#{autoComplete012.value}" completeMethod="#{autoComplete012.completeText}"
+                            queryDelay="1000"/>
+
+            <p:commandButton id="button" value="Submit" action="#{autoComplete012.submit}"/>
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>
