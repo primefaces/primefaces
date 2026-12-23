@@ -35,17 +35,21 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AjaxExceptionHandler009Test extends AbstractPrimePageTest {
 
     @Test
     @Order(1)
-    @DisplayName("AjaxExceptionHandler: GitHub #13071 web.xml error-pages are passed to the client")
+    @DisplayName("AjaxExceptionHandler: GitHub #13071, #15720 only the default error-page of the web.xml is passed to the client")
     void errorPagesRendered(Page page) {
         // Assert - java.lang.Throwable is registered as the default error page (empty key), the URL is encoded (e.g. jsessionid)
         Object errorPage = PrimeSelenium.executeScript("return PrimeFaces.settings.errorPages[''];");
         assertTrue(errorPage != null && errorPage.toString().contains("/error.xhtml"), "Unexpected error page: " + errorPage);
+
+        // Assert - the PrimeExceptionHandler resolves the exception types on the server, they must not be disclosed
+        assertEquals("", PrimeSelenium.executeScript("return Object.keys(PrimeFaces.settings.errorPages).join();"));
     }
 
     @Test
