@@ -10,6 +10,8 @@ Versions: 17 is developed on `master` (Faces 4.0/4.1, Java 17+), 16 on the `16.X
 - `events` are the values for `<p:ajax event="...">`; `eventClass` is the parameter type of the `listener` method (e.g. `public void onRowSelect(SelectEvent<Car> event)`). The event marked `default` is used when `event` is omitted.
 - Attributes whose description starts with "Deprecated" should not be used in new code. A `default` of "generated" means the value is computed (e.g. the client id).
 - Read the component doc page (`components/<tagname in lowercase>.md`) for usage examples, the client side API and skinning.
+- Check changed pages with the Maven plugin (17 only): `mvn org.primefaces:primefaces-maven-plugin:<version>:check-tags "-Dprimefaces.check.failOnError=true"` reports unknown tags, attributes, facets and events, `check-el` wrong EL expressions. Compile the project first.
+- With the project stage `Development` (17 only), an open page reloads itself after a change of its XHTML, CSS or JavaScript files. Only Java changes need a restart or redeployment.
 
 ## Conventions for generated code (17)
 
@@ -54,6 +56,15 @@ PrimeFaces is built on Jakarta Faces; most mistakes in generated code are genera
 - [PrimeFaces 17 taglib JSON](https://raw.githubusercontent.com/primefaces/primefaces/master/primefaces/src/generated-sources/primefaces.taglib.json): all components, behaviors, validators, tag handlers and EL functions with their attributes, facets and events
 - [PrimeFaces 16 taglib JSON](https://raw.githubusercontent.com/primefaces/primefaces/16.X/primefaces/src/generated-sources/primefaces.taglib.json): same for PrimeFaces 16
 
+The standard tags are available in the same format, without descriptions. These files always describe the latest version (currently Jakarta Faces 5.0), not the one of the project: with an older version, newer tags and attributes don't exist yet and removed ones are missing here.
+
+- [Jakarta Faces HTML](https://raw.githubusercontent.com/primefaces/primefaces/master/primefaces-maven-plugin/src/main/resources/META-INF/jakarta.faces.html.taglib.json): `h`
+- [Jakarta Faces Core](https://raw.githubusercontent.com/primefaces/primefaces/master/primefaces-maven-plugin/src/main/resources/META-INF/jakarta.faces.core.taglib.json): `f`
+- [Jakarta Faces Facelets](https://raw.githubusercontent.com/primefaces/primefaces/master/primefaces-maven-plugin/src/main/resources/META-INF/jakarta.faces.facelets.taglib.json): `ui`
+- [Jakarta Faces Composite Components](https://raw.githubusercontent.com/primefaces/primefaces/master/primefaces-maven-plugin/src/main/resources/META-INF/jakarta.faces.composite.taglib.json): `cc`
+- [Jakarta Tags Core](https://raw.githubusercontent.com/primefaces/primefaces/master/primefaces-maven-plugin/src/main/resources/META-INF/jakarta.tags.core.taglib.json): `c`
+- [Jakarta Tags Functions](https://raw.githubusercontent.com/primefaces/primefaces/master/primefaces-maven-plugin/src/main/resources/META-INF/jakarta.tags.functions.taglib.json): `fn`
+
 ## Docs (17)
 
 - [Docs index](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/menu.md): table of contents of all docs pages; paths are relative to `https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/`
@@ -63,6 +74,8 @@ PrimeFaces is built on Jakarta Faces; most mistakes in generated code are genera
 - [AI Coding Agents](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/gettingstarted/agents.md): sample `AGENTS.md` for projects using PrimeFaces
 - [Hello World](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/gettingstarted/helloworld.md): minimal page
 - [Configuration](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/gettingstarted/configuration.md): context params
+- [Maven Plugin](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/gettingstarted/mavenplugin.md): checks tags and EL expressions of XHTML pages at build time
+- [Live Reload](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/livereload.md): reloads the page in the browser during development
 - [Dependencies](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/gettingstarted/dependencies.md): optional libraries per feature (e.g. Apache POI for DataExporter)
 - [Partial Render / Update](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/ajaxRendering.md)
 - [Partial Execute / Process](https://raw.githubusercontent.com/primefaces/primefaces/master/docs/17_0_0/core/ajaxProcessing.md)
