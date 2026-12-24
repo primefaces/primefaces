@@ -1,0 +1,86 @@
+{
+  "namespace": "jakarta.tags.core",
+  "aliases": ["http://xmlns.jcp.org/jsp/jstl/core", "http://java.sun.com/jsp/jstl/core", "http://java.sun.com/jstl/core"],
+  "prefix": "c",
+  "shortName": "core",
+  "displayName": "Jakarta Tags Core",
+  "components": {},
+  "behaviors": {},
+  "converters": {},
+  "validators": {},
+  "tagHandlers": {
+    "catch": {
+      "attributes": {
+        "var": {
+          "type": "Object"
+        }
+      }
+    },
+    "choose": {},
+    "forEach": {
+      "attributes": {
+        "begin": {
+          "type": "int"
+        },
+        "end": {
+          "type": "int"
+        },
+        "items": {
+          "type": "Object"
+        },
+        "step": {
+          "type": "int"
+        },
+        "var": {
+          "type": "Object"
+        },
+        "varStatus": {
+          "type": "Object"
+        }
+      }
+    },
+    "if": {
+      "attributes": {
+        "scope": {
+          "type": "Object"
+        },
+        "test": {
+          "type": "boolean",
+          "required": true
+        },
+        "var": {
+          "type": "Object"
+        }
+      }
+    },
+    "otherwise": {},
+    "set": {
+      "attributes": {
+        "property": {
+          "type": "String"
+        },
+        "scope": {
+          "type": "Object"
+        },
+        "target": {
+          "type": "String"
+        },
+        "value": {
+          "type": "Object"
+        },
+        "var": {
+          "type": "Object"
+        }
+      }
+    },
+    "when": {
+      "attributes": {
+        "test": {
+          "type": "boolean",
+          "required": true
+        }
+      }
+    }
+  },
+  "functions": {}
+}

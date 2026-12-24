@@ -301,26 +301,17 @@ public final class TaglibUtils {
         Map<String, Property> properties = new TreeMap<>(); // sorted by property name
 
         if (tagType == TagType.COMPONENT || tagType == TagType.BEHAVIOR || tagType == TagType.VALIDATOR || tagType == TagType.CONVERTER) {
-            // Superclass = BaseImpl
-            for (Class<?> inner : clazz.getSuperclass().getDeclaredClasses()) {
-                if (inner.getSimpleName().equals("PropertyKeys")) {
-                    Object[] enumConstants = inner.getEnumConstants();
-                    if (enumConstants == null) {
-                        return null;
-                    }
-
-                    for (Object enumConstant : enumConstants) {
-                        String propertyName = ((Enum<?>) enumConstant).name();
-                        if (enumConstant instanceof PrimePropertyKeys keys) {
-                            propertyName = keys.getName();
+            // Superclass = BaseImpl, which can extend other components
+            for (Class<?> superclass = clazz.getSuperclass(); superclass != null; superclass = superclass.getSuperclass()) {
+                for (Class<?> inner : superclass.getDeclaredClasses()) {
+                    // the enums of Faces itself only contain internal state
+                    if (inner.isEnum() && inner.getSimpleName().equals("PropertyKeys") && PrimePropertyKeys.class.isAssignableFrom(inner)) {
+                        for (Object enumConstant : inner.getEnumConstants()) {
+                            PrimePropertyKeys keys = (PrimePropertyKeys) enumConstant;
+                            if (!CdkUtils.shouldIgnoreProperty(clazz, keys.getName())) {
+                                properties.putIfAbsent(keys.getName(), Property.Literal.of(keys));
+                            }
                         }
-
-                        if (properties.containsKey(propertyName) || CdkUtils.shouldIgnoreProperty(clazz, propertyName)) {
-                            continue;
-                        }
-
-                        properties.put(propertyName,
-                                Property.Literal.of((PrimePropertyKeys) enumConstant));
                     }
                 }
             }

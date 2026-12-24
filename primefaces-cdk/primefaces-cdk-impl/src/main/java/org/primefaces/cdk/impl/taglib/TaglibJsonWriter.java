@@ -23,15 +23,13 @@
  */
 package org.primefaces.cdk.impl.taglib;
 
-import org.primefaces.cdk.api.PrimeClientBehaviorEventKeys;
-import org.primefaces.cdk.api.PrimeFacetKeys;
-import org.primefaces.cdk.api.Property;
-import org.primefaces.cdk.impl.container.BehaviorInfo;
-import org.primefaces.cdk.impl.container.ComponentInfo;
-import org.primefaces.cdk.impl.container.ConverterInfo;
-import org.primefaces.cdk.impl.container.FunctionInfo;
-import org.primefaces.cdk.impl.container.TagHandlerInfo;
-import org.primefaces.cdk.impl.container.ValidatorInfo;
+import org.primefaces.cdk.spi.taglib.Function;
+import org.primefaces.cdk.spi.taglib.Tag;
+import org.primefaces.cdk.spi.taglib.TagAttribute;
+import org.primefaces.cdk.spi.taglib.TagEvent;
+import org.primefaces.cdk.spi.taglib.TagFacet;
+import org.primefaces.cdk.spi.taglib.TagType;
+import org.primefaces.cdk.spi.taglib.Taglib;
 
 import java.io.File;
 import java.io.IOException;
@@ -50,104 +48,24 @@ import java.util.Map;
  */
 public final class TaglibJsonWriter {
 
-    private final String uri;
-    private final String shortName;
-    private final String prefix;
-    private final String displayName;
-    private final String description;
-
-    public TaglibJsonWriter(String uri, String shortName, String prefix, String displayName, String description) {
-        this.uri = uri;
-        this.shortName = shortName;
-        this.prefix = prefix;
-        this.displayName = displayName;
-        this.description = description;
+    private TaglibJsonWriter() {
     }
 
-    public void write(File file, List<FunctionInfo> functions, List<ComponentInfo> components, List<BehaviorInfo> behaviors,
-                      List<ConverterInfo> converters, List<ValidatorInfo> validators, List<TagHandlerInfo> tagHandlers)
-            throws IOException {
-
+    public static void write(File file, Taglib taglib) throws IOException {
         Map<String, Object> root = new LinkedHashMap<>();
-        root.put("namespace", uri);
-        put(root, "prefix", prefix);
-        root.put("shortName", shortName);
-        root.put("displayName", displayName);
-        put(root, "description", description);
+        root.put("namespace", taglib.getNamespace());
+        put(root, "aliases", taglib.getAliases());
+        put(root, "prefix", taglib.getPrefix());
+        root.put("shortName", taglib.getShortName());
+        root.put("displayName", taglib.getDisplayName());
+        put(root, "description", taglib.getDescription());
 
-        Map<String, Object> componentsJson = new LinkedHashMap<>();
-        for (ComponentInfo info : components) {
-            Map<String, Object> tag = new LinkedHashMap<>();
-            put(tag, "description", info.getDescription());
-            tag.put("componentType", info.getComponentType());
-            tag.put("componentClass", info.getComponentClass().getName());
-            put(tag, "rendererType", info.getRendererType());
-            put(tag, "handlerClass", info.getHandlerClass());
-            put(tag, "attributes", attributes(info.getProperties()));
-            put(tag, "facets", facets(info.getComponentClass()));
-            put(tag, "events", events(info.getComponentClass()));
-            componentsJson.put(info.getTagName(), tag);
-        }
-        root.put("components", componentsJson);
-
-        Map<String, Object> behaviorsJson = new LinkedHashMap<>();
-        for (BehaviorInfo info : behaviors) {
-            Map<String, Object> tag = new LinkedHashMap<>();
-            put(tag, "description", info.getDescription());
-            tag.put("behaviorId", info.getBehaviorId());
-            tag.put("behaviorClass", info.getBehaviorClass().getName());
-            put(tag, "rendererType", info.getRendererType());
-            put(tag, "handlerClass", info.getHandlerClass());
-            put(tag, "attributes", attributes(info.getProperties()));
-            behaviorsJson.put(info.getTagName(), tag);
-        }
-        root.put("behaviors", behaviorsJson);
-
-        Map<String, Object> convertersJson = new LinkedHashMap<>();
-        for (ConverterInfo info : converters) {
-            Map<String, Object> tag = new LinkedHashMap<>();
-            put(tag, "description", info.getDescription());
-            tag.put("converterClass", info.getConverterClass().getName());
-            put(tag, "handlerClass", info.getHandlerClass());
-            put(tag, "attributes", attributes(info.getProperties()));
-            convertersJson.put(info.getTagName(), tag);
-        }
-        root.put("converters", convertersJson);
-
-        Map<String, Object> validatorsJson = new LinkedHashMap<>();
-        for (ValidatorInfo info : validators) {
-            Map<String, Object> tag = new LinkedHashMap<>();
-            put(tag, "description", info.getDescription());
-            tag.put("validatorId", info.getValidatorId());
-            tag.put("validatorClass", info.getValidatorClass().getName());
-            put(tag, "handlerClass", info.getHandlerClass());
-            put(tag, "attributes", attributes(info.getProperties()));
-            validatorsJson.put(info.getTagName(), tag);
-        }
-        root.put("validators", validatorsJson);
-
-        Map<String, Object> tagHandlersJson = new LinkedHashMap<>();
-        for (TagHandlerInfo info : tagHandlers) {
-            Map<String, Object> tag = new LinkedHashMap<>();
-            put(tag, "description", info.getDescription());
-            tag.put("handlerClass", info.getClazz().getName());
-            put(tag, "attributes", attributes(info.getProperties()));
-            tagHandlersJson.put(info.getTagName(), tag);
-        }
-        root.put("tagHandlers", tagHandlersJson);
-
-        Map<String, Object> functionsJson = new LinkedHashMap<>();
-        for (FunctionInfo info : functions) {
-            Map<String, Object> function = new LinkedHashMap<>();
-            put(function, "description", info.getDescription());
-            function.put("class", info.getClazz());
-            function.put("signature", info.getSignature());
-            if (info.isDeprecated()) {
-                function.put("deprecated", true);
-            }
-            functionsJson.put(info.getName(), function);
-        }
-        root.put("functions", functionsJson);
+        root.put("components", tags(taglib, TagType.COMPONENT));
+        root.put("behaviors", tags(taglib, TagType.BEHAVIOR));
+        root.put("converters", tags(taglib, TagType.CONVERTER));
+        root.put("validators", tags(taglib, TagType.VALIDATOR));
+        root.put("tagHandlers", tags(taglib, TagType.TAG_HANDLER));
+        root.put("functions", functions(taglib.getFunctions()));
 
         StringBuilder sb = new StringBuilder();
         writeValue(sb, root, 0);
@@ -160,117 +78,105 @@ public final class TaglibJsonWriter {
         Files.writeString(file.toPath(), sb.toString(), StandardCharsets.UTF_8);
     }
 
-    private static Map<String, Object> attributes(Map<String, Property> properties) {
+    private static Map<String, Object> tags(Taglib taglib, TagType type) {
         Map<String, Object> result = new LinkedHashMap<>();
-        if (properties == null) {
-            return result;
-        }
-        for (Map.Entry<String, Property> entry : properties.entrySet()) {
-            Property property = entry.getValue();
-            if (property.internal()) {
+        for (Tag tag : taglib.getTags()) {
+            if (tag.getType() != type) {
                 continue;
             }
-
-            Map<String, Object> attribute = new LinkedHashMap<>();
-            put(attribute, "description", property.description());
-            attribute.put("type", typeName(property.type()));
-            if (property.required()) {
-                attribute.put("required", true);
-            }
-            String defaultValue = isEmpty(property.implicitDefaultValue()) ? property.defaultValue() : property.implicitDefaultValue();
-            put(attribute, "default", defaultValue);
-            if (property.deprecated()) {
-                attribute.put("deprecated", true);
-            }
-            if (property.allowedValues().length > 0) {
-                attribute.put("allowedValues", List.of(property.allowedValues()));
-            }
-            result.put(entry.getKey(), attribute);
+            result.put(tag.getTagName(), tag(tag));
         }
         return result;
     }
 
-    private static Map<String, Object> facets(Class<?> componentClass) {
+    private static Map<String, Object> tag(Tag tag) {
+        Map<String, Object> json = new LinkedHashMap<>();
+        put(json, "description", tag.getDescription());
+        put(json, "componentType", tag.getComponentType());
+        put(json, "componentClass", tag.getComponentClass());
+        put(json, "behaviorId", tag.getBehaviorId());
+        put(json, "behaviorClass", tag.getBehaviorClass());
+        put(json, "converterClass", tag.getConverterClass());
+        put(json, "validatorId", tag.getValidatorId());
+        put(json, "validatorClass", tag.getValidatorClass());
+        put(json, "rendererType", tag.getRendererType());
+        put(json, "handlerClass", tag.getHandlerClass());
+        put(json, "deprecated", tag.isDeprecated());
+        put(json, "attributes", attributes(tag.getAttributes()));
+        put(json, "facets", facets(tag.getFacets()));
+        put(json, "events", events(tag.getEvents()));
+        return json;
+    }
+
+    private static Map<String, Object> attributes(List<TagAttribute> attributes) {
         Map<String, Object> result = new LinkedHashMap<>();
-        Object[] keys = enumConstants(componentClass, "FacetKeys");
-        for (Object key : keys) {
-            if (key instanceof PrimeFacetKeys facetKey) {
-                Map<String, Object> facet = new LinkedHashMap<>();
-                put(facet, "description", facetKey.getDescription());
-                if (facetKey.isDeprecated()) {
-                    facet.put("deprecated", true);
-                }
-                result.put(facetKey.getName(), facet);
-            }
+        for (TagAttribute attribute : attributes) {
+            Map<String, Object> json = new LinkedHashMap<>();
+            put(json, "description", attribute.getDescription());
+            put(json, "type", typeName(attribute.getType()));
+            put(json, "required", attribute.isRequired());
+            put(json, "default", attribute.getDefaultValue());
+            put(json, "deprecated", attribute.isDeprecated());
+            put(json, "allowedValues", attribute.getAllowedValues());
+            result.put(attribute.getName(), json);
         }
         return result;
     }
 
-    private static Map<String, Object> events(Class<?> componentClass) {
+    private static Map<String, Object> facets(List<TagFacet> facets) {
         Map<String, Object> result = new LinkedHashMap<>();
-        Object[] keys = enumConstants(componentClass, "ClientBehaviorEventKeys");
-        for (Object key : keys) {
-            if (key instanceof PrimeClientBehaviorEventKeys eventKey) {
-                Map<String, Object> event = new LinkedHashMap<>();
-                put(event, "description", eventKey.getDescription());
-                if (eventKey.getType() != null) {
-                    event.put("eventClass", eventKey.getType().getName());
-                }
-                if (eventKey.isDefaultEvent()) {
-                    event.put("default", true);
-                }
-                if (eventKey.isImplicit()) {
-                    event.put("implicit", true);
-                }
-                result.put(eventKey.getName(), event);
-            }
+        for (TagFacet facet : facets) {
+            Map<String, Object> json = new LinkedHashMap<>();
+            put(json, "description", facet.getDescription());
+            put(json, "deprecated", facet.isDeprecated());
+            result.put(facet.getName(), json);
+        }
+        return result;
+    }
+
+    private static Map<String, Object> events(List<TagEvent> events) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        for (TagEvent event : events) {
+            Map<String, Object> json = new LinkedHashMap<>();
+            put(json, "description", event.getDescription());
+            put(json, "eventClass", event.getEventClass());
+            put(json, "default", event.isDefaultEvent());
+            put(json, "implicit", event.isImplicit());
+            result.put(event.getName(), json);
+        }
+        return result;
+    }
+
+    private static Map<String, Object> functions(List<Function> functions) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        for (Function function : functions) {
+            Map<String, Object> json = new LinkedHashMap<>();
+            put(json, "description", function.getDescription());
+            json.put("class", function.getFunctionClass());
+            json.put("signature", function.getFunctionSignature());
+            put(json, "deprecated", function.isDeprecated());
+            result.put(function.getName(), json);
         }
         return result;
     }
 
     /**
-     * Reads the constants of a CDK generated key enum (declared in the generated BaseImpl superclass).
+     * The simple name for classes of {@code java.lang}.
      */
-    private static Object[] enumConstants(Class<?> clazz, String enumName) {
-        Class<?> superclass = clazz.getSuperclass();
-        if (superclass == null) {
-            return new Object[0];
-        }
-        for (Class<?> inner : superclass.getDeclaredClasses()) {
-            if (inner.getSimpleName().equals(enumName) && inner.getEnumConstants() != null) {
-                return inner.getEnumConstants();
-            }
-        }
-        return new Object[0];
-    }
-
-    private static String typeName(Class<?> type) {
-        if (type == null) {
-            return Object.class.getSimpleName();
-        }
-        if (type.isArray()) {
-            return typeName(type.getComponentType()) + "[]";
-        }
-        if ("java.lang".equals(type.getPackageName())) {
-            return type.getSimpleName();
-        }
-        return type.getName();
+    private static String typeName(String type) {
+        String simpleName = type.substring(type.lastIndexOf('.') + 1);
+        return ("java.lang." + simpleName).equals(type) ? simpleName : type;
     }
 
     private static void put(Map<String, Object> json, String key, Object value) {
-        if (value instanceof Class<?> clazz) {
-            value = clazz.getName();
-        }
         if (value == null
+                || Boolean.FALSE.equals(value)
                 || value instanceof String s && s.isEmpty()
+                || value instanceof List<?> l && l.isEmpty()
                 || value instanceof Map<?, ?> m && m.isEmpty()) {
             return;
         }
         json.put(key, value);
-    }
-
-    private static boolean isEmpty(String value) {
-        return value == null || value.isEmpty();
     }
 
     private static void writeValue(StringBuilder sb, Object value, int indent) {

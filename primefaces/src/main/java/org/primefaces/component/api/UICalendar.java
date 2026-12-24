@@ -28,6 +28,7 @@ import org.primefaces.cdk.api.FacesBehaviorEvents;
 import org.primefaces.cdk.api.FacesComponentBase;
 import org.primefaces.cdk.api.Property;
 import org.primefaces.event.DateViewChangeEvent;
+import org.primefaces.event.SelectEvent;
 import org.primefaces.util.CalendarUtils;
 import org.primefaces.util.ComponentUtils;
 import org.primefaces.util.ELUtils;
@@ -44,12 +45,11 @@ import java.util.Locale;
 import jakarta.faces.FacesException;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
-import jakarta.faces.event.AjaxBehaviorEvent;
 
 @FacesBehaviorEvents({
-    @FacesBehaviorEvent(name = "dateSelect", event = AjaxBehaviorEvent.class, description = "Fires when a date is selected."),
+    @FacesBehaviorEvent(name = "dateSelect", event = SelectEvent.class, description = "Fires when a date is selected."),
     @FacesBehaviorEvent(name = "viewChange", event = DateViewChangeEvent.class, description = "Fires when the view changes."),
-    @FacesBehaviorEvent(name = "close", event = AjaxBehaviorEvent.class, description = "Fires when the calendar is closed.")
+    @FacesBehaviorEvent(name = "close", event = SelectEvent.class, description = "Fires when the calendar is closed.")
 })
 @FacesComponentBase
 public abstract class UICalendar extends AbstractPrimeHtmlInputText implements InputHolder, TouchAware, MixedClientBehaviorHolder {

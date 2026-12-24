@@ -25,22 +25,19 @@ package org.primefaces.cdk.impl.taglib;
 
 import org.primefaces.cdk.api.FacesTagHandler;
 import org.primefaces.cdk.api.Function;
-import org.primefaces.cdk.api.Property;
 import org.primefaces.cdk.impl.container.BehaviorInfo;
 import org.primefaces.cdk.impl.container.ComponentInfo;
 import org.primefaces.cdk.impl.container.ConverterInfo;
 import org.primefaces.cdk.impl.container.FunctionInfo;
 import org.primefaces.cdk.impl.container.TagHandlerInfo;
 import org.primefaces.cdk.impl.container.ValidatorInfo;
+import org.primefaces.cdk.spi.taglib.Taglib;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.OutputStreamWriter;
 import java.lang.annotation.Annotation;
 import java.net.URL;
 import java.net.URLClassLoader;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -48,7 +45,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -66,11 +62,6 @@ import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.plugins.annotations.ResolutionScope;
 import org.apache.maven.project.MavenProject;
-import org.dom4j.Document;
-import org.dom4j.DocumentHelper;
-import org.dom4j.Element;
-import org.dom4j.io.OutputFormat;
-import org.dom4j.io.XMLWriter;
 
 @Mojo(name = "generate-taglib",
         defaultPhase = LifecyclePhase.PACKAGE,
@@ -93,6 +84,13 @@ public class TaglibMojo extends AbstractMojo {
      */
     @Parameter(required = true)
     private String uri;
+
+    /**
+     * Optional short URI (e.g. "primefaces"), so that pages can use both: a second taglib XML ({@code *.urn.taglib.xml}) is generated for it.
+     * It is the namespace in the JSON taglib, with the URI as alias.
+     */
+    @Parameter
+    private String shortUri;
 
     /**
      * Taglib short name (prefix)
@@ -189,19 +187,23 @@ public class TaglibMojo extends AbstractMojo {
                     .sorted(Comparator.comparing(TagHandlerInfo::getTagName))
                     .collect(Collectors.toList());
 
-            // Generate the taglib XML
-            Document document = generateTaglibXml(functionInfos, componentInfos, behaviorInfos, converterInfos, validatorInfos, tagHandlerInfos);
+            Taglib taglib = TaglibFactory.create(functionInfos, componentInfos, behaviorInfos, converterInfos, validatorInfos, tagHandlerInfos);
+            taglib.setNamespace(shortUri == null ? uri : shortUri);
+            taglib.setAliases(shortUri == null ? List.of() : List.of(uri));
+            taglib.setShortName(shortName);
+            taglib.setPrefix(prefix);
+            taglib.setDisplayName(displayName);
+            taglib.setDescription(description);
 
-            // Save the taglib XML to file
-            File taglibFile = new File(outputDirectory, shortName + ".taglib.xml");
-            writeTaglibXml(document, taglibFile);
+            // a taglib XML can only have one namespace
+            writeXml(taglib, uri, shortName + ".taglib.xml");
+            if (shortUri != null) {
+                writeXml(taglib, shortUri, shortName + ".urn.taglib.xml");
+            }
 
-            getLog().info("Generated " + taglibFile.getAbsolutePath());
-
-            // Save the same metadata as JSON next to it, so that it is part of the jar
+            // Save the taglib as JSON next to it, so that it is part of the jar
             File jsonFile = new File(outputDirectory, shortName + ".taglib.json");
-            new TaglibJsonWriter(uri, shortName, prefix, displayName, description).write(jsonFile,
-                    functionInfos, componentInfos, behaviorInfos, converterInfos, validatorInfos, tagHandlerInfos);
+            TaglibJsonWriter.write(jsonFile, taglib);
             getLog().info("Generated " + jsonFile.getAbsolutePath());
 
             if (jsonOutputFile != null) {
@@ -215,6 +217,12 @@ public class TaglibMojo extends AbstractMojo {
             getLog().error("Error generating taglib XML", e);
             throw new MojoExecutionException("Error generating taglib XML", e);
         }
+    }
+
+    private void writeXml(Taglib taglib, String namespace, String fileName) throws IOException {
+        File file = new File(outputDirectory, fileName);
+        TaglibXmlWriter.write(file, taglib, namespace);
+        getLog().info("Generated " + file.getAbsolutePath());
     }
 
     private List<Class<?>> findAnnotatedClasses(Collection<Class<?>> projectClasses, Class<? extends Annotation> annotation) {
@@ -353,161 +361,6 @@ public class TaglibMojo extends AbstractMojo {
         }
     }
 
-    private Document generateTaglibXml(List<FunctionInfo> functionInfos, List<ComponentInfo> componentInfos, List<BehaviorInfo> behaviorInfos,
-                                       List<ConverterInfo> converterInfos, List<ValidatorInfo> validatorInfos, List<TagHandlerInfo> tagHandlerInfos) {
-        Document document = DocumentHelper.createDocument();
-        Element faceletTaglib = document.addElement("facelet-taglib", "https://jakarta.ee/xml/ns/jakartaee")
-                .addNamespace("xsi", "http://www.w3.org/2001/XMLSchema-instance")
-                .addAttribute("xsi:schemaLocation", "https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-facelettaglibrary_4_0.xsd")
-                .addAttribute("version", "4.0");
-
-        faceletTaglib.addElement("namespace").addText(uri);
-        faceletTaglib.addElement("short-name").addText(shortName);
-        faceletTaglib.addElement("display-name").addText(displayName);
-        if (description != null && !description.isEmpty()) {
-            faceletTaglib.addElement("description").addText(description);
-        }
-
-        for (FunctionInfo functionInfo : functionInfos) {
-            Element function = faceletTaglib.addElement("function");
-            function.addElement("function-name").addText(functionInfo.getName());
-            function.addElement("function-class").addText(functionInfo.getClazz());
-            function.addElement("function-signature").addText(functionInfo.getSignature());
-            if (functionInfo.getDescription() != null && !functionInfo.getDescription().isEmpty()) {
-                function.addElement("description").addText(functionInfo.getDescription());
-            }
-        }
-
-        // Add a tag for each component
-        for (ComponentInfo componentInfo : componentInfos) {
-            Element tag = faceletTaglib.addElement("tag");
-            if (componentInfo.getDescription() != null) {
-                tag.addElement("description").addCDATA(componentInfo.getDescription());
-            }
-            tag.addElement("tag-name").addText(componentInfo.getTagName());
-            Element component = tag.addElement("component");
-            component.addElement("component-type").addText(componentInfo.getComponentType());
-            if (componentInfo.getRendererType() != null) {
-                component.addElement("renderer-type").addText(componentInfo.getRendererType());
-            }
-            if (componentInfo.getHandlerClass() != null) {
-                component.addElement("handler-class").addText(componentInfo.getHandlerClass().getName());
-            }
-
-            // Add attributes for each property
-            writeProperties(tag, componentInfo.getProperties());
-        }
-
-        // Add a tag for each behavior
-        for (BehaviorInfo behaviorInfo : behaviorInfos) {
-            Element tag = faceletTaglib.addElement("tag");
-            if (behaviorInfo.getDescription() != null) {
-                tag.addElement("description").addCDATA(behaviorInfo.getDescription());
-            }
-            tag.addElement("tag-name").addText(behaviorInfo.getTagName());
-            Element behavior = tag.addElement("behavior");
-            behavior.addElement("behavior-id").addText(behaviorInfo.getBehaviorId());
-
-            if (behaviorInfo.getHandlerClass() != null) {
-                behavior.addElement("handler-class").addText(behaviorInfo.getHandlerClass().getName());
-            }
-
-            // Add renderer-type if present
-            if (behaviorInfo.getRendererType() != null && !behaviorInfo.getRendererType().isEmpty()) {
-                behavior.addElement("behavior-renderer-type").addText(behaviorInfo.getRendererType());
-            }
-
-            writeProperties(tag, behaviorInfo.getProperties());
-        }
-
-        // Add a tag for each converter
-        for (ConverterInfo validatorInfo : converterInfos) {
-            Element tag = faceletTaglib.addElement("tag");
-            if (validatorInfo.getDescription() != null) {
-                tag.addElement("description").addCDATA(validatorInfo.getDescription());
-            }
-            tag.addElement("tag-name").addText(validatorInfo.getTagName());
-            Element converter = tag.addElement("converter");
-            converter.addElement("converter-id").addText(validatorInfo.getConverterClass().getName());
-
-            if (validatorInfo.getHandlerClass() != null) {
-                converter.addElement("handler-class").addText(validatorInfo.getHandlerClass().getName());
-            }
-
-            writeProperties(tag, validatorInfo.getProperties());
-        }
-
-        // Add a tag for each validator
-        for (ValidatorInfo validatorInfo : validatorInfos) {
-            Element tag = faceletTaglib.addElement("tag");
-            if (validatorInfo.getDescription() != null) {
-                tag.addElement("description").addCDATA(validatorInfo.getDescription());
-            }
-            tag.addElement("tag-name").addText(validatorInfo.getTagName());
-            Element validator = tag.addElement("validator");
-            validator.addElement("validator-id").addText(validatorInfo.getValidatorId());
-
-            if (validatorInfo.getHandlerClass() != null) {
-                validator.addElement("handler-class").addText(validatorInfo.getHandlerClass().getName());
-            }
-
-            writeProperties(tag, validatorInfo.getProperties());
-        }
-
-        // Add a tag for each tagHandler
-        for (TagHandlerInfo tagHandlerInfo : tagHandlerInfos) {
-            Element tag = faceletTaglib.addElement("tag");
-            if (tagHandlerInfo.getDescription() != null) {
-                tag.addElement("description").addCDATA(tagHandlerInfo.getDescription());
-            }
-            tag.addElement("tag-name").addText(tagHandlerInfo.getTagName());
-
-            tag.addElement("handler-class").addText(tagHandlerInfo.getClazz().getName());
-
-            writeProperties(tag, tagHandlerInfo.getProperties());
-        }
-
-        return document;
-    }
-
-    void writeProperties(Element tag, Map<String, Property> properties) {
-        for (Map.Entry<String, Property> propertyInfo : properties.entrySet()) {
-            Property property = propertyInfo.getValue();
-            if (property.internal()) {
-                continue;
-            }
-
-            Element attribute = tag.addElement("attribute");
-            String description = property.description() == null ? "" : property.description();
-            if (property.implicitDefaultValue() != null && !property.implicitDefaultValue().isEmpty()) {
-                description += "Default is " + property.implicitDefaultValue() + ".";
-            }
-            else if (property.defaultValue() != null && !property.defaultValue().isEmpty()) {
-                description += "Default is " + property.defaultValue() + ".";
-            }
-            attribute.addElement("description").addCDATA(description);
-            attribute.addElement("name").addText(propertyInfo.getKey());
-            attribute.addElement("required").addText(String.valueOf(property.required()));
-            attribute.addElement("type").addText(getAttributeType(property.type()).getName());
-        }
-    }
-
-    public Class<?> getAttributeType(Class<?> type) {
-        Map<Class<?>, Class<?>> primitivesToWrapper = Map.of(
-                boolean.class, Boolean.class,
-                int.class, Integer.class,
-                long.class, Long.class,
-                double.class, Double.class,
-                float.class, Float.class,
-                short.class, Short.class,
-                byte.class, Byte.class,
-                char.class, Character.class,
-                void.class, Void.class
-        );
-
-        return primitivesToWrapper.getOrDefault(type, type);
-    }
-
     private ClassLoader getProjectClassLoader(MavenProject project) {
         try {
             URL url = new File(project.getBuild().getOutputDirectory()).toURI().toURL();
@@ -548,13 +401,5 @@ public class TaglibMojo extends AbstractMojo {
         catch (IOException e) {
             throw new RuntimeException(e);
         }
-    }
-
-    private void writeTaglibXml(Document document, File taglibFile) throws IOException {
-        OutputFormat format = OutputFormat.createPrettyPrint();
-        format.setNewLineAfterDeclaration(true);
-        XMLWriter writer = new XMLWriter(new OutputStreamWriter(new FileOutputStream(taglibFile), StandardCharsets.UTF_8), format);
-        writer.write(document);
-        writer.close();
     }
 }

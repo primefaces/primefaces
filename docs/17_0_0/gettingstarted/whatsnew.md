@@ -16,6 +16,8 @@ Look into [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../
     * The `LiveReloadFaceletCacheFactory` reloads the page in the browser during development when one of its XHTML, CSS or JavaScript files was changed, see [Live Reload](/core/livereload.md).
 * AI coding agents
     * `llms.txt` and a generated taglib JSON (all tags with attributes, facets and AJAX events) for AI coding agents, plus a sample `AGENTS.md`, see [AI Coding Agents](/gettingstarted/agents.md).
+* Maven plugin
+    * The new goals `check-tags` and `check-el` report unknown tags, attributes, values, facets and events in XHTML pages and mistakes in EL expressions at build time, see [Maven Plugin](/gettingstarted/mavenplugin.md).
 * MoveScriptsToBottom
     * Scripts with the attribute `data-p-no-move` are not moved to the bottom.
 * Style classes

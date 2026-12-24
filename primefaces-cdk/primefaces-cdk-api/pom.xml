@@ -26,6 +26,14 @@
             <artifactId>jakarta.faces</artifactId>
             <scope>provided</scope>
         </dependency>
+
+        <!-- only for the TaglibJsonParser -->
+        <dependency>
+            <groupId>org.json</groupId>
+            <artifactId>json</artifactId>
+            <version>20261213</version>
+            <optional>true</optional>
+        </dependency>
     </dependencies>
 
     <build>

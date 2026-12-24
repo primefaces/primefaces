@@ -35,7 +35,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 
-public class TaglibParser {
+public class TaglibXmlParser {
 
     public Taglib parse(InputStream inputStream) throws Exception {
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
@@ -64,52 +64,47 @@ public class TaglibParser {
             functions.add(parseFunction(functionElement));
         }
 
-        return new Taglib(namespace, shortName, displayName, tags, functions);
+        Taglib taglib = new Taglib();
+        taglib.setNamespace(namespace);
+        taglib.setShortName(shortName);
+        taglib.setDisplayName(displayName);
+        taglib.setTags(tags);
+        taglib.setFunctions(functions);
+        return taglib;
     }
 
     private Tag parseTag(Element tagElement) {
-        TagType type       = null;
-        String tagName     = getChildText(tagElement, "tag-name");
-        String description = getChildText(tagElement, "description");
-
-        String handlerClass  = null;
-
-        String componentType = null;
-        String rendererType  = null;
-
-        String behaviorId  = null;
-        String validatorId = null;
-        String converterId = null;
-
         Element component = getDirectChild(tagElement, "component");
         Element validator = getDirectChild(tagElement, "validator");
         Element converter = getDirectChild(tagElement, "converter");
         Element behavior = getDirectChild(tagElement, "behavior");
 
+        Tag tag = new Tag();
         if (component != null) {
-            type = TagType.COMPONENT;
-            componentType = getChildText(component, "component-type");
-            handlerClass  = getChildText(component, "handler-class");
-            rendererType  = getChildText(component, "renderer-type");
+            tag.setType(TagType.COMPONENT);
+            tag.setComponentType(getChildText(component, "component-type"));
+            tag.setHandlerClass(getChildText(component, "handler-class"));
+            tag.setRendererType(getChildText(component, "renderer-type"));
         }
         else if (validator != null) {
-            type = TagType.VALIDATOR;
-            validatorId  = getChildText(validator, "validator-id");
-            handlerClass = getChildText(validator, "handler-class");
+            tag.setType(TagType.VALIDATOR);
+            tag.setValidatorId(getChildText(validator, "validator-id"));
+            tag.setHandlerClass(getChildText(validator, "handler-class"));
         }
         else if (converter != null) {
-            type = TagType.CONVERTER;
-            converterId  = getChildText(converter, "converter-id");
-            handlerClass = getChildText(converter, "handler-class");
+            tag.setType(TagType.CONVERTER);
+            tag.setConverterId(getChildText(converter, "converter-id"));
+            tag.setHandlerClass(getChildText(converter, "handler-class"));
         }
         else if (behavior != null) {
-            type = TagType.BEHAVIOR;
-            behaviorId  = getChildText(behavior, "behavior-id");
-            handlerClass = getChildText(behavior, "handler-class");
+            tag.setType(TagType.BEHAVIOR);
+            tag.setBehaviorId(getChildText(behavior, "behavior-id"));
+            tag.setHandlerClass(getChildText(behavior, "handler-class"));
+            tag.setRendererType(getChildText(behavior, "behavior-renderer-type"));
         }
         else {
-            type = TagType.TAG_HANDLER;
-            handlerClass = getChildText(tagElement, "handler-class");
+            tag.setType(TagType.TAG_HANDLER);
+            tag.setHandlerClass(getChildText(tagElement, "handler-class"));
         }
 
         List<TagAttribute> attributes = new ArrayList<>();
@@ -120,18 +115,10 @@ public class TaglibParser {
             attributes.add(parseAttribute(attrElement));
         }
 
-        return new Tag(
-                type,
-                tagName,
-                description,
-                handlerClass,
-                componentType,
-                rendererType,
-                behaviorId,
-                validatorId,
-                converterId,
-                attributes
-        );
+        tag.setTagName(getChildText(tagElement, "tag-name"));
+        tag.setDescription(getChildText(tagElement, "description"));
+        tag.setAttributes(attributes);
+        return tag;
     }
 
     private Element getDirectChild(Element parent, String tagName) {
@@ -152,7 +139,12 @@ public class TaglibParser {
         String type        = getChildText(attrElement, "type");
 
         boolean required = "true".equalsIgnoreCase(requiredStr);
-        return new TagAttribute(name, description, required, type);
+        TagAttribute attribute = new TagAttribute();
+        attribute.setName(name);
+        attribute.setDescription(description);
+        attribute.setRequired(required);
+        attribute.setType(type);
+        return attribute;
     }
 
     private Function parseFunction(Element functionElement) {
@@ -161,7 +153,12 @@ public class TaglibParser {
         String signature = getChildText(functionElement, "function-signature");
         String description = getChildText(functionElement, "description");
 
-        return new Function(name, functionClass, signature, description);
+        Function function = new Function();
+        function.setName(name);
+        function.setFunctionClass(functionClass);
+        function.setFunctionSignature(signature);
+        function.setDescription(description);
+        return function;
     }
 
     private String getChildText(Element parent, String childTagName) {

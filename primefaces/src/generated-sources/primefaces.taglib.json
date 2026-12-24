@@ -1,5 +1,6 @@
 {
-  "namespace": "http://primefaces.org/ui",
+  "namespace": "primefaces",
+  "aliases": ["http://primefaces.org/ui"],
   "prefix": "p",
   "shortName": "primefaces",
   "displayName": "PrimeFaces",
@@ -1458,6 +1459,38 @@
           "description": "Specifies the width of an element.",
           "type": "String"
         }
+      },
+      "events": {
+        "click": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "dblclick": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keydown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keypress": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keyup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousedown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousemove": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseout": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseover": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        }
       }
     },
     "blockUI": {
@@ -1800,6 +1833,44 @@
           "description": "Deprecated, use ref instead. Name of the client side component.",
           "type": "String",
           "deprecated": true
+        }
+      },
+      "events": {
+        "blur": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "click": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "dblclick": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "focus": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keydown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keypress": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keyup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousedown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousemove": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseout": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseover": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
         }
       }
     },
@@ -6863,7 +6934,7 @@
         },
         "dateSelect": {
           "description": "Fires when a date is selected.",
-          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+          "eventClass": "org.primefaces.event.SelectEvent"
         },
         "viewChange": {
           "description": "Fires when the view changes.",
@@ -6871,7 +6942,7 @@
         },
         "close": {
           "description": "Fires when the calendar is closed.",
-          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+          "eventClass": "org.primefaces.event.SelectEvent"
         }
       }
     },
@@ -8765,6 +8836,38 @@
         "width": {
           "description": "Specifies the width of an element.",
           "type": "String"
+        }
+      },
+      "events": {
+        "click": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "dblclick": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keydown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keypress": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keyup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousedown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousemove": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseout": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseover": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
         }
       }
     },
@@ -12861,6 +12964,48 @@
           "description": "Value of the component.",
           "type": "Object"
         }
+      },
+      "events": {
+        "action": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent",
+          "default": true
+        },
+        "blur": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "click": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "dblclick": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "focus": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keydown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keypress": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keyup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousedown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousemove": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseout": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseover": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        }
       }
     },
     "linkButton": {
@@ -13054,6 +13199,48 @@
           "description": "Deprecated, use ref instead. Name of the client side component.",
           "type": "String",
           "deprecated": true
+        }
+      },
+      "events": {
+        "action": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent",
+          "default": true
+        },
+        "blur": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "click": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "dblclick": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "focus": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keydown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keypress": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keyup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousedown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousemove": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseout": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseover": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
         }
       }
     },
@@ -14854,6 +15041,44 @@
         "value": {
           "description": "Value of the component.",
           "type": "Object"
+        }
+      },
+      "events": {
+        "blur": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "click": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "dblclick": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "focus": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keydown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keypress": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keyup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousedown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousemove": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseout": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseover": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
         }
       }
     },
@@ -19963,6 +20188,54 @@
         "custom": {
           "description": "Custom content of the selectoneradio."
         }
+      },
+      "events": {
+        "blur": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "change": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "click": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "dblclick": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "focus": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keydown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keypress": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keyup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousedown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousemove": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseout": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseover": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "select": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "valueChange": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent",
+          "default": true
+        }
       }
     },
     "sidebar": {
@@ -21862,6 +22135,54 @@
           "description": "Deprecated, use ref instead. Name of the client side component.",
           "type": "String",
           "deprecated": true
+        }
+      },
+      "events": {
+        "action": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "blur": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "change": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "click": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent",
+          "default": true
+        },
+        "dblclick": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "focus": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keydown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keypress": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "keyup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousedown": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mousemove": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseout": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseover": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "mouseup": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
+        },
+        "select": {
+          "eventClass": "jakarta.faces.event.AjaxBehaviorEvent"
         }
       }
     },

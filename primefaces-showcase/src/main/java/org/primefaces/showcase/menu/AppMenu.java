@@ -47,6 +47,7 @@ public class AppMenu {
         generalMenuItems.add(new MenuItem("Why PrimeFaces", "/whyprimefaces", "New"));
         generalMenuItems.add(new MenuItem("Get Started", "/getstarted"));
         generalMenuItems.add(new MenuItem("TagLib", "/taglib"));
+        generalMenuItems.add(new MenuItem("Maven Plugin", "/mavenplugin", "New"));
         generalMenuItems.add(new MenuItem("Documentation", "https://primefaces.github.io/primefaces/17_0_0/#/"));
         generalMenuItems.add(new MenuItem("Support", "/support"));
         menuCategories.add(new MenuCategory("General", generalMenuItems));

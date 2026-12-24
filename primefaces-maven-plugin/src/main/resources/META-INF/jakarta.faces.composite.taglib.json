@@ -1,0 +1,186 @@
+{
+  "namespace": "jakarta.faces.composite",
+  "aliases": ["http://xmlns.jcp.org/jsf/composite", "http://java.sun.com/jsf/composite"],
+  "prefix": "cc",
+  "shortName": "composite",
+  "displayName": "Jakarta Faces Composite Components",
+  "components": {},
+  "behaviors": {},
+  "converters": {},
+  "validators": {},
+  "tagHandlers": {
+    "actionSource": {
+      "attributes": {
+        "hidden": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "targets": {
+          "type": "String"
+        }
+      }
+    },
+    "attribute": {
+      "attributes": {
+        "default": {
+          "type": "String"
+        },
+        "displayName": {
+          "type": "String"
+        },
+        "expert": {
+          "type": "boolean"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "method-signature": {
+          "type": "String"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "preferred": {
+          "type": "boolean"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "shortDescription": {
+          "type": "String"
+        },
+        "targetAttributeName": {
+          "type": "String"
+        },
+        "targets": {
+          "type": "String"
+        },
+        "type": {
+          "type": "String"
+        }
+      }
+    },
+    "clientBehavior": {
+      "attributes": {
+        "default": {
+          "type": "boolean"
+        },
+        "event": {
+          "type": "String"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "targets": {
+          "type": "String"
+        }
+      }
+    },
+    "editableValueHolder": {
+      "attributes": {
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "targets": {
+          "type": "String"
+        }
+      }
+    },
+    "facet": {
+      "attributes": {
+        "displayName": {
+          "type": "String"
+        },
+        "expert": {
+          "type": "boolean"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "preferred": {
+          "type": "boolean"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "shortDescription": {
+          "type": "String"
+        }
+      }
+    },
+    "implementation": {},
+    "insertChildren": {},
+    "insertFacet": {
+      "attributes": {
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "interface": {
+      "attributes": {
+        "componentType": {
+          "type": "String"
+        },
+        "displayName": {
+          "type": "String"
+        },
+        "expert": {
+          "type": "boolean"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "String"
+        },
+        "preferred": {
+          "type": "boolean"
+        },
+        "shortDescription": {
+          "type": "String"
+        }
+      }
+    },
+    "renderFacet": {
+      "attributes": {
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "valueHolder": {
+      "attributes": {
+        "hidden": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "targets": {
+          "type": "String"
+        }
+      }
+    }
+  },
+  "functions": {}
+}

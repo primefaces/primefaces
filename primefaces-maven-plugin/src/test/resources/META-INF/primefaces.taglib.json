@@ -1,0 +1,52 @@
+{
+  "namespace": "primefaces",
+  "aliases": ["http://primefaces.org/ui"],
+  "prefix": "p",
+  "shortName": "primefaces",
+  "components": {
+    "autoComplete": {"attributes": {"completeMethod": {"type": "jakarta.el.MethodExpression"}, "itemLabel": {}, "value": {}, "var": {}}},
+    "button": {
+      "attributes": {"size": {"allowedValues": ["small", "large"]}, "styleClass": {}, "widgetVar": {"deprecated": true}},
+      "events": {"click": {"default": true}}
+    },
+    "dataTable": {
+      "attributes": {"value": {}, "var": {}},
+      "facets": {"header": {}},
+      "events": {"rowSelect": {"eventClass": "org.primefaces.maven.el.ElPageCheckerTest$RowEvent"}}
+    },
+    "column": {"attributes": {"field": {}}},
+    "defaultCommand": {"attributes": {"target": {"required": true}}},
+    "dialog": {"attributes": {"widgetVar": {"deprecated": true}}},
+    "inputText": {
+      "componentClass": "jakarta.faces.component.html.HtmlInputText",
+      "attributes": {"disabled": {}, "readonly": {}, "value": {}}
+    },
+    "oldPanel": {"deprecated": true},
+    "outputPanel": {"facets": {"loading": {"deprecated": true}}},
+    "cascadeSelect": {},
+    "galleria": {},
+    "pickList": {},
+    "selectCheckboxMenu": {},
+    "selectManyMenu": {},
+    "selectOneListbox": {},
+    "selectOneMenu": {},
+    "selectOneRadio": {},
+    "timeline": {},
+    "tree": {}
+  },
+  "behaviors": {
+    "ajax": {"attributes": {"event": {}, "listener": {"type": "jakarta.el.MethodExpression"}}},
+    "confirm": {"attributes": {"message": {}}}
+  },
+  "validators": {
+    "validateFile": {"attributes": {"sizeLimit": {}}}
+  },
+  "tagHandlers": {
+    "importEnum": {"attributes": {"type": {"required": true}}}
+  },
+  "functions": {
+    "closestRef": {"signature": "java.lang.String closestRef(jakarta.faces.component.UIComponent)"},
+    "closestWidgetVar": {"signature": "java.lang.String closestWidgetVar(jakarta.faces.component.UIComponent)", "deprecated": true},
+    "language": {"signature": "java.lang.String getCurrentLanguage()"}
+  }
+}

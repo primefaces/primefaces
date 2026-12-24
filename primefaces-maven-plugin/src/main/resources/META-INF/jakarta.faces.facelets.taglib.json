@@ -1,0 +1,147 @@
+{
+  "namespace": "jakarta.faces.facelets",
+  "aliases": ["http://xmlns.jcp.org/jsf/facelets", "http://java.sun.com/jsf/facelets"],
+  "prefix": "ui",
+  "shortName": "facelets",
+  "displayName": "Jakarta Faces Facelets",
+  "components": {},
+  "behaviors": {},
+  "converters": {},
+  "validators": {},
+  "tagHandlers": {
+    "component": {
+      "attributes": {
+        "binding": {
+          "type": "String"
+        },
+        "id": {
+          "type": "String"
+        },
+        "rendered": {
+          "type": "boolean"
+        }
+      }
+    },
+    "composition": {
+      "attributes": {
+        "template": {
+          "type": "String"
+        }
+      }
+    },
+    "debug": {
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.component.UIComponent"
+        },
+        "hotkey": {
+          "type": "String"
+        },
+        "id": {
+          "type": "String"
+        },
+        "rendered": {
+          "type": "String"
+        }
+      }
+    },
+    "decorate": {
+      "attributes": {
+        "template": {
+          "type": "String",
+          "required": true
+        }
+      }
+    },
+    "define": {
+      "attributes": {
+        "name": {
+          "type": "String",
+          "required": true
+        }
+      }
+    },
+    "fragment": {
+      "attributes": {
+        "binding": {
+          "type": "String"
+        },
+        "id": {
+          "type": "String"
+        },
+        "rendered": {
+          "type": "String"
+        }
+      }
+    },
+    "include": {
+      "attributes": {
+        "src": {
+          "type": "String",
+          "required": true
+        }
+      }
+    },
+    "insert": {
+      "attributes": {
+        "name": {
+          "type": "String"
+        }
+      }
+    },
+    "param": {
+      "attributes": {
+        "name": {
+          "type": "Object",
+          "required": true
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      }
+    },
+    "remove": {},
+    "repeat": {
+      "attributes": {
+        "begin": {
+          "type": "int"
+        },
+        "binding": {
+          "type": "jakarta.faces.component.UIComponent"
+        },
+        "end": {
+          "type": "int"
+        },
+        "id": {
+          "type": "String"
+        },
+        "offset": {
+          "type": "int"
+        },
+        "rendered": {
+          "type": "String"
+        },
+        "rowStatePreserved": {
+          "type": "boolean"
+        },
+        "size": {
+          "type": "int"
+        },
+        "step": {
+          "type": "int"
+        },
+        "value": {
+          "type": "Object"
+        },
+        "var": {
+          "type": "Object"
+        },
+        "varStatus": {
+          "type": "Object"
+        }
+      }
+    }
+  },
+  "functions": {}
+}

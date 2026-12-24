@@ -6,6 +6,7 @@ PrimeFaces provides machine-readable resources for AI coding agents (Claude Code
 | --- | --- |
 | [`llms.txt`](https://raw.githubusercontent.com/primefaces/primefaces/master/llms.txt) | Entry point for LLMs: conventions, common pitfalls and links to the docs and the taglib |
 | [`primefaces.taglib.json`](https://raw.githubusercontent.com/primefaces/primefaces/master/primefaces/src/generated-sources/primefaces.taglib.json) | All components, behaviors, validators, tag handlers and EL functions with their attributes (type, default, description, allowed values, deprecation), facets and AJAX events. Generated from the sources on every build, also part of the jar as `META-INF/primefaces.taglib.json`. |
+| [`jakarta.*.taglib.json`](https://github.com/primefaces/primefaces/tree/master/primefaces-maven-plugin/src/main/resources/META-INF) | The tags of Jakarta Faces 5.0 (`f`, `h`, `ui`, `cc`) and Jakarta Tags (`c`, `fn`) in the same format, without descriptions. Part of the [Maven Plugin](/gettingstarted/mavenplugin.md), not of the PrimeFaces jar. |
 | [Docs](https://github.com/primefaces/primefaces/tree/master/docs/17_0_0) | The Markdown sources of this documentation |
 
 The taglib JSON is versioned with the sources: use the file from `master` for PrimeFaces 17 and from the `16.X` branch for PrimeFaces 16.

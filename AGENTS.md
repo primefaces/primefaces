@@ -17,6 +17,7 @@ PrimeFaces is a JSF/Faces component library for Java web applications. It is a m
 | `primefaces-showcase` | Demo WAR application |
 | `primefaces-selenium` | Reusable Selenium test framework (base classes for component testing) |
 | `primefaces-integration-tests` | Selenium-based browser integration tests |
+| `primefaces-maven-plugin` | Maven plugin for application developers — checks the tags and EL expressions in XHTML pages at build time; contains the taglib JSON of Jakarta Faces and Jakarta Tags |
 | `primefaces-cli` | Command-line migration helpers (PrimeFlex, Tailwind, grid CSS), picocli-based |
 | `primefaces-coverage` | Code coverage aggregation (JaCoCo) |
 
@@ -89,6 +90,7 @@ mvn clean install -Pquick
 mvn clean install -T1C -Pminify
 
 # Build only the core library module
+# (the showcase and the integration tests also need `primefaces-maven-plugin` in the local repository)
 mvn clean install -f primefaces/pom.xml
 ```
 

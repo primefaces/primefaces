@@ -1,0 +1,62 @@
+{
+  "namespace": "jakarta.tags.functions",
+  "aliases": ["http://xmlns.jcp.org/jsp/jstl/functions", "http://java.sun.com/jsp/jstl/functions"],
+  "prefix": "fn",
+  "shortName": "functions",
+  "displayName": "Jakarta Tags Functions",
+  "components": {},
+  "behaviors": {},
+  "converters": {},
+  "validators": {},
+  "tagHandlers": {},
+  "functions": {
+    "contains": {
+      "signature": "boolean contains(java.lang.String, java.lang.String)"
+    },
+    "containsIgnoreCase": {
+      "signature": "boolean containsIgnoreCase(java.lang.String, java.lang.String)"
+    },
+    "endsWith": {
+      "signature": "boolean endsWith(java.lang.String, java.lang.String)"
+    },
+    "escapeXml": {
+      "signature": "java.lang.String escapeXml(java.lang.String)"
+    },
+    "indexOf": {
+      "signature": "int indexOf(java.lang.String, java.lang.String)"
+    },
+    "join": {
+      "signature": "java.lang.String join(java.lang.String[], java.lang.String)"
+    },
+    "length": {
+      "signature": "int length(java.lang.Object)"
+    },
+    "replace": {
+      "signature": "java.lang.String replace(java.lang.String, java.lang.String, java.lang.String)"
+    },
+    "split": {
+      "signature": "java.lang.String[] split(java.lang.String, java.lang.String)"
+    },
+    "startsWith": {
+      "signature": "boolean startsWith(java.lang.String, java.lang.String)"
+    },
+    "substring": {
+      "signature": "java.lang.String substring(java.lang.String, int, int)"
+    },
+    "substringAfter": {
+      "signature": "java.lang.String substringAfter(java.lang.String, java.lang.String)"
+    },
+    "substringBefore": {
+      "signature": "java.lang.String substringBefore(java.lang.String, java.lang.String)"
+    },
+    "toLowerCase": {
+      "signature": "java.lang.String toLowerCase(java.lang.String)"
+    },
+    "toUpperCase": {
+      "signature": "java.lang.String toUpperCase(java.lang.String)"
+    },
+    "trim": {
+      "signature": "java.lang.String trim(java.lang.String)"
+    }
+  }
+}

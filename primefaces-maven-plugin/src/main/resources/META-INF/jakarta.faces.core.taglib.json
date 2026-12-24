@@ -1,0 +1,773 @@
+{
+  "namespace": "jakarta.faces.core",
+  "aliases": ["http://xmlns.jcp.org/jsf/core", "http://java.sun.com/jsf/core"],
+  "prefix": "f",
+  "shortName": "core",
+  "displayName": "Jakarta Faces Core",
+  "components": {
+    "importConstants": {
+      "componentType": "jakarta.faces.ImportConstants",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.component.UIComponent"
+        },
+        "id": {
+          "type": "String"
+        },
+        "rendered": {
+          "type": "boolean"
+        },
+        "type": {
+          "type": "String",
+          "required": true
+        },
+        "var": {
+          "type": "Object"
+        }
+      }
+    },
+    "param": {
+      "componentType": "jakarta.faces.Parameter",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.component.UIComponent"
+        },
+        "disable": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "String"
+        },
+        "name": {
+          "type": "String"
+        },
+        "rendered": {
+          "type": "boolean"
+        },
+        "value": {
+          "type": "String"
+        }
+      }
+    },
+    "selectItem": {
+      "componentType": "jakarta.faces.SelectItem",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.component.UIComponent"
+        },
+        "id": {
+          "type": "String"
+        },
+        "itemDescription": {
+          "type": "String"
+        },
+        "itemDisabled": {
+          "type": "boolean"
+        },
+        "itemEscaped": {
+          "type": "String"
+        },
+        "itemLabel": {
+          "type": "String"
+        },
+        "itemValue": {
+          "type": "String"
+        },
+        "noSelectionOption": {
+          "type": "boolean"
+        },
+        "rendered": {
+          "type": "boolean"
+        },
+        "value": {
+          "type": "jakarta.faces.model.SelectItem"
+        }
+      }
+    },
+    "selectItemGroup": {
+      "componentType": "jakarta.faces.SelectItemGroup",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.component.UIComponent"
+        },
+        "id": {
+          "type": "String"
+        },
+        "itemDisabled": {
+          "type": "boolean"
+        },
+        "itemLabel": {
+          "type": "String"
+        },
+        "itemLabelEscaped": {
+          "type": "boolean"
+        },
+        "rendered": {
+          "type": "boolean"
+        }
+      }
+    },
+    "selectItemGroups": {
+      "componentType": "jakarta.faces.SelectItemGroups",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.component.UIComponent"
+        },
+        "id": {
+          "type": "String"
+        },
+        "itemDisabled": {
+          "type": "boolean"
+        },
+        "itemLabel": {
+          "type": "String"
+        },
+        "itemLabelEscaped": {
+          "type": "boolean"
+        },
+        "rendered": {
+          "type": "boolean"
+        },
+        "value": {
+          "type": "Object"
+        },
+        "var": {
+          "type": "Object"
+        }
+      }
+    },
+    "selectItems": {
+      "componentType": "jakarta.faces.SelectItems",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.component.UIComponent"
+        },
+        "id": {
+          "type": "String"
+        },
+        "itemDescription": {
+          "type": "String"
+        },
+        "itemDisabled": {
+          "type": "boolean"
+        },
+        "itemLabel": {
+          "type": "String"
+        },
+        "itemLabelEscaped": {
+          "type": "boolean"
+        },
+        "itemValue": {
+          "type": "Object"
+        },
+        "noSelectionValue": {
+          "type": "boolean"
+        },
+        "rendered": {
+          "type": "boolean"
+        },
+        "value": {
+          "type": "Object"
+        },
+        "var": {
+          "type": "Object"
+        }
+      }
+    },
+    "subview": {
+      "componentType": "jakarta.faces.NamingContainer",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.component.UIComponent"
+        },
+        "id": {
+          "type": "String",
+          "required": true
+        },
+        "rendered": {
+          "type": "boolean"
+        }
+      }
+    },
+    "validateWholeBean": {
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.component.UIComponent"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "String"
+        },
+        "rendered": {
+          "type": "boolean"
+        },
+        "validationGroups": {
+          "type": "String",
+          "required": true
+        },
+        "value": {
+          "type": "Object",
+          "required": true
+        }
+      }
+    },
+    "view": {
+      "componentType": "jakarta.faces.ViewRoot",
+      "attributes": {
+        "afterPhase": {
+          "type": "jakarta.el.MethodExpression"
+        },
+        "beforePhase": {
+          "type": "jakarta.el.MethodExpression"
+        },
+        "binding": {
+          "type": "jakarta.faces.component.UIComponent"
+        },
+        "contentType": {
+          "type": "String"
+        },
+        "contracts": {
+          "type": "String"
+        },
+        "encoding": {
+          "type": "String"
+        },
+        "id": {
+          "type": "String"
+        },
+        "locale": {
+          "type": "Object"
+        },
+        "renderKitId": {
+          "type": "String"
+        },
+        "rendered": {
+          "type": "boolean"
+        },
+        "transient": {
+          "type": "boolean"
+        }
+      }
+    },
+    "viewAction": {
+      "componentType": "jakarta.faces.ViewAction",
+      "attributes": {
+        "action": {
+          "type": "jakarta.el.MethodExpression",
+          "required": true
+        },
+        "actionListener": {
+          "type": "jakarta.el.MethodExpression"
+        },
+        "binding": {
+          "type": "jakarta.faces.component.UIComponent"
+        },
+        "id": {
+          "type": "String"
+        },
+        "if": {
+          "type": "boolean"
+        },
+        "immediate": {
+          "type": "boolean"
+        },
+        "onPostback": {
+          "type": "boolean"
+        },
+        "phase": {
+          "type": "String"
+        },
+        "rendered": {
+          "type": "boolean"
+        }
+      }
+    },
+    "viewParam": {
+      "componentType": "jakarta.faces.Parameter",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.component.UIComponent"
+        },
+        "converter": {
+          "type": "jakarta.faces.convert.Converter"
+        },
+        "converterMessage": {
+          "type": "String"
+        },
+        "for": {
+          "type": "String"
+        },
+        "id": {
+          "type": "String"
+        },
+        "immediate": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "rendered": {
+          "type": "boolean"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "requiredMessage": {
+          "type": "String"
+        },
+        "validator": {
+          "type": "jakarta.el.MethodExpression"
+        },
+        "validatorMessage": {
+          "type": "String"
+        },
+        "value": {
+          "type": "Object"
+        },
+        "valueChangeListener": {
+          "type": "jakarta.el.MethodExpression"
+        }
+      }
+    },
+    "websocket": {
+      "componentType": "jakarta.faces.Websocket",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.component.UIComponent"
+        },
+        "channel": {
+          "type": "Object",
+          "required": true
+        },
+        "connected": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "String"
+        },
+        "onclose": {
+          "type": "String"
+        },
+        "onerror": {
+          "type": "String"
+        },
+        "onmessage": {
+          "type": "String"
+        },
+        "onopen": {
+          "type": "String"
+        },
+        "rendered": {
+          "type": "boolean"
+        },
+        "scope": {
+          "type": "Object"
+        },
+        "user": {
+          "type": "java.io.Serializable"
+        }
+      }
+    }
+  },
+  "behaviors": {},
+  "converters": {
+    "convertDateTime": {
+      "converterId": "jakarta.faces.DateTime",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.convert.DateTimeConverter"
+        },
+        "dateStyle": {
+          "type": "String",
+          "allowedValues": ["default", "short", "medium", "long", "full"]
+        },
+        "for": {
+          "type": "String"
+        },
+        "locale": {
+          "type": "Object"
+        },
+        "pattern": {
+          "type": "String"
+        },
+        "timeStyle": {
+          "type": "String",
+          "allowedValues": ["default", "short", "medium", "long", "full"]
+        },
+        "timeZone": {
+          "type": "Object"
+        },
+        "type": {
+          "type": "String",
+          "allowedValues": ["date", "time", "both", "localDate", "localDateTime", "localTime", "offsetTime", "offsetDateTime", "zonedDateTime", "instant", "year", "yearMonth", "monthDay"]
+        }
+      }
+    },
+    "convertNumber": {
+      "converterId": "jakarta.faces.Number",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.convert.NumberConverter"
+        },
+        "currencyCode": {
+          "type": "String"
+        },
+        "currencySymbol": {
+          "type": "String"
+        },
+        "for": {
+          "type": "String"
+        },
+        "groupingUsed": {
+          "type": "boolean"
+        },
+        "integerOnly": {
+          "type": "boolean"
+        },
+        "locale": {
+          "type": "Object"
+        },
+        "maxFractionDigits": {
+          "type": "int"
+        },
+        "maxIntegerDigits": {
+          "type": "int"
+        },
+        "minFractionDigits": {
+          "type": "int"
+        },
+        "minIntegerDigits": {
+          "type": "int"
+        },
+        "pattern": {
+          "type": "String"
+        },
+        "type": {
+          "type": "String",
+          "allowedValues": ["number", "currency", "percent"]
+        }
+      }
+    }
+  },
+  "validators": {
+    "validateBean": {
+      "validatorId": "jakarta.faces.Bean",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.validator.BeanValidator"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "for": {
+          "type": "String"
+        },
+        "validationGroups": {
+          "type": "String"
+        }
+      }
+    },
+    "validateDoubleRange": {
+      "validatorId": "jakarta.faces.DoubleRange",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.validator.DoubleRangeValidator"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "for": {
+          "type": "String"
+        },
+        "maximum": {
+          "type": "Double"
+        },
+        "minimum": {
+          "type": "Double"
+        }
+      }
+    },
+    "validateLength": {
+      "validatorId": "jakarta.faces.Length",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.validator.LengthValidator"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "for": {
+          "type": "String"
+        },
+        "maximum": {
+          "type": "int"
+        },
+        "minimum": {
+          "type": "int"
+        }
+      }
+    },
+    "validateLongRange": {
+      "validatorId": "jakarta.faces.LongRange",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.validator.LongRangeValidator"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "for": {
+          "type": "String"
+        },
+        "maximum": {
+          "type": "long"
+        },
+        "minimum": {
+          "type": "long"
+        }
+      }
+    },
+    "validateRegex": {
+      "validatorId": "jakarta.faces.RegularExpression",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.validator.RegexValidator"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "for": {
+          "type": "String"
+        },
+        "pattern": {
+          "type": "String",
+          "required": true
+        }
+      }
+    },
+    "validateRequired": {
+      "validatorId": "jakarta.faces.Required",
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.validator.RequiredValidator"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "for": {
+          "type": "String"
+        }
+      }
+    }
+  },
+  "tagHandlers": {
+    "actionListener": {
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.event.ActionListener"
+        },
+        "for": {
+          "type": "String"
+        },
+        "type": {
+          "type": "String"
+        }
+      }
+    },
+    "ajax": {
+      "attributes": {
+        "clearModel": {
+          "type": "boolean"
+        },
+        "delay": {
+          "type": "String"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "event": {
+          "type": "String"
+        },
+        "execute": {
+          "type": "java.util.Collection"
+        },
+        "immediate": {
+          "type": "boolean"
+        },
+        "listener": {
+          "type": "jakarta.el.MethodExpression"
+        },
+        "onerror": {
+          "type": "String"
+        },
+        "onevent": {
+          "type": "String"
+        },
+        "render": {
+          "type": "java.util.Collection"
+        },
+        "resetValues": {
+          "type": "boolean"
+        }
+      }
+    },
+    "attribute": {
+      "attributes": {
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "value": {
+          "type": "Object",
+          "required": true
+        }
+      }
+    },
+    "attributes": {
+      "attributes": {
+        "value": {
+          "type": "java.util.Map",
+          "required": true
+        }
+      }
+    },
+    "converter": {
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.convert.Converter"
+        },
+        "converterId": {
+          "type": "String"
+        },
+        "for": {
+          "type": "String"
+        }
+      }
+    },
+    "event": {
+      "attributes": {
+        "listener": {
+          "type": "jakarta.el.MethodExpression",
+          "required": true
+        },
+        "type": {
+          "type": "String",
+          "required": true
+        }
+      }
+    },
+    "facet": {
+      "attributes": {
+        "name": {
+          "type": "String",
+          "required": true
+        }
+      }
+    },
+    "loadBundle": {
+      "attributes": {
+        "basename": {
+          "type": "String",
+          "required": true
+        },
+        "var": {
+          "type": "Object",
+          "required": true
+        }
+      }
+    },
+    "metadata": {},
+    "passThroughAttribute": {
+      "attributes": {
+        "name": {
+          "type": "String",
+          "required": true
+        },
+        "value": {
+          "type": "Object",
+          "required": true
+        }
+      }
+    },
+    "passThroughAttributes": {
+      "attributes": {
+        "value": {
+          "type": "java.util.Map",
+          "required": true
+        }
+      }
+    },
+    "phaseListener": {
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.event.PhaseListener"
+        },
+        "type": {
+          "type": "String"
+        }
+      }
+    },
+    "resetValues": {
+      "attributes": {
+        "clearModel": {
+          "type": "boolean"
+        },
+        "for": {
+          "type": "String"
+        },
+        "render": {
+          "type": "java.util.Collection",
+          "required": true
+        }
+      }
+    },
+    "setPropertyActionListener": {
+      "attributes": {
+        "for": {
+          "type": "String"
+        },
+        "target": {
+          "type": "String",
+          "required": true
+        },
+        "value": {
+          "type": "String",
+          "required": true
+        }
+      }
+    },
+    "validator": {
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.validator.Validator"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "for": {
+          "type": "String"
+        },
+        "validatorId": {
+          "type": "String"
+        }
+      }
+    },
+    "valueChangeListener": {
+      "attributes": {
+        "binding": {
+          "type": "jakarta.faces.event.ValueChangeListener"
+        },
+        "for": {
+          "type": "String"
+        },
+        "type": {
+          "type": "String"
+        }
+      }
+    }
+  },
+  "functions": {}
+}

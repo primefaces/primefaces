@@ -292,6 +292,10 @@ Generates JSF taglib XML from compiled classes.
 </plugin>
 ```
 
+With the optional parameter `shortUri`, a second taglib XML (`*.urn.taglib.xml`) is generated for a short namespace, so that pages can use both.
+
+The goal also writes a `*.taglib.json`, which additionally contains facets, events, deprecations and allowed values. With `shortUri`, it uses the short namespace and lists `uri` as alias.
+
 ### Generated Taglib XML
 
 ```xml

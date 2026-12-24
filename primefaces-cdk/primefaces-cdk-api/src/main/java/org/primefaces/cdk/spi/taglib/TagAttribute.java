@@ -23,33 +23,83 @@
  */
 package org.primefaces.cdk.spi.taglib;
 
+import java.util.List;
+
+/**
+ * An attribute of a tag.
+ */
 public class TagAttribute {
 
-    private final String name;
-    private final String description;
-    private final boolean required;
-    private final String type;
-
-    public TagAttribute(String name, String description, boolean required, String type) {
-        this.name = name;
-        this.description = description;
-        this.required = required;
-        this.type = type;
-    }
+    private String name;
+    private String description;
+    private String type;
+    private boolean required;
+    private String defaultValue;
+    private boolean deprecated;
+    private List<String> allowedValues = List.of();
 
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getDescription() {
         return description;
     }
 
-    public boolean isRequired() {
-        return required;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public String getType() {
         return type;
+    }
+
+    public void setType(String type) {
+        this.type = type;
+    }
+
+    public boolean isRequired() {
+        return required;
+    }
+
+    public void setRequired(boolean required) {
+        this.required = required;
+    }
+
+    /**
+     * The default value; the XML contains it in the description.
+     */
+    public String getDefaultValue() {
+        return defaultValue;
+    }
+
+    public void setDefaultValue(String defaultValue) {
+        this.defaultValue = defaultValue;
+    }
+
+    /**
+     * Only part of the JSON.
+     */
+    public boolean isDeprecated() {
+        return deprecated;
+    }
+
+    public void setDeprecated(boolean deprecated) {
+        this.deprecated = deprecated;
+    }
+
+    /**
+     * All valid values, or empty if there is no fixed list. Only part of the JSON.
+     */
+    public List<String> getAllowedValues() {
+        return allowedValues;
+    }
+
+    public void setAllowedValues(List<String> allowedValues) {
+        this.allowedValues = allowedValues;
     }
 }

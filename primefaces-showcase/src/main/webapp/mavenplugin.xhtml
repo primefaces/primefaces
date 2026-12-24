@@ -1,0 +1,63 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/WEB-INF/template.xhtml">
+
+    <ui:define name="title"> Maven Plugin </ui:define>
+
+    <ui:define name="description">
+        Typos in XHTML pages only show up at runtime, or not at all. The PrimeFaces Maven Plugin finds them at build time, with file and line.
+    </ui:define>
+
+    <ui:define name="implementation">
+
+            <h5>Try it</h5>
+            <p>Both goals can be called without any changes to your <code>pom.xml</code>. <code>check-tags</code> checks tags, attributes, facets and events,
+                including your composite components. <code>check-el</code> checks EL expressions against your beans.</p>
+
+<pre class="line-numbers"><code class="language-bash">
+mvn org.primefaces:primefaces-maven-plugin:#{app.primeFacesVersion}:check-tags
+mvn org.primefaces:primefaces-maven-plugin:#{app.primeFacesVersion}:check-el
+
+</code></pre>
+
+            <h5>Findings</h5>
+<pre class="line-numbers"><code class="language-none">
+[ERROR] src/main/webapp/index.xhtml:37 p:skeleton: unknown attribute "class", did you mean "styleClass"?
+[ERROR] src/main/webapp/index.xhtml:52 my:address: missing required attribute "value"
+[ERROR] src/main/webapp/cars.xhtml:34 CarView: unknown method "resett()" in "\#{carView.resett()}", did you mean "reset"?
+[WARNING] Deprecated attribute "widgetVar" of p:dataTable, 2 usages in 2 files: src/main/webapp/cars.xhtml:16, src/main/webapp/users.xhtml:8
+
+</code></pre>
+
+            <h5>As part of the build</h5>
+            <p>Add one or both goals to your <code>pom.xml</code>. With <code>failOnError</code>, mistakes break the build.</p>
+
+<pre class="line-numbers"><code class="language-xml">
+&lt;plugin&gt;
+    &lt;groupId&gt;org.primefaces&lt;/groupId&gt;
+    &lt;artifactId&gt;primefaces-maven-plugin&lt;/artifactId&gt;
+    &lt;version&gt;#{app.primeFacesVersion}&lt;/version&gt;
+    &lt;executions&gt;
+        &lt;execution&gt;
+            &lt;goals&gt;
+                &lt;goal&gt;check-tags&lt;/goal&gt;
+                &lt;goal&gt;check-el&lt;/goal&gt;
+            &lt;/goals&gt;
+        &lt;/execution&gt;
+    &lt;/executions&gt;
+    &lt;configuration&gt;
+        &lt;failOnError&gt;true&lt;/failOnError&gt;
+    &lt;/configuration&gt;
+&lt;/plugin&gt;
+
+</code></pre>
+
+            <p>See the <a href="https://primefaces.github.io/primefaces/17_0_0/#/gettingstarted/mavenplugin">documentation</a> for all rules and parameters.</p>
+
+    </ui:define>
+
+    <ui:define name="source">
+
+    </ui:define>
+
+</ui:composition>

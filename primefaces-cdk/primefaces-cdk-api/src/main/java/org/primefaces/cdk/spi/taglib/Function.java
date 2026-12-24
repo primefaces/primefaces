@@ -23,33 +23,57 @@
  */
 package org.primefaces.cdk.spi.taglib;
 
+/**
+ * An EL function of a tag library.
+ */
 public class Function {
 
-    private final String name;
-    private final String functionClass;
-    private final String functionSignature;
-    private final String description;
-
-    public Function(String name, String functionClass, String functionSignature, String description) {
-        this.name = name;
-        this.functionClass = functionClass;
-        this.functionSignature = functionSignature;
-        this.description = description;
-    }
+    private String name;
+    private String functionClass;
+    private String functionSignature;
+    private String description;
+    private boolean deprecated;
 
     public String getName() {
         return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public String getFunctionClass() {
         return functionClass;
     }
 
+    public void setFunctionClass(String functionClass) {
+        this.functionClass = functionClass;
+    }
+
     public String getFunctionSignature() {
         return functionSignature;
     }
 
+    public void setFunctionSignature(String functionSignature) {
+        this.functionSignature = functionSignature;
+    }
+
     public String getDescription() {
         return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    /**
+     * Only part of the JSON.
+     */
+    public boolean isDeprecated() {
+        return deprecated;
+    }
+
+    public void setDeprecated(boolean deprecated) {
+        this.deprecated = deprecated;
     }
 }

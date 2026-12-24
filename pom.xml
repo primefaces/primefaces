@@ -93,6 +93,7 @@
         <module>primefaces-selenium</module>
         <module>primefaces-integration-tests</module>
         <module>primefaces-cli</module>
+        <module>primefaces-maven-plugin</module>
         <module>primefaces-coverage</module>
     </modules>
 

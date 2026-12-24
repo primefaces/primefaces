@@ -4,6 +4,7 @@
   - [Dependencies](/gettingstarted/dependencies.md)
   - [Configuration](/gettingstarted/configuration.md)
   - [Hello World](/gettingstarted/helloworld.md)
+  - [Maven Plugin](/gettingstarted/mavenplugin.md)
   - [Whats New](/gettingstarted/whatsnew.md)
   - [Community Projects](/gettingstarted/community.md)
   - [AI Coding Agents](/gettingstarted/agents.md)

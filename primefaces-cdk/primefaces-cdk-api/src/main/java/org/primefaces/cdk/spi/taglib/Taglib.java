@@ -25,38 +25,87 @@ package org.primefaces.cdk.spi.taglib;
 
 import java.util.List;
 
+/**
+ * A tag library. The XML can only contain a part of this information, the JSON contains everything.
+ */
 public class Taglib {
-    private final String namespace;
-    private final String shortName;
-    private final String displayName;
-    private final List<Tag> tags;
-    private final List<Function> functions;
 
-    public Taglib(String namespace, String shortName, String displayName, List<Tag> tags, List<Function> functions) {
-        this.namespace = namespace;
-        this.shortName = shortName;
-        this.displayName = displayName;
-        this.tags = tags;
-        this.functions = functions;
-    }
+    private String namespace;
+    private List<String> aliases = List.of();
+    private String shortName;
+    private String prefix;
+    private String displayName;
+    private String description;
+    private List<Tag> tags = List.of();
+    private List<Function> functions = List.of();
 
     public String getNamespace() {
         return namespace;
+    }
+
+    public void setNamespace(String namespace) {
+        this.namespace = namespace;
+    }
+
+    /**
+     * Other namespaces of the same tag library, only part of the JSON.
+     */
+    public List<String> getAliases() {
+        return aliases;
+    }
+
+    public void setAliases(List<String> aliases) {
+        this.aliases = aliases;
     }
 
     public String getShortName() {
         return shortName;
     }
 
+    public void setShortName(String shortName) {
+        this.shortName = shortName;
+    }
+
+    /**
+     * The usual prefix in pages, e.g. {@code p}, only part of the JSON.
+     */
+    public String getPrefix() {
+        return prefix;
+    }
+
+    public void setPrefix(String prefix) {
+        this.prefix = prefix;
+    }
+
     public String getDisplayName() {
         return displayName;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public List<Tag> getTags() {
         return tags;
     }
 
+    public void setTags(List<Tag> tags) {
+        this.tags = tags;
+    }
+
     public List<Function> getFunctions() {
         return functions;
+    }
+
+    public void setFunctions(List<Function> functions) {
+        this.functions = functions;
     }
 }

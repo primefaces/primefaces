@@ -338,6 +338,7 @@
                         <phase>process-classes</phase>
                         <configuration>
                             <uri>http://primefaces.org/ui</uri>
+                            <shortUri>primefaces</shortUri>
                             <shortName>primefaces</shortName>
                             <displayName>PrimeFaces</displayName>
                             <description>PrimeFaces UI components.</description>
@@ -766,33 +767,6 @@
                                 </transformationSet>
                             </transformationSets>
                         </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <!-- Rename the copied XML file -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-antrun-plugin</artifactId>
-                <version>3.2.0</version>
-                <executions>
-                    <execution>
-                        <id>rename-xml-file</id>
-                        <phase>process-classes</phase>
-                        <configuration>
-                            <target>
-                                <copy file="${project.build.directory}/classes/META-INF/primefaces.taglib.xml" tofile="${project.build.directory}/classes/META-INF/primefaces.urn.taglib.xml"/>
-                                <!-- Modify the copied file -->
-                                <replace file="${project.build.directory}/classes/META-INF/primefaces.urn.taglib.xml">
-                                    <replacefilter token="http://primefaces.org/ui" value="primefaces"/>
-                                    <replacefilter token="http://xmlns.jcp.org/xml/ns/javaee/web-facelettaglibrary_2_3.xsd" value="https://jakarta.ee/xml/ns/jakartaee/web-facelettaglibrary_4_0.xsd"/>
-                                    <replacefilter token="http://xmlns.jcp.org/xml/ns/javaee" value="https://jakarta.ee/xml/ns/jakartaee"/>
-                                    <replacefilter token="version=&quot;2.3&quot;" value="version=&quot;4.0&quot;"/>
-                                </replace>
-                            </target>
-                        </configuration>
-                        <goals>
-                            <goal>run</goal>
-                        </goals>
                     </execution>
                 </executions>
             </plugin>
