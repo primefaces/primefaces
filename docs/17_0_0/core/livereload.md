@@ -4,12 +4,22 @@ Reloads the page in the browser during development when one of its XHTML, CSS or
 
 ## Configuration
 
-Register the factory in the `faces-config.xml` of the application, it is only active in the project stage `Development`:
+Live reload is enabled by default in the project stage `Development` and never active in any other stage:
 
 ```xml
-<factory>
-    <facelet-cache-factory>org.primefaces.application.livereload.LiveReloadFaceletCacheFactory</facelet-cache-factory>
-</factory>
+<context-param>
+    <param-name>jakarta.faces.PROJECT_STAGE</param-name>
+    <param-value>Development</param-value>
+</context-param>
+```
+
+To disable it during development, add this to the `web.xml`:
+
+```xml
+<context-param>
+    <param-name>primefaces.LIVE_RELOAD</param-name>
+    <param-value>false</param-value>
+</context-param>
 ```
 
 With Mojarra 4.0, also set `jakarta.faces.FACELETS_REFRESH_PERIOD` to `0` during development. Its default is 2 seconds, so a file that

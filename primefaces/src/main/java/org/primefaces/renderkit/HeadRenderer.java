@@ -68,7 +68,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * Renders head content based on the following order
  * - First Facet
  * - Theme configurator script (primefaces.THEME_CONFIGURATOR)
- * - Live reload script (LiveReloadFaceletCacheFactory)
+ * - Live reload script (only in project stage Development)
  * - Theme CSS
  * - Middle Facet
  * - Registered Resources

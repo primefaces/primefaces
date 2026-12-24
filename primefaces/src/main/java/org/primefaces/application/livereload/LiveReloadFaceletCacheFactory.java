@@ -23,14 +23,16 @@
  */
 package org.primefaces.application.livereload;
 
+import org.primefaces.util.Constants;
+
 import jakarta.faces.application.ProjectStage;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.facelets.FaceletCache;
 import jakarta.faces.view.facelets.FaceletCacheFactory;
 
 /**
- * Reloads the page in the browser when one of its XHTML, CSS or JavaScript files was changed. Has to be registered as
- * <code>facelet-cache-factory</code> in the <code>faces-config.xml</code> of the application and is only active in {@link ProjectStage#Development}.
+ * Reloads the page in the browser when one of its XHTML, CSS or JavaScript files was changed. Only active in
+ * {@link ProjectStage#Development}, can be disabled with the context param {@link Constants.ContextParams#LIVE_RELOAD}.
  */
 public class LiveReloadFaceletCacheFactory extends FaceletCacheFactory {
 
@@ -43,8 +45,14 @@ public class LiveReloadFaceletCacheFactory extends FaceletCacheFactory {
     public FaceletCache getFaceletCache() {
         FaceletCache cache = getWrapped().getFaceletCache();
         FacesContext context = FacesContext.getCurrentInstance();
-        return context.isProjectStage(ProjectStage.Development)
+        return isEnabled(context)
                 ? new LiveReloadFaceletCache<>(cache, LiveReload.getOrCreateInstance(context))
                 : cache;
+    }
+
+    private static boolean isEnabled(FacesContext context) {
+        // PrimeConfiguration is not available yet, as Mojarra creates the cache at startup
+        return context.isProjectStage(ProjectStage.Development)
+                && !"false".equalsIgnoreCase(context.getExternalContext().getInitParameter(Constants.ContextParams.LIVE_RELOAD));
     }
 }

@@ -26,6 +26,7 @@ pattern of JavaEE. Here is the list of all configuration options defined with a 
 | FLEX | false     | Use PrimeFlex instead of Grid CSS in components with responsive-modes. (not implemented by all components yet)                                                                               |
 | HIDE_RESOURCE_VERSION | false     | Determines whether to hide version information in resource paths.                                                                                                                            |
 | INTERPOLATE_CLIENT_SIDE_VALIDATION_MESSAGES | false     | Whether to load messages for the client side validation (CSV) from server via the MessageInterpolator.                                                                                       |
+| LIVE_RELOAD | true      | Reloads the page in the browser when one of its XHTML, CSS or JavaScript files was changed. Only active in the project stage `Development`, see [Live Reload](/core/livereload.md).          |
 | MARK_INPUT_AS_INVALID_ON_ERROR_MSG | false     | Marks a input as invalid, when a FacesMessage is added for a UIInput with 'SEVERITY_ERROR'. This will show the red border on the client side, when the input is updated.                     |
 | MOVE_SCRIPTS_TO_BOTTOM | false     | Moves all inline scripts to end of body tag for better performance and smaller HTML output.  Values `true`, `false` and `defer`. Defer will set the scripts to the `defer` script attribute. A script with the attribute `data-p-no-move` stays where it is (e.g. one that must run before the first paint). |
 | MULTI_VIEW_STATE_STORE | session   | Store MultiViewState per Session ('session') or per ClientWindow ('client-window')                                                                                                           |
@@ -49,4 +50,3 @@ Some features are not enabled with a context-param, their classes have to be reg
 | [Error Handling](/core/errorhandling.md) | `application` | `el-resolver` | `org.primefaces.application.exceptionhandler.PrimeExceptionHandlerELResolver` |
 | | `factory` | `exception-handler-factory` | `org.primefaces.application.exceptionhandler.PrimeExceptionHandlerFactory` |
 | [Lifecycle](/components/lifecycle.md) | `lifecycle` | `phase-listener` | `org.primefaces.component.lifecycle.LifecyclePhaseListener` |
-| [Live Reload](/core/livereload.md) | `factory` | `facelet-cache-factory` | `org.primefaces.application.livereload.LiveReloadFaceletCacheFactory` |
