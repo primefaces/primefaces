@@ -27,7 +27,8 @@ public enum DynamicContentType {
 
     STREAMED_CONTENT("sc"),
     BARCODE("barcode"),
-    QR_CODE("qr");
+    QR_CODE("qr"),
+    LIVE_RELOAD("livereload");
 
     private String toString;
 

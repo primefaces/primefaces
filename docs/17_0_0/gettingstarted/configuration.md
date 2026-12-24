@@ -35,3 +35,18 @@ pattern of JavaEE. Here is the list of all configuration options defined with a 
 | THEME_CONFIGURATOR | false     | Applies the theme settings of the user (color scheme, density, input style, tokens) before the first paint, and the preset and direction chosen by the user (cookies `primefaces.theme` and `primefaces.dir`) instead of `THEME` and `DIR`, see [Theming](/core/theming.md?id=user-settings). |
 | TOUCHABLE | true      | Globally enables/disables touch support on browsers that support touch.                                                                                                                      |
 | TRANSFORM_METADATA | false     | Transforms bean validation metadata to HTML attributes.                                                                                                                                      |
+
+## faces-config.xml
+
+Some features are not enabled with a context-param, their classes have to be registered in the `faces-config.xml` of the application:
+
+| Feature | Parent element | Element | Class |
+| --- | --- | --- | --- |
+| [Client Window](/core/clientwindow.md?id=primefaces-clientwindow) | `factory` | `client-window-factory` | `org.primefaces.clientwindow.PrimeClientWindowFactory` |
+| [Dialog Framework](/core/dialogframework.md?id=configuration) | `application` | `action-listener` | `org.primefaces.application.DialogActionListener` |
+| | `application` | `navigation-handler` | `org.primefaces.application.DialogNavigationHandler` |
+| | `application` | `view-handler` | `org.primefaces.application.DialogViewHandler` |
+| [Error Handling](/core/errorhandling.md) | `application` | `el-resolver` | `org.primefaces.application.exceptionhandler.PrimeExceptionHandlerELResolver` |
+| | `factory` | `exception-handler-factory` | `org.primefaces.application.exceptionhandler.PrimeExceptionHandlerFactory` |
+| [Lifecycle](/components/lifecycle.md) | `lifecycle` | `phase-listener` | `org.primefaces.component.lifecycle.LifecyclePhaseListener` |
+| [Live Reload](/core/livereload.md) | `factory` | `facelet-cache-factory` | `org.primefaces.application.livereload.LiveReloadFaceletCacheFactory` |

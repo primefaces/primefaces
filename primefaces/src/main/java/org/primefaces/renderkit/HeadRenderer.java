@@ -24,12 +24,15 @@
 package org.primefaces.renderkit;
 
 import org.primefaces.application.exceptionhandler.PrimeExceptionHandler;
+import org.primefaces.application.livereload.LiveReload;
+import org.primefaces.application.resource.DynamicContentType;
 import org.primefaces.application.resource.MoveScriptsToBottomResponseWriter;
 import org.primefaces.clientwindow.PrimeClientWindow;
 import org.primefaces.clientwindow.PrimeClientWindowUtils;
 import org.primefaces.config.PrimeConfiguration;
 import org.primefaces.context.PrimeApplicationContext;
 import org.primefaces.context.PrimeRequestContext;
+import org.primefaces.util.Constants;
 import org.primefaces.util.EscapeUtils;
 import org.primefaces.util.FacetUtils;
 import org.primefaces.util.LangUtils;
@@ -37,6 +40,8 @@ import org.primefaces.util.LocaleUtils;
 import org.primefaces.util.ResourceUtils;
 
 import java.io.IOException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -63,6 +68,7 @@ import jakarta.servlet.http.HttpServletResponse;
  * Renders head content based on the following order
  * - First Facet
  * - Theme configurator script (primefaces.THEME_CONFIGURATOR)
+ * - Live reload script (LiveReloadFaceletCacheFactory)
  * - Theme CSS
  * - Middle Facet
  * - Registered Resources
@@ -100,6 +106,11 @@ public class HeadRenderer extends Renderer<UIComponent> {
         // the settings of the user, before the first paint: written here, before the stylesheets, and not moved to the bottom
         if (configuration.isThemeConfiguratorEnabled()) {
             encodeThemeConfiguratorScript(context, writer);
+        }
+
+        LiveReload liveReload = LiveReload.getInstance(context);
+        if (liveReload != null) {
+            encodeLiveReloadScript(context, writer, liveReload);
         }
 
         // the tokens of the theme (aura, lara, nora, material, metal, glass or a custom primefaces-<name>/theme.css); the CSS of the
@@ -176,6 +187,23 @@ public class HeadRenderer extends Renderer<UIComponent> {
         if (PrimeApplicationContext.getCurrentInstance(context).getConfig().isMoveScriptsToBottom()) {
             writer.writeAttribute(MoveScriptsToBottomResponseWriter.NO_MOVE_ATTRIBUTE, "true", null);
         }
+        writer.endElement("script");
+    }
+
+    protected void encodeLiveReloadScript(FacesContext context, ResponseWriter writer, LiveReload liveReload) throws IOException {
+        ExternalContext externalContext = context.getExternalContext();
+        String viewId = context.getViewRoot().getViewId();
+        Resource script = context.getApplication().getResourceHandler().createResource("livereload.js", LIBRARY);
+        Resource endpoint = context.getApplication().getResourceHandler().createResource("dynamiccontent.properties", LIBRARY, "text/plain");
+        String url = endpoint.getRequestPath()
+                + "&" + Constants.DYNAMIC_CONTENT_TYPE_PARAM + "=" + DynamicContentType.LIVE_RELOAD
+                + "&" + Constants.DYNAMIC_CONTENT_PARAM + "=" + URLEncoder.encode(viewId, StandardCharsets.UTF_8);
+
+        writer.startElement("script", null);
+        RendererUtils.encodeScriptTypeIfNecessary(context);
+        writer.writeURIAttribute("src", externalContext.encodeResourceURL(script.getRequestPath()), null);
+        writer.writeAttribute("data-url", externalContext.encodeResourceURL(url), null);
+        writer.writeAttribute("data-rendered", Long.toString(liveReload.getRenderTime(context, viewId)), null);
         writer.endElement("script");
     }
 

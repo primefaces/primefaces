@@ -23,6 +23,7 @@
  */
 package org.primefaces.application.resource;
 
+import org.primefaces.application.livereload.LiveReload;
 import org.primefaces.component.barcode.BarcodeHandler;
 import org.primefaces.util.Constants;
 import org.primefaces.util.LangUtils;
@@ -48,11 +49,17 @@ public class PrimeResourceHandler extends ResourceHandlerWrapper {
         super(wrapped);
         handlers = new HashMap<>();
         handlers.put(DynamicContentType.STREAMED_CONTENT.toString(), new StreamedContentHandler());
+        handlers.put(DynamicContentType.LIVE_RELOAD.toString(), new LiveReloadHandler());
 
         if (LangUtils.isClassAvailable("uk.org.okapibarcode.output.SvgRenderer")) {
             handlers.put(DynamicContentType.BARCODE.toString(), new BarcodeHandler());
             handlers.put(DynamicContentType.QR_CODE.toString(), new BarcodeHandler());
         }
+    }
+
+    @Override
+    public Resource createResource(String resourceName) {
+        return trackResource(super.createResource(resourceName));
     }
 
     @Override
@@ -89,7 +96,17 @@ public class PrimeResourceHandler extends ResourceHandlerWrapper {
         }
     }
 
+    private Resource trackResource(Resource resource) {
+        FacesContext context = FacesContext.getCurrentInstance();
+        LiveReload liveReload = LiveReload.getInstance(context);
+        if (liveReload != null && resource != null) {
+            liveReload.track(context, resource.getURL());
+        }
+        return resource;
+    }
+
     private Resource wrapResource(Resource resource, String libraryName) {
+        trackResource(resource);
         if (resource != null && libraryName != null
                     && (libraryName.toLowerCase().startsWith(Constants.LIBRARY))) {
             return new PrimeResource(resource);

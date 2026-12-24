@@ -32,6 +32,8 @@
     <factory>
         <exception-handler-factory>org.primefaces.application.exceptionhandler.PrimeExceptionHandlerFactory</exception-handler-factory>
         <client-window-factory>org.primefaces.clientwindow.PrimeClientWindowFactory</client-window-factory>
+        <!-- only active in the project stage Development -->
+        <facelet-cache-factory>org.primefaces.application.livereload.LiveReloadFaceletCacheFactory</facelet-cache-factory>
     </factory>
 
 </faces-config>

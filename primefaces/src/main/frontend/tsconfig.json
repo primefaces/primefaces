@@ -35,6 +35,7 @@
         { "path": "./packages/keyfilter/keyfilter" },
         { "path": "./packages/knob/knob" },
         { "path": "./packages/lifecycle/lifecycle" },
+        { "path": "./packages/livereload" },
         { "path": "./packages/log/log" },
         { "path": "./packages/mindmap/mindmap" },
         { "path": "./packages/moment/moment" },
