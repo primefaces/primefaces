@@ -40,14 +40,15 @@ PrimeFaces follows a simple lifecycle:
 
 * **EOL**
 
-  * End-of-Life, no more fixes or releases
+  * End-of-Life, no more community fixes or releases
+  * Fixes are only available through [commercial support](#commercial-support)
 
 ## Support and End-of-Life (EOL) policy
 
 PrimeFaces releases a new major version roughly every ~6 months.
 
 - With each new release, the previous Active version moves to Maintenance, and the previous Maintenance version moves to Security.
-- Versions in Security remain supported until their planned EOL date. Once that date is reached, the version is EOL.
+- Versions in Security remain supported until their planned EOL date. Once that date is reached, the version is EOL and only receives fixes through [commercial support](#commercial-support).
 - EOL dates are estimates based on the ~6 month release cycle.
 
 ### Extended support
