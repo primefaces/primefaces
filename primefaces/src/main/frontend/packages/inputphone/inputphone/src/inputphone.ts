@@ -227,7 +227,7 @@ export class InputPhone<Cfg extends InputPhoneCfg = InputPhoneCfg> extends Prime
             + ' autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="true">')
             .attr({ 'aria-controls': id + '_list' })
             .appendTo(filterContainer) as JQuery<HTMLInputElement>;
-        filterContainer.append('<span class="p-icon p-search-icon p-inputphone-filter-icon"></span>');
+        filterContainer.append('<span class="p-icon p-icon-search p-inputphone-filter-icon"></span>');
         this.list = $('<ul class="p-inputphone-list" role="listbox"></ul>').attr('id', id + '_list').appendTo(panel);
         this.emptyMessage = $('<div class="p-inputphone-empty-message p-hidden"></div>').appendTo(panel);
         return panel;

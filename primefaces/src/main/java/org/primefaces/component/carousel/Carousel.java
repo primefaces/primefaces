@@ -53,11 +53,11 @@ public class Carousel extends CarouselBaseImpl {
     public static final String HEADER_CLASS = "p-carousel-header";
     public static final String FOOTER_CLASS = "p-carousel-footer";
     public static final String PREV_BUTTON_CLASS = "p-carousel-prev p-link";
-    public static final String PREV_BUTTON_ICON_CLASS = "p-icon p-prev-icon p-carousel-prev-icon";
-    public static final String PREV_BUTTON_VERTICAL_ICON_CLASS = "p-icon p-up-icon p-carousel-prev-vertical-icon";
+    public static final String PREV_BUTTON_ICON_CLASS = "p-icon p-icon-prev p-carousel-prev-icon";
+    public static final String PREV_BUTTON_VERTICAL_ICON_CLASS = "p-icon p-icon-up p-carousel-prev-vertical-icon";
     public static final String NEXT_BUTTON_CLASS = "p-carousel-next p-link";
-    public static final String NEXT_BUTTON_ICON_CLASS = "p-icon p-next-icon p-carousel-next-icon";
-    public static final String NEXT_BUTTON_VERTICAL_ICON_CLASS = "p-icon p-down-icon p-carousel-next-vertical-icon";
+    public static final String NEXT_BUTTON_ICON_CLASS = "p-icon p-icon-next p-carousel-next-icon";
+    public static final String NEXT_BUTTON_VERTICAL_ICON_CLASS = "p-icon p-icon-down p-carousel-next-vertical-icon";
     public static final String ITEMS_CONTENT_CLASS = "p-carousel-items-content";
     public static final String ITEMS_CONTAINER_CLASS = "p-carousel-items-container p-items-hidden";
     public static final String ITEM_CLASS = "p-carousel-item";

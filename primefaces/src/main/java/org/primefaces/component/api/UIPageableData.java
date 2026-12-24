@@ -57,10 +57,10 @@ public abstract class UIPageableData extends PrimeUIData implements Pageable, To
     public static final String PAGINATOR_PREV_PAGE_LINK_CLASS = "p-paginator-prev p-state-default";
     public static final String PAGINATOR_NEXT_PAGE_LINK_CLASS = "p-paginator-next p-state-default";
     public static final String PAGINATOR_LAST_PAGE_LINK_CLASS = "p-paginator-last p-state-default";
-    public static final String PAGINATOR_FIRST_PAGE_ICON_CLASS = "p-icon p-first-icon p-paginator-first-icon";
-    public static final String PAGINATOR_PREV_PAGE_ICON_CLASS = "p-icon p-prev-icon p-paginator-prev-icon";
-    public static final String PAGINATOR_NEXT_PAGE_ICON_CLASS = "p-icon p-next-icon p-paginator-next-icon";
-    public static final String PAGINATOR_LAST_PAGE_ICON_CLASS = "p-icon p-last-icon p-paginator-last-icon";
+    public static final String PAGINATOR_FIRST_PAGE_ICON_CLASS = "p-icon p-icon-first p-paginator-first-icon";
+    public static final String PAGINATOR_PREV_PAGE_ICON_CLASS = "p-icon p-icon-prev p-paginator-prev-icon";
+    public static final String PAGINATOR_NEXT_PAGE_ICON_CLASS = "p-icon p-icon-next p-paginator-next-icon";
+    public static final String PAGINATOR_LAST_PAGE_ICON_CLASS = "p-icon p-icon-last p-paginator-last-icon";
     public static final String EMPTY_MESSAGE = "primefaces.data.EMPTY_MESSAGE";
 
     public enum PropertyKeys {

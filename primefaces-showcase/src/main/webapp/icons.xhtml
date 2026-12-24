@@ -76,14 +76,14 @@
                 or in own markup. It is the small set the components need, use an icon font for everything else.</p>
 
 <pre><code class="language-xml">
-&lt;p:commandButton value="Delete" icon="p-icon p-trash-icon"/&gt;
-&lt;i class="p-icon p-search-icon"&gt;&lt;/i&gt;
+&lt;p:commandButton value="Delete" icon="p-icon p-icon-trash"/&gt;
+&lt;i class="p-icon p-icon-search"&gt;&lt;/i&gt;
 
 </code></pre>
 
             <div class="icons-demo">
-                <p:commandButton type="button" value="Delete" icon="p-icon p-trash-icon"/>
-                <i class="p-icon p-search-icon"></i>
+                <p:commandButton type="button" value="Delete" icon="p-icon p-icon-trash"/>
+                <i class="p-icon p-icon-search"></i>
             </div>
 
             <div class="grid icons-list">
@@ -91,15 +91,15 @@
                     'zoom-out', 'up', 'down', 'prev', 'next', 'dropdown', 'collapsed',
                     'expanded', 'first', 'last', 'top', 'bottom', 'arrow-up', 'arrow-down',
                     'arrow-left', 'arrow-right', 'sort', 'sort-asc', 'sort-desc', 'search', 'edit',
-                    'trash', 'copy', 'reset', 'upload', 'show', 'hide', 'maximize',
+                    'trash', 'copy', 'reset', 'upload', 'show', 'hide', 'minimize', 'maximize',
                     'restore', 'file', 'list', 'grid', 'options', 'home', 'calendar',
                     'star', 'star-filled', 'palette', 'light', 'dark', 'system', 'info',
                     'success', 'warn', 'error', 'fatal', 'equal', 'not-equal', 'less',
                     'less-equal', 'greater', 'greater-equal', 'starts-with', 'not-starts-with', 'ends-with', 'not-ends-with',
                     'contains', 'not-contains', 'between', 'not-between', 'loading']}" var="icon">
                     <div class="col-6 sm:col-4 md:col-3 xl:col-2">
-                        <i class="p-icon p-#{icon}-icon"></i>
-                        <div>p-#{icon}-icon</div>
+                        <i class="p-icon p-icon-#{icon}"></i>
+                        <div>p-icon-#{icon}</div>
                     </div>
                 </ui:repeat>
             </div>

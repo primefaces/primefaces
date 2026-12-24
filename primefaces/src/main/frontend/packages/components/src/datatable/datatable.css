@@ -890,11 +890,11 @@
 /* row expansion loads its content (p-state-loading on the row): the toggler becomes the spinner, after the same delay
    as the table loading state; reduced motion stops the rotation (base/document.css) */
 .p-datatable-data > tr.p-state-loading > td > .p-row-toggler.p-icon {
-    animation: p-spin var(--p-loading-icon-animation-duration) 0.25s linear infinite;
+    animation: p-spin var(--p-icon-loading-animation-duration) 0.25s linear infinite;
 }
 
 .p-datatable-data > tr.p-state-loading > td > .p-row-toggler.p-icon::before {
-    animation: p-loading-icon 0s 0.25s forwards;
+    animation: p-icon-loading 0s 0.25s forwards;
 }
 
 .p-datatable-scrollable-header,

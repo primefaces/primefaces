@@ -157,7 +157,7 @@ export class Chips<Cfg extends ChipsCfg = ChipsCfg> extends PrimeFaces.component
                 }
 
                 let itemDisplayMarkup = '<li class="p-chips-token p-state-active">';
-                itemDisplayMarkup += '<span class="p-chips-token-icon p-icon p-clear-icon p-chips-chip-remove-icon"></span>';
+                itemDisplayMarkup += '<span class="p-chips-token-icon p-icon p-icon-clear p-chips-chip-remove-icon"></span>';
                 itemDisplayMarkup += '<span class="p-chips-token-label">' + escapedValue + '</span></li>';
 
                 this.inputContainer.before(itemDisplayMarkup);

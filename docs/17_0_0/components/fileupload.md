@@ -267,7 +267,7 @@ structural style classes
 The icons of the choose, upload and cancel buttons and of the drag overlay are icon tokens of the theme (see
 [Theming](/core/theming.md?id=icons)): `--p-fileupload-choose-icon`, `--p-fileupload-upload-icon`,
 `--p-fileupload-cancel-icon` and `--p-fileupload-drag-overlay-icon`, rendered as e.g.
-`<span class="p-icon p-plus-icon p-fileupload-choose-icon">`.
+`<span class="p-icon p-icon-plus p-fileupload-choose-icon">`.
 
 ## Browser Compatibility
 Advanced uploader is implemented with HTML5 and provides far more features compared to single version.

@@ -48,8 +48,8 @@ public abstract class AbstractMenu extends UIPanel implements MenuItemAware, RTL
     public static final String MENUITEM_ICON_CLASS = "p-custom-icon p-menuitem-icon";
     public static final String TIERED_SUBMENU_CLASS = "p-component p-menuitem p-menu-parent";
     public static final String TIERED_CHILD_SUBMENU_CLASS = "p-component-content p-menu-list p-menu-child";
-    public static final String SUBMENU_ICON_CLASS = "p-icon p-next-icon p-menu-submenu-icon";
-    public static final String MENUBAR_SUBMENU_ICON_CLASS = "p-icon p-dropdown-icon p-menubar-submenu-icon";
+    public static final String SUBMENU_ICON_CLASS = "p-icon p-icon-next p-menu-submenu-icon";
+    public static final String MENUBAR_SUBMENU_ICON_CLASS = "p-icon p-icon-dropdown p-menubar-submenu-icon";
     public static final String SUBMENU_LINK_CLASS = "p-menuitem-link p-submenu-link";
     public static final String OPTIONS_CLASS = "p-menubar-options p-component";
     public static final String START_CLASS = "p-menubar-start p-component";

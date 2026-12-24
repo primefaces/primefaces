@@ -32,7 +32,7 @@ The home icon (`homeDisplay="icon"`) and the separator are icon tokens of the th
 }
 ```
 
-The first link is the icon, it carries the classes `p-icon p-home-icon p-breadcrumb-home-icon`.
+The first link is the icon, it carries the classes `p-icon p-icon-home p-breadcrumb-home-icon`.
 
 ## Skinning
 Breadcrumb resides in a container element that _style_ and _styleClass_ options apply. Following is the

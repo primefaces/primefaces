@@ -47,7 +47,7 @@ public class DataScroller extends DataScrollerBaseImpl {
     public static final String ITEM_CLASS = "p-datascroller-item";
     public static final String LOADER_CLASS = "p-datascroller-loader";
     public static final String LOADING_CLASS = "p-datascroller-loading";
-    public static final String LOADING_ICON_CLASS = "p-datascroller-loading-default p-icon p-loading-icon p-datascroller-loading-icon";
+    public static final String LOADING_ICON_CLASS = "p-datascroller-loading-default p-icon p-icon-loading p-datascroller-loading-icon";
     public static final String VIRTUALSCROLL_WRAPPER_CLASS = "p-datascroller-virtualscroll-wrapper";
 
     public boolean isLoadRequest() {

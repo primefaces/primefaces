@@ -2,7 +2,7 @@
  * ScrollTop: p:scrollTop (renders a.p-scrolltop (.p-scrolltop-sticky for target="parent") > span.p-scrolltop-icon)
  *
  * PrimeUIX renders ScrollTop as a rounded primary icon-only button and has no own tokens, so the button tokens are used.
- * Icon: span.p-icon.p-up-icon.p-scrolltop-icon, the token --p-scrolltop-icon (PrimeFaces only).
+ * Icon: span.p-icon.p-icon-up.p-scrolltop-icon, the token --p-scrolltop-icon (PrimeFaces only).
  */
 .p-scrolltop {
     position: fixed;

@@ -2078,7 +2078,7 @@ export class DatePicker<Cfg extends DatePickerCfg = DatePickerCfg> extends Prime
         const aria = ' aria-haspopup="dialog" aria-expanded="false" aria-controls="' + this.id + '_panel" ';
         this.triggerButton = $('<button type="button" ' + aria + ' class="p-datepicker-trigger p-button p-component p-state-default p-button-icon-only'
             + (this.options.disabled ? ' p-state-disabled' : '') + '" tabindex="0">'
-            + '<span class="p-button-icon-left p-icon p-calendar-icon p-datepicker-dropdown-icon"></span>'
+            + '<span class="p-button-icon-left p-icon p-icon-calendar p-datepicker-dropdown-icon"></span>'
             + '<span class="p-button-text">p-button</span>'
             + '</button>');
     }
@@ -2272,7 +2272,7 @@ export class DatePicker<Cfg extends DatePickerCfg = DatePickerCfg> extends Prime
      */
     private renderNavigator(type: 'prev' | 'next', ariaLabel: string): string {
         return '<button type="button" aria-label="' + ariaLabel + '" class="p-datepicker-' + type + '" tabindex="0">'
-            + '<span class="p-icon p-' + type + '-icon p-datepicker-' + type + '-icon"></span>'
+            + '<span class="p-icon p-icon-' + type + ' p-datepicker-' + type + '-icon"></span>'
             + '</button>';
     }
 
@@ -2654,9 +2654,9 @@ export class DatePicker<Cfg extends DatePickerCfg = DatePickerCfg> extends Prime
             '<button type="button" aria-label="' + (label ?? '') + '" class="p-picker-' + direction + '" tabindex="0"><span class="p-icon ' + iconClass + '"></span></button>';
 
         return '<div class="' + containerClass + '" data-type="' + type + '">'
-            + button('up', upLabels[type], 'p-up-icon p-datepicker-increment-icon')
+            + button('up', upLabels[type], 'p-icon-up p-datepicker-increment-icon')
             + text
-            + button('down', downLabels[type], 'p-down-icon p-datepicker-decrement-icon')
+            + button('down', downLabels[type], 'p-icon-down p-datepicker-decrement-icon')
             + '</div>';
     }
 

@@ -213,7 +213,7 @@ class ConfirmDialog002Test extends AbstractPrimePageTest {
         // Assert
         assertDialog(page, true);
         assertEquals("Do you like cats?", dialog.getMessage().getText());
-        assertEquals("p-confirm-dialog-severity p-icon p-warn-icon p-dialog-warn-icon", dialog.getIcon().getDomAttribute("class"));
+        assertEquals("p-confirm-dialog-severity p-icon p-icon-warn p-dialog-warn-icon", dialog.getIcon().getDomAttribute("class"));
         assertConfiguration(dialog.getClientConfiguration());
     }
 

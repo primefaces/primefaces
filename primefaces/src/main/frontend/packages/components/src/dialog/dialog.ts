@@ -1022,9 +1022,9 @@ export class Dialog<Cfg extends DialogCfg = DialogCfg> extends PrimeFaces.compon
     protected renderDockItem(): JQuery {
         const item = $('<div class="p-dialog-docked"></div>').attr('id', this.getId() + '_docked');
         $('<span class="p-dialog-docked-title"></span>').text(this.titlebar.children('.p-dialog-title').text()).appendTo(item);
-        this.renderDockIcon(item, this.minimizeIcon, 'p-dialog-docked-restore', 'p-restore-icon p-dialog-unminimize-icon', () => this.toggleMinimize());
-        this.renderDockIcon(item, this.maximizeIcon, 'p-dialog-docked-maximize', 'p-maximize-icon p-dialog-maximize-icon', () => this.toggleMaximize());
-        this.renderDockIcon(item, this.closeIcon, 'p-dialog-docked-close', 'p-close-icon p-dialog-close-icon', () => this.hide());
+        this.renderDockIcon(item, this.minimizeIcon, 'p-dialog-docked-restore', 'p-icon-restore p-dialog-unminimize-icon', () => this.toggleMinimize());
+        this.renderDockIcon(item, this.maximizeIcon, 'p-dialog-docked-maximize', 'p-icon-maximize p-dialog-maximize-icon', () => this.toggleMaximize());
+        this.renderDockIcon(item, this.closeIcon, 'p-dialog-docked-close', 'p-icon-close p-dialog-close-icon', () => this.hide());
         return item;
     }
 

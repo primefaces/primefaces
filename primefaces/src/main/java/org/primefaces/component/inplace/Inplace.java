@@ -50,8 +50,8 @@ public class Inplace extends InplaceBaseImpl {
     public static final String EDITOR_CLASS = "p-inplace-editor";
     public static final String SAVE_BUTTON_CLASS = "p-inplace-save";
     public static final String CANCEL_BUTTON_CLASS = "p-inplace-cancel";
-    public static final String SAVE_ICON_CLASS = "p-button-icon-left p-icon p-check-icon p-inplace-save-icon p-c";
-    public static final String CANCEL_ICON_CLASS = "p-button-icon-left p-icon p-close-icon p-inplace-cancel-icon p-c";
+    public static final String SAVE_ICON_CLASS = "p-button-icon-left p-icon p-icon-check p-inplace-save-icon p-c";
+    public static final String CANCEL_ICON_CLASS = "p-button-icon-left p-icon p-icon-close p-inplace-cancel-icon p-c";
     public static final String DISPLAY_INLINE = "inline";
     public static final String DISPLAY_NONE = "none";
 

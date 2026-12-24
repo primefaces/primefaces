@@ -54,7 +54,7 @@ public class SelectOneListbox extends SelectOneListboxBaseImpl {
     public static final String ITEM_CLASS = "p-selectlistbox-item";
     public static final String FILTER_CONTAINER_CLASS = "p-selectlistbox-filter-container";
     public static final String FILTER_CLASS = "p-selectlistbox-filter p-inputfield p-component p-state-default";
-    public static final String FILTER_ICON_CLASS = "p-icon p-search-icon p-selectlistbox-filter-icon";
+    public static final String FILTER_ICON_CLASS = "p-icon p-icon-search p-selectlistbox-filter-icon";
     public static final List<String> DOM_EVENTS = LangUtils.unmodifiableList("onchange", "onclick", "ondblclick");
 
     @Override

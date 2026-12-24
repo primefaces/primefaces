@@ -42,6 +42,6 @@ public class Chip extends ChipBaseImpl {
     public static final String IMAGE_CLASS = "p-chip-image";
     public static final String ICON_CLASS = "p-custom-icon p-chip-icon";
     public static final String TEXT_CLASS = "p-chip-text";
-    public static final String REMOVE_ICON_CLASS = "p-icon p-clear-icon p-chip-remove-icon";
+    public static final String REMOVE_ICON_CLASS = "p-icon p-icon-clear p-chip-remove-icon";
 
 }

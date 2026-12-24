@@ -70,8 +70,8 @@ and `--p-inputnumber-decrement-icon` for the default `stacked` layout, `--p-inpu
 }
 ```
 
-They are rendered as `<span class="p-icon p-up-icon p-spinner-increment-icon p-c">` and
-`<span class="p-icon p-down-icon p-spinner-decrement-icon p-c">` (`p-plus-icon` / `p-minus-icon` for the other
+They are rendered as `<span class="p-icon p-icon-up p-spinner-increment-icon p-c">` and
+`<span class="p-icon p-icon-down p-spinner-decrement-icon p-c">` (`p-icon-plus` / `p-icon-minus` for the other
 layouts); the former `upIcon` / `downIcon` attributes are gone.
 
 ## Client Side API

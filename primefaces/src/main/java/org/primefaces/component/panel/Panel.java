@@ -63,9 +63,9 @@ public class Panel extends PanelBaseImpl {
     public static final String PANEL_ACTIONS_CLASS = "p-panel-actions";
     public static final String PANEL_COLLAPSED_CLASS = "p-hidden-container";
     public static final String PANEL_COLLAPSED_HORIZONTAL_CLASS = "p-panel-collapsed-h";
-    public static final String CLOSE_ICON_CLASS = "p-icon p-close-icon p-panel-close-icon";
-    public static final String TOGGLE_ICON_CLASS = "p-icon p-toggle-icon p-panel-toggle-icon";
-    public static final String MENU_ICON_CLASS = "p-icon p-options-icon p-panel-menu-icon";
+    public static final String CLOSE_ICON_CLASS = "p-icon p-icon-close p-panel-close-icon";
+    public static final String TOGGLE_ICON_CLASS = "p-icon p-panel-toggle-icon";
+    public static final String MENU_ICON_CLASS = "p-icon p-icon-options p-panel-menu-icon";
 
     public Menu getOptionsMenu() {
         UIComponent optionsFacet = getOptionsFacet();

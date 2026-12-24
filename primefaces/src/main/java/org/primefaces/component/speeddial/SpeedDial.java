@@ -45,6 +45,6 @@ public class SpeedDial extends SpeedDialBaseImpl {
     public static final String ITEM_CLASS = "p-speeddial-item";
     public static final String ITEM_BUTTON_CLASS = "p-speeddial-action";
     public static final String ITEM_ICON_CLASS = "p-custom-icon p-speeddial-action-icon";
-    public static final String SHOW_ICON_CLASS = "p-button-icon-left p-icon p-plus-icon p-speeddial-show-icon p-c";
+    public static final String SHOW_ICON_CLASS = "p-button-icon-left p-icon p-icon-plus p-speeddial-show-icon p-c";
 
 }

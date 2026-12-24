@@ -269,6 +269,6 @@ Following is the list of structural style classes;
 
 The icons of the navigation buttons are icon tokens of the theme (see [Theming](/core/theming.md?id=icons)):
 `--p-carousel-prev-icon` / `--p-carousel-next-icon`, for the vertical orientation `--p-carousel-prev-vertical-icon` /
-`--p-carousel-next-vertical-icon` (`<span class="p-icon p-prev-icon p-carousel-prev-icon">`).
+`--p-carousel-next-vertical-icon` (`<span class="p-icon p-icon-prev p-carousel-prev-icon">`).
 
 As skinning style classes are global, see the main theming section for more information.

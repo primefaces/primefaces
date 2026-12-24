@@ -46,7 +46,7 @@ In the above example, the menu button will display the "save" icon (`pi pi-save`
 
 ### Icons
 Without `icon` the button shows the dropdown icon, the icon token `--p-button-dropdown-icon` of the theme (see
-[Theming](/core/theming.md?id=icons)), rendered as `<span class="p-button-icon-left p-icon p-dropdown-icon p-button-dropdown-icon p-c">`.
+[Theming](/core/theming.md?id=icons)), rendered as `<span class="p-button-icon-left p-icon p-icon-dropdown p-button-dropdown-icon p-c">`.
 
 
 ## Client Side API

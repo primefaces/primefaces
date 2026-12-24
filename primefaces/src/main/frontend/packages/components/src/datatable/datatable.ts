@@ -5265,8 +5265,8 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
         this.orderStateHolder = $(this.jqId + '_columnOrder');
         this.saveColumnOrder();
 
-        this.dragIndicatorTop = $('<span class="p-icon p-arrow-down-icon p-datatable-column-reorder-top-icon" style="position:absolute"></span>').hide().appendTo(this.jq);
-        this.dragIndicatorBottom = $('<span class="p-icon p-arrow-up-icon p-datatable-column-reorder-bottom-icon" style="position:absolute"></span>').hide().appendTo(this.jq);
+        this.dragIndicatorTop = $('<span class="p-icon p-icon-arrow-down p-datatable-column-reorder-top-icon" style="position:absolute"></span>').hide().appendTo(this.jq);
+        this.dragIndicatorBottom = $('<span class="p-icon p-icon-arrow-up p-datatable-column-reorder-bottom-icon" style="position:absolute"></span>').hide().appendTo(this.jq);
 
         var $this = this,
             columns = $(this.jqId + ' thead th.p-draggable-column');

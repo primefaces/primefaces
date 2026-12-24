@@ -17,7 +17,7 @@ What changed for applications compared to the legacy themes:
   - the JSF attributes for these icons are removed without replacement (e.g. `p:panel closeIcon / collapsedIcon /
     expandedIcon / menuIcon`, `p:rowToggler expandIcon / collapseIcon`, `p:spinner upIcon / downIcon`,
     `p:chip removeIcon`, `p:breadCrumb homeIcon`, ...; full list in the migration guide). Configure them in CSS.
-  - renderers emit semantic icon classes (`p-icon p-close-icon p-panel-close-icon`) instead of the legacy jQuery UI
+  - renderers emit semantic icon classes (`p-icon p-icon-close p-panel-close-icon`) instead of the legacy jQuery UI
     icon classes (`ui-icon-triangle-1-e`, ...), components switch states (`aria-expanded`) instead of icon classes.
 - **Style classes:** the former jQuery UI style classes `ui-*` are `p-*` now (except the Grid CSS `ui-g` / `ui-grid` and
   the classes the jQuery keypad of p:keyboard renders; the datePicker panel is `p-datepicker-panel`).
@@ -252,12 +252,12 @@ The build (`yarn run build:bundle`, run by Maven through `frontend-maven-plugin`
 ## Icons
 
 The icons the components draw themselves (toggle, close, sort, dropdown, pagination, ...) are SVGs, not an icon font.
-The renderers emit semantic classes: `<span class="p-icon p-close-icon p-panel-close-icon">`
+The renderers emit semantic classes: `<span class="p-icon p-icon-close p-panel-close-icon">`
 (generic, meaning, component + control: the PrimeFaces component name, also where the token block is named
 after PrimeUIX, e.g. `p-growl-close-icon` for `--p-toast-close-icon`). `.p-icon` (base/common.css) shows `--_icon`
 as mask of a `::before`, the color is `currentColor` and the size the font size; the component CSS maps its class to
 the token once
-(`.p-panel-close-icon { --_icon: var(--p-panel-close-icon); }`). The meaning class alone (`p-icon p-close-icon`) shows the
+(`.p-panel-close-icon { --_icon: var(--p-panel-close-icon); }`). The meaning class alone (`p-icon p-icon-close`) shows the
 icon of the icon set (`base/icons.css`, one `:where()` rule per `--p-icon-*` token), for applications. Icons that change with the state have one class
 (`p-panel-toggle-icon`), the CSS picks the token by the state of the component (`aria-expanded`,
 `p-state-active`, ...); the components do not swap icon classes. Exceptions: the checkbox icon carries the state as
@@ -267,7 +267,7 @@ sort order from it, `aria-sort` is only set on one column), the filter match mod
 (`filterMatchModeOptions`): its trigger shows the selected match mode with one class per mode
 (`p-filter-matchmode-gte-icon`, `-starts-with-icon`, ...), the component copies the class of the picked menu option. These
 classes are not component specific and mapped once in `base/common.css` (`.p-filter-matchmode-gte-icon { --_icon:
-var(--p-icon-greater-equal); }`), and the loading spinner `p-icon p-loading-icon` (core `ajaxstatus/ajaxstatus.css`, also for
+var(--p-icon-greater-equal); }`), and the loading spinner `p-icon p-icon-loading` (core `ajaxstatus/ajaxstatus.css`, also for
 applications). There are no JSF attributes for these icons, they are configured with CSS only, on two levels:
 
 ```css
@@ -297,7 +297,7 @@ Overriding (application CSS is unlayered and always wins):
 - Directional icons are mirrored in RTL (`scale: -1 1`), so one icon per direction is enough.
 - A complete other icon set is a CSS file with all `--p-icon-*` tokens, included after the theme.
 - Full control per icon (font icon, size, color of one icon) with the classes: `.p-panel-close-icon::before { mask: none;
-  background: none; content: "\f00d"; font-family: "Font Awesome 6 Free"; }`, `.p-close-icon` for every close icon.
+  background: none; content: "\f00d"; font-family: "Font Awesome 6 Free"; }`, `.p-icon-close` for every close icon.
 - In the source, `url("lucide-static/icons/x.svg")` refers to the npm package and is inlined by `build/scripts/bundle.mjs`;
   `?fill` fills an outline icon (selected rating star).
 

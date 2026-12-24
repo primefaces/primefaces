@@ -616,11 +616,11 @@
 /* node expansion: the row loads its children (p-state-loading on the row, set by the widget), the toggler becomes
    the spinner after the same delay as the table loading state; reduced motion stops the rotation (base/document.css) */
 .p-treetable-data > tr.p-state-loading > td > .p-treetable-toggler {
-    animation: p-spin var(--p-loading-icon-animation-duration) 0.25s linear infinite;
+    animation: p-spin var(--p-icon-loading-animation-duration) 0.25s linear infinite;
 }
 
 .p-treetable-data > tr.p-state-loading > td > .p-treetable-toggler::before {
-    animation: p-loading-icon 0s 0.25s forwards;
+    animation: p-icon-loading 0s 0.25s forwards;
 }
 
 .p-treetable-scrollable-body {

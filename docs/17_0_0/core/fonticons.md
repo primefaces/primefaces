@@ -18,28 +18,28 @@ need no icon font and are not [PrimeIcons](/core/fonticons.md?id=primeicons), wh
 `p-icon` and the class of the icon, in the `icon` attributes and in own markup:
 
 ```xml
-<p:commandButton value="Delete" icon="p-icon p-trash-icon"/>
-<i class="p-icon p-search-icon"></i>
+<p:commandButton value="Delete" icon="p-icon p-icon-trash"/>
+<i class="p-icon p-icon-search"></i>
 ```
 
 | Icons | Classes |
 | --- | --- |
-| Close, clear | `p-close-icon`, `p-clear-icon` |
-| Check | `p-check-icon`, `p-indeterminate-icon` |
-| Plus, minus | `p-plus-icon`, `p-minus-icon`, `p-zoom-in-icon`, `p-zoom-out-icon` |
-| Chevrons | `p-up-icon`, `p-down-icon`, `p-prev-icon`, `p-next-icon`, `p-dropdown-icon`, `p-collapsed-icon`, `p-expanded-icon` |
-| Double chevrons | `p-first-icon`, `p-last-icon`, `p-top-icon`, `p-bottom-icon` |
-| Arrows | `p-arrow-up-icon`, `p-arrow-down-icon`, `p-arrow-left-icon`, `p-arrow-right-icon` |
-| Sort | `p-sort-icon`, `p-sort-asc-icon`, `p-sort-desc-icon` |
-| Actions | `p-search-icon`, `p-edit-icon`, `p-trash-icon`, `p-copy-icon`, `p-reset-icon`, `p-upload-icon`, `p-show-icon`, `p-hide-icon`, `p-maximize-icon`, `p-restore-icon` |
-| Objects | `p-file-icon`, `p-list-icon`, `p-grid-icon`, `p-options-icon`, `p-home-icon`, `p-calendar-icon`, `p-star-icon`, `p-star-filled-icon`, `p-palette-icon` |
-| Color scheme | `p-light-icon`, `p-dark-icon`, `p-system-icon` |
-| Messages | `p-info-icon`, `p-success-icon`, `p-warn-icon`, `p-error-icon`, `p-fatal-icon` |
-| Filter | `p-equal-icon`, `p-not-equal-icon`, `p-less-icon`, `p-less-equal-icon`, `p-greater-icon`, `p-greater-equal-icon`, `p-starts-with-icon`, `p-not-starts-with-icon`, `p-ends-with-icon`, `p-not-ends-with-icon`, `p-contains-icon`, `p-not-contains-icon`, `p-between-icon`, `p-not-between-icon` |
-| Loading (rotates) | `p-loading-icon` |
+| Close, clear | `p-icon-close`, `p-icon-clear` |
+| Check | `p-icon-check`, `p-icon-indeterminate` |
+| Plus, minus | `p-icon-plus`, `p-icon-minus`, `p-icon-zoom-in`, `p-icon-zoom-out` |
+| Chevrons | `p-icon-up`, `p-icon-down`, `p-icon-prev`, `p-icon-next`, `p-icon-dropdown`, `p-icon-collapsed`, `p-icon-expanded` |
+| Double chevrons | `p-icon-first`, `p-icon-last`, `p-icon-top`, `p-icon-bottom` |
+| Arrows | `p-icon-arrow-up`, `p-icon-arrow-down`, `p-icon-arrow-left`, `p-icon-arrow-right` |
+| Sort | `p-icon-sort`, `p-icon-sort-asc`, `p-icon-sort-desc` |
+| Actions | `p-icon-search`, `p-icon-edit`, `p-icon-trash`, `p-icon-copy`, `p-icon-reset`, `p-icon-upload`, `p-icon-show`, `p-icon-hide`, `p-icon-minimize`, `p-icon-maximize`, `p-icon-restore` |
+| Objects | `p-icon-file`, `p-icon-list`, `p-icon-grid`, `p-icon-options`, `p-icon-home`, `p-icon-calendar`, `p-icon-star`, `p-icon-star-filled`, `p-icon-palette` |
+| Color scheme | `p-icon-light`, `p-icon-dark`, `p-icon-system` |
+| Messages | `p-icon-info`, `p-icon-success`, `p-icon-warn`, `p-icon-error`, `p-icon-fatal` |
+| Filter | `p-icon-equal`, `p-icon-not-equal`, `p-icon-less`, `p-icon-less-equal`, `p-icon-greater`, `p-icon-greater-equal`, `p-icon-starts-with`, `p-icon-not-starts-with`, `p-icon-ends-with`, `p-icon-not-ends-with`, `p-icon-contains`, `p-icon-not-contains`, `p-icon-between`, `p-icon-not-between` |
+| Loading (rotates) | `p-icon-loading` |
 
 It is the small set the components need, not a general purpose icon library: use an icon font for everything else. The
-classes are named after the meaning, so another theme or an overridden token (`--p-icon-trash` for `p-trash-icon`, see
+classes are named after the meaning, so another theme or an overridden token (`--p-icon-trash` for `p-icon-trash`, see
 [Theming](/core/theming.md?id=icons)) may show another picture.
 
 ## Cascade layer

@@ -65,9 +65,9 @@ public class TabView extends TabViewBaseImpl {
     public static final String NAVIGATOR_SCROLLER_CLASS = "p-tabs-navscroller";
     public static final String NAVIGATOR_LEFT_CLASS = "p-tabs-navscroller-btn p-tabs-navscroller-btn-left p-state-default";
     public static final String NAVIGATOR_RIGHT_CLASS = "p-tabs-navscroller-btn p-tabs-navscroller-btn-right p-state-default";
-    public static final String NAVIGATOR_LEFT_ICON_CLASS = "p-icon p-prev-icon p-tabs-prev-icon";
-    public static final String NAVIGATOR_RIGHT_ICON_CLASS = "p-icon p-next-icon p-tabs-next-icon";
-    public static final String CLOSE_ICON_CLASS = "p-icon p-close-icon p-tabs-close-icon";
+    public static final String NAVIGATOR_LEFT_ICON_CLASS = "p-icon p-icon-prev p-tabs-prev-icon";
+    public static final String NAVIGATOR_RIGHT_ICON_CLASS = "p-icon p-icon-next p-tabs-next-icon";
+    public static final String CLOSE_ICON_CLASS = "p-icon p-icon-close p-tabs-close-icon";
     public static final String SCROLLABLE_TABS_CLASS = "p-tabs-scrollable";
 
     public boolean isContentLoadRequest(FacesContext context) {

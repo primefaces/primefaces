@@ -1209,7 +1209,7 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
      */
     makeLeaf(node: JQuery): void {
         node.removeClass('p-treenode-parent').addClass('p-treenode-leaf').attr('aria-expanded', 'false');
-        node.find('> .p-treenode-content > .p-tree-toggler').addClass('p-treenode-leaf-icon').removeClass('p-tree-toggler p-icon p-toggle-icon p-tree-toggle-icon');
+        node.find('> .p-treenode-content > .p-tree-toggler').addClass('p-treenode-leaf-icon').removeClass('p-tree-toggler p-icon p-tree-toggle-icon');
         node.children('.p-treenode-children').hide().children().remove();
     }
 
@@ -1219,7 +1219,7 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
      */
     makeParent(node: JQuery): void {
         node.removeClass('p-treenode-leaf').addClass('p-treenode-parent');
-        node.find('> .p-treenode-content > span.p-treenode-leaf-icon').removeClass('p-treenode-leaf-icon').addClass('p-tree-toggler p-icon p-toggle-icon p-tree-toggle-icon');
+        node.find('> .p-treenode-content > span.p-treenode-leaf-icon').removeClass('p-treenode-leaf-icon').addClass('p-tree-toggler p-icon p-tree-toggle-icon');
         node.children('.p-treenode-children').append('<li class="p-tree-droppoint p-droppable"></li>');
 
         this.makeDropPoints(node.find('> ul.p-treenode-children > li.p-tree-droppoint'));
@@ -1407,7 +1407,7 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
 
                         if (hasChildNodes) {
                             node.removeClass('p-treenode-parent').addClass('p-treenode-leaf')
-                                .find('> .p-treenode-content > .p-tree-toggler').removeClass('p-tree-toggler p-icon p-toggle-icon p-tree-toggle-icon').addClass('p-treenode-leaf-icon');
+                                .find('> .p-treenode-content > .p-tree-toggler').removeClass('p-tree-toggler p-icon p-tree-toggle-icon').addClass('p-treenode-leaf-icon');
                         }
                     }
                 }

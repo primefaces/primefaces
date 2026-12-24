@@ -39,5 +39,5 @@ public class ScrollTop extends ScrollTopBaseImpl {
 
     public static final String STYLE_CLASS = "p-scrolltop p-component";
     public static final String STICKY_CLASS = "p-scrolltop-sticky";
-    public static final String ICON_CLASS = "p-icon p-up-icon p-scrolltop-icon";
+    public static final String ICON_CLASS = "p-icon p-icon-up p-scrolltop-icon";
 }

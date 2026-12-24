@@ -178,7 +178,7 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
         this.togglerStateHolder.val(this.togglerState.join(','));
 
         //close icon
-        this.closer = PrimeFaces.skinCloseAction($('<a href="#" class="p-columntoggler-close"><span class="p-icon p-close-icon p-columntoggler-close-icon"></span></a>'))
+        this.closer = PrimeFaces.skinCloseAction($('<a href="#" class="p-columntoggler-close"><span class="p-icon p-icon-close p-columntoggler-close-icon"></span></a>'))
             .prependTo(this.panel);
 
         if ((this.panel.outerHeight() as number) > 200) {

@@ -56,7 +56,7 @@ export class CommandLink<Cfg extends CommandLinkCfg = CommandLinkCfg> extends Pr
                     // a link with an icon shows the spinner in its place (button.css hides the replaced icon), see #15641
                     this.jq.find(IconSelector).not('.p-commandlink-loading-icon').first()
                             .addClass('p-commandlink-icon-replaced')
-                            .before('<span class="p-icon p-loading-icon p-commandlink-loading-icon"></span>');
+                            .before('<span class="p-icon p-icon-loading p-commandlink-loading-icon"></span>');
                 }
             }).on('pfAjaxComplete.' + namespace, (_e, _xhr, settings, args) => {
                 if (PrimeFaces.ajax.Utils.isXhrSource(this, settings)) {

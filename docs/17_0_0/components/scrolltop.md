@@ -38,4 +38,4 @@ structural style classes;
 |.p-scrolltop-sticky | Container element when attached to its parent.
 
 The icon is the icon token `--p-scrolltop-icon` of the theme (default `--p-icon-up`, see
-[Theming](/core/theming.md?id=icons)), rendered as `<span class="p-icon p-up-icon p-scrolltop-icon">`.
+[Theming](/core/theming.md?id=icons)), rendered as `<span class="p-icon p-icon-up p-scrolltop-icon">`.

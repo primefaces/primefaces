@@ -143,7 +143,7 @@ public class ConfirmDialogRenderer extends CoreRenderer<ConfirmDialog> {
         if (!"info".equals(severity) && !"error".equals(severity) && !"fatal".equals(severity)) {
             severity = "warn";
         }
-        String severityIcon = "p-icon p-" + severity + "-icon p-dialog-" + severity + "-icon " + ConfirmDialog.SEVERITY_ICON_CLASS;
+        String severityIcon = "p-icon p-icon-" + severity + " p-dialog-" + severity + "-icon " + ConfirmDialog.SEVERITY_ICON_CLASS;
 
         writer.startElement("div", null);
         writer.writeAttribute("class", Dialog.CONTENT_CLASS, null);

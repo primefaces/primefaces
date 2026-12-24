@@ -712,7 +712,7 @@ export class FileUpload<Cfg extends FileUploadCfg = FileUploadCfg> extends Prime
                 .append('<div class="p-fileupload-filename">' + PrimeFaces.escapeHTML(file.name) + '</div>')
                 .append('<div>' + PrimeFaces.utils.formatBytes(file.size) + '</div>')
                 .append('<div class="p-fileupload-progress"></div>')
-                .append('<div><button class="p-fileupload-cancel p-button p-component p-state-default p-button-icon-only"><span class="p-button-icon-left p-icon p-close-icon p-fileupload-cancel-icon"></span><span class="p-button-text">p-button</span></button></div>')
+                .append('<div><button class="p-fileupload-cancel p-button p-component p-state-default p-button-icon-only"><span class="p-button-icon-left p-icon p-icon-close p-fileupload-cancel-icon"></span><span class="p-button-text">p-button</span></button></div>')
                 .appendTo(this.filesFacet);
 
         if(this.filesFacet.children('.p-fileupload-row').length > 1) {
@@ -1076,8 +1076,8 @@ export class FileUpload<Cfg extends FileUploadCfg = FileUploadCfg> extends Prime
      */
     private renderMessages(): void {
         var markup = '<div class="p-messages p-component p-hidden p-fileupload-messages"><div class="p-messages-error">' +
-                '<a class="p-messages-close" href="#"><span class="p-icon p-close-icon p-messages-close-icon"></span></a>' +
-                '<span class="p-icon p-error-icon p-messages-error-icon"></span>' +
+                '<a class="p-messages-close" href="#"><span class="p-icon p-icon-close p-messages-close-icon"></span></a>' +
+                '<span class="p-icon p-icon-error p-messages-error-icon"></span>' +
                 '<ul></ul>' +
                 '</div></div>';
 

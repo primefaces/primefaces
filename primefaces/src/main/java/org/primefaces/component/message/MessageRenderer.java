@@ -169,7 +169,7 @@ public class MessageRenderer extends UINotificationRenderer<Message> {
 
     protected void encodeIcon(ResponseWriter writer, String severity, String title, boolean iconOnly) throws IOException {
         writer.startElement("span", null);
-        writer.writeAttribute("class", "p-icon p-" + severity + "-icon p-message-" + severity + "-icon", null);
+        writer.writeAttribute("class", "p-icon p-icon-" + severity + " p-message-" + severity + "-icon", null);
         if (iconOnly) {
             writer.writeAttribute("title", title, null);
         }

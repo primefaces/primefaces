@@ -172,7 +172,7 @@ There are two kinds of icons:
 - **Icons the application sets**, e.g. `<p:commandButton icon="pi pi-check"/>` or `<p:menuitem icon="fa fa-home"/>`:
   plain CSS classes of an icon library (PrimeIcons, Font Awesome, ...). They are not part of the theme; the application
   loads the icon library, see [Font Icons](/core/fonticons.md). The icons of the second kind can be used as well,
-  e.g. `icon="p-icon p-trash-icon"`, see [PrimeFaces Internal Icons](/core/fonticons.md?id=primefaces-internal-icons).
+  e.g. `icon="p-icon p-icon-trash"`, see [PrimeFaces Internal Icons](/core/fonticons.md?id=primefaces-internal-icons).
 - **Icons the components draw themselves**: toggler, close, sort, dropdown, pagination, checkbox check, loading, ...
   They come from **icon tokens** (the icon set in `components.css`) and are configured with CSS only.
 
@@ -183,12 +183,13 @@ The rest of this section is about the second kind.
 Every component icon is an SVG image in a token. The components render a semantic icon element:
 
 ```html
-<span class="p-icon p-close-icon p-panel-close-icon"></span>
+<span class="p-icon p-icon-close p-panel-close-icon"></span>
 ```
 
 - `p-icon`: every icon a component draws.
-- `p-close-icon`: the meaning (close, dropdown, search, prev / next, toggle, sort, info / warn / error, ...). Alone with
-  `p-icon` it shows the icon of the icon set (`--p-icon-close`), e.g. in own markup.
+- `p-icon-close`: the meaning (close, dropdown, search, prev / next, sort, info / warn / error, ...). Alone with
+  `p-icon` it shows the icon of the icon set (`--p-icon-close`), e.g. in own markup. Icons without one fixed
+  picture (the togglers) do not have it: `p-icon p-panel-toggle-icon`.
 - `p-panel-close-icon`: the icon of one component, named after the component and its control (usually the token name
   without `--`; where the token block has another name, the class keeps the component name, e.g. `p-growl-close-icon`
   for `--p-toast-close-icon`, `p-selectonemenu-dropdown-icon` for `--p-select-dropdown-icon`). Icons that change with
@@ -215,12 +216,12 @@ So:
 - **Size:** the font size of its element (`1em`). Many components have size tokens for it, e.g.
   `--p-checkbox-icon-size`, `--p-chip-remove-icon-size`, `--p-avatar-icon-size`.
 - No icon font is loaded for them and they need no extra request: the default icons are inlined in `components.css`.
-- **Loading spinner:** `<span class="p-icon p-loading-icon"></span>` is the rotating spinner of the components. It is not
-  bound to Ajax requests, use it for own code as well, e.g. while a REST call runs. Its tokens are `--p-loading-icon` and
-  `--p-loading-icon-animation-duration`. The components add their own class (`p-icon p-loading-icon
+- **Loading spinner:** `<span class="p-icon p-icon-loading"></span>` is the rotating spinner of the components. It is not
+  bound to Ajax requests, use it for own code as well, e.g. while a REST call runs. Its tokens are `--p-icon-loading` and
+  `--p-icon-loading-animation-duration`. The components add their own class (`p-icon p-icon-loading
   p-autocomplete-loading-icon`) to override them for one component only:
-  `.p-autocomplete-loading-icon { --p-loading-icon: url("..."); }`, the same for `p-selectonemenu-loading-icon` and
-  `p-button-loading-icon`. The other spinners have an own icon token, by default `--p-loading-icon`:
+  `.p-autocomplete-loading-icon { --p-icon-loading: url("..."); }`, the same for `p-selectonemenu-loading-icon` and
+  `p-button-loading-icon`. The other spinners have an own icon token, by default `--p-icon-loading`:
   `--p-button-link-loading-icon` (commandLink), `--p-deferred-loading-icon` (also deferred outputPanel),
   `--p-dataview-loading-icon` (dataScroller) and `--p-blockui-loading-icon`.
 
@@ -254,7 +255,7 @@ The icon set (default: [Lucide](https://lucide.dev), ISC license):
 | `--p-icon-top` / `-bottom` | move to top / bottom | `--p-icon-arrow-up` / `-down` / `-left` / `-right` | arrows |
 | `--p-icon-sort` / `-sort-asc` / `-sort-desc` | column sorting | `--p-icon-loading` | loading spinner (rotates) |
 | `--p-icon-plus` / `-minus` | add / remove, zoom | `--p-icon-zoom-in` / `-zoom-out` | zoom |
-| `--p-icon-maximize` / `-restore` | dialog maximize | `--p-icon-show` / `-hide` | password visibility |
+| `--p-icon-minimize` / `-maximize` / `-restore` | dialog minimize, maximize | `--p-icon-show` / `-hide` | password visibility |
 | `--p-icon-edit` / `-trash` | row edit / delete | `--p-icon-options` | menu, options |
 | `--p-icon-calendar` | date picker | `--p-icon-home` | breadcrumb home |
 | `--p-icon-file` | file upload | `--p-icon-star` / `-star-filled` | rating |
@@ -339,7 +340,7 @@ tokens reference the set, so they follow automatically:
 ### Font icons instead of SVG
 
 The tokens take images. To draw a component icon with an icon font, override the `::before` of the icon class (all close
-icons: `.p-close-icon`, one component: `.p-panel-close-icon`):
+icons: `.p-icon-close`, one component: `.p-panel-close-icon`):
 
 ```css
 .p-panel-close-icon::before {

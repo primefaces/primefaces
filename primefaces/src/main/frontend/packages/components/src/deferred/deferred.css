@@ -2,7 +2,7 @@
  * Deferred: p:deferred (layout block | inline, mode load | visible | manual)
  *
  * Until the content is loaded the container holds the loading facet or the default loading indicator
- * <i class="p-deferred-loading p-icon p-loading-icon p-deferred-loading-icon">, centered here (PrimeFaces tokens).
+ * <i class="p-deferred-loading p-icon p-icon-loading p-deferred-loading-icon">, centered here (PrimeFaces tokens).
  * The rotation is the p-spin animation (ajaxstatus/ajaxstatus.css). The deprecated deferred mode of p:outputPanel
  * renders the same indicator.
  */

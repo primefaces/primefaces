@@ -1417,10 +1417,10 @@ rendered with semantic classes:
 
 | Icon | Classes | State |
 | --- | --- | --- |
-| Sort | `p-icon p-sort-icon p-datatable-sort-icon` | `p-datatable-sort-asc-icon` / `p-datatable-sort-desc-icon` on the icon
-| Row toggler (the toggler itself), row group toggler | `p-icon p-toggle-icon p-datatable-row-toggle-icon` | `aria-expanded` of the toggler
-| Row editor | `p-icon p-edit-icon p-datatable-row-edit-icon`, `p-check-icon p-datatable-row-save-icon`, `p-close-icon p-datatable-row-cancel-icon` | -
-| Column reorder indicators | `p-icon p-arrow-down-icon p-datatable-column-reorder-top-icon`, `p-arrow-up-icon p-datatable-column-reorder-bottom-icon` | -
+| Sort | `p-icon p-icon-sort p-datatable-sort-icon` | `p-datatable-sort-asc-icon` / `p-datatable-sort-desc-icon` on the icon
+| Row toggler (the toggler itself), row group toggler | `p-icon p-datatable-row-toggle-icon` | `aria-expanded` of the toggler
+| Row editor | `p-icon p-icon-edit p-datatable-row-edit-icon`, `p-icon-check p-datatable-row-save-icon`, `p-icon-close p-datatable-row-cancel-icon` | -
+| Column reorder indicators | `p-icon p-icon-arrow-down p-datatable-column-reorder-top-icon`, `p-icon-arrow-up p-datatable-column-reorder-bottom-icon` | -
 
 ## Skinning
 DataTable resides in a main container element which `style` and `styleClass` options apply. As skinning

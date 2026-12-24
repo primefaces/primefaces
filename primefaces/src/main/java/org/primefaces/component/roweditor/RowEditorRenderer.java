@@ -60,9 +60,9 @@ public class RowEditorRenderer extends CoreRenderer<RowEditor> {
         }
         String table = parent instanceof TreeTable ? "treetable" : "datatable";
 
-        encodeIcon(writer, "pencil", "p-icon p-edit-icon p-" + table + "-row-edit-icon", component.getEditTitle());
-        encodeIcon(writer, "check", "p-icon p-check-icon p-" + table + "-row-save-icon p-c", component.getSaveTitle());
-        encodeIcon(writer, "close", "p-icon p-close-icon p-" + table + "-row-cancel-icon p-c", component.getCancelTitle());
+        encodeIcon(writer, "pencil", "p-icon p-icon-edit p-" + table + "-row-edit-icon", component.getEditTitle());
+        encodeIcon(writer, "check", "p-icon p-icon-check p-" + table + "-row-save-icon p-c", component.getSaveTitle());
+        encodeIcon(writer, "close", "p-icon p-icon-close p-" + table + "-row-cancel-icon p-c", component.getCancelTitle());
 
         writer.endElement("div");
     }

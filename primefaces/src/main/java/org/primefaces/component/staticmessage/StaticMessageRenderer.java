@@ -113,7 +113,7 @@ public class StaticMessageRenderer extends CoreRenderer<StaticMessage> {
         if (LangUtils.isEmpty(icon)) {
             // secondary and contrast show the info icon (--p-message-secondary-icon: var(--p-icon-info))
             String meaning = "secondary".equals(severity) || "contrast".equals(severity) ? "info" : severity;
-            icon = "p-icon p-" + meaning + "-icon p-message-" + severity + "-icon";
+            icon = "p-icon p-icon-" + meaning + " p-message-" + severity + "-icon";
         }
         else {
             icon = HTML.CUSTOM_ICON_CLASS + " " + icon;

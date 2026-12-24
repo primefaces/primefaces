@@ -95,9 +95,9 @@
 }
 
 /*
- * Icons the components draw themselves: <span class="p-icon p-close-icon p-panel-close-icon">. The generic class draws
+ * Icons the components draw themselves: <span class="p-icon p-icon-close p-panel-close-icon">. The generic class draws
  * the SVG of --_icon as mask in the text color, the component CSS maps its class (and state) to the icon token once:
- * .p-panel-close-icon { --_icon: var(--p-panel-close-icon); }. The meaning class (p-close-icon) is mapped to
+ * .p-panel-close-icon { --_icon: var(--p-panel-close-icon); }. The meaning class (p-icon-close) is mapped to
  * the icon set in icons.css, so applications can use it too. Without --_icon (e.g. an unchecked checkbox) nothing is drawn.
  */
 .p-icon {
@@ -247,9 +247,9 @@
 
 /* an icon becomes the loading spinner (tree / treeTable / row expansion / accordion / fieldset toggler): its ::before
    swaps the icon, the element itself rotates with p-spin (a mask on the rotating element leaks its box edges in Firefox) */
-@keyframes p-loading-icon {
+@keyframes p-icon-loading {
     to {
-        mask-image: var(--p-loading-icon);
+        mask-image: var(--p-icon-loading);
     }
 }
 

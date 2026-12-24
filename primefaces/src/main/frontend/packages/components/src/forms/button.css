@@ -569,7 +569,7 @@ button.p-button::-moz-focus-inner {
         background: currentColor;
         forced-color-adjust: none;
         mask: var(--p-button-link-loading-icon) center / contain no-repeat;
-        animation: p-spin var(--p-loading-icon-animation-duration) linear infinite;
+        animation: p-spin var(--p-icon-loading-animation-duration) linear infinite;
     }
 
     /* a link with an icon: the component puts the spinner .p-commandlink-loading-icon in place of the icon (#15641) */

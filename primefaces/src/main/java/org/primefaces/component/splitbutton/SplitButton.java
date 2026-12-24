@@ -55,8 +55,8 @@ public class SplitButton extends SplitButtonBaseImpl {
     public static final String BUTTON_TEXT_ICON_LEFT_BUTTON_CLASS = "p-button p-component p-state-default p-button-text-icon-left";
     public static final String BUTTON_TEXT_ICON_RIGHT_BUTTON_CLASS = "p-button p-component p-state-default p-button-text-icon-right";
     public static final String MENU_ICON_BUTTON_CLASS = "p-splitbutton-menubutton p-button p-component p-state-default p-button-icon-only";
-    public static final String MENU_ICON_CLASS = "p-button-icon-left p-icon p-dropdown-icon p-splitbutton-dropdown-icon p-c";
-    public static final String FILTER_ICON_CLASS = "p-icon p-search-icon p-splitbutton-filter-icon";
+    public static final String MENU_ICON_CLASS = "p-button-icon-left p-icon p-icon-dropdown p-splitbutton-dropdown-icon p-c";
+    public static final String FILTER_ICON_CLASS = "p-icon p-icon-search p-splitbutton-filter-icon";
     public static final String BUTTON_TEXT_ONLY_BUTTON_CLASS = "p-button p-component p-state-default p-button-text-only";
     public static final String BUTTON_ICON_ONLY_BUTTON_CLASS = "p-button p-component p-state-default p-button-icon-only";
     public static final String SPLITBUTTON_CONTAINER_CLASS = "p-menu p-splitbuttonmenu p-menu-dynamic p-component p-component-content";

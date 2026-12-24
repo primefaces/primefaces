@@ -42,7 +42,7 @@ public class Menu extends MenuBaseImpl {
     public static final String DYNAMIC_CONTAINER_CLASS = "p-menu p-menu-dynamic p-component p-component-content";
     public static final String CONTAINER_MAXHEIGHT_CLASS = "p-menu-dynamic-maxheight";
     public static final String SUBMENU_TITLE_CLASS = "p-component-header";
-    public static final String SUBMENU_HEADER_TOGGLE_ICON_CLASS = "p-icon p-toggle-icon p-menu-toggle-icon";
+    public static final String SUBMENU_HEADER_TOGGLE_ICON_CLASS = "p-icon p-menu-toggle-icon";
     public static final String TOGGLEABLE_MENU_CLASS = "p-menu-toggleable";
     public static final String SUBMENU_CHILD_CLASS = "p-submenu-child";
 }

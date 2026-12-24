@@ -8,7 +8,7 @@
  *         + div.p-speeddial-mask (optional, .p-speeddial-mask-visible)
  * Like PrimeUIX: the main button is a rounded button (button.css), the actions are small rounded secondary buttons.
  * The item / mask / rotate animations keep their fixed timings, like PrimeUIX.
- * Main button icon: the showIcon / hideIcon of the application, without showIcon span.p-icon.p-plus-icon.p-speeddial-show-icon
+ * Main button icon: the showIcon / hideIcon of the application, without showIcon span.p-icon.p-icon-plus.p-speeddial-show-icon
  * (token --p-speeddial-show-icon, rotated by p-speeddial-rotate when opened).
  */
 .p-speeddial {

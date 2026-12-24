@@ -49,7 +49,7 @@ public class Fieldset extends FieldsetBaseImpl {
     public static final String TOGGLEABLE_FIELDSET_CLASS = FIELDSET_CLASS + " p-fieldset-toggleable";
     public static final String CONTENT_CLASS = "p-fieldset-content";
     public static final String LEGEND_CLASS = "p-fieldset-legend p-state-default";
-    public static final String TOGGLER_CLASS = "p-fieldset-toggler p-icon p-toggle-icon p-fieldset-toggle-icon";
+    public static final String TOGGLER_CLASS = "p-fieldset-toggler p-icon p-fieldset-toggle-icon";
 
     @Override
     public void queueEvent(FacesEvent event) {

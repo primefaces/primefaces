@@ -72,8 +72,8 @@ some:
 </p:panel>
 ```
 
-The icons are rendered as `<span class="p-icon p-close-icon p-panel-close-icon">` (`p-toggle-icon p-panel-toggle-icon`,
-`p-options-icon p-panel-menu-icon`); the state of the toggle icon is the `aria-expanded` attribute of the toggler.
+The icons are rendered as `<span class="p-icon p-icon-close p-panel-close-icon">` (`p-panel-toggle-icon`,
+`p-icon-options p-panel-menu-icon`); the state of the toggle icon is the `aria-expanded` attribute of the toggler.
 
 ## Skinning Panel
 Panel resides in a main container which _style_ and _styleClass_ attributes apply. Following is the list of

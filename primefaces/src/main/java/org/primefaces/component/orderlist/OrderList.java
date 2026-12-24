@@ -59,10 +59,10 @@ public class OrderList extends OrderListBaseImpl {
     public static final String MOVE_DOWN_BUTTON_CLASS = "p-orderlist-button-move-down";
     public static final String MOVE_TOP_BUTTON_CLASS = "p-orderlist-button-move-top";
     public static final String MOVE_BOTTOM_BUTTON_CLASS = "p-orderlist-button-move-bottom";
-    public static final String MOVE_UP_BUTTON_ICON_CLASS = "p-icon p-up-icon p-orderlist-move-up-icon";
-    public static final String MOVE_DOWN_BUTTON_ICON_CLASS = "p-icon p-down-icon p-orderlist-move-down-icon";
-    public static final String MOVE_TOP_BUTTON_ICON_CLASS = "p-icon p-top-icon p-orderlist-move-top-icon";
-    public static final String MOVE_BOTTOM_BUTTON_ICON_CLASS = "p-icon p-bottom-icon p-orderlist-move-bottom-icon";
+    public static final String MOVE_UP_BUTTON_ICON_CLASS = "p-icon p-icon-up p-orderlist-move-up-icon";
+    public static final String MOVE_DOWN_BUTTON_ICON_CLASS = "p-icon p-icon-down p-orderlist-move-down-icon";
+    public static final String MOVE_TOP_BUTTON_ICON_CLASS = "p-icon p-icon-top p-orderlist-move-top-icon";
+    public static final String MOVE_BOTTOM_BUTTON_ICON_CLASS = "p-icon p-icon-bottom p-orderlist-move-bottom-icon";
     public static final String CONTROLS_RIGHT_CLASS = "p-orderlist-controls-right";
 
     private Map<String, AjaxBehaviorEvent> customEvents = new HashMap<>(1);

@@ -95,6 +95,7 @@
         --p-icon-options: url("lucide-static/icons/settings.svg");
         --p-icon-home: url("lucide-static/icons/house.svg");
         --p-icon-calendar: url("lucide-static/icons/calendar.svg");
+        --p-icon-minimize: url("lucide-static/icons/minus.svg");
         --p-icon-maximize: url("lucide-static/icons/maximize-2.svg");
         --p-icon-restore: url("lucide-static/icons/minimize-2.svg");
         --p-icon-show: url("lucide-static/icons/eye.svg");

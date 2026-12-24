@@ -44,9 +44,9 @@ export class Messages<Cfg extends MessagesCfg = MessagesCfg> extends PrimeFaces.
             severityContainer = $(
                  '<div class="p-messages-' + msg.severity + '">' +
                     (this.cfg.closable ? '<a href="#" class="p-messages-close" role="button" aria-label="' + closeLabel + '">' +
-                        '<span class="p-icon p-close-icon p-messages-close-icon"></span>' +
+                        '<span class="p-icon p-icon-close p-messages-close-icon"></span>' +
                     '</a>' : '') +
-                    '<span class="p-icon p-' + msg.severity + '-icon p-messages-' + msg.severity + '-icon"></span>' +
+                    '<span class="p-icon p-icon-' + msg.severity + ' p-messages-' + msg.severity + '-icon"></span>' +
                     '<ul>' +
 
                     '</ul>' +

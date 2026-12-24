@@ -248,13 +248,13 @@ export class Organigram<Cfg extends OrganigramCfg = OrganigramCfg> extends Prime
                 this.zoom(this.zoomFactor);
             }
 
-            const zoomIn = $("<tr><td><div class='control zoom-in p-icon p-zoom-in-icon p-organigram-zoom-in-icon' title='Zoom In'>&nbsp;</div></td></tr>").appendTo(controlsTable);
+            const zoomIn = $("<tr><td><div class='control zoom-in p-icon p-icon-zoom-in p-organigram-zoom-in-icon' title='Zoom In'>&nbsp;</div></td></tr>").appendTo(controlsTable);
             zoomIn.on("click", () => {
                 this.zoomFactor! += 0.1;
                 this.zoom(this.zoomFactor!);
             });
 
-            const zoomOut = $("<tr><td><div class='control zoom-out p-icon p-zoom-out-icon p-organigram-zoom-out-icon' title='Zoom Out'>&nbsp;</div></td></tr>").appendTo(controlsTable);
+            const zoomOut = $("<tr><td><div class='control zoom-out p-icon p-icon-zoom-out p-organigram-zoom-out-icon' title='Zoom Out'>&nbsp;</div></td></tr>").appendTo(controlsTable);
             zoomOut.on("click", () => {
                 this.zoomFactor! -= 0.1;
                 this.zoom(this.zoomFactor!);
@@ -379,7 +379,7 @@ export class Organigram<Cfg extends OrganigramCfg = OrganigramCfg> extends Prime
 
             // the icons of the node (collapsedIcon / expandedIcon) are switched, the default toggle icon is the same for
             // both states: its CSS follows the collapsed class of the node
-            const defaultIcon = "p-icon p-toggle-icon p-organigram-toggle-icon";
+            const defaultIcon = "p-icon p-organigram-toggle-icon";
             const collapsedIcon: string = nodeSource.data("collapsed-icon") ? "p-custom-icon " + nodeSource.data("collapsed-icon") : defaultIcon;
             const expandedIcon: string = nodeSource.data("expanded-icon") ? "p-custom-icon " + nodeSource.data("expanded-icon") : defaultIcon;
             const initialIcon = node.hasClass("collapsed") ? collapsedIcon : expandedIcon;

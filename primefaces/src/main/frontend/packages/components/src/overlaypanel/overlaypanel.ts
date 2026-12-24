@@ -104,7 +104,7 @@ export class OverlayPanel<Cfg extends OverlayPanelCfg = OverlayPanelCfg> extends
         this.allowHide = true;
 
         if (this.cfg.showCloseIcon) {
-            this.closerIcon = PrimeFaces.skinCloseAction($('<a href="#" class="p-overlaypanel-close p-state-default"><span class="p-icon p-close-icon p-overlaypanel-close-icon"></span></a>'))
+            this.closerIcon = PrimeFaces.skinCloseAction($('<a href="#" class="p-overlaypanel-close p-state-default"><span class="p-icon p-icon-close p-overlaypanel-close-icon"></span></a>'))
                 .appendTo(this.jq);
         }
 

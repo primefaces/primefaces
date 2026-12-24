@@ -68,10 +68,10 @@ public class FileUpload extends FileUploadBaseImpl {
     public static final String UPLOAD_BUTTON_CLASS = "p-fileupload-upload";
     public static final String CANCEL_BUTTON_CLASS = "p-fileupload-cancel";
     public static final String BUTTON_ICON_ONLY = "p-fileupload-icon-only";
-    public static final String CHOOSE_ICON_CLASS = "p-button-icon-left p-icon p-plus-icon p-fileupload-choose-icon p-c";
-    public static final String UPLOAD_ICON_CLASS = "p-button-icon-left p-icon p-upload-icon p-fileupload-upload-icon p-c";
-    public static final String CANCEL_ICON_CLASS = "p-button-icon-left p-icon p-close-icon p-fileupload-cancel-icon p-c";
-    public static final String DRAG_OVERLAY_ICON_CLASS = "p-icon p-upload-icon p-fileupload-drag-overlay-icon";
+    public static final String CHOOSE_ICON_CLASS = "p-button-icon-left p-icon p-icon-plus p-fileupload-choose-icon p-c";
+    public static final String UPLOAD_ICON_CLASS = "p-button-icon-left p-icon p-icon-upload p-fileupload-upload-icon p-c";
+    public static final String CANCEL_ICON_CLASS = "p-button-icon-left p-icon p-icon-close p-fileupload-cancel-icon p-c";
+    public static final String DRAG_OVERLAY_ICON_CLASS = "p-icon p-icon-upload p-fileupload-drag-overlay-icon";
 
     public static final String CONTAINER_CLASS_SIMPLE = "p-fileupload-simple p-component";
     public static final String FILENAME_CLASS = "p-fileupload-filename";

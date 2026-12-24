@@ -65,8 +65,8 @@ public class DataView extends DataViewBaseImpl {
     public static final String CONTENT_CLASS = "p-dataview-content p-component-content";
     public static final String BUTTON_CONTAINER_CLASS = "p-dataview-layout-options p-selectonebutton p-buttonset";
     public static final String BUTTON_CLASS = "p-button p-button-icon-only p-state-default";
-    public static final String LIST_LAYOUT_ICON_CLASS = "p-button-icon-left p-icon p-list-icon p-dataview-list-layout-icon p-c";
-    public static final String GRID_LAYOUT_ICON_CLASS = "p-button-icon-left p-icon p-grid-icon p-dataview-grid-layout-icon p-c";
+    public static final String LIST_LAYOUT_ICON_CLASS = "p-button-icon-left p-icon p-icon-list p-dataview-list-layout-icon p-c";
+    public static final String GRID_LAYOUT_ICON_CLASS = "p-button-icon-left p-icon p-icon-grid p-dataview-grid-layout-icon p-c";
     public static final String LIST_LAYOUT_CONTAINER_CLASS = "p-dataview-list-container";
     public static final String ROW_CLASS = "p-dataview-row";
     public static final String GRID_LAYOUT_ROW_CLASS = "p-dataview-row";

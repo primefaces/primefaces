@@ -129,7 +129,7 @@ export class Log<Cfg extends LogCfg = LogCfg> extends PrimeFaces.component.BaseC
      * @param msg Message to log
      */
     info(msg: string): void {
-        this.add(msg, 'info', 'p-icon p-info-icon p-log-info-icon');
+        this.add(msg, 'info', 'p-icon p-icon-info p-log-info-icon');
     }
 
     /**
@@ -137,7 +137,7 @@ export class Log<Cfg extends LogCfg = LogCfg> extends PrimeFaces.component.BaseC
      * @param msg Message to log
      */
     warn(msg: string): void {
-        this.add(msg, 'warn', 'p-icon p-warn-icon p-log-warn-icon');
+        this.add(msg, 'warn', 'p-icon p-icon-warn p-log-warn-icon');
     }
 
     /**
@@ -145,7 +145,7 @@ export class Log<Cfg extends LogCfg = LogCfg> extends PrimeFaces.component.BaseC
      * @param msg Message to log
      */
     debug(msg: string): void {
-        this.add(msg, 'debug', 'p-icon p-search-icon p-log-debug-icon');
+        this.add(msg, 'debug', 'p-icon p-icon-search p-log-debug-icon');
     }
 
     /**
@@ -153,7 +153,7 @@ export class Log<Cfg extends LogCfg = LogCfg> extends PrimeFaces.component.BaseC
      * @param msg Message to log
      */
     error(msg: string): void {
-        this.add(msg, 'error', 'p-icon p-error-icon p-log-error-icon');
+        this.add(msg, 'error', 'p-icon p-icon-error p-log-error-icon');
     }
 
     /**

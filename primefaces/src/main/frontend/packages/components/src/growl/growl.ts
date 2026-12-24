@@ -114,8 +114,8 @@ export class Growl<Cfg extends GrowlCfg = GrowlCfg> extends PrimeFaces.component
     renderMessage(msg: PrimeFaces.FacesMessage): void {
         let markup = '<div class="p-growl-item-container p-state-highlight p-hidden p-growl-' + msg.severity + '">';
         markup += '<div role="alert" class="p-growl-item">';
-        markup += '<div class="p-growl-icon-close p-icon p-close-icon p-growl-close-icon" style="display:none"></div>';
-        markup += '<span class="p-growl-image p-growl-image-' + msg.severity + ' p-icon p-' + msg.severity + '-icon p-growl-' + msg.severity + '-icon"></span>';
+        markup += '<div class="p-growl-icon-close p-icon p-icon-close p-growl-close-icon" style="display:none"></div>';
+        markup += '<span class="p-growl-image p-growl-image-' + msg.severity + ' p-icon p-icon-' + msg.severity + ' p-growl-' + msg.severity + '-icon"></span>';
         // GitHub #5153 for screen readers
         markup += '<span class="p-growl-severity p-hidden-accessible">' + this.getAriaLabel(`messages.${PrimeFaces.utils.toRootUpperCase(msg.severity)}`) + '</span>';
         markup += '<div class="p-growl-message">';

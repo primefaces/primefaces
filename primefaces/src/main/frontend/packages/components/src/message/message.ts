@@ -57,14 +57,14 @@ export class Message<Cfg extends MessageCfg = MessageCfg> extends PrimeFaces.com
             this.jq.addClass('p-message-error p-component');
 
             if (display === 'both') {
-                this.jq.append('<div><span class="p-icon p-error-icon p-message-error-icon"></span><span class="p-message-error-detail">' + PrimeFaces.escapeHTML(msg.detail) + '</span></div>');
+                this.jq.append('<div><span class="p-icon p-icon-error p-message-error-icon"></span><span class="p-message-error-detail">' + PrimeFaces.escapeHTML(msg.detail) + '</span></div>');
             }
             else if (display === 'text') {
                 this.jq.append('<span class="p-message-error-detail">' + PrimeFaces.escapeHTML(msg.detail) + '</span>');
             }
             else if (display === 'icon') {
                 this.jq.addClass('p-message-icon-only')
-                    .append('<span class="p-icon p-error-icon p-message-error-icon" title="' + PrimeFaces.escapeHTML(msg.detail) + '"></span>');
+                    .append('<span class="p-icon p-icon-error p-message-error-icon" title="' + PrimeFaces.escapeHTML(msg.detail) + '"></span>');
             }
         }
         else {

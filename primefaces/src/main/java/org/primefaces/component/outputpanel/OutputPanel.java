@@ -41,7 +41,7 @@ public class OutputPanel extends OutputPanelBaseImpl {
 
     public static final String CONTAINER_CLASS = "p-outputpanel p-component";
     // the loading indicator is styled by p:deferred
-    public static final String LOADING_CLASS = "p-deferred-loading p-icon p-loading-icon p-deferred-loading-icon";
+    public static final String LOADING_CLASS = "p-deferred-loading p-icon p-icon-loading p-deferred-loading-icon";
 
     public boolean isContentLoadRequest(FacesContext context) {
         String clientId = getClientId(context);

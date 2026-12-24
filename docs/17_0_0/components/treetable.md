@@ -126,9 +126,9 @@ information.
 
 ## Icons
 The icons the tree table draws itself are icon tokens of the theme (see [Theming](/core/theming.md?id=icons)): the node
-toggler `<span class="p-treetable-toggler p-icon p-toggle-icon p-treetable-toggle-icon">` (`--p-treetable-toggle-collapsed-icon`
+toggler `<span class="p-treetable-toggler p-icon p-treetable-toggle-icon">` (`--p-treetable-toggle-collapsed-icon`
 / `--p-treetable-toggle-expanded-icon`, the state is `aria-expanded` of the row), the sort icon
-`p-icon p-sort-icon p-treetable-sort-icon` (state classes `p-treetable-sort-asc-icon` / `p-treetable-sort-desc-icon`) and
+`p-icon p-icon-sort p-treetable-sort-icon` (state classes `p-treetable-sort-asc-icon` / `p-treetable-sort-desc-icon`) and
 the row editor icons `p-treetable-row-edit-icon`, `p-treetable-row-save-icon`, `p-treetable-row-cancel-icon`.
 
 ## Skinning

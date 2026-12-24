@@ -139,7 +139,7 @@ public class MessagesRenderer extends UINotificationRenderer<Messages> {
 
         if (component.isShowIcon()) {
             writer.startElement("span", null);
-            writer.writeAttribute("class", "p-icon p-" + severity + "-icon " + styleClassPrefix + "-icon", null);
+            writer.writeAttribute("class", "p-icon p-icon-" + severity + " " + styleClassPrefix + "-icon", null);
             writer.endElement("span");
         }
 

@@ -164,7 +164,7 @@ export class Galleria<Cfg extends GalleriaCfg = GalleriaCfg> extends PrimeFaces.
         if (this.cfg.fullScreen) {
             $('<button type="button" class="p-galleria-close p-galleria-link"></button>')
                 .attr('aria-label', PrimeFaces.getAriaLabel('close'))
-                .append('<span class="p-button-icon-left p-icon p-close-icon p-galleria-close-icon"></span>')
+                .append('<span class="p-button-icon-left p-icon p-icon-close p-galleria-close-icon"></span>')
                 .prependTo(this.jq)
                 .on('click.galleria', () => this.hide());
         }
@@ -377,7 +377,7 @@ class GalleriaItems {
         const navigator = (type: 'prev' | 'next') => $('<button type="button" class="p-galleria-item-nav p-galleria-link"></button>')
             .addClass('p-galleria-item-' + type)
             .attr('aria-label', PrimeFaces.getAriaLabel(type === 'prev' ? 'previous' : 'next'))
-            .append('<span class="p-galleria-item-' + type + '-icon p-icon p-' + type + '-icon p-galleria-' + type + '-icon"></span>');
+            .append('<span class="p-galleria-item-' + type + '-icon p-icon p-icon-' + type + ' p-galleria-' + type + '-icon"></span>');
         this.prevButton = cfg.showItemNavigators ? navigator('prev') : $();
         this.nextButton = cfg.showItemNavigators ? navigator('next') : $();
 
@@ -511,7 +511,7 @@ class GalleriaThumbnails {
          */
         const navigator = (type: 'prev' | 'next', icon: 'prev' | 'next' | 'up' | 'down') => $('<button type="button" class="p-galleria-link"></button>')
             .addClass('p-galleria-thumbnail-' + type)
-            .append('<span class="p-galleria-thumbnail-nav-icon p-icon p-' + icon + '-icon p-galleria-thumbnail-' + icon + '-icon"></span>');
+            .append('<span class="p-galleria-thumbnail-nav-icon p-icon p-icon-' + icon + ' p-galleria-thumbnail-' + icon + '-icon"></span>');
         this.prevButton = cfg.showThumbnailNavigators ? navigator('prev', vertical ? 'up' : 'prev') : $();
         this.nextButton = cfg.showThumbnailNavigators ? navigator('next', vertical ? 'down' : 'next') : $();
 

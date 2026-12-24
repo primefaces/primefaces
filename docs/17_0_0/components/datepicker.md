@@ -202,8 +202,8 @@ for all date pickers or on a style class for some (the panel is appended to the 
 }
 ```
 
-The icons are rendered as `<span class="p-icon p-calendar-icon p-datepicker-dropdown-icon">` (`p-prev-icon
-p-datepicker-prev-icon`, `p-next-icon p-datepicker-next-icon`, `p-up-icon p-datepicker-increment-icon`, `p-down-icon
+The icons are rendered as `<span class="p-icon p-icon-calendar p-datepicker-dropdown-icon">` (`p-icon-prev
+p-datepicker-prev-icon`, `p-icon-next p-datepicker-next-icon`, `p-icon-up p-datepicker-increment-icon`, `p-icon-down
 p-datepicker-decrement-icon`).
 
 ## Skinning

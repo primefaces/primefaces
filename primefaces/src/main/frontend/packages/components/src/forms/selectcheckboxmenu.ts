@@ -1344,7 +1344,7 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
         }
 
         const itemDisplayMarkup = `<li class="p-selectcheckboxmenu-token p-state-active" data-item-value="${PrimeFaces.escapeHTML(input.val() as string)}">` +
-                                `<span class="p-selectcheckboxmenu-token-icon p-icon p-close-icon p-selectcheckboxmenu-chip-remove-icon"></span>` +
+                                `<span class="p-selectcheckboxmenu-token-icon p-icon p-icon-close p-selectcheckboxmenu-chip-remove-icon"></span>` +
                                 `<span class="p-selectcheckboxmenu-token-label">${label}</span></li>`;
 
         if (items.filter('[class="p-selectcheckboxmenu-emptylabel"]').length) {

@@ -43,5 +43,5 @@ public class SlideMenu extends SlideMenuBaseImpl {
     public static final String WRAPPER_CLASS = "p-slidemenu-wrapper";
     public static final String CONTENT_CLASS = "p-slidemenu-content";
     public static final String BACKWARD_CLASS = "p-slidemenu-backward";
-    public static final String BACKWARD_ICON_CLASS = "p-menuitem-icon p-icon p-prev-icon p-slidemenu-back-icon";
+    public static final String BACKWARD_ICON_CLASS = "p-menuitem-icon p-icon p-icon-prev p-slidemenu-back-icon";
 }

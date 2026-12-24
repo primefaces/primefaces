@@ -29,7 +29,7 @@ Look into [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../
     * The jQuery TouchSwipe plugin was removed, swipe and long tap are `PrimeFaces.interactions.swipe` (pointer events).
 * PrimeIcons removed
     * PrimeFaces does not ship PrimeIcons anymore, applications that use `pi pi-*` classes add the icon font themselves, see [Font Icons](/core/fonticons.md).
-    * The icons the components draw themselves can be used in applications as well: `icon="p-icon p-trash-icon"`, see [PrimeFaces Internal Icons](/core/fonticons.md?id=primefaces-internal-icons).
+    * The icons the components draw themselves can be used in applications as well: `icon="p-icon p-icon-trash"`, see [PrimeFaces Internal Icons](/core/fonticons.md?id=primefaces-internal-icons).
 * Calendar removed
     * `p:calendar` (based on the jQuery UI datepicker) was removed, use [DatePicker](/components/datepicker.md) instead, see [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../migrationguide/17_0_0?id=calendar).
 * Tag

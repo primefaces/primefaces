@@ -368,10 +368,10 @@ The toggle and filter icons are icon tokens of the theme (see [Theming](/core/th
 }
 ```
 
-The toggler is rendered as `<span class="p-tree-toggler p-icon p-toggle-icon p-tree-toggle-icon">`, its state is
+The toggler is rendered as `<span class="p-tree-toggler p-icon p-tree-toggle-icon">`, its state is
 `aria-expanded` of the node (`li`); horizontal: `p-tree-horizontal-toggle-icon` (`--p-tree-horizontal-toggle-collapsed-icon`
 / `--p-tree-horizontal-toggle-expanded-icon`), the state is the `p-treenode-collapsed` class of the node. The filter
-icon is `p-icon p-search-icon p-tree-filter-icon` (`--p-tree-filter-icon`).
+icon is `p-icon p-icon-search p-tree-filter-icon` (`--p-tree-filter-icon`).
 
 ## Skinning
 Tree resides in a container element which `style` and `styleClass` options apply. Following is the list of

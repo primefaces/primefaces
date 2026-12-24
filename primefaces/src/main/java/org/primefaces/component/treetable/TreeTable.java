@@ -89,7 +89,7 @@ public class TreeTable extends TreeTableBaseImpl {
     public static final String SORTABLE_COLUMN_HEADER_CLASS = "p-state-default p-sortable-column";
     public static final String ROW_CLASS = "p-component-content";
     public static final String SELECTED_ROW_CLASS = "p-component-content p-state-highlight p-selected";
-    public static final String TOGGLER_CLASS = "p-treetable-toggler p-icon p-toggle-icon p-treetable-toggle-icon p-c";
+    public static final String TOGGLER_CLASS = "p-treetable-toggler p-icon p-treetable-toggle-icon p-c";
     public static final String SCROLLABLE_CONTAINER_CLASS = "p-treetable-scrollable";
     public static final String SCROLLABLE_HEADER_CLASS = "p-component-header p-treetable-scrollable-header";
     public static final String SCROLLABLE_HEADER_BOX_CLASS = "p-treetable-scrollable-header-box";
@@ -101,7 +101,7 @@ public class TreeTable extends TreeTableBaseImpl {
     public static final String INDENT_CLASS = "p-treetable-indent";
     public static final String EMPTY_MESSAGE_ROW_CLASS = "p-component-content p-treetable-empty-message";
     public static final String PARTIAL_SELECTED_CLASS = "p-treetable-partialselected";
-    public static final String SORTABLE_COLUMN_ICON_CLASS = "p-sortable-column-icon p-icon p-sort-icon p-treetable-sort-icon";
+    public static final String SORTABLE_COLUMN_ICON_CLASS = "p-sortable-column-icon p-icon p-icon-sort p-treetable-sort-icon";
     public static final String SORTABLE_COLUMN_ASCENDING_ICON_CLASS = SORTABLE_COLUMN_ICON_CLASS + " p-treetable-sort-asc-icon";
     public static final String SORTABLE_COLUMN_DESCENDING_ICON_CLASS = SORTABLE_COLUMN_ICON_CLASS + " p-treetable-sort-desc-icon";
     public static final String SORTABLE_PRIORITY_CLASS = "p-sortable-column-badge p-hidden";

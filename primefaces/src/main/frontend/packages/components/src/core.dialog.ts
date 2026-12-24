@@ -140,15 +140,15 @@ export class DialogHandler {
         const titlebar = $('<div class="p-dialog-titlebar p-component-header"><span id="' + dialogId + '_title" class="p-dialog-title"></span></div>').appendTo(box);
 
         if (cfg.options.closable !== false) {
-            titlebar.append('<a class="p-dialog-titlebar-icon p-dialog-titlebar-close" href="#" role="button"><span class="p-icon p-close-icon p-dialog-close-icon"></span></a>');
+            titlebar.append('<a class="p-dialog-titlebar-icon p-dialog-titlebar-close" href="#" role="button"><span class="p-icon p-icon-close p-dialog-close-icon"></span></a>');
         }
 
         if (cfg.options.minimizable) {
-            titlebar.append('<a class="p-dialog-titlebar-icon p-dialog-titlebar-minimize" href="#" role="button"><span class="p-icon p-minimize-icon p-dialog-minimize-icon"></span></a>');
+            titlebar.append('<a class="p-dialog-titlebar-icon p-dialog-titlebar-minimize" href="#" role="button"><span class="p-icon p-icon-minimize p-dialog-minimize-icon"></span></a>');
         }
 
         if (cfg.options.maximizable) {
-            titlebar.append('<a class="p-dialog-titlebar-icon p-dialog-titlebar-maximize" href="#" role="button"><span class="p-icon p-maximize-icon p-dialog-maximize-icon"></span></a>');
+            titlebar.append('<a class="p-dialog-titlebar-icon p-dialog-titlebar-maximize" href="#" role="button"><span class="p-icon p-icon-maximize p-dialog-maximize-icon"></span></a>');
         }
 
         var iframeStyleClass = cfg.options.iframeStyleClass || '';
@@ -395,7 +395,7 @@ export class DialogHandler {
         if (!this.messageDialog) {
             $('<div id="primefacesmessagedlg" class="p-message-dialog p-dialog p-component p-hidden-container"></div>')
                 .append($('<div class="p-dialog-box p-component-content"></div>').append('<div class="p-dialog-titlebar p-component-header"><span class="p-dialog-title"></span>' +
-                    '<a class="p-dialog-titlebar-icon p-dialog-titlebar-close" href="#" role="button"><span class="p-icon p-close-icon p-dialog-close-icon"></span></a></div>' +
+                    '<a class="p-dialog-titlebar-icon p-dialog-titlebar-close" href="#" role="button"><span class="p-icon p-icon-close p-dialog-close-icon"></span></a></div>' +
                     '<div class="p-dialog-content p-component-content" style="height: auto;"></div>'))
                 .appendTo(document.body);
 
@@ -417,7 +417,7 @@ export class DialogHandler {
 
         var detailHtml = msg.detail ? msg.detail.split(/\r\n|\n|\r/g).map(function (line) { return escape ? PrimeFaces.escapeHTML(line) : line; }).join("<br>") : "";
         var severity = (msg.severity.split(' ')[0] ?? "INFO").toLowerCase();
-        this.messageDialog.content.html('').append('<span class="p-dialog-message p-icon p-' + severity + '-icon p-dialog-' + severity + '-icon"></span>')
+        this.messageDialog.content.html('').append('<span class="p-dialog-message p-icon p-icon-' + severity + ' p-dialog-' + severity + '-icon"></span>')
             .append('<span class="p-dialog-message-content"></span>');
         this.messageDialog.content.children('.p-dialog-message-content').append(detailHtml);
         this.messageDialog.show();

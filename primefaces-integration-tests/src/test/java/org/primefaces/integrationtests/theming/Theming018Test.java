@@ -39,7 +39,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The PrimeFaces Internal Icons (the icon set of the theme) used by the application: <code>icon="p-icon p-trash-icon"</code>.
+ * The PrimeFaces Internal Icons (the icon set of the theme) used by the application: <code>icon="p-icon p-icon-trash"</code>.
  */
 class Theming018Test extends AbstractThemingTest {
 
@@ -52,7 +52,7 @@ class Theming018Test extends AbstractThemingTest {
             + "  Array.from(rules).forEach(function(r) {"
             + "    if (r.style) {"
             + "      Array.from(r.style).forEach(function(p) {"
-            + "        if (p.startsWith('--p-icon-') && p !== '--p-icon-size') { names.add(p.substring('--p-icon-'.length)); }"
+            + "        if (p.startsWith('--p-icon-') && !p.match(/-(size|animation-duration)$/)) { names.add(p.substring('--p-icon-'.length)); }"
             + "      });"
             + "    }"
             + "    if (r.cssRules) { collect(r.cssRules); }"
@@ -64,7 +64,7 @@ class Theming018Test extends AbstractThemingTest {
     private static final String UNMAPPED_SCRIPT = ""
             + "return arguments[0].filter(function(name) {"
             + "  var icon = document.createElement('i');"
-            + "  icon.className = 'p-icon p-' + name + '-icon';"
+            + "  icon.className = 'p-icon p-icon-' + name;"
             + "  document.body.appendChild(icon);"
             + "  var style = getComputedStyle(icon);"
             + "  var token = style.getPropertyValue('--p-icon-' + name).trim();"
@@ -92,7 +92,7 @@ class Theming018Test extends AbstractThemingTest {
     @DisplayName("Theming: an internal icon as icon of a component, the icon token of a component only changes its own icon")
     void iconOfComponent(Page page) {
         // Assert: drawn as icon of the button
-        assertEquals("p-custom-icon p-button-icon-left p-c p-icon p-trash-icon", page.buttonIcon.getAttribute("class"));
+        assertEquals("p-custom-icon p-button-icon-left p-c p-icon p-icon-trash", page.buttonIcon.getAttribute("class"));
         assertTrue(pseudoMaskImage(page.buttonIcon, "::before").startsWith("url("), "button icon not drawn");
         assertEquals(pseudoMaskImage(page.icon, "::before"), pseudoMaskImage(page.panelIcon, "::before"));
 

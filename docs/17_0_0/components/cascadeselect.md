@@ -109,4 +109,4 @@ structural style classes;
 
 All colors, sizes and icons are tokens of the theme (`--p-cascadeselect-*`, see [Theming](/core/theming.md)); the dropdown
 and group icons are `--p-cascadeselect-dropdown-icon` and `--p-cascadeselect-group-icon`
-(`<span class="p-icon p-dropdown-icon p-cascadeselect-dropdown-icon">`).
+(`<span class="p-icon p-icon-dropdown p-cascadeselect-dropdown-icon">`).

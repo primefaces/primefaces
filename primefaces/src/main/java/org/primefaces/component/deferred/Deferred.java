@@ -52,7 +52,7 @@ public class Deferred extends DeferredBaseImpl {
     public static final String CONTAINER_CLASS = "p-deferred p-component";
     public static final String MANUAL_CLASS = "p-deferred-manual";
     public static final String PLACEHOLDER_CLASS = "p-deferred-placeholder";
-    public static final String LOADING_CLASS = "p-deferred-loading p-icon p-loading-icon p-deferred-loading-icon";
+    public static final String LOADING_CLASS = "p-deferred-loading p-icon p-icon-loading p-deferred-loading-icon";
 
     private static final String CONTENT_LOADED = "contentLoaded";
 

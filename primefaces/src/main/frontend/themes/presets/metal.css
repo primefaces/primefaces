@@ -278,6 +278,7 @@
         --p-focus-ring-shadow: 0 0 0 4px color-mix(in srgb, var(--p-primary-color) 20%, transparent);
         --p-disabled-opacity: 0.6;
         --p-icon-size: calc(var(--p-typography-font-size) * 8 / 7);
+        --p-icon-loading-animation-duration: 0.8s;
         --p-primary-base: #3f3f46;
         --p-primary-50: color-mix(in oklch, var(--p-primary-base), white 92%);
         --p-primary-100: color-mix(in oklch, var(--p-primary-base), white 84%);
@@ -663,10 +664,10 @@
         --p-blockui-content-shadow: var(--p-overlay-popover-shadow);
         --p-blockui-light-mask-background: light-dark(color-mix(in srgb, var(--p-surface-0), transparent 50%), color-mix(in srgb, var(--p-surface-950), transparent 70%));
         --p-blockui-light-mask-color: var(--p-primary-color);
-        --p-blockui-loading-icon: var(--p-loading-icon);
+        --p-blockui-loading-icon: var(--p-icon-loading);
         --p-blockui-loading-icon-size: calc(var(--p-icon-size) * 16 / 7);
         --p-blockui-loading-icon-color: var(--p-blockui-mask-color);
-        --p-blockui-loading-icon-animation-duration: var(--p-loading-icon-animation-duration);
+        --p-blockui-loading-icon-animation-duration: var(--p-icon-loading-animation-duration);
     }
 
     /* breadcrumb */
@@ -882,7 +883,7 @@
         --p-button-link-color: var(--p-primary-color);
         --p-button-link-hover-color: var(--p-primary-color);
         --p-button-link-active-color: var(--p-primary-color);
-        --p-button-link-loading-icon: var(--p-loading-icon);
+        --p-button-link-loading-icon: var(--p-icon-loading);
         --p-button-link-loading-icon-gap: 0.375rem;
         --p-button-dropdown-icon: var(--p-icon-dropdown);
     }
@@ -1364,8 +1365,8 @@
         --p-dataview-loader-padding: 0.625rem 0.875rem;
         --p-dataview-loading-icon-size: calc(var(--p-icon-size) * 2);
         --p-dataview-loading-icon-color: var(--p-text-muted-color);
-        --p-dataview-loading-icon: var(--p-loading-icon);
-        --p-dataview-loading-icon-animation-duration: var(--p-loading-icon-animation-duration);
+        --p-dataview-loading-icon: var(--p-icon-loading);
+        --p-dataview-loading-icon-animation-duration: var(--p-icon-loading-animation-duration);
     }
 
     /* datepicker */
@@ -1473,8 +1474,8 @@
         --p-deferred-loading-padding: 1rem;
         --p-deferred-loading-icon-size: calc(var(--p-icon-size) * 16 / 7);
         --p-deferred-loading-icon-color: var(--p-text-muted-color);
-        --p-deferred-loading-icon: var(--p-loading-icon);
-        --p-deferred-loading-icon-animation-duration: var(--p-loading-icon-animation-duration);
+        --p-deferred-loading-icon: var(--p-icon-loading);
+        --p-deferred-loading-icon-animation-duration: var(--p-icon-loading-animation-duration);
     }
 
     /* diagram */
@@ -1512,7 +1513,7 @@
         --p-dialog-footer-padding: 0 var(--p-overlay-modal-padding) var(--p-overlay-modal-padding) var(--p-overlay-modal-padding);
         --p-dialog-footer-gap: 0.375rem;
         --p-dialog-close-icon: var(--p-icon-close);
-        --p-dialog-minimize-icon: var(--p-icon-minus);
+        --p-dialog-minimize-icon: var(--p-icon-minimize);
         --p-dialog-unminimize-icon: var(--p-icon-plus);
         --p-dialog-maximize-icon: var(--p-icon-maximize);
         --p-dialog-unmaximize-icon: var(--p-icon-restore);
@@ -2099,12 +2100,6 @@
         --p-listbox-checkmark-color: var(--p-list-option-color);
         --p-listbox-checkmark-gutter-start: -0.25rem;
         --p-listbox-option-striped-background: var(--p-list-option-striped-background);
-    }
-
-    /* loading */
-    :root, [data-p-scope] {
-        --p-loading-icon: var(--p-icon-loading);
-        --p-loading-icon-animation-duration: 0.8s;
     }
 
     /* log */
