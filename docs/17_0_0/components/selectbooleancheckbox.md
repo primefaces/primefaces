@@ -23,7 +23,7 @@ the list of structural style classes;
 
 | Class | Applies | 
 | --- | --- | 
-.p-chkbox | Main container element.
-.p-chkbox-box | Container of checkbox icon.
-.p-chkbox-icon | Checkbox icon.
+.p-checkbox | Main container element.
+.p-checkbox-box | Container of checkbox icon.
+.p-checkbox-icon | Checkbox icon.
 

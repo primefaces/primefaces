@@ -54,7 +54,7 @@ public class SelectManyMenu extends SelectManyMenuBaseImpl {
     public static final String LIST_CONTAINER_CLASS = "p-selectlistbox-listcontainer";
     public static final String LIST_CLASS = "p-selectlistbox-list";
     public static final String ITEM_CLASS = "p-selectlistbox-item";
-    public static final String CHECKBOX_CLASS = "p-selectlistbox-chkbox";
+    public static final String CHECKBOX_CLASS = "p-selectlistbox-checkbox";
     public static final String FILTER_CONTAINER_CLASS = "p-selectlistbox-filter-container";
     public static final String FILTER_CLASS = "p-selectlistbox-filter p-inputfield p-component p-state-default";
     public static final String FILTER_ICON_CLASS = "p-icon p-icon-search p-selectlistbox-filter-icon";

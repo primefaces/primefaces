@@ -119,12 +119,12 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
         const showSelectAll = this.cfg.showSelectAll !== false; // default to true
         if (showSelectAll) {
             this.selectAllCheckbox = $('<li class="p-columntoggler-all">' +
-                '<div class="p-chkbox p-component">' +
-                '<div role="checkbox" tabindex="0" aria-checked="true" aria-label="' + this.getAriaLabel('selectAll') + '" class="p-chkbox-box p-component p-state-default p-state-active">' +
-                '<span class="p-chkbox-icon p-icon p-checkbox-icon p-checkbox-checked-icon"></span></div></div>' +
+                '<div class="p-checkbox p-component">' +
+                '<div role="checkbox" tabindex="0" aria-checked="true" aria-label="' + this.getAriaLabel('selectAll') + '" class="p-checkbox-box p-component p-state-default p-state-active">' +
+                '<span class="p-icon p-checkbox-icon p-checkbox-checked-icon"></span></div></div>' +
                 '</li>');
             this.selectAllCheckbox.appendTo(this.itemContainer);
-            this.selectAllCheckbox = this.selectAllCheckbox.find('> .p-chkbox > .p-chkbox-box');
+            this.selectAllCheckbox = this.selectAllCheckbox.find('> .p-checkbox > .p-checkbox-box');
         } else {
             this.selectAllCheckbox = null;
         }
@@ -133,8 +133,8 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
         for (let i = 0; i < this.columns.length; i++) {
             const column = this.columns.eq(i),
                 hidden = column.hasClass('p-hidden'),
-                boxClass = hidden ? 'p-chkbox-box p-component p-state-default' : 'p-chkbox-box p-component p-state-default p-state-active',
-                iconClass = (hidden) ? 'p-chkbox-icon p-icon p-checkbox-icon' : 'p-chkbox-icon p-icon p-checkbox-icon p-checkbox-checked-icon',
+                boxClass = hidden ? 'p-checkbox-box p-component p-state-default' : 'p-checkbox-box p-component p-state-default p-state-active',
+                iconClass = (hidden) ? 'p-icon p-checkbox-icon' : 'p-icon p-checkbox-icon p-checkbox-checked-icon',
                 columnChildren = column.children('.p-column-title').clone(),
                 columnTogglerCheckboxId = this.tableId + "_columnTogglerChkbx" + i;
             columnChildren.find('script').remove(); // GitHub #9647 remove scripts
@@ -149,7 +149,7 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
             this.hasPriorityColumns = column.is('[class*="p-column-p-"]');
 
             const item = $('<li class="p-columntoggler-item">' +
-                '<div class="p-chkbox p-component">' +
+                '<div class="p-checkbox p-component">' +
                 '<div role="checkbox" tabindex="0" aria-checked="' + !hidden + '" aria-labelledby="' + columnTogglerCheckboxId + '" class="' + boxClass + '">' +
                 '<span class="' + iconClass + '"></span></div></div>' +
                 '<label id="' + columnTogglerCheckboxId + '">' + PrimeFaces.escapeHTML(columnTitle) + '</label></li>').data('column', column.attr('id') as string);
@@ -167,7 +167,7 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
             if (hidden && this.selectAllCheckbox) {
                 this.selectAllCheckbox
                     .removeClass('p-state-active').attr('aria-label', this.getAriaLabel('unselectAll')).attr('aria-checked', 'false')
-                    .children('.p-chkbox-icon').removeClass('p-checkbox-checked-icon');
+                    .children('.p-checkbox-icon').removeClass('p-checkbox-checked-icon');
             }
 
             item.appendTo(this.itemContainer);
@@ -200,7 +200,7 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
         });
 
         //checkboxes
-        this.itemContainer.find('> .p-columntoggler-item > .p-chkbox > .p-chkbox-box').on('mouseenter.columnToggler', (e) => {
+        this.itemContainer.find('> .p-columntoggler-item > .p-checkbox > .p-checkbox-box').on('mouseenter.columnToggler', (e) => {
             $(e.currentTarget).addClass('p-state-hover');
         }).on('mouseleave.columnToggler', (e) => {
             $(e.currentTarget).removeClass('p-state-hover');
@@ -228,7 +228,7 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
             }).on('keydown.columnToggler', (e) => {
                 switch ((e as JQuery.TriggeredEvent & { code?: string }).code) {
                     case 'Tab': {
-                        const inputs = this.itemContainer.find('> .p-columntoggler-item > .p-chkbox > .p-chkbox-box');
+                        const inputs = this.itemContainer.find('> .p-columntoggler-item > .p-checkbox > .p-checkbox-box');
                         const index = $(e.currentTarget).closest('li').index() - 1;
                         const targetIndex = e.shiftKey ? index - 1 : index + 1;
 
@@ -260,7 +260,7 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
 
         //labels
         this.itemContainer.find('> .p-columntoggler-item > label').on('click.selectCheckboxMenu', (e) => {
-            this.toggle($(e.currentTarget).prev().children('.p-chkbox-box'));
+            this.toggle($(e.currentTarget).prev().children('.p-checkbox-box'));
             PrimeFaces.clearSelection();
             e.preventDefault();
         });
@@ -291,7 +291,7 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
      * Sets up the event listners for keyboard interaction.
      */
     private bindKeyEvents(): void {
-        const inputs = this.itemContainer.find('> li:not(.p-columntoggler-all) > div.p-chkbox > div.p-chkbox-box');
+        const inputs = this.itemContainer.find('> li:not(.p-columntoggler-all) > div.p-checkbox > div.p-checkbox-box');
 
         this.trigger.off('focus.columnToggler blur.columnToggler keydown.columnToggler').on('focus.columnToggler', (e) => {
             $(e.currentTarget).addClass('p-state-focus');
@@ -313,8 +313,8 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
                 case 'Tab':
                     if (this.visible) {
                         const firstItem = this.selectAllCheckbox ?
-                            this.itemContainer.children('li:not(.p-state-disabled):first').find('div.p-chkbox-box') :
-                            this.itemContainer.children('li.p-columntoggler-item:not(.p-state-disabled):first').find('div.p-chkbox-box');
+                            this.itemContainer.children('li:not(.p-state-disabled):first').find('div.p-checkbox-box') :
+                            this.itemContainer.children('li.p-columntoggler-item:not(.p-state-disabled):first').find('div.p-checkbox-box');
                         firstItem.trigger('focus');
                         e.preventDefault();
                     }
@@ -409,7 +409,7 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
     /**
      * Checks or unchecks the given checkbox for a column, depending on whether it is currently selected. Also shows or
      * hides  the column of the table to which this column toggler is attached.
-     * @param chkbox Checkbox (`.p-chkbox-box`) of a column of this column toggler.
+     * @param chkbox Checkbox (`.p-checkbox-box`) of a column of this column toggler.
      */
     toggle(chkbox: JQuery): void {
         if (chkbox.hasClass('p-state-active')) {
@@ -439,14 +439,14 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
      * Checks all columns to enable all.
      */
     checkAll(): void {
-        this.itemContainer.find('> .p-columntoggler-item > .p-chkbox > .p-chkbox-box').each((_i, el) => {
+        this.itemContainer.find('> .p-columntoggler-item > .p-checkbox > .p-checkbox-box').each((_i, el) => {
             this.check($(el));
         });
 
         if (this.selectAllCheckbox) {
             this.selectAllCheckbox
                 .addClass('p-state-active').attr('aria-label', this.getAriaLabel('selectAll')).attr('aria-checked', 'true')
-                .children('.p-chkbox-icon').addClass('p-checkbox-checked-icon');
+                .children('.p-checkbox-icon').addClass('p-checkbox-checked-icon');
         }
     }
 
@@ -454,7 +454,7 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
      * Unchecks all columns to disable all.
      */
     uncheckAll(): void {
-        this.itemContainer.find('> .p-columntoggler-item > .p-chkbox > .p-chkbox-box').each((_i, el) => {
+        this.itemContainer.find('> .p-columntoggler-item > .p-checkbox > .p-checkbox-box').each((_i, el) => {
             this.uncheck($(el));
         });
     }
@@ -462,19 +462,19 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
     /**
      * Checks the given checkbox for a column, so that the column is now selected. Also display the column of the table
      * to which this column toggler is attached.
-     * @param chkbox Checkbox (`.p-chkbox-box`) of a column of this column toggler.
+     * @param chkbox Checkbox (`.p-checkbox-box`) of a column of this column toggler.
      */
     check(chkbox: JQuery): void {
         if (chkbox.hasClass('p-state-active')) {
             return;
         }
-        chkbox.addClass('p-state-active').children('.p-chkbox-icon').addClass('p-checkbox-checked-icon');
+        chkbox.addClass('p-state-active').children('.p-checkbox-icon').addClass('p-checkbox-checked-icon');
 
         // all columns checked, so "select all" is checked too
-        if (this.selectAllCheckbox && this.itemContainer.find('> .p-columntoggler-item > .p-chkbox > .p-chkbox-box').not('.p-state-active').length === 0) {
+        if (this.selectAllCheckbox && this.itemContainer.find('> .p-columntoggler-item > .p-checkbox > .p-checkbox-box').not('.p-state-active').length === 0) {
             this.selectAllCheckbox
                 .addClass('p-state-active').attr('aria-label', this.getAriaLabel('selectAll')).attr('aria-checked', 'true')
-                .children('.p-chkbox-icon').addClass('p-checkbox-checked-icon');
+                .children('.p-checkbox-icon').addClass('p-checkbox-checked-icon');
         }
 
         const column = $(document.getElementById(chkbox.closest('li.p-columntoggler-item').data('column')) as HTMLElement),
@@ -524,18 +524,18 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
     /**
      * Unchecks the given checkbox for a column, so that the column is now not selected. Also hides the column of the
      * table to which this column toggler is attached.
-     * @param chkbox Checkbox (`.p-chkbox-box`) of a column of this column toggler.
+     * @param chkbox Checkbox (`.p-checkbox-box`) of a column of this column toggler.
      */
     uncheck(chkbox: JQuery): void {
         if (!chkbox.hasClass('p-state-active')) {
             return;
         }
-        chkbox.removeClass('p-state-active').children('.p-chkbox-icon').removeClass('p-checkbox-checked-icon');
+        chkbox.removeClass('p-state-active').children('.p-checkbox-icon').removeClass('p-checkbox-checked-icon');
 
         if (this.selectAllCheckbox) {
             this.selectAllCheckbox
                 .removeClass('p-state-active').attr('aria-label', this.getAriaLabel('unselectAll')).attr('aria-checked', 'false')
-                .children('.p-chkbox-icon').removeClass('p-checkbox-checked-icon');
+                .children('.p-checkbox-icon').removeClass('p-checkbox-checked-icon');
         }
 
         const column = $(document.getElementById(chkbox.closest('li.p-columntoggler-item').data('column')) as HTMLElement),
@@ -622,7 +622,7 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
             this.selectAllCheckbox.trigger('focus');
         }
         else {
-            const firstItem = this.itemContainer.find('> .p-columntoggler-item > .p-chkbox > .p-chkbox-box').first();
+            const firstItem = this.itemContainer.find('> .p-columntoggler-item > .p-checkbox > .p-checkbox-box').first();
             if (firstItem.length) {
                 firstItem.trigger('focus');
             }
@@ -696,7 +696,7 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
      */
     private calculateColspan(): number {
         const visibleColumns = this.itemContainer
-            .find('> .p-columntoggler-item > .p-chkbox > .p-chkbox-box.p-state-active')
+            .find('> .p-columntoggler-item > .p-checkbox > .p-checkbox-box.p-state-active')
             .length;
 
         const visibleStaticColumns = this.thead

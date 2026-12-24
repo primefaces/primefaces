@@ -186,7 +186,7 @@ Decide in this order:
    with client component state via JS to test server-side rejection, asserting a mid-animation state.
 
 Red flags that usually mean step 2 was skipped: `executeScript("PF('x')…")` to drive a
-component, `By.className`/`By.cssSelector` into component internals (`p-chkbox-box`,
+component, `By.className`/`By.cssSelector` into component internals (`p-checkbox-box`,
 `p-row-editor-pencil`, `p-datepicker-next`, …), `new Actions()` for meta/shift clicks or drag,
 `PrimeSelenium.wait(ms)` / `Thread.sleep`, try/catch around clicks, and a private helper
 copied from another test class.

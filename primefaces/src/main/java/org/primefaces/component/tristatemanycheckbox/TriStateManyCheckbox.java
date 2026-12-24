@@ -57,7 +57,7 @@ public class TriStateManyCheckbox extends TriStateManyCheckboxBaseImpl {
 
     public static final String STYLE_CLASS = "p-tristatemanycheckbox p-component";
     public static final String VERTICAL_CLASS = "p-tristatemanycheckbox-vertical";
-    public static final String ICON_CLASS = "p-custom-icon p-chkbox-icon";
+    public static final String ICON_CLASS = "p-custom-icon p-checkbox-icon";
 
     /**
      * The states as the inputs submit them: the first (unchecked), second (checked) and third (crossed) state.

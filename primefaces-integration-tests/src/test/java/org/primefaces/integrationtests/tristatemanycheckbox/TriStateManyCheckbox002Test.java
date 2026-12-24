@@ -90,7 +90,7 @@ class TriStateManyCheckbox002Test extends AbstractPrimePageTest {
 
         // Assert
         assertEquals(List.of(1, 2), checkbox.getStates());
-        assertTrue(PrimeSelenium.hasCssClass(checkbox.getBoxes().get(0), "p-chkbox-readonly"));
+        assertTrue(PrimeSelenium.hasCssClass(checkbox.getBoxes().get(0), "p-checkbox-readonly"));
 
         // Act
         page.button.click();

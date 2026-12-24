@@ -211,7 +211,7 @@ public abstract class SelectManyMenu extends AbstractInputComponent {
      * @return the toggle all checkbox
      */
     public WebElement getToggleAllCheckbox() {
-        return getRoot().findElement(By.cssSelector(".p-selectmanymenu-header .p-chkbox-box"));
+        return getRoot().findElement(By.cssSelector(".p-selectmanymenu-header .p-checkbox-box"));
     }
 
     /**

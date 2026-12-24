@@ -43,4 +43,4 @@ Following is the list of structural style classes;
 | .p-chips-container | List element.
 | .p-chips-token | A list item.
 | .p-chips-input-token | List item containing the input.
-| .p-chips-token-icon | Close icon of a token.
+| .p-chips-chip-remove-icon | Close icon of a token.

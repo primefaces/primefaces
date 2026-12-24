@@ -2,7 +2,7 @@
  * DataScroller: p:dataScroller (document and inline mode, loader facet, virtual scroll)
  *
  * No own PrimeUIX component: styled with the dataview tokens (+ PrimeFaces dataview tokens).
- * The default loading indicator (div.p-datascroller-loading-default.p-icon.p-icon-loading.p-datascroller-loading-icon
+ * The default loading indicator (div.p-icon.p-icon-loading.p-datascroller-loading-icon
  * without loading facet) is the --p-dataview-loading-icon spinner (p-spin keyframes of ajaxstatus/ajaxstatus.css).
  */
 
@@ -70,7 +70,7 @@
         --_icon: var(--p-dataview-loading-icon);
     }
 
-    .p-datascroller-loading .p-datascroller-loading-default {
+    .p-datascroller-loading .p-datascroller-loading-icon {
         display: block;
         width: var(--p-dataview-loading-icon-size);
         height: var(--p-dataview-loading-icon-size);

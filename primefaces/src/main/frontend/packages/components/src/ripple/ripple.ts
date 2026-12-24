@@ -30,7 +30,7 @@ const TARGETS = [
     ".p-panel-titlebar-icon",
     ".p-dialog-titlebar-icon",
     ".p-sidebar-close",
-    ".p-chkbox-box",
+    ".p-checkbox-box",
     ".p-radiobutton-box",
     ".p-toggleswitch",
 ].join(",");
@@ -39,7 +39,7 @@ const TARGETS = [
 const SURFACES = ".p-steps-number, .p-toggleswitch-handler";
 
 // controls with the 40px circle of the Material 3 state layer around them instead of a ripple clipped to their box
-const UNBOUNDED = ".p-chkbox-box, .p-radiobutton-box, .p-toggleswitch-handler";
+const UNBOUNDED = ".p-checkbox-box, .p-radiobutton-box, .p-toggleswitch-handler";
 
 // no ripple: disabled, not clickable (read-only steps, steps that are not executable), text links (breadcrumb)
 const SKIP = [

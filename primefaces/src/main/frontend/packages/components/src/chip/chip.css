@@ -79,17 +79,17 @@
 
 /* hover of the remove icon, shared with the tokens of p:chips, p:autoComplete and p:selectCheckboxMenu */
 .p-chip-remove-icon,
-.p-chips-token-icon,
-.p-autocomplete-token-icon,
-.p-selectcheckboxmenu-token-icon {
+.p-chips-chip-remove-icon,
+.p-autocomplete-chip-remove-icon,
+.p-selectcheckboxmenu-chip-remove-icon {
     border-radius: 50%;
     transition: background var(--p-chip-transition-duration);
 }
 
 /* not nested (&:hover would be :is() of the list, which Chrome tests against every element) */
 .p-chip-remove-icon:hover,
-.p-chips-token-icon:hover,
-.p-autocomplete-token-icon:hover,
-.p-selectcheckboxmenu-token-icon:hover {
+.p-chips-chip-remove-icon:hover,
+.p-autocomplete-chip-remove-icon:hover,
+.p-selectcheckboxmenu-chip-remove-icon:hover {
     background: var(--p-chip-remove-icon-hover-background);
 }

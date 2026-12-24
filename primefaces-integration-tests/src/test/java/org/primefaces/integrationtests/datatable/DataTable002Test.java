@@ -200,7 +200,7 @@ class DataTable002Test extends AbstractDataTableTest {
         dataTable.sort("First Appeared");
         SelectCheckboxMenu filterType = getFilterType();
         filterType.togglePanel();
-        List<WebElement> filterTypeCheckboxes = filterType.getPanel().findElements(By.cssSelector(".p-chkbox-box"));
+        List<WebElement> filterTypeCheckboxes = filterType.getPanel().findElements(By.cssSelector(".p-checkbox-box"));
         PrimeSelenium.guardAjax(filterTypeCheckboxes.get(1)).click();
 
         // Assert

@@ -138,7 +138,7 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
         }
 
         if (this.isCheckboxSelection()) {
-            const checkboxSelector = '.p-chkbox-box:not(.p-state-disabled)';
+            const checkboxSelector = '.p-checkbox-box:not(.p-state-disabled)';
 
             this.jq.off('mouseleave.tree-checkbox mouseenter.tree-checkbox', checkboxSelector)
                 .on('mouseleave.tree-checkbox', checkboxSelector, null, (e) => {
@@ -529,8 +529,8 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
     }
 
     override toggleCheckboxNode(node: JQuery): void {
-        const checkbox = node.find('> .p-treenode-content > .p-chkbox'),
-            checked = checkbox.find('> .p-chkbox-box > .p-chkbox-icon').hasClass('p-checkbox-checked-icon');
+        const checkbox = node.find('> .p-treenode-content > .p-checkbox'),
+            checked = checkbox.find('> .p-checkbox-box > .p-checkbox-icon').hasClass('p-checkbox-checked-icon');
 
         if (this.cfg.propagateDown) {
             const skippedRowKeys: string[] = [];
@@ -564,7 +564,7 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
         if (this.cfg.propagateUp) {
             node.parents('li.p-treenode-parent').each((_i, el) => {
                 const parentNode = $(el),
-                    parentsCheckbox = parentNode.find('> .p-treenode-content > .p-chkbox'),
+                    parentsCheckbox = parentNode.find('> .p-treenode-content > .p-checkbox'),
                     children = parentNode.find('> .p-treenode-children > .p-treenode').filter((_j, child) => {
                         return this.isSelectableNode($(child));
                     });
@@ -603,11 +603,11 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
     }
 
     override preselectCheckbox(): void {
-        this.jq.find('.p-chkbox-icon').not('.p-checkbox-checked-icon').each((_i, el) => {
+        this.jq.find('.p-checkbox-icon').not('.p-checkbox-checked-icon').each((_i, el) => {
             const icon = $(el),
                 node = icon.closest('li');
 
-            if (node.children('.p-treenode-children').find('.p-chkbox-icon.p-checkbox-checked-icon').length > 0) {
+            if (node.children('.p-treenode-children').find('.p-checkbox-icon.p-checkbox-checked-icon').length > 0) {
                 node.addClass('p-treenode-hasselected');
                 icon.addClass('p-checkbox-indeterminate-icon');
             }
@@ -1266,11 +1266,11 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
      */
     unselectSubtree(node: JQuery): void {
         if (this.isCheckboxSelection()) {
-            const checkbox = node.find('> .p-treenode-content > .p-chkbox');
+            const checkbox = node.find('> .p-treenode-content > .p-checkbox');
 
             this.toggleCheckboxState(checkbox, true);
 
-            node.children('.p-treenode-children').find('.p-chkbox').each((_i, el) => {
+            node.children('.p-treenode-children').find('.p-checkbox').each((_i, el) => {
                 this.toggleCheckboxState($(el), true);
             });
         }
@@ -1286,7 +1286,7 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
      * @param node Node to which to limit the update.
      */
     propagateDNDCheckbox(node: JQuery): void {
-        const checkbox = node.find('> .p-treenode-content > .p-chkbox'),
+        const checkbox = node.find('> .p-treenode-content > .p-checkbox'),
             children = node.find('> .p-treenode-children > .p-treenode');
 
         if (children.length) {

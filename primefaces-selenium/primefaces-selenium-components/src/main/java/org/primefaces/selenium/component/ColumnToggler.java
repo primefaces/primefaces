@@ -41,7 +41,7 @@ import org.openqa.selenium.WebElement;
  */
 public abstract class ColumnToggler extends AbstractComponent {
 
-    private static final By ITEM_CHECKBOX = By.cssSelector(":scope > .p-chkbox > .p-chkbox-box");
+    private static final By ITEM_CHECKBOX = By.cssSelector(":scope > .p-checkbox > .p-checkbox-box");
 
     /**
      * Gets the trigger which shows and hides the overlay panel.
@@ -172,7 +172,7 @@ public abstract class ColumnToggler extends AbstractComponent {
      * @return the select all checkbox
      */
     public WebElement getSelectAllCheckbox() {
-        return findElement(By.cssSelector(".p-columntoggler-all > .p-chkbox > .p-chkbox-box"));
+        return findElement(By.cssSelector(".p-columntoggler-all > .p-checkbox > .p-checkbox-box"));
     }
 
     /**

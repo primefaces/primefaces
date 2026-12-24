@@ -48,7 +48,7 @@
         display: inline-block;
     }
 
-    .p-chkbox-box {
+    .p-checkbox-box {
         cursor: pointer;
     }
 
@@ -72,16 +72,16 @@
     &.p-state-disabled .p-treenode-content.p-tree-selectable,
     &.p-state-disabled .p-treenode-content.p-tree-selectable .p-treenode-label,
     &.p-state-disabled .p-tree-selectable .p-treenode-icon,
-    &.p-state-disabled .p-chkbox-box {
+    &.p-state-disabled .p-checkbox-box {
         cursor: default;
     }
 
-    .p-treenode-content .p-chkbox.p-selection {
+    .p-treenode-content .p-checkbox.p-selection {
         display: none;
     }
 
-    .p-treenode-content.p-tree-selectable .p-chkbox.p-selection,
-    &.p-tree-checkbox-all .p-treenode-content .p-chkbox.p-selection {
+    .p-treenode-content.p-tree-selectable .p-checkbox.p-selection,
+    &.p-tree-checkbox-all .p-treenode-content .p-checkbox.p-selection {
         display: inline-flex;
     }
 
@@ -201,11 +201,11 @@
             border-radius: var(--p-tree-node-border-radius);
         }
 
-        .p-treenode .p-treenode-content .p-chkbox {
+        .p-treenode .p-treenode-content .p-checkbox {
             margin-right: calc(2 * var(--p-tree-node-gap));
         }
 
-        .p-treenode .p-treenode-content .p-chkbox .p-checkbox-indeterminate-icon {
+        .p-treenode .p-treenode-content .p-checkbox .p-checkbox-indeterminate-icon {
             color: var(--p-tree-color);
         }
 
@@ -273,7 +273,7 @@
             margin: 0 0 0 var(--p-tree-node-gap);
         }
 
-        .p-chkbox {
+        .p-checkbox {
             margin-right: 0;
             margin-left: calc(2 * var(--p-tree-node-gap));
         }
@@ -457,11 +457,11 @@
             vertical-align: middle;
         }
 
-        .p-chkbox {
+        .p-checkbox {
             margin-inline-end: var(--p-tree-node-gap);
         }
 
-        .p-chkbox .p-checkbox-indeterminate-icon {
+        .p-checkbox .p-checkbox-indeterminate-icon {
             color: var(--p-tree-color);
         }
     }

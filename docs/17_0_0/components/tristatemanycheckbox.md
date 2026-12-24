@@ -107,7 +107,7 @@ the item values to the states, converted by the converter of the component). Dif
 - `p:ajax` supports only the event `change` (the default): `event="valueChange"` and DOM events like `click` or
   `focus` must become `change` or be removed.
 - The markup changed: a `div` per item instead of a `table`, one input per item (named `clientId:index`) and the
-  checkbox classes `p-chkbox`, `p-chkbox-box`, `p-chkbox-label` instead of `ui-*`. Custom CSS, JavaScript and
+  checkbox classes `p-checkbox`, `p-checkbox-box`, `p-checkbox-label` instead of `ui-*`. Custom CSS, JavaScript and
   Selenium tests that relied on the old markup need to be adjusted.
 - The item values may be of any type (PFE expected strings).
 - The default icons come from the theme, the `stateXIcon` attributes are only needed for other icons.
@@ -115,8 +115,8 @@ the item values to the states, converted by the converter of the component). Dif
 - A disabled item keeps its state (PFE did not submit the component if an item was disabled).
 
 ## Styling
-The boxes and labels are the ones of the checkbox (`.p-chkbox`, `.p-chkbox-box`, `.p-chkbox-icon`, `.p-chkbox-label`),
-`styleClass="p-chkbox-sm"` / `p-chkbox-lg` makes them smaller / larger.
+The boxes and labels are the ones of the checkbox (`.p-checkbox`, `.p-checkbox-box`, `.p-checkbox-icon`, `.p-checkbox-label`),
+`styleClass="p-checkbox-sm"` / `p-checkbox-lg` makes them smaller / larger.
 
 | Class | Applies |
 | --- | --- |

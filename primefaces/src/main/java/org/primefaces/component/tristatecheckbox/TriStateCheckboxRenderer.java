@@ -148,7 +148,7 @@ public class TriStateCheckboxRenderer extends InputRenderer<TriStateCheckbox> {
         String styleClass = createStyleClass(component, null, HTML.CHECKBOX_BOX_CLASS) ;
         styleClass = value != null ? styleClass + " p-state-active" : styleClass;
         styleClass = disabled ? styleClass + " p-state-disabled" : styleClass;
-        styleClass = readonly ? styleClass + " p-chkbox-readonly" : styleClass;
+        styleClass = readonly ? styleClass + " p-checkbox-readonly" : styleClass;
 
         String stateOneTitle = component.getStateOneTitle() == null ? "" : component.getStateOneTitle();
         String stateTwoTitle = component.getStateTwoTitle() == null ? "" : component.getStateTwoTitle();
@@ -197,7 +197,7 @@ public class TriStateCheckboxRenderer extends InputRenderer<TriStateCheckbox> {
             writer.startElement("span", null);
             String styleClass = HTML.CHECKBOX_LABEL_CLASS;
             styleClass = disabled ? styleClass + " p-state-disabled" : styleClass;
-            styleClass = readonly ? styleClass + " p-chkbox-readonly" : styleClass;
+            styleClass = readonly ? styleClass + " p-checkbox-readonly" : styleClass;
             writer.writeAttribute("class", styleClass, null);
 
             if (component.isEscape()) {

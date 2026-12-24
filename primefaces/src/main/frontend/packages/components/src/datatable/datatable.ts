@@ -677,7 +677,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
         for(var i = 0; i < this.sortableColumns.length; i++) {
             var columnHeader = this.sortableColumns.eq(i),
             columnHeaderId = columnHeader.attr('id'),
-            sortIcon = columnHeader.children('span.p-sortable-column-icon'),
+            sortIcon = columnHeader.children('span.p-datatable-sort-icon'),
             sortOrder: -1 | 0 | 1 | null = null,
             resolvedSortMetaIndex: number | null = null,
             ariaLabel = columnHeader.attr('aria-label');
@@ -1196,7 +1196,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
         }
         var cellTabIndex = this.cfg.tabindex || "0";
         var pageRows = this.cfg.paginator && this.cfg.paginator.rows ? this.cfg.paginator.rows : 1000;
-        var clickSelector = ':button:enabled, :input:enabled, a, [role="combobox"], .p-row-toggler, .p-chkbox-box';
+        var clickSelector = ':button:enabled, :input:enabled, a, [role="combobox"], .p-row-toggler, .p-checkbox-box';
 
         // helper function to set the current and next cell focus
         function makeFocusable(e: JQuery.TriggeredEvent | null, cell: JQuery | null, nextCell: JQuery | null): void {
@@ -1481,7 +1481,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
                             this.unhighlightFocusedRow();
 
                             if(this.isCheckboxSelectionEnabled()) {
-                                row.find('> td.p-selection-column .p-chkbox-box').trigger('focus');
+                                row.find('> td.p-selection-column .p-checkbox-box').trigger('focus');
                             }
                             else {
                                 this.focusedRow = row;
@@ -1500,7 +1500,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
                     case 'NumpadEnter':
                     case 'Space':
                         if(this.focusedRowWithCheckbox) {
-                            this.focusedRow.find('> td.p-selection-column > div.p-chkbox > div.p-chkbox-box').trigger('click.dataTable');
+                            this.focusedRow.find('> td.p-selection-column > div.p-checkbox > div.p-checkbox-box').trigger('click.dataTable');
                         }
                         else {
                             e.target = this.focusedRow.children().eq(0).get(0)!;
@@ -1670,8 +1670,8 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             });
         }
         else {
-            checkboxSelector = 'tr.p-component-content.p-datatable-selectable > td.p-selection-column > div.p-chkbox > div.p-chkbox-box';
-            this.checkAllToggler = this.thead.find('> tr > th.p-selection-column > div.p-chkbox.p-chkbox-all > div.p-chkbox-box');
+            checkboxSelector = 'tr.p-component-content.p-datatable-selectable > td.p-selection-column > div.p-checkbox > div.p-checkbox-box';
+            this.checkAllToggler = this.thead.find('> tr > th.p-selection-column > div.p-checkbox.p-checkbox-all > div.p-checkbox-box');
 
             this.checkAllToggler.on('mouseenter', (e) => {
                 var box = $(e.currentTarget);
@@ -2962,11 +2962,11 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
                             }
 
                             activeColumns.data('sortorder', DataTable.SORT_ORDER.UNSORTED).removeClass('p-state-active')
-                                        .find('.p-sortable-column-icon').removeClass('p-datatable-sort-asc-icon p-datatable-sort-desc-icon');
+                                        .find('.p-datatable-sort-icon').removeClass('p-datatable-sort-asc-icon p-datatable-sort-desc-icon');
                         }
 
                         columnHeader.data('sortorder', order).addClass('p-state-active');
-                        var sortIcon = columnHeader.find('.p-sortable-column-icon'),
+                        var sortIcon = columnHeader.find('.p-datatable-sort-icon'),
                         ariaLabel = columnHeader.attr('aria-label');
 
                         if (order === DataTable.SORT_ORDER.DESCENDING) {
@@ -3354,7 +3354,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             if(this.cfg.nativeElements)
                 row.children('td.p-selection-column').find(':checkbox').prop('checked', true);
             else
-                this.selectCheckbox(row.children('td.p-selection-column').find('> div.p-chkbox > div.p-chkbox-box'));
+                this.selectCheckbox(row.children('td.p-selection-column').find('> div.p-checkbox > div.p-checkbox-box'));
 
             this.updateHeaderCheckbox();
         }
@@ -3394,7 +3394,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             if(this.cfg.nativeElements)
                 row.children('td.p-selection-column').find(':checkbox').prop('checked', false);
             else
-                this.unselectCheckbox(row.children('td.p-selection-column').find('> div.p-chkbox > div.p-chkbox-box'));
+                this.unselectCheckbox(row.children('td.p-selection-column').find('> div.p-checkbox > div.p-checkbox-box'));
 
             this.updateHeaderCheckbox();
         }
@@ -3421,7 +3421,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
      */
     updateSelectionAria(row: JQuery): void {
         if (row) {
-            var jq = row.children('td.p-selection-column').find(":radio,:checkbox,div.p-chkbox-box");
+            var jq = row.children('td.p-selection-column').find(":radio,:checkbox,div.p-checkbox-box");
             // Only update aria-label if one doesn't already exist
             if (jq && !jq.attr('aria-label')) {
                 var rowMeta = this.getRowMeta(row);
@@ -3617,7 +3617,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
                 if(this.cfg.nativeElements)
                     row.children('td.p-selection-column').find(':checkbox').prop('checked', false);
                 else
-                    this.unselectCheckbox(row.children('td.p-selection-column').find('> div.p-chkbox > div.p-chkbox-box'));
+                    this.unselectCheckbox(row.children('td.p-selection-column').find('> div.p-checkbox > div.p-checkbox-box'));
             }
             else if(radioSelectionEnabled) {
                 if(this.cfg.nativeElements)
@@ -3703,11 +3703,11 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             });
         }
         else {
-            var checkboxes = this.jq.find('tr.p-datatable-selectable > td.p-selection-column > div.p-chkbox > div.p-chkbox-box:visible'),
+            var checkboxes = this.jq.find('tr.p-datatable-selectable > td.p-selection-column > div.p-checkbox > div.p-checkbox-box:visible'),
             checked = this.checkAllToggler!.attr('aria-checked') === "true";
 
             if(checked) {
-                this.checkAllToggler!.removeClass('p-state-active').children('span.p-chkbox-icon').removeClass('p-checkbox-checked-icon');
+                this.checkAllToggler!.removeClass('p-state-active').children('span.p-checkbox-icon').removeClass('p-checkbox-checked-icon');
                 this.checkAllToggler!.attr('aria-checked', 'false');
                 shouldCheckAll = false;
 
@@ -3716,7 +3716,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
                 });
             }
             else {
-                this.checkAllToggler!.addClass('p-state-active').children('span.p-chkbox-icon').addClass('p-checkbox-checked-icon');
+                this.checkAllToggler!.addClass('p-state-active').children('span.p-checkbox-icon').addClass('p-checkbox-checked-icon');
                 this.checkAllToggler!.attr('aria-checked', 'true');
 
                 checkboxes.each((_i, el) => {
@@ -3761,7 +3761,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             checkbox.prop('checked', true);
         }
         else {
-            checkbox.children('span.p-chkbox-icon:first').addClass('p-checkbox-checked-icon');
+            checkbox.children('span.p-checkbox-icon:first').addClass('p-checkbox-checked-icon');
             checkbox.attr('aria-checked', 'true');
         }
     }
@@ -3777,7 +3777,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             checkbox.prop('checked', false);
         }
         else {
-            checkbox.children('span.p-chkbox-icon:first').removeClass('p-checkbox-checked-icon');
+            checkbox.children('span.p-checkbox-icon:first').removeClass('p-checkbox-checked-icon');
             checkbox.attr('aria-checked', 'false');
         }
     }
@@ -5605,7 +5605,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
                 selectedCheckboxes = enabledCheckboxes.filter(':checked');
             }
             else {
-                checkboxes = this.tbody.find('> tr > td.p-selection-column > div.p-chkbox > .p-chkbox-box');
+                checkboxes = this.tbody.find('> tr > td.p-selection-column > div.p-checkbox > .p-checkbox-box');
                 enabledCheckboxes = checkboxes.filter(':not(.p-state-disabled)');
                 disabledCheckboxes = checkboxes.filter('.p-state-disabled');
                 selectedCheckboxes = enabledCheckboxes.filter("div[aria-checked='true']");
@@ -5634,7 +5634,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             this.checkAllToggler!.prop('checked', true);
         }
         else {
-            this.checkAllToggler!.addClass('p-state-active').children('span.p-chkbox-icon').addClass('p-checkbox-checked-icon');
+            this.checkAllToggler!.addClass('p-state-active').children('span.p-checkbox-icon').addClass('p-checkbox-checked-icon');
             this.checkAllToggler!.attr('aria-checked', 'true');
         }
     }
@@ -5647,7 +5647,7 @@ export class DataTable<Cfg extends DataTableCfg = DataTableCfg> extends PrimeFac
             this.checkAllToggler!.prop('checked', false);
         }
         else {
-            this.checkAllToggler!.removeClass('p-state-active').children('span.p-chkbox-icon').removeClass('p-checkbox-checked-icon');
+            this.checkAllToggler!.removeClass('p-state-active').children('span.p-checkbox-icon').removeClass('p-checkbox-checked-icon');
             this.checkAllToggler!.attr('aria-checked', 'false');
         }
     }

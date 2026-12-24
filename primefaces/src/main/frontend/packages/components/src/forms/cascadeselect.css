@@ -104,8 +104,8 @@
         --p-cascadeselect-padding-y: var(--p-cascadeselect-lg-padding-y);
     }
 
-    &.p-cascadeselect-sm .p-cascadeselect-trigger .p-cascadeselect-trigger-icon,
-    &.p-cascadeselect-lg .p-cascadeselect-trigger .p-cascadeselect-trigger-icon {
+    &.p-cascadeselect-sm .p-cascadeselect-trigger .p-cascadeselect-dropdown-icon,
+    &.p-cascadeselect-lg .p-cascadeselect-trigger .p-cascadeselect-dropdown-icon {
         font-size: var(--p-cascadeselect-font-size);
     }
 }

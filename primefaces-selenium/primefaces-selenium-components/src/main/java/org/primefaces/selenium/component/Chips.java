@@ -73,7 +73,7 @@ public abstract class Chips extends AbstractInputComponent {
     public void removeValue(String value) {
         for (WebElement chipToken : getChipTokens()) {
             if (chipToken.findElement(By.className("p-chips-token-label")).getText().equals(value)) {
-                WebElement closeIcon = chipToken.findElement(By.className("p-chips-token-icon"));
+                WebElement closeIcon = chipToken.findElement(By.className("p-chips-chip-remove-icon"));
                 if (ComponentUtils.hasAjaxBehavior(getRoot(), "itemUnselect")) {
                     PrimeSelenium.guardAjax(closeIcon).click();
                 }

@@ -36,7 +36,7 @@ import org.openqa.selenium.support.FindBy;
  */
 public abstract class ConfirmDialog extends Dialog {
 
-    @FindBy(className = "p-confirm-dialog-severity")
+    @FindBy(className = "p-confirm-dialog-severity-icon")
     private WebElement icon;
 
     @FindBy(className = "p-confirm-dialog-message")

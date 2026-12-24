@@ -134,7 +134,7 @@ public abstract class AbstractTable<T extends Row> extends AbstractPageableData 
     }
 
     private void sort(HeaderCell cell, boolean additive) {
-        WebElement sortIcon = cell.getWebElement().findElement(By.className("p-sortable-column-icon"));
+        WebElement sortIcon = cell.getWebElement().findElement(By.cssSelector(".p-datatable-sort-icon, .p-treetable-sort-icon"));
         if (additive) {
             Keys metaKey = PrimeSelenium.isMacOs() ? Keys.COMMAND : Keys.CONTROL;
             Action action = new Actions(getWebDriver()).keyDown(metaKey).click(sortIcon).keyUp(metaKey).build();
@@ -308,7 +308,7 @@ public abstract class AbstractTable<T extends Row> extends AbstractPageableData 
      */
     public boolean isSelectAllChecked() {
         WebElement header = getSelectAllCheckBox();
-        List<WebElement> boxes = header.findElements(By.cssSelector(".p-chkbox-box, input[type='checkbox']"));
+        List<WebElement> boxes = header.findElements(By.cssSelector(".p-checkbox-box, input[type='checkbox']"));
         if (boxes.isEmpty()) {
             return false;
         }

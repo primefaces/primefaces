@@ -446,8 +446,8 @@
             border-radius: var(--p-galleria-nav-button-prev-border-radius);
         }
 
-        .p-galleria-item-prev-icon,
-        .p-galleria-item-next-icon {
+        .p-galleria-prev-icon,
+        .p-galleria-next-icon {
             font-size: var(--p-galleria-nav-icon-size);
         }
 
@@ -459,8 +459,8 @@
             --_icon: var(--p-galleria-next-icon);
         }
 
-        .p-galleria-item-prev-icon:dir(rtl),
-        .p-galleria-item-next-icon:dir(rtl) {
+        .p-galleria-prev-icon:dir(rtl),
+        .p-galleria-next-icon:dir(rtl) {
             scale: -1 1;
         }
 

@@ -185,7 +185,7 @@
     display: block;
 }
 
-.p-autocomplete-token-icon {
+.p-autocomplete-chip-remove-icon {
     position: absolute;
     top: 50%;
     cursor: pointer;
@@ -242,9 +242,6 @@
 
         .p-autocomplete-chip-remove-icon {
             --_icon: var(--p-autocomplete-chip-remove-icon);
-        }
-
-        .p-autocomplete-token-icon {
             position: absolute;
             inset-inline-end: var(--p-chip-padding-x);
             margin-top: calc(-1 * var(--p-chip-remove-icon-size) / 2);

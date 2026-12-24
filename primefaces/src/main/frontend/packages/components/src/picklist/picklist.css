@@ -194,7 +194,7 @@
             box-shadow: var(--p-focus-ring-shadow);
         }
 
-        .p-chkbox {
+        .p-checkbox {
             margin-inline-end: var(--p-listbox-checkmark-gutter-end);
         }
     }

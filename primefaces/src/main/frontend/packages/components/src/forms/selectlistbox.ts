@@ -261,7 +261,7 @@ export class SelectListbox<Cfg extends SelectListboxCfg = SelectListboxCfg> exte
             // the options are disabled too, aria-disabled tells the items disabled on their own
             this.allItems.each((i, item) => {
                 if ($(item).attr('aria-disabled') !== 'true') {
-                    $(item).removeClass('p-state-disabled').find('.p-chkbox-box').removeClass('p-state-disabled');
+                    $(item).removeClass('p-state-disabled').find('.p-checkbox-box').removeClass('p-state-disabled');
                     this.options.eq(i).prop('disabled', false);
                 }
             });

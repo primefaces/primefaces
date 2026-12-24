@@ -114,8 +114,8 @@ export class Growl<Cfg extends GrowlCfg = GrowlCfg> extends PrimeFaces.component
     renderMessage(msg: PrimeFaces.FacesMessage): void {
         let markup = '<div class="p-growl-item-container p-state-highlight p-hidden p-growl-' + msg.severity + '">';
         markup += '<div role="alert" class="p-growl-item">';
-        markup += '<div class="p-growl-icon-close p-icon p-icon-close p-growl-close-icon" style="display:none"></div>';
-        markup += '<span class="p-growl-image p-growl-image-' + msg.severity + ' p-icon p-icon-' + msg.severity + ' p-growl-' + msg.severity + '-icon"></span>';
+        markup += '<div class="p-icon p-icon-close p-growl-close-icon" style="display:none"></div>';
+        markup += '<span class="p-growl-icon p-icon p-icon-' + msg.severity + ' p-growl-' + msg.severity + '-icon"></span>';
         // GitHub #5153 for screen readers
         markup += '<span class="p-growl-severity p-hidden-accessible">' + this.getAriaLabel(`messages.${PrimeFaces.utils.toRootUpperCase(msg.severity)}`) + '</span>';
         markup += '<div class="p-growl-message">';
@@ -154,7 +154,7 @@ export class Growl<Cfg extends GrowlCfg = GrowlCfg> extends PrimeFaces.component
 
             //visuals
             if (!msg.is(':animated')) {
-                msg.find('div.p-growl-icon-close:first').show();
+                msg.find('div.p-growl-close-icon:first').show();
             }
 
             // clear hide timeout on mouseover
@@ -164,7 +164,7 @@ export class Growl<Cfg extends GrowlCfg = GrowlCfg> extends PrimeFaces.component
         })
             .on("mouseout", function() {
                 //visuals
-                $(this).find('div.p-growl-icon-close:first').hide();
+                $(this).find('div.p-growl-close-icon:first').hide();
 
                 // setup hide timeout again after mouseout
                 if (!sticky) {
@@ -173,7 +173,7 @@ export class Growl<Cfg extends GrowlCfg = GrowlCfg> extends PrimeFaces.component
             });
 
         //remove message on click of close icon
-        const closeIcon = message.find('div.p-growl-icon-close');
+        const closeIcon = message.find('div.p-growl-close-icon');
         PrimeFaces.skinCloseAction(closeIcon);
         closeIcon.on("click", function() {
             $this.removeMessage(message);

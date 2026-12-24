@@ -71,7 +71,7 @@ public class AutoComplete extends AutoCompleteBaseImpl {
     public static final String INPUT_CLASS = "p-autocomplete-input p-inputfield p-component p-state-default";
     public static final String INPUT_WITH_DROPDOWN_CLASS = "p-autocomplete-input p-autocomplete-dd-input p-inputfield p-component p-state-default";
     public static final String DROPDOWN_CLASS = "p-autocomplete-dropdown p-button p-component p-state-default p-button-icon-only";
-    public static final String DROPDOWN_ICON_CLASS = "p-button-icon-primary p-icon p-icon-dropdown p-autocomplete-dropdown-icon";
+    public static final String DROPDOWN_ICON_CLASS = "p-icon p-icon-dropdown p-autocomplete-dropdown-icon";
     public static final String PANEL_CLASS = "p-autocomplete-panel p-component-content p-hidden p-input-overlay";
     public static final String LIST_CLASS = "p-autocomplete-items p-autocomplete-list p-component-content p-component";
     public static final String TABLE_CLASS = "p-autocomplete-items p-autocomplete-table p-component-content p-component";
@@ -80,7 +80,7 @@ public class AutoComplete extends AutoCompleteBaseImpl {
     public static final String TOKEN_DISPLAY_CLASS = "p-autocomplete-token p-state-active";
     public static final String TOKEN_LABEL_CLASS = "p-autocomplete-token-label";
     public static final String TOKEN_LABEL_DISABLED_CLASS = "p-autocomplete-token-label-disabled";
-    public static final String TOKEN_ICON_CLASS = "p-autocomplete-token-icon p-icon p-icon-close p-autocomplete-chip-remove-icon";
+    public static final String TOKEN_ICON_CLASS = "p-icon p-icon-close p-autocomplete-chip-remove-icon";
     public static final String TOKEN_INPUT_CLASS = "p-autocomplete-input-token";
     public static final String MULTIPLE_CONTAINER_CLASS = "p-autocomplete-multiple-container p-component p-inputfield p-state-default";
     public static final String MULTIPLE_CONTAINER_WITH_DROPDOWN_CLASS = "p-autocomplete-multiple-container p-autocomplete-dd-multiple-container p-component p-inputfield p-state-default";

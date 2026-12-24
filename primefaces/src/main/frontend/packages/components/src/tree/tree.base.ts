@@ -507,7 +507,7 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
                 return;
             }
 
-            const checkbox = child.find('> .p-treenode-content > .p-chkbox');
+            const checkbox = child.find('> .p-treenode-content > .p-checkbox');
             if (checkbox.length) {
                 this.toggleCheckboxState(checkbox, checked);
             }
@@ -701,8 +701,8 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
      * @param checkbox Checkbox of a node to check partially.
      */
     partialCheck(checkbox: JQuery): void {
-        const box = checkbox.children('.p-chkbox-box'),
-            icon = box.children('.p-chkbox-icon'),
+        const box = checkbox.children('.p-checkbox-box'),
+            icon = box.children('.p-checkbox-icon'),
             treeNode = checkbox.closest('.p-treenode'),
             rowKey = this.getRowKey(treeNode);
 
@@ -720,8 +720,8 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
      * @param checkbox Checkbox of a node to check.
      */
     check(checkbox: JQuery): void {
-        const box = checkbox.children('.p-chkbox-box'),
-            icon = box.children('.p-chkbox-icon'),
+        const box = checkbox.children('.p-checkbox-box'),
+            icon = box.children('.p-checkbox-icon'),
             treeNode = checkbox.closest('.p-treenode'),
             rowKey = this.getRowKey(treeNode);
 
@@ -737,8 +737,8 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
      * @param checkbox Checkbox of a node to uncheck.
      */
     uncheck(checkbox: JQuery): void {
-        const box = checkbox.children('.p-chkbox-box'),
-            icon = box.children('.p-chkbox-icon'),
+        const box = checkbox.children('.p-checkbox-box'),
+            icon = box.children('.p-checkbox-icon'),
             treeNode = checkbox.closest('.p-treenode'),
             rowKey = this.getRowKey(treeNode);
 

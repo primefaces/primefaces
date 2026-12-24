@@ -122,7 +122,7 @@ export class Chips<Cfg extends ChipsCfg = ChipsCfg> extends PrimeFaces.component
             }
         });
 
-        const closeSelector = '> li.p-chips-token > .p-chips-token-icon';
+        const closeSelector = '> li.p-chips-token > .p-chips-chip-remove-icon';
         this.itemContainer.off('click.chips', closeSelector).on('click.chips', closeSelector, null, (e) => {
             this.removeItem($(e.currentTarget).parent());
         });
@@ -157,7 +157,7 @@ export class Chips<Cfg extends ChipsCfg = ChipsCfg> extends PrimeFaces.component
                 }
 
                 let itemDisplayMarkup = '<li class="p-chips-token p-state-active">';
-                itemDisplayMarkup += '<span class="p-chips-token-icon p-icon p-icon-clear p-chips-chip-remove-icon"></span>';
+                itemDisplayMarkup += '<span class="p-icon p-icon-clear p-chips-chip-remove-icon"></span>';
                 itemDisplayMarkup += '<span class="p-chips-token-label">' + escapedValue + '</span></li>';
 
                 this.inputContainer.before(itemDisplayMarkup);

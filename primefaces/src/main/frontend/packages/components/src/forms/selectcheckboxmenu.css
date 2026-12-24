@@ -181,9 +181,6 @@
 
         .p-selectcheckboxmenu-chip-remove-icon {
             --_icon: var(--p-multiselect-chip-remove-icon);
-        }
-
-        .p-selectcheckboxmenu-token-icon {
             margin-top: calc(-1 * var(--p-icon-size) / 2);
             position: absolute;
             color: var(--p-chip-remove-icon-color);
@@ -220,7 +217,7 @@
     display: block;
 }
 
-.p-selectcheckboxmenu-token-icon {
+.p-selectcheckboxmenu-chip-remove-icon {
     position: absolute;
     top: 50%;
     inset-inline-end: calc(var(--p-icon-size) / 2);
@@ -329,7 +326,7 @@
         display: flex;
         align-items: center;
 
-        .p-chkbox {
+        .p-checkbox {
             margin-inline-end: var(--p-multiselect-option-gap);
         }
 
@@ -446,7 +443,7 @@
                 color: var(--p-multiselect-option-selected-focus-color);
             }
 
-            .p-chkbox {
+            .p-checkbox {
                 position: static;
                 margin-inline-end: var(--p-multiselect-option-gap);
             }
@@ -485,7 +482,7 @@
 }
 
 .p-selectcheckboxmenu-header {
-    .p-chkbox {
+    .p-checkbox {
         cursor: pointer;
     }
 

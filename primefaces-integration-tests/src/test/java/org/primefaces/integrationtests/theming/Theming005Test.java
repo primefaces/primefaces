@@ -83,7 +83,7 @@ class Theming005Test extends AbstractThemingTest {
 
     @Test
     @Order(2)
-    @DisplayName("Theming: p-chkbox-sm / -lg and p-radiobutton-sm / -lg change the box size")
+    @DisplayName("Theming: p-checkbox-sm / -lg and p-radiobutton-sm / -lg change the box size")
     void checkboxRadioSizes(Page page) {
         // Arrange
         setColorScheme("light");
@@ -282,13 +282,13 @@ class Theming005Test extends AbstractThemingTest {
         @FindBy(css = "[id='form:selectLg'] .p-selectonemenu-label")
         WebElement selectLgLabel;
 
-        @FindBy(css = "[id='form:checkboxDefault'] .p-chkbox-box")
+        @FindBy(css = "[id='form:checkboxDefault'] .p-checkbox-box")
         WebElement checkboxDefaultBox;
 
-        @FindBy(css = "[id='form:checkboxSm'] .p-chkbox-box")
+        @FindBy(css = "[id='form:checkboxSm'] .p-checkbox-box")
         WebElement checkboxSmBox;
 
-        @FindBy(css = "[id='form:checkboxLg'] .p-chkbox-box")
+        @FindBy(css = "[id='form:checkboxLg'] .p-checkbox-box")
         WebElement checkboxLgBox;
 
         @FindBy(css = "[id='form:radioDefault'] .p-radiobutton-box")

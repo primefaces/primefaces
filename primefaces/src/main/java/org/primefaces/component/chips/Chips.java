@@ -53,7 +53,7 @@ public class Chips extends ChipsBaseImpl {
     public static final String CONTAINER_CLASS = "p-chips-container p-inputfield p-state-default";
     public static final String TOKEN_DISPLAY_CLASS = "p-chips-token p-state-active";
     public static final String TOKEN_LABEL_CLASS = "p-chips-token-label";
-    public static final String TOKEN_CLOSE_ICON_CLASS = "p-chips-token-icon p-icon p-icon-clear p-chips-chip-remove-icon";
+    public static final String TOKEN_CLOSE_ICON_CLASS = "p-icon p-icon-clear p-chips-chip-remove-icon";
     public static final String TOKEN_INPUT_CLASS = "p-chips-input-token";
 
     private static final List<PrimeClientBehaviorEventKeys> UNOBTRUSIVE_EVENT_KEYS = LangUtils.unmodifiableList(

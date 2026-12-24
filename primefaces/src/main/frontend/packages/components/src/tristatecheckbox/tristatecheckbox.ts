@@ -31,9 +31,9 @@ export class TriStateCheckbox<Cfg extends TriStateCheckboxCfg = TriStateCheckbox
         super.init(cfg);
 
         this.input = $(this.jqId + '_input');
-        this.box = this.jq.find('.p-chkbox-box');
-        this.icon = this.box.children('.p-chkbox-icon');
-        this.itemLabel = this.jq.find('.p-chkbox-label');
+        this.box = this.jq.find('.p-checkbox-box');
+        this.icon = this.box.children('.p-checkbox-icon');
+        this.itemLabel = this.jq.find('.p-checkbox-label');
         this.ariaHelper = $('<span class="p-hidden-accessible" aria-live="polite"></span>').prependTo(this.jq);
         this.updateAriaLabel();
         this.updateStatus();
@@ -172,7 +172,7 @@ export class TriStateCheckbox<Cfg extends TriStateCheckboxCfg = TriStateCheckbox
      * Updates the disabled/readonly status of the component.
      */
     private updateStatus(): void {
-        this.readonly = this.box.hasClass('p-chkbox-readonly');
+        this.readonly = this.box.hasClass('p-checkbox-readonly');
         this.disabled = this.input.is(':disabled') || this.readonly;
     }
 

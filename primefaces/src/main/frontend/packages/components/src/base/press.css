@@ -54,20 +54,20 @@
 :where(.p-tree-toggler):not(.p-disabled, .p-state-disabled):active,
 :where(.p-treetable-toggler):not(.p-disabled, .p-state-disabled):active,
 :where(.p-row-toggler):not(.p-disabled, .p-state-disabled):active,
-:where(.p-rowgroup-toggler-icon):not(.p-disabled, .p-state-disabled):active,
+:where(.p-datatable-row-toggle-icon):not(.p-disabled, .p-state-disabled):active,
 :where(.p-fieldset-toggleable) :where(.p-fieldset-legend):not(.p-disabled, .p-state-disabled):active,
 :where(.p-tabs-close-icon):not(.p-disabled, .p-state-disabled):active,
 :where(.p-chip-remove-icon):not(.p-disabled, .p-state-disabled):active,
-:where(.p-chips-token-icon):not(.p-disabled, .p-state-disabled):active,
-:where(.p-autocomplete-token-icon):not(.p-disabled, .p-state-disabled):active,
-:where(.p-selectcheckboxmenu-token-icon):not(.p-disabled, .p-state-disabled):active,
+:where(.p-chips-chip-remove-icon):not(.p-disabled, .p-state-disabled):active,
+:where(.p-autocomplete-chip-remove-icon):not(.p-disabled, .p-state-disabled):active,
+:where(.p-selectcheckboxmenu-chip-remove-icon):not(.p-disabled, .p-state-disabled):active,
 :where(.p-overlaypanel-close):not(.p-disabled, .p-state-disabled):active {
     background-image: linear-gradient(var(--_press), var(--_press));
 }
 
 /* checkbox and radio button (with a ripple): not when read-only */
-:where(.p-chkbox-box):not(.p-state-disabled, .p-chkbox-readonly, .p-state-readonly, .p-state-readonly *):active::after,
-:where(.p-radiobutton-box):not(.p-state-disabled, .p-chkbox-readonly, .p-state-readonly, .p-state-readonly *):active::after {
+:where(.p-checkbox-box):not(.p-state-disabled, .p-checkbox-readonly, .p-state-readonly, .p-state-readonly *):active::after,
+:where(.p-radiobutton-box):not(.p-state-disabled, .p-checkbox-readonly, .p-state-readonly, .p-state-readonly *):active::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -77,7 +77,7 @@
 }
 
 @media (forced-colors: active) {
-    :where(.p-chkbox-box):active::after,
+    :where(.p-checkbox-box):active::after,
     :where(.p-radiobutton-box):active::after {
         display: none;
     }

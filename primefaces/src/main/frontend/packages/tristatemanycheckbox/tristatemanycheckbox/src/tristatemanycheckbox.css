@@ -2,10 +2,10 @@
  * TriStateManyCheckbox: p:triStateManyCheckbox (layouts lineDirection, pageDirection)
  *
  * The boxes and labels are styled in forms/checkbox.css (like p:triStateCheckbox); this file only lays out the items.
- * Structure: div.p-tristatemanycheckbox[role=group] > (div.p-chkbox > div.p-hidden-accessible > input
- *            + div.p-chkbox-box > span.p-chkbox-icon + label.p-chkbox-label)*
+ * Structure: div.p-tristatemanycheckbox[role=group] > (div.p-checkbox > div.p-hidden-accessible > input
+ *            + div.p-checkbox-box > span.p-checkbox-icon + label.p-checkbox-label)*
  * Supported classes: p-tristatemanycheckbox-vertical (layout pageDirection),
- *                    p-chkbox-sm, p-chkbox-lg (styleClass, see forms/checkbox.css)
+ *                    p-checkbox-sm, p-checkbox-lg (styleClass, see forms/checkbox.css)
  */
 .p-tristatemanycheckbox {
     display: flex;

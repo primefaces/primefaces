@@ -193,7 +193,7 @@ public class TriStateManyCheckboxRenderer extends SelectRenderer<TriStateManyChe
                 .add(state != 0, "p-state-active")
                 .add(!component.isValid(), "p-state-error")
                 .add(disabled, "p-state-disabled")
-                .add(readonly, "p-chkbox-readonly")
+                .add(readonly, "p-checkbox-readonly")
                 .build();
         writer.startElement("div", null);
         writer.writeAttribute("class", boxClass, null);
@@ -208,7 +208,7 @@ public class TriStateManyCheckboxRenderer extends SelectRenderer<TriStateManyChe
         String labelClass = getStyleClassBuilder(context)
                 .add(HTML.CHECKBOX_LABEL_CLASS)
                 .add(disabled, "p-state-disabled")
-                .add(readonly, "p-chkbox-readonly")
+                .add(readonly, "p-checkbox-readonly")
                 .build();
         writer.startElement("label", null);
         writer.writeAttribute("for", inputId, null);

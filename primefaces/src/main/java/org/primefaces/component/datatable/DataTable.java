@@ -126,7 +126,7 @@ public class DataTable extends DataTableBaseImpl {
     public static final String HEADER_CLASS = "p-datatable-header p-component-header";
     public static final String FOOTER_CLASS = "p-datatable-footer p-component-header";
     public static final String SORTABLE_COLUMN_CLASS = "p-sortable-column";
-    public static final String SORTABLE_COLUMN_ICON_CLASS = "p-sortable-column-icon p-icon p-icon-sort p-datatable-sort-icon";
+    public static final String SORTABLE_COLUMN_ICON_CLASS = "p-icon p-icon-sort p-datatable-sort-icon";
     public static final String SORTABLE_COLUMN_ASCENDING_ICON_CLASS = SORTABLE_COLUMN_ICON_CLASS + " p-datatable-sort-asc-icon";
     public static final String SORTABLE_COLUMN_DESCENDING_ICON_CLASS = SORTABLE_COLUMN_ICON_CLASS + " p-datatable-sort-desc-icon";
     public static final String SORTABLE_PRIORITY_CLASS = "p-sortable-column-badge p-hidden";
@@ -183,7 +183,7 @@ public class DataTable extends DataTableBaseImpl {
     public static final String SUMMARY_ROW_CLASS = "p-datatable-summaryrow p-component-header";
     public static final String HEADER_ROW_CLASS = "p-rowgroup-header p-datatable-headerrow p-component-header";
     public static final String ROW_GROUP_TOGGLER_CLASS = "p-rowgroup-toggler";
-    public static final String ROW_GROUP_TOGGLER_ICON_CLASS = "p-rowgroup-toggler-icon p-icon p-datatable-row-toggle-icon";
+    public static final String ROW_GROUP_TOGGLER_ICON_CLASS = "p-icon p-datatable-row-toggle-icon";
     public static final String EDITING_ROW_CLASS = "p-row-editing";
     public static final String STICKY_HEADER_CLASS = "p-datatable-sticky";
     public static final String SORT_LABEL = "primefaces.datatable.SORT_LABEL";

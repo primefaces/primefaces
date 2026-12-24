@@ -96,7 +96,7 @@ public class CheckboxRenderer extends InputRenderer<Checkbox> {
         writer.writeAttribute("id", id, null);
         writer.writeAttribute("name", name, null);
         writer.writeAttribute("type", "checkbox", null);
-        writer.writeAttribute("class", "p-chkbox-clone", null);
+        writer.writeAttribute("class", "p-checkbox-clone", null);
         writer.writeAttribute("data-itemindex", checkbox.getItemIndex(), null);
 
         if (tabindex != null) {

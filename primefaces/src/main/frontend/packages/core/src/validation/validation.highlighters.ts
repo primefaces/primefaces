@@ -75,16 +75,16 @@ class BooleanCheckBoxHighlighter implements PrimeFaces.validation.Highlighter {
 
 class ManyCheckBoxHighlighter implements PrimeFaces.validation.Highlighter {
     highlight(element: JQuery): void {
-        const custom = element.hasClass('p-chkbox-clone');
+        const custom = element.hasClass('p-checkbox-clone');
         let chkboxes: JQuery;
         
         if(custom) {
-            const groupedInputs = $('input[name="' + CSS.escape(element.attr('name') ?? "") + '"].p-chkbox-clone');
+            const groupedInputs = $('input[name="' + CSS.escape(element.attr('name') ?? "") + '"].p-checkbox-clone');
             chkboxes = groupedInputs.parent().next();
         }
         else {
             const container = element.closest('.p-selectmanycheckbox');
-            chkboxes = container.find('div.p-chkbox-box');
+            chkboxes = container.find('div.p-checkbox-box');
         }
 
         for(let i = 0; i < chkboxes.length; i++) {
@@ -93,16 +93,16 @@ class ManyCheckBoxHighlighter implements PrimeFaces.validation.Highlighter {
     }
 
     unhighlight(element: JQuery): void {
-        const custom = element.hasClass('p-chkbox-clone');
+        const custom = element.hasClass('p-checkbox-clone');
         let chkboxes: JQuery;
         
         if(custom) {
-            const groupedInputs = $('input[name="' + element.attr('name') + '"].p-chkbox-clone');
+            const groupedInputs = $('input[name="' + element.attr('name') + '"].p-checkbox-clone');
             chkboxes = groupedInputs.parent().next();
         }
         else {
             const container = element.closest('.p-selectmanycheckbox');
-            chkboxes = container.find('div.p-chkbox-box');
+            chkboxes = container.find('div.p-checkbox-box');
         }
 
         for(let i = 0; i < chkboxes.length; i++) {

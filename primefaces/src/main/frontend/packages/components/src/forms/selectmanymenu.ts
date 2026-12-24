@@ -31,9 +31,9 @@ export class SelectManyMenu<Cfg extends SelectManyMenuCfg = SelectManyMenuCfg> e
         super.init(cfg);
         this.cfg.metaKeySelection = this.cfg.metaKeySelection != undefined ? this.cfg.metaKeySelection : true;
 
-        this.allItems.filter('.p-state-highlight').find('> .p-chkbox > .p-chkbox-box').addClass('p-state-active');
+        this.allItems.filter('.p-state-highlight').find('> .p-checkbox > .p-checkbox-box').addClass('p-state-active');
         // Checkbox is inside TD element when using custom content
-        this.allItems.filter('.p-state-highlight').find('> td > .p-chkbox > .p-chkbox-box').addClass('p-state-active');
+        this.allItems.filter('.p-state-highlight').find('> td > .p-checkbox > .p-checkbox-box').addClass('p-state-active');
 
         this.footer = this.jq.children('.p-selectmanymenu-footer');
         this.updateSelectionInfo();
@@ -42,7 +42,7 @@ export class SelectManyMenu<Cfg extends SelectManyMenuCfg = SelectManyMenuCfg> e
     protected override bindEvents(): void {
         super.bindEvents();
 
-        this.toggler = this.jq.find('> .p-selectmanymenu-header > .p-chkbox > .p-chkbox-box').attr('role', 'checkbox');
+        this.toggler = this.jq.find('> .p-selectmanymenu-header > .p-checkbox > .p-checkbox-box').attr('role', 'checkbox');
 
         if (!this.cfg.disabled) {
             this.toggler.attr('tabindex', '0').off('.selectManyMenu').on('click.selectManyMenu', (e) => {
@@ -121,7 +121,7 @@ export class SelectManyMenu<Cfg extends SelectManyMenuCfg = SelectManyMenuCfg> e
             });
 
             if (this.cfg.showCheckbox) {
-                const checkboxes = this.jq.find('.p-selectlistbox-item:not(.p-state-disabled) div.p-chkbox > div.p-chkbox-box');
+                const checkboxes = this.jq.find('.p-selectlistbox-item:not(.p-state-disabled) div.p-checkbox > div.p-checkbox-box');
                 this.checkboxes = checkboxes;
 
                 checkboxes.off('.selectManyMenu').on('mouseenter.selectManyMenu', (e) => {
@@ -241,12 +241,12 @@ export class SelectManyMenu<Cfg extends SelectManyMenuCfg = SelectManyMenuCfg> e
             itemNative.setAttribute('aria-selected', 'true');
 
             if (this.cfg.showCheckbox) {
-                const checkbox = item.find('div.p-chkbox').children('div.p-chkbox-box');
+                const checkbox = item.find('div.p-checkbox').children('div.p-checkbox-box');
 
                 checkbox[0]?.classList.remove('p-state-hover');
                 checkbox[0]?.classList.add('p-state-active');
 
-                checkbox.children('span.p-chkbox-icon')[0]?.classList.add('p-checkbox-checked-icon');
+                checkbox.children('span.p-checkbox-icon')[0]?.classList.add('p-checkbox-checked-icon');
             }
         }
 
@@ -284,11 +284,11 @@ export class SelectManyMenu<Cfg extends SelectManyMenuCfg = SelectManyMenuCfg> e
             itemNative.setAttribute('aria-selected', 'false');
 
             if (this.cfg.showCheckbox) {
-                const checkbox = item.find('div.p-chkbox').children('div.p-chkbox-box');
+                const checkbox = item.find('div.p-checkbox').children('div.p-checkbox-box');
 
                 checkbox[0]?.classList.remove('p-state-active');
 
-                checkbox.children('span.p-chkbox-icon')[0]?.classList.remove('p-checkbox-checked-icon');
+                checkbox.children('span.p-checkbox-icon')[0]?.classList.remove('p-checkbox-checked-icon');
             }
         }
 
@@ -308,7 +308,7 @@ export class SelectManyMenu<Cfg extends SelectManyMenuCfg = SelectManyMenuCfg> e
         super.selectItem(item);
 
         if (this.cfg.showCheckbox) {
-            this.selectCheckbox(item.find('div.p-chkbox-box'));
+            this.selectCheckbox(item.find('div.p-checkbox-box'));
         }
 
         this.updateSelectionInfo();
@@ -318,7 +318,7 @@ export class SelectManyMenu<Cfg extends SelectManyMenuCfg = SelectManyMenuCfg> e
         super.unselectItem(item);
 
         if (this.cfg.showCheckbox) {
-            this.unselectCheckbox(item.find('div.p-chkbox-box'));
+            this.unselectCheckbox(item.find('div.p-checkbox-box'));
         }
 
         this.updateSelectionInfo();
@@ -361,7 +361,7 @@ export class SelectManyMenu<Cfg extends SelectManyMenuCfg = SelectManyMenuCfg> e
      * @param chkbox The checkbox.
      */
     selectCheckbox(chkbox: JQuery): void {
-        chkbox.addClass('p-state-active').children('span.p-chkbox-icon').addClass('p-checkbox-checked-icon');
+        chkbox.addClass('p-state-active').children('span.p-checkbox-icon').addClass('p-checkbox-checked-icon');
     }
 
     /**
@@ -369,6 +369,6 @@ export class SelectManyMenu<Cfg extends SelectManyMenuCfg = SelectManyMenuCfg> e
      * @param chkbox The checkbox.
      */
     unselectCheckbox(chkbox: JQuery): void {
-        chkbox.removeClass('p-state-active').children('span.p-chkbox-icon').removeClass('p-checkbox-checked-icon');
+        chkbox.removeClass('p-state-active').children('span.p-checkbox-icon').removeClass('p-checkbox-checked-icon');
     }
 }

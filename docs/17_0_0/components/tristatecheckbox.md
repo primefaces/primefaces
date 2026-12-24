@@ -43,7 +43,7 @@ style class for some:
 <p:triStateCheckbox value="#{bean.value}" styleClass="custom-icons-tristate"/>
 ```
 
-The icon is rendered as `<span class="p-chkbox-icon p-icon p-checkbox-icon">` plus the state class
+The icon is rendered as `<span class="p-icon p-checkbox-icon">` plus the state class
 `p-checkbox-checked-icon` or `p-checkbox-crossed-icon`.
 
 ## Client Side API
@@ -62,7 +62,7 @@ the list of structural style classes;
 
 | Class | Applies |
 | --- | --- |
-.p-chkbox | Main container element.
-.p-chkbox-box | Container of checkbox icon.
-.p-chkbox-icon | Checkbox icon.
-.p-chkbox-label | Checkbox label.
+.p-checkbox | Main container element.
+.p-checkbox-box | Container of checkbox icon.
+.p-checkbox-icon | Checkbox icon.
+.p-checkbox-label | Checkbox label.

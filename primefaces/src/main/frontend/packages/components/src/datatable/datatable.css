@@ -92,7 +92,8 @@
             vertical-align: middle;
         }
 
-        .p-sortable-column-icon {
+        .p-datatable-sort-icon {
+            --_icon: var(--p-datatable-sort-icon);
             display: inline-block;
             vertical-align: middle;
             margin: 0;
@@ -102,10 +103,6 @@
             transition: color var(--p-datatable-transition-duration);
 
             /* the sort order is the state class of the icon (the component reads it, aria-sort is on one column only) */
-            &.p-datatable-sort-icon {
-                --_icon: var(--p-datatable-sort-icon);
-            }
-
             &.p-datatable-sort-asc-icon {
                 --_icon: var(--p-datatable-sort-asc-icon);
             }
@@ -141,7 +138,7 @@
             background: var(--p-datatable-header-cell-hover-background);
             color: var(--p-datatable-header-cell-hover-color);
 
-            .p-sortable-column-icon {
+            .p-datatable-sort-icon {
                 color: var(--p-datatable-sort-icon-hover-color);
             }
         }
@@ -155,7 +152,7 @@
             color: var(--p-datatable-header-cell-selected-color);
         }
 
-        .p-sortable-column-icon {
+        .p-datatable-sort-icon {
             color: var(--p-datatable-header-cell-selected-color);
         }
     }
@@ -437,14 +434,14 @@
     }
 
     .p-datatable-data > tr .p-row-toggler.p-icon,
-    .p-datatable-data > tr .p-rowgroup-toggler .p-rowgroup-toggler-icon {
+    .p-datatable-data > tr .p-rowgroup-toggler .p-datatable-row-toggle-icon {
         display: inline-flex;
     }
 
     /* no display here: it would win over the pencil / check / close switching of the in-cell editing rules */
     .p-datatable-data > tr .p-row-editor > a,
     .p-datatable-data > tr .p-row-toggler.p-icon,
-    .p-datatable-data > tr .p-rowgroup-toggler .p-rowgroup-toggler-icon {
+    .p-datatable-data > tr .p-rowgroup-toggler .p-datatable-row-toggle-icon {
         align-items: center;
         justify-content: center;
         vertical-align: middle;
@@ -472,7 +469,7 @@
 
         .p-row-editor > a:hover,
         .p-row-toggler.p-icon:hover,
-        .p-rowgroup-toggler .p-rowgroup-toggler-icon:hover {
+        .p-rowgroup-toggler .p-datatable-row-toggle-icon:hover {
             background: var(--p-datatable-row-toggle-button-hover-background);
             color: var(--p-datatable-row-toggle-button-hover-color);
             border-color: transparent;
@@ -482,8 +479,8 @@
         .p-row-editor > a:focus-visible,
         .p-row-editor > a.p-row-editor-outline,
         .p-row-toggler:focus-visible,
-        .p-rowgroup-toggler:focus-visible .p-rowgroup-toggler-icon,
-        .p-rowgroup-toggler .p-rowgroup-toggler-icon:focus-visible {
+        .p-rowgroup-toggler:focus-visible .p-datatable-row-toggle-icon,
+        .p-rowgroup-toggler .p-datatable-row-toggle-icon:focus-visible {
             outline: var(--p-datatable-row-toggle-button-focus-ring-width) var(--p-datatable-row-toggle-button-focus-ring-style) var(--p-datatable-row-toggle-button-focus-ring-color);
             outline-offset: var(--p-datatable-row-toggle-button-focus-ring-offset);
             box-shadow: var(--p-datatable-row-toggle-button-focus-ring-shadow);
@@ -539,7 +536,7 @@
             padding: 0;
         }
 
-        .p-rowgroup-toggler-icon {
+        .p-datatable-row-toggle-icon {
             position: static;
             margin: 0;
         }
@@ -633,7 +630,7 @@
     }
 
     /* selection column: the select all checkbox follows the text-align of the column like the row checkboxes */
-    .p-selection-column .p-chkbox-all {
+    .p-selection-column .p-checkbox-all {
         display: inline-flex;
         vertical-align: middle;
         margin: 0;
@@ -1042,7 +1039,7 @@
                 padding: 0;
             }
 
-            .p-sortable-column-icon,
+            .p-datatable-sort-icon,
             .p-sortable-column-badge,
             .p-column-resizer {
                 display: none;

@@ -132,7 +132,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
         this.targetInput = $(this.jqId + '_target');
         this.items = this.jq.find('.p-picklist-item:not(.p-state-disabled)');
         if(this.cfg.showCheckbox) {
-            this.checkboxes = this.items.find('div.p-chkbox > div.p-chkbox-box');
+            this.checkboxes = this.items.find('div.p-checkbox > div.p-checkbox-box');
         }
         this.focusedItem = null;
         this.keepingFocus = false;
@@ -198,7 +198,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
 
         //Sortable lists
         PrimeFaces.interactions.sortable($(this.jqId + ' ul'), {
-            cancel: '.p-state-disabled,.p-chkbox-box',
+            cancel: '.p-state-disabled,.p-checkbox-box',
             connectWith: this.jqId + ' .p-picklist-list',
             disabled: dragDropDisabled,
             revert: 1,
@@ -220,10 +220,10 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
 
                 if (this.cfg.transferOnCheckboxClick) {
                     if (parentList.hasClass('p-picklist-source')) {
-                        this.unselectCheckbox(item.find('div.p-chkbox-box'));
+                        this.unselectCheckbox(item.find('div.p-checkbox-box'));
                     }
                     else {
-                        this.selectCheckbox(item.find('div.p-chkbox-box'));
+                        this.selectCheckbox(item.find('div.p-checkbox-box'));
                     }
                 }
 
@@ -569,7 +569,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
         item.addClass('p-state-highlight');
 
         if(this.cfg.showCheckbox && !this.cfg.transferOnCheckboxClick) {
-            this.selectCheckbox(item.find('div.p-chkbox-box'));
+            this.selectCheckbox(item.find('div.p-checkbox-box'));
         }
 
         if(silent) {
@@ -589,11 +589,11 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
         item.removeClass('p-state-highlight');
 
         if(this.cfg.showCheckbox) {
-            const chkbox = item.find('div.p-chkbox-box');
+            const chkbox = item.find('div.p-checkbox-box');
             chkbox.removeClass('p-state-hover');
 
             if (!this.cfg.transferOnCheckboxClick) {
-                this.unselectCheckbox(item.find('div.p-chkbox-box'));
+                this.unselectCheckbox(item.find('div.p-checkbox-box'));
             }
         }
 
@@ -619,7 +619,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
      * @param chkbox The hidden checkbox of a pick list item that was selected.
      */
     private selectCheckbox(chkbox: JQuery): void {
-        chkbox.addClass('p-state-active').children('span.p-chkbox-icon').addClass('p-checkbox-checked-icon');
+        chkbox.addClass('p-state-active').children('span.p-checkbox-icon').addClass('p-checkbox-checked-icon');
     }
 
     /**
@@ -627,7 +627,7 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
      * @param chkbox The hidden checkbox of a pick list item that was unselected.
      */
     private unselectCheckbox(chkbox: JQuery): void {
-        chkbox.removeClass('p-state-active').children('span.p-chkbox-icon').removeClass('p-checkbox-checked-icon');
+        chkbox.removeClass('p-state-active').children('span.p-checkbox-icon').removeClass('p-checkbox-checked-icon');
     }
 
     /**
@@ -1164,10 +1164,10 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
 
                 if ($this.cfg.transferOnCheckboxClick) {
                     if (from.hasClass('p-picklist-source')) {
-                        $this.selectCheckbox(item.find('div.p-chkbox-box'));
+                        $this.selectCheckbox(item.find('div.p-checkbox-box'));
                     }
                     else {
-                        $this.unselectCheckbox(item.find('div.p-chkbox-box'));
+                        $this.unselectCheckbox(item.find('div.p-checkbox-box'));
                     }
                 }
 
@@ -1197,10 +1197,10 @@ export class PickList<Cfg extends PickListCfg = PickListCfg> extends PrimeFaces.
 
                     if (this.cfg.transferOnCheckboxClick) {
                         if (from.hasClass('p-picklist-source')) {
-                            this.selectCheckbox(item.find('div.p-chkbox-box'));
+                            this.selectCheckbox(item.find('div.p-checkbox-box'));
                         }
                         else {
-                            this.unselectCheckbox(item.find('div.p-chkbox-box'));
+                            this.unselectCheckbox(item.find('div.p-checkbox-box'));
                         }
                     }
                 });

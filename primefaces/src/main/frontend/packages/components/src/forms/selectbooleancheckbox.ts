@@ -25,9 +25,9 @@ export class SelectBooleanCheckbox<Cfg extends SelectBooleanCheckboxCfg = Select
         super.init(cfg);
 
         this.input = $(this.jqId + '_input') as JQuery<HTMLInputElement>;
-        this.box = this.jq.find('.p-chkbox-box');
-        this.icon = this.box.children('.p-chkbox-icon');
-        this.itemLabel = this.jq.find('.p-chkbox-label');
+        this.box = this.jq.find('.p-checkbox-box');
+        this.icon = this.box.children('.p-checkbox-icon');
+        this.itemLabel = this.jq.find('.p-checkbox-label');
         this.disabled = this.input.is(':disabled');
 
         // pfs metadata
@@ -57,7 +57,7 @@ export class SelectBooleanCheckbox<Cfg extends SelectBooleanCheckboxCfg = Select
                 const isChecked = this.isChecked();
                 this.input.prop('checked', isChecked).attr('aria-checked', String(isChecked));
                 this.box.toggleClass('p-state-active', isChecked)
-                    .children('.p-chkbox-icon')
+                    .children('.p-checkbox-icon')
                     .toggleClass('p-checkbox-checked-icon', isChecked);
             });
 
@@ -105,7 +105,7 @@ export class SelectBooleanCheckbox<Cfg extends SelectBooleanCheckboxCfg = Select
         if (!this.isChecked()) {
             this.input.prop('checked', true).attr('aria-checked', 'true');
             this.box.addClass('p-state-active')
-                .children('.p-chkbox-icon')
+                .children('.p-checkbox-icon')
                 .addClass('p-checkbox-checked-icon');
 
             if (!silent) {
@@ -122,7 +122,7 @@ export class SelectBooleanCheckbox<Cfg extends SelectBooleanCheckboxCfg = Select
         if (this.isChecked()) {
             this.input.prop('checked', false).attr('aria-checked', 'false');
             this.box.removeClass('p-state-active')
-                .children('.p-chkbox-icon')
+                .children('.p-checkbox-icon')
                 .removeClass('p-checkbox-checked-icon');
 
             if (!silent) {

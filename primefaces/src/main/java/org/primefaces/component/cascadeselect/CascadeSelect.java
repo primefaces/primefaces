@@ -50,7 +50,7 @@ public class CascadeSelect extends CascadeSelectBaseImpl {
     public static final String ITEMS_WRAPPER_CLASS = "p-cascadeselect-items-wrapper";
     public static final String PANEL_ITEMS_CLASS = "p-cascadeselect-panel p-cascadeselect-items";
     public static final String TRIGGER_CLASS = "p-cascadeselect-trigger";
-    public static final String TRIGGER_ICON_CLASS = "p-cascadeselect-trigger-icon p-icon p-icon-dropdown p-cascadeselect-dropdown-icon";
+    public static final String TRIGGER_ICON_CLASS = "p-icon p-icon-dropdown p-cascadeselect-dropdown-icon";
     public static final String ITEM_CLASS = "p-cascadeselect-item";
     public static final String ITEM_GROUP_CLASS = "p-cascadeselect-item-group";
     public static final String ITEM_CONTENT_CLASS = "p-cascadeselect-item-content";

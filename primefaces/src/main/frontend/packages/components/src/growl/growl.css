@@ -2,7 +2,7 @@
  * Growl: p:growl (PrimeUIX toast)
  *
  * Markup: .p-growl > .p-growl-item-container.p-growl-<severity> > .p-growl-item
- *         > .p-growl-icon-close.p-growl-close-icon + span.p-growl-image.p-growl-<severity>-icon + .p-growl-message (> .p-growl-title + p)
+ *         > .p-growl-close-icon + span.p-growl-icon.p-growl-<severity>-icon + .p-growl-message (> .p-growl-title + p)
  * Severity classes only switch the private --_* variables: p-growl-info | -success | -warn | -error | -fatal
  * States: p-growl-sticky. PF only tokens (offset, gap, fatal): the growl block of presets/*.css,
  *         --p-toast-<severity>-glow (dark mode severity glow over the glass background): the toast block
@@ -111,7 +111,8 @@
         }
 
         /* close icon (shown on hover by the component) */
-        .p-growl-icon-close {
+        .p-growl-close-icon {
+            --_icon: var(--p-toast-close-icon);
             display: inline-flex; /* the inline display:none of the component still hides it */
             position: absolute;
             top: calc(var(--p-toast-content-gap) / 2);
@@ -138,12 +139,8 @@
             }
         }
 
-        .p-growl-close-icon {
-            --_icon: var(--p-toast-close-icon);
-        }
-
         /* severity icon */
-        .p-growl-image {
+        .p-growl-icon {
             flex-shrink: 0;
             width: var(--p-toast-icon-size);
             height: var(--p-toast-icon-size);
@@ -240,7 +237,7 @@
     margin: 0;
 }
 
-.p-growl-icon-close {
+.p-growl-close-icon {
     position: absolute;
     cursor: pointer;
 }

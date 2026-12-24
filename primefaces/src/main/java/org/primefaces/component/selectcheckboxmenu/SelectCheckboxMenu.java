@@ -74,7 +74,7 @@ public class SelectCheckboxMenu extends SelectCheckboxMenuBaseImpl {
     public static final String MULTIPLE_CONTAINER_CLASS = "p-selectcheckboxmenu-multiple-container p-component p-inputfield p-state-default";
     public static final String TOKEN_DISPLAY_CLASS = "p-selectcheckboxmenu-token p-state-active";
     public static final String TOKEN_LABEL_CLASS = "p-selectcheckboxmenu-token-label";
-    public static final String TOKEN_ICON_CLASS = "p-selectcheckboxmenu-token-icon p-icon p-icon-close p-selectcheckboxmenu-chip-remove-icon";
+    public static final String TOKEN_ICON_CLASS = "p-icon p-icon-close p-selectcheckboxmenu-chip-remove-icon";
     public static final String CHECKBOX_INPUT_CLASS = "p-selectcheckboxmenu-item-input";
 
     @Override

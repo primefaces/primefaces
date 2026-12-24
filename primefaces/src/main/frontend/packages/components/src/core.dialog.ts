@@ -417,7 +417,7 @@ export class DialogHandler {
 
         var detailHtml = msg.detail ? msg.detail.split(/\r\n|\n|\r/g).map(function (line) { return escape ? PrimeFaces.escapeHTML(line) : line; }).join("<br>") : "";
         var severity = (msg.severity.split(' ')[0] ?? "INFO").toLowerCase();
-        this.messageDialog.content.html('').append('<span class="p-dialog-message p-icon p-icon-' + severity + ' p-dialog-' + severity + '-icon"></span>')
+        this.messageDialog.content.html('').append('<span class="p-dialog-message-icon p-icon p-icon-' + severity + ' p-dialog-' + severity + '-icon"></span>')
             .append('<span class="p-dialog-message-content"></span>');
         this.messageDialog.content.children('.p-dialog-message-content').append(detailHtml);
         this.messageDialog.show();

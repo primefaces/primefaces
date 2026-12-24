@@ -94,7 +94,7 @@ class Theming016Test extends AbstractThemingTest {
         // Arrange
         open(LOCATION, preset);
         WebElement input = PrimeSelenium.getWebDriver().findElement(By.id("form:rtlPassword"));
-        WebElement icon = input.findElement(By.xpath("following-sibling::*[contains(@class, 'p-password-icon')]"));
+        WebElement icon = input.findElement(By.xpath("following-sibling::*[contains(@class, 'p-password-toggle-icon')]"));
 
         // Assert
         int inputLeft = input.getLocation().getX();

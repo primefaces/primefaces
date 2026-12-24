@@ -381,7 +381,7 @@ Variants other UI frameworks have, done in CSS only: the application selects the
 |---|---|---|
 | `p-selectonemenu-sm` / `-lg`, `p-selectcheckboxmenu-sm` / `-lg`, `p-cascadeselect-sm` / `-lg` | the component (`styleClass`) | small / large field (like `p-inputtext-sm` / `p-button-sm`) |
 | `p-toggleswitch-sm` / `-lg` | p:toggleSwitch (`styleClass`) or any ancestor | small / large switch (0.8x / 1.25x of the switch tokens) |
-| `p-chkbox-sm` / `-lg`, `p-radiobutton-sm` / `-lg` | the checkbox / radio or any ancestor (e.g. `p:selectManyCheckbox`) | small / large boxes |
+| `p-checkbox-sm` / `-lg`, `p-radiobutton-sm` / `-lg` | the checkbox / radio or any ancestor (e.g. `p:selectManyCheckbox`) | small / large boxes |
 | `p-badge-sm` | p:badge | small badge (`size` has large / xlarge) |
 | `p-select-checkmark` | p:selectOneMenu `panelStyleClass` | check in front of the selected option |
 | `p-listbox-checkmark` | p:selectOneListbox / p:selectManyMenu | check in front of selected options |

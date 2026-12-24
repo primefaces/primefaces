@@ -1247,14 +1247,14 @@ export class ConfirmDialog<Cfg extends ConfirmDialogCfg = ConfirmDialogCfg> exte
 
         this.title = this.titlebar.children('.p-dialog-title');
         this.message = this.content.children('.p-confirm-dialog-message');
-        this.icon = this.content.children('.p-confirm-dialog-severity');
+        this.icon = this.content.children('.p-confirm-dialog-severity-icon');
 
         if(this.cfg.global) {
             PrimeFaces.confirmDialog = this;
             
             this.title.data('p-text', this.title.text());
             this.message.data('p-text', this.message.text());
-            this.icon.data('p-icon', this.icon.removeClass('p-confirm-dialog-severity').attr('class') ?? "");
+            this.icon.data('p-icon', this.icon.removeClass('p-confirm-dialog-severity-icon').attr('class') ?? "");
             this.yesButton = this.jq.find('.p-confirmdialog-yes');
             this.noButton = this.jq.find('.p-confirmdialog-no');
             this.yesButton.data('p-text', this.yesButton.children('.p-button-text').text());
@@ -1333,7 +1333,7 @@ export class ConfirmDialog<Cfg extends ConfirmDialogCfg = ConfirmDialogCfg> exte
                 this.message.text(this.message.data('p-text'));
             }
             if (this.icon.data('p-icon')) {
-                this.icon.attr('class', 'p-confirm-dialog-severity ' + this.icon.data('p-icon'));
+                this.icon.attr('class', 'p-confirm-dialog-severity-icon ' + this.icon.data('p-icon'));
             }
             this.yesButton.removeClass(this.yesButton.data('p-class'));
             this.noButton.removeClass(this.noButton.data('p-class'));
@@ -1359,10 +1359,10 @@ export class ConfirmDialog<Cfg extends ConfirmDialogCfg = ConfirmDialogCfg> exte
 
         // Set icon if provided (an icon font class), the severity icon of the dialog otherwise, or hide it
         if (msg.icon) {
-            this.icon.removeClass().addClass('p-custom-icon p-confirm-dialog-severity ' + msg.icon);
+            this.icon.removeClass().addClass('p-custom-icon p-confirm-dialog-severity-icon ' + msg.icon);
             this.icon.show();
         } else if (this.icon.data('p-icon')) {
-            this.icon.removeClass().addClass('p-confirm-dialog-severity ' + this.icon.data('p-icon'));
+            this.icon.removeClass().addClass('p-confirm-dialog-severity-icon ' + this.icon.data('p-icon'));
             this.icon.show();
         } else {
             this.icon.hide();

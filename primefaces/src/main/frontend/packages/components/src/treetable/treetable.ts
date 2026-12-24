@@ -567,7 +567,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
 
         if (this.isCheckboxSelection()) {
             const checkboxSelector = this.cfg.nativeElements ? '> tr.p-treetable-selectable-node > td:first-child :checkbox' :
-                '> tr.p-treetable-selectable-node > td:first-child div.p-chkbox-box';
+                '> tr.p-treetable-selectable-node > td:first-child div.p-checkbox-box';
 
             this.tbody.off('click.treeTable-checkbox mouseenter.treeTable-checkbox mouseleave.treeTable-checkbox', checkboxSelector)
                 .on('mouseenter.treeTable-checkbox', checkboxSelector, null, (e) => {
@@ -614,7 +614,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
         this.sortableColumns.each((_i, el) => {
             const columnHeader = $(el),
                 columnHeaderId = columnHeader.attr('id')!,
-                sortIcon = columnHeader.children('span.p-sortable-column-icon'),
+                sortIcon = columnHeader.children('span.p-treetable-sort-icon'),
                 ariaLabel = columnHeader.attr('aria-label');
             let sortOrder: number | null = null;
 
@@ -911,11 +911,11 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
 
                         if (!multi) {
                             columnHeader.siblings().filter('.p-state-active').removeData('sortorder').removeClass('p-state-active')
-                                .find('.p-sortable-column-icon').removeClass('p-treetable-sort-asc-icon p-treetable-sort-desc-icon');
+                                .find('.p-treetable-sort-icon').removeClass('p-treetable-sort-asc-icon p-treetable-sort-desc-icon');
                         }
 
                         columnHeader.addClass('p-state-active').data('sortorder', order);
-                        const sortIcon = columnHeader.find('.p-sortable-column-icon'),
+                        const sortIcon = columnHeader.find('.p-treetable-sort-icon'),
                             ariaLabel = columnHeader.attr('aria-label');
 
                         if (order === TreeTable.SORT_ORDER.DESCENDING) {
@@ -1214,7 +1214,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             if (this.cfg.nativeElements)
                 node.find('> td:first-child > :checkbox').prop('checked', true).prop('indeterminate', false).addClass('p-state-active');
             else
-                node.find('> td:first-child > div.p-chkbox > div.p-chkbox-box').addClass('p-state-active').children('span.p-chkbox-icon').removeClass('p-checkbox-indeterminate-icon').addClass('p-checkbox-checked-icon');
+                node.find('> td:first-child > div.p-checkbox > div.p-checkbox-box').addClass('p-state-active').children('span.p-checkbox-icon').removeClass('p-checkbox-indeterminate-icon').addClass('p-checkbox-checked-icon');
         }
 
         if (!silent) {
@@ -1238,7 +1238,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             if (this.cfg.nativeElements)
                 node.find('> td:first-child > :checkbox').prop('checked', false).prop('indeterminate', false).removeClass('p-state-active');
             else
-                node.find('> td:first-child > div.p-chkbox > div.p-chkbox-box').removeClass('p-state-active').children('span.p-chkbox-icon').removeClass('p-checkbox-checked-icon p-checkbox-indeterminate-icon');
+                node.find('> td:first-child > div.p-checkbox > div.p-checkbox-box').removeClass('p-state-active').children('span.p-checkbox-icon').removeClass('p-checkbox-checked-icon p-checkbox-indeterminate-icon');
         }
 
         if (!silent) {
@@ -1424,7 +1424,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
 
         const children = this.getChildren(node),
             checkbox = this.cfg.nativeElements ? node.find('> td:first-child > :checkbox') :
-                node.find('> td:first-child > div.p-chkbox > div.p-chkbox-box > span.p-chkbox-icon');
+                node.find('> td:first-child > div.p-checkbox > div.p-checkbox-box > span.p-checkbox-icon');
         let allSelected = true,
             partialSelected = false,
             hasSelectableChild = false;
@@ -1457,7 +1457,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             if (this.cfg.nativeElements)
                 checkbox.prop('indeterminate', true).removeClass('p-state-active');
             else
-                checkbox.removeClass('p-checkbox-checked-icon').addClass('p-checkbox-indeterminate-icon').closest('.p-chkbox-box').removeClass('p-state-active');
+                checkbox.removeClass('p-checkbox-checked-icon').addClass('p-checkbox-indeterminate-icon').closest('.p-checkbox-box').removeClass('p-state-active');
 
             this.removeSelection(node.attr('data-rk')!);
         }
@@ -1467,7 +1467,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             if (this.cfg.nativeElements)
                 checkbox.prop('indeterminate', false).prop('checked', false).removeClass('p-state-active');
             else
-                checkbox.removeClass('p-checkbox-checked-icon p-checkbox-indeterminate-icon').closest('.p-chkbox-box').removeClass('p-state-active');
+                checkbox.removeClass('p-checkbox-checked-icon p-checkbox-indeterminate-icon').closest('.p-checkbox-box').removeClass('p-state-active');
 
             this.removeSelection(node.attr('data-rk')!);
         }
@@ -1588,7 +1588,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             ];
 
             const checkboxSelector = this.cfg.nativeElements ? '> tr.p-treetable-selectable-node > td:first-child :checkbox' :
-                '> tr.p-treetable-selectable-node > td:first-child div.p-chkbox-box';
+                '> tr.p-treetable-selectable-node > td:first-child div.p-checkbox-box';
             const checkboxes = this.tbody.find(checkboxSelector).addClass('p-state-disabled');
 
             options.oncomplete = (_xhr, _status, args) => {

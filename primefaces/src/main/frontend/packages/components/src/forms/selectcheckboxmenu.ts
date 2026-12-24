@@ -198,7 +198,7 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
         this.panel.find('a, input').attr('tabindex', this.tabindex as string);
         this.panel.find('.p-selectcheckboxmenu-item-input').attr('tabindex', "-1");
 
-        this.checkboxes = this.itemContainer!.find('.p-chkbox-box:not(.p-state-disabled)');
+        this.checkboxes = this.itemContainer!.find('.p-checkbox-box:not(.p-state-disabled)');
 
         this.bindPanelContentEvents();
         this.bindPanelKeyEvents();
@@ -212,8 +212,8 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
     private renderPanel(): void {
         //init panel content rendered by SelectCheckboxMenuRenderer
         this.header = this.panel.children('.p-selectcheckboxmenu-header');
-        this.toggler = this.header.children('.p-chkbox');
-        this.togglerBox = this.toggler.children('.p-chkbox-box');
+        this.toggler = this.header.children('.p-checkbox');
+        this.togglerBox = this.toggler.children('.p-checkbox-box');
         this.selectAllTogglerCheckbox = this.toggler.find('> div.p-hidden-accessible > input');
         this.filterInputWrapper = this.header.children('.p-selectcheckboxmenu-filter-container');
         this.filterInput = this.filterInputWrapper.children('.p-inputtext');
@@ -304,7 +304,7 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
                 checked = input.is(':checked'),
                 title = input.attr('title'),
                 escaped = input.data('escaped');
-            let boxClass = 'p-chkbox-box p-component p-state-default',
+            let boxClass = 'p-checkbox-box p-component p-state-default',
                 itemClass = 'p-selectcheckboxmenu-item p-selectcheckboxmenu-list-item';
 
             if (grouped.length && currentGroupName !== input.attr('data-group-label')) {
@@ -322,11 +322,11 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
                 boxClass += " p-state-active";
             }
 
-            const iconClass = checked ? 'p-chkbox-icon p-icon p-checkbox-icon p-checkbox-checked-icon' : 'p-chkbox-icon p-icon p-checkbox-icon';
+            const iconClass = checked ? 'p-icon p-checkbox-icon p-checkbox-checked-icon' : 'p-icon p-checkbox-icon';
             itemClass = checked ? itemClass + ' p-selectcheckboxmenu-checked' : itemClass + ' p-selectcheckboxmenu-unchecked';
 
             const item = $('<li class="' + itemClass + '"></li>');
-            item.append('<div class="p-chkbox p-component"><div class="p-hidden-accessible"><input type="checkbox"></input></div>' +
+            item.append('<div class="p-checkbox p-component"><div class="p-hidden-accessible"><input type="checkbox"></input></div>' +
                 '<div class="' + boxClass + '"><span class="' + iconClass + '"></span></div></div>');
 
             const uuid = PrimeFaces.uuid();
@@ -351,7 +351,7 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
                 item.attr('data-item-value', input.val() as string);
             }
 
-            item.find('> .p-chkbox > .p-hidden-accessible > input')
+            item.find('> .p-checkbox > .p-hidden-accessible > input')
                 .prop('checked', checked)
                 .attr('class', 'p-selectcheckboxmenu-item-input')
                 .attr('role', 'option')
@@ -385,7 +385,7 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
             }
         }).on('click.selectCheckboxMenu', (e) => {
             if (!this.disabled) {
-                if (this.cfg.multiple && $(e.target).is('.p-selectcheckboxmenu-token-icon')) {
+                if (this.cfg.multiple && $(e.target).is('.p-selectcheckboxmenu-chip-remove-icon')) {
                     return;
                 }
 
@@ -455,7 +455,7 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
 
         //Checkboxes and labels
         this.items!.on('click.selectCheckboxMenu', (e) => {
-            const checkbox = $(e.currentTarget).find('.p-chkbox').children('.p-chkbox-box');
+            const checkbox = $(e.currentTarget).find('.p-checkbox').children('.p-checkbox-box');
             this.toggleItem(checkbox);
             checkbox.removeClass('p-state-hover');
             PrimeFaces.clearSelection();
@@ -750,8 +750,8 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
             });
         }
 
-        //".p-chkbox" is a grandchild when columns are used!
-        const itemKeyInputs = this.items!.find('div.p-chkbox > div.p-hidden-accessible > input');
+        //".p-checkbox" is a grandchild when columns are used!
+        const itemKeyInputs = this.items!.find('div.p-checkbox > div.p-hidden-accessible > input');
         this.bindCheckboxKeyEvents(itemKeyInputs);
         itemKeyInputs.on('change.selectCheckboxMenu', (e) => {
             const input = $(e.currentTarget),
@@ -766,7 +766,7 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
     private bindMultipleModeEvents(): void {
         this.multiItemContainer = this.jq.children('.p-selectcheckboxmenu-multiple-container');
 
-        const closeSelector = '> li.p-selectcheckboxmenu-token > .p-selectcheckboxmenu-token-icon';
+        const closeSelector = '> li.p-selectcheckboxmenu-token > .p-selectcheckboxmenu-chip-remove-icon';
         this.multiItemContainer.off('click', closeSelector).on('click', closeSelector, null, (e) => {
             if (!this.isLoaded()) {
                 this._renderPanel();
@@ -774,8 +774,8 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
             const itemValue = $(e.currentTarget).parent().data("item-value");
             const item = this.items!.filter('[data-item-value="' + CSS.escape(itemValue) + '"]');
             if (item && item.length) {
-                //".p-chkbox" is a grandchild when columns are used!
-                this.uncheck(item.find('.p-chkbox').children('.p-chkbox-box'), true);
+                //".p-checkbox" is a grandchild when columns are used!
+                this.uncheck(item.find('.p-checkbox').children('.p-checkbox-box'), true);
             }
 
             e.stopPropagation();
@@ -951,8 +951,8 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
 
                 if (!inputNative.disabled) {
                     input.prop('checked', true).attr('aria-selected', 'true');
-                    //".p-chkbox" is a grandchild when columns are used!
-                    this.check(el.find('.p-chkbox').children('.p-chkbox-box'));
+                    //".p-checkbox" is a grandchild when columns are used!
+                    this.check(el.find('.p-checkbox').children('.p-checkbox-box'));
 
                     if (this.cfg.multiple) {
                         this.createMultipleItem(el);
@@ -999,8 +999,8 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
 
                 if (!inputNative.disabled) {
                     this.inputs.eq(i).prop('checked', false).attr('aria-selected', 'false');
-                    //".p-chkbox" is a grandchild when columns are used!
-                    this.uncheck(el.find('.p-chkbox').children('.p-chkbox-box'));
+                    //".p-checkbox" is a grandchild when columns are used!
+                    this.uncheck(el.find('.p-checkbox').children('.p-checkbox-box'));
 
                     if (this.cfg.multiple) {
                         this.removeMultipleItem(el);
@@ -1061,7 +1061,7 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
                 checkedInput.trigger('focus.selectCheckboxMenu');
             }
 
-            checkbox.addClass('p-state-active').children('.p-chkbox-icon').addClass('p-checkbox-checked-icon');
+            checkbox.addClass('p-state-active').children('.p-checkbox-icon').addClass('p-checkbox-checked-icon');
             item.removeClass('p-selectcheckboxmenu-unchecked').addClass('p-selectcheckboxmenu-checked');
 
             if (updateInput) {
@@ -1100,7 +1100,7 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
         if (!checkbox.hasClass('p-state-disabled')) {
             const uncheckedInput = checkbox.prev().children('input'),
                 item = checkbox.closest('.p-selectcheckboxmenu-item');
-            checkbox.removeClass('p-state-active').children('.p-chkbox-icon').removeClass('p-checkbox-checked-icon');
+            checkbox.removeClass('p-state-active').children('.p-checkbox-icon').removeClass('p-checkbox-checked-icon');
             checkbox.closest('.p-selectcheckboxmenu-item').addClass('p-selectcheckboxmenu-unchecked').removeClass('p-selectcheckboxmenu-checked');
             uncheckedInput.prop('checked', false).attr('aria-selected', 'false');
 
@@ -1344,7 +1344,7 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
         }
 
         const itemDisplayMarkup = `<li class="p-selectcheckboxmenu-token p-state-active" data-item-value="${PrimeFaces.escapeHTML(input.val() as string)}">` +
-                                `<span class="p-selectcheckboxmenu-token-icon p-icon p-icon-close p-selectcheckboxmenu-chip-remove-icon"></span>` +
+                                `<span class="p-icon p-icon-close p-selectcheckboxmenu-chip-remove-icon"></span>` +
                                 `<span class="p-selectcheckboxmenu-token-label">${label}</span></li>`;
 
         if (items.filter('[class="p-selectcheckboxmenu-emptylabel"]').length) {
@@ -1387,8 +1387,8 @@ export class SelectCheckboxMenu<Cfg extends SelectCheckboxMenuCfg = SelectCheckb
 
         // check (see this.checkAll())
         input.prop('checked', true).attr('aria-selected', 'true');
-        //".p-chkbox" is a grandchild when columns are used!
-        this.check(item.find('.p-chkbox').children('.p-chkbox-box'));
+        //".p-checkbox" is a grandchild when columns are used!
+        this.check(item.find('.p-checkbox').children('.p-checkbox-box'));
 
         if (this.cfg.multiple) {
             this.createMultipleItem(item);

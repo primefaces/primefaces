@@ -78,11 +78,7 @@ Following is the list of structural style classes;
 .p-growl-message | Text message container
 .p-growl-title | Summary of the message
 .p-growl-message p | Detail of the message
-.p-growl-image | Severity icon
-.p-growl-image-info | Info severity icon
-.p-growl-image-warn | Warning severity icon
-.p-growl-image-error | Error severity icon
-.p-growl-image-fatal | Fatal severity icon
+.p-growl-icon | Severity icon (all severities)
 .p-growl-{severity}-icon | Severity icon (token `--p-toast-{severity}-icon`)
 .p-growl-close-icon | Close icon (token `--p-toast-close-icon`)
 

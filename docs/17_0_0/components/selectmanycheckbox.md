@@ -65,6 +65,6 @@ the list of structural style classes;
 | Class | Applies | 
 | --- | --- | 
 .p-selectmanycheckbox | Main container element.
-.p-chkbox | Container of a checkbox.
-.p-chkbox-box | Container of checkbox icon.
-.p-chkbox-icon | Checkbox icon.
+.p-checkbox | Container of a checkbox.
+.p-checkbox-box | Container of checkbox icon.
+.p-checkbox-icon | Checkbox icon.

@@ -43,8 +43,8 @@ export class TriStateManyCheckbox<Cfg extends TriStateManyCheckboxCfg = TriState
         super.init(cfg);
 
         this.inputs = this.jq.find('.p-hidden-accessible > input') as JQuery<HTMLInputElement>;
-        this.boxes = this.jq.find('.p-chkbox-box');
-        this.labels = this.jq.find('.p-chkbox-label');
+        this.boxes = this.jq.find('.p-checkbox-box');
+        this.labels = this.jq.find('.p-checkbox-label');
         this.ariaHelper = $('<span class="p-hidden-accessible" aria-live="polite"></span>').prependTo(this.jq);
         this.enabledItems = this.inputs.toArray().flatMap((input, index) => input.disabled ? [] : [index]);
 
@@ -168,7 +168,7 @@ export class TriStateManyCheckbox<Cfg extends TriStateManyCheckboxCfg = TriState
 
         input.value = String(state);
         const box = this.boxes.eq(index).toggleClass('p-state-active', state !== 0);
-        box.children('.p-chkbox-icon').attr('class', icon);
+        box.children('.p-checkbox-icon').attr('class', icon);
         if (this.cfg.titles) {
             box.attr('title', this.cfg.titles[state]);
         }

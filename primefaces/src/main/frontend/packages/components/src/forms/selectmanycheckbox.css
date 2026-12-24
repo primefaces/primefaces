@@ -3,7 +3,7 @@
  *
  * The boxes are styled in forms/checkbox.css; this file only lays out the options, labels and group headers
  * (options are separated by the label end margin).
- * Markup: .p-selectmanycheckbox.ui-grid-responsive > .ui-g (or .grid) > .ui-g-* > .p-chkbox + label
+ * Markup: .p-selectmanycheckbox.ui-grid-responsive > .ui-g (or .grid) > .ui-g-* > .p-checkbox + label
  * Supported classes: layout-line-direction, p-selectmanycheckbox-responsive-group, p-state-disabled (on an option label)
  */
 .p-selectmanycheckbox {
@@ -64,7 +64,7 @@
         }
     }
 
-    .p-chkbox .p-chkbox-box {
+    .p-checkbox .p-checkbox-box {
         display: block;
     }
 

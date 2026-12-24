@@ -379,7 +379,7 @@ export class AutoComplete<Cfg extends AutoCompleteCfg = AutoCompleteCfg> extends
             this.multiItemContainer.removeClass('p-state-focus');
         });
 
-        const closeSelector = '> li.p-autocomplete-token > .p-autocomplete-token-icon';
+        const closeSelector = '> li.p-autocomplete-token > .p-autocomplete-chip-remove-icon';
         this.multiItemContainer.off('click', closeSelector).on('click', closeSelector, null, (event) => {
             if (this.multiItemContainer.children('li.p-autocomplete-token').length === this.cfg.selectLimit) {
                 this.input.css('display', 'inline');
@@ -1282,7 +1282,7 @@ export class AutoComplete<Cfg extends AutoCompleteCfg = AutoCompleteCfg> extends
                 itemDisplayMarkup += (itemStyleClass === '' ? '' : ' ' + itemStyleClass) + '" ';
                 itemDisplayMarkup += 'role="option" aria-label="' + itemLabelEscaped + '" ';
                 itemDisplayMarkup += 'aria-selected="true">';
-                itemDisplayMarkup += '<span class="p-autocomplete-token-icon p-icon p-icon-close p-autocomplete-chip-remove-icon" aria-hidden="true"></span>';
+                itemDisplayMarkup += '<span class="p-icon p-icon-close p-autocomplete-chip-remove-icon" aria-hidden="true"></span>';
                 itemDisplayMarkup += '<span class="p-autocomplete-token-label">' + itemLabelEscaped + '</span></li>';
 
                 this.inputContainer.before(itemDisplayMarkup);

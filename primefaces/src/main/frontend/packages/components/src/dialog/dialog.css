@@ -242,8 +242,8 @@ body.p-dialog-open {
         font-weight: var(--p-confirmdialog-message-font-weight);
     }
 
-    &.p-confirm-dialog .p-dialog-box .p-dialog-content > span.p-confirm-dialog-severity,
-    &.p-message-dialog .p-dialog-box .p-dialog-content > span.p-dialog-message {
+    &.p-confirm-dialog .p-dialog-box .p-dialog-content > span.p-confirm-dialog-severity-icon,
+    &.p-message-dialog .p-dialog-box .p-dialog-content > span.p-dialog-message-icon {
         flex-shrink: 0;
         line-height: 1;
         color: var(--p-confirmdialog-icon-color);

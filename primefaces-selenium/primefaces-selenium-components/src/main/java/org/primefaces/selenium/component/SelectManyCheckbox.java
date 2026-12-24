@@ -41,7 +41,7 @@ import org.openqa.selenium.support.FindBy;
  */
 public abstract class SelectManyCheckbox extends AbstractComponent {
 
-    @FindBy(css = ".p-chkbox")
+    @FindBy(css = ".p-checkbox")
     private List<WebElement> checkboxes;
 
     public List<WebElement> getCheckboxes() {
@@ -55,7 +55,7 @@ public abstract class SelectManyCheckbox extends AbstractComponent {
      * @return the checkbox box
      */
     public WebElement getCheckboxBox(int index) {
-        return getCheckboxes().get(index).findElement(By.className("p-chkbox-box"));
+        return getCheckboxes().get(index).findElement(By.className("p-checkbox-box"));
     }
 
     public void toggle(int... indexes) {
@@ -134,7 +134,7 @@ public abstract class SelectManyCheckbox extends AbstractComponent {
         for (WebElement checkbox : getCheckboxes()) {
             WebElement input = checkbox.findElement(By.tagName("input"));
             WebElement label = getRoot().findElement(By.cssSelector("label[for='" + input.getDomAttribute("id") + "']"));
-            WebElement box = checkbox.findElement(By.className("p-chkbox-box"));
+            WebElement box = checkbox.findElement(By.className("p-checkbox-box"));
 
             SelectItem item = new SelectItem();
             item.setIndex(idx);

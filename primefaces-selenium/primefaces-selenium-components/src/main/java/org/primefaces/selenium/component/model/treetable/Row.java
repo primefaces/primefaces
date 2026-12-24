@@ -95,7 +95,7 @@ public class Row extends org.primefaces.selenium.component.model.datatable.Row {
         if (!nativeCheckboxes.isEmpty()) {
             return nativeCheckboxes.get(0).isSelected();
         }
-        return !getWebElement().findElements(By.cssSelector(".p-chkbox-icon.p-checkbox-checked-icon")).isEmpty();
+        return !getWebElement().findElements(By.cssSelector(".p-checkbox-icon.p-checkbox-checked-icon")).isEmpty();
     }
 
     /**
@@ -120,7 +120,7 @@ public class Row extends org.primefaces.selenium.component.model.datatable.Row {
      */
     @Override
     public WebElement getSelectionBox() {
-        List<WebElement> boxes = getCell(0).getWebElement().findElements(By.cssSelector("div.p-chkbox-box"));
+        List<WebElement> boxes = getCell(0).getWebElement().findElements(By.cssSelector("div.p-checkbox-box"));
         if (!boxes.isEmpty()) {
             return boxes.get(0);
         }

@@ -55,9 +55,6 @@
 
             .p-chips-chip-remove-icon {
                 --_icon: var(--p-inputchips-chip-remove-icon);
-            }
-
-            .p-chips-token-icon {
                 inset-inline-end: var(--p-chip-padding-x);
                 margin-top: calc(-1 * var(--p-chip-remove-icon-size) / 2);
                 font-size: var(--p-chip-remove-icon-size);
@@ -118,7 +115,7 @@
         display: block;
     }
 
-    .p-chips-token-icon {
+    .p-chips-chip-remove-icon {
         cursor: pointer;
         position: absolute;
         top: 50%;

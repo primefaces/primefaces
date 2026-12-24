@@ -46,7 +46,7 @@ public class PanelMenu extends PanelMenuBaseImpl {
     public static final String ACTIVE_ROOT_SUBMENU_CONTENT = "p-panelmenu-content p-component-content";
     public static final String MENUITEM_CLASS = "p-menuitem p-component";
     public static final String DESCENDANT_SUBMENU_CLASS = "p-component p-menuitem p-menu-parent";
-    public static final String DESCENDANT_SUBMENU_ICON_CLASS = "p-panelmenu-icon p-icon p-panelmenu-submenu-icon";
+    public static final String DESCENDANT_SUBMENU_ICON_CLASS = "p-icon p-panelmenu-submenu-icon";
     public static final String DESCENDANT_SUBMENU_EXPANDED_LIST_CLASS = "p-menu-list";
     public static final String DESCENDANT_SUBMENU_COLLAPSED_LIST_CLASS = "p-menu-list p-hidden";
     public static final String PANEL_CLASS = "p-panelmenu-panel";

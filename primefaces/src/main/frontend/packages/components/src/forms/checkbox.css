@@ -1,15 +1,15 @@
 /*
- * Checkbox (shared): the generic .p-chkbox used by p:selectBooleanCheckbox, p:selectManyCheckbox, p:triStateCheckbox,
+ * Checkbox (shared): the generic .p-checkbox used by p:selectBooleanCheckbox, p:selectManyCheckbox, p:triStateCheckbox,
  * row selection of p:dataTable / p:treeTable, p:selectCheckboxMenu, ...
  *
- * Supported classes on .p-chkbox-box: p-state-hover, p-state-focus, p-state-active (checked),
- *                                      p-state-error (invalid), p-state-disabled, p-chkbox-readonly,
+ * Supported classes on .p-checkbox-box: p-state-hover, p-state-focus, p-state-active (checked),
+ *                                      p-state-error (invalid), p-state-disabled, p-checkbox-readonly,
  *                                      p-input-filled (on a parent), p-state-readonly (on a parent)
- * Sizes: p-chkbox-sm, p-chkbox-lg (on the .p-chkbox or a parent)
- * Icons (.p-chkbox-icon.p-icon.p-checkbox-icon): p-checkbox-checked-icon, p-checkbox-indeterminate-icon (partially checked),
+ * Sizes: p-checkbox-sm, p-checkbox-lg (on the .p-checkbox or a parent)
+ * Icons (.p-icon.p-checkbox-icon): p-checkbox-checked-icon, p-checkbox-indeterminate-icon (partially checked),
  *        p-checkbox-crossed-icon (tri state "false"), none (unchecked)
  */
-.p-chkbox {
+.p-checkbox {
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -18,7 +18,7 @@
     width: auto;
     height: auto;
 
-    .p-chkbox-box {
+    .p-checkbox-box {
         display: inline-block;
         cursor: pointer;
         position: relative;
@@ -35,10 +35,10 @@
         transition: background var(--p-checkbox-transition-duration), border-color var(--p-checkbox-transition-duration),
             box-shadow var(--p-checkbox-transition-duration), outline-color var(--p-checkbox-transition-duration);
 
-        /* readonly (p-state-readonly on the box or a parent, p-chkbox-readonly): no hover feedback, also not from the
+        /* readonly (p-state-readonly on the box or a parent, p-checkbox-readonly): no hover feedback, also not from the
            p-state-hover the components set on mouseenter */
-        &.p-state-hover:not(.p-chkbox-readonly, .p-state-readonly, .p-state-readonly *),
-        &:not(.p-state-disabled, .p-chkbox-readonly, .p-state-readonly, .p-state-readonly *):hover {
+        &.p-state-hover:not(.p-checkbox-readonly, .p-state-readonly, .p-state-readonly *),
+        &:not(.p-state-disabled, .p-checkbox-readonly, .p-state-readonly, .p-state-readonly *):hover {
             border-color: var(--p-checkbox-hover-border-color);
         }
 
@@ -54,8 +54,8 @@
             background: var(--p-checkbox-checked-background);
             color: var(--p-checkbox-icon-checked-color);
 
-            &.p-state-hover:not(.p-chkbox-readonly, .p-state-readonly, .p-state-readonly *),
-            &:not(.p-state-disabled, .p-chkbox-readonly, .p-state-readonly, .p-state-readonly *):hover {
+            &.p-state-hover:not(.p-checkbox-readonly, .p-state-readonly, .p-state-readonly *),
+            &:not(.p-state-disabled, .p-checkbox-readonly, .p-state-readonly, .p-state-readonly *):hover {
                 border-color: var(--p-checkbox-checked-hover-border-color);
                 background: var(--p-checkbox-checked-hover-background);
                 color: var(--p-checkbox-icon-checked-hover-color);
@@ -80,7 +80,7 @@
             color: var(--p-checkbox-icon-disabled-color);
         }
 
-        .p-chkbox-icon {
+        .p-checkbox-icon {
             overflow: visible;
             position: absolute;
             left: 50%;
@@ -105,13 +105,13 @@
     }
 
     /* readonly (the disabled cursor comes from base/common.css) */
-    .p-chkbox-box.p-chkbox-readonly,
-    &.p-state-readonly .p-chkbox-box,
-    .p-state-readonly & .p-chkbox-box {
+    .p-checkbox-box.p-checkbox-readonly,
+    &.p-state-readonly .p-checkbox-box,
+    .p-state-readonly & .p-checkbox-box {
         cursor: default;
     }
 
-    .p-chkbox-label {
+    .p-checkbox-label {
         display: inline-block;
         vertical-align: middle;
         cursor: pointer;
@@ -121,27 +121,27 @@
         outline: 0 none;
         z-index: 1;
 
-        &.p-chkbox-readonly {
+        &.p-checkbox-readonly {
             cursor: default;
         }
     }
 }
 
 /* filled */
-.p-input-filled .p-chkbox .p-chkbox-box {
+.p-input-filled .p-checkbox .p-checkbox-box {
     background: var(--p-checkbox-filled-background);
 
     /* no token: checkbox has no filled hover background, use the form field one */
-    &.p-state-hover:not(.p-chkbox-readonly, .p-state-readonly, .p-state-readonly *),
-    &:not(.p-state-disabled, .p-chkbox-readonly, .p-state-readonly, .p-state-readonly *):hover {
+    &.p-state-hover:not(.p-checkbox-readonly, .p-state-readonly, .p-state-readonly *),
+    &:not(.p-state-disabled, .p-checkbox-readonly, .p-state-readonly, .p-state-readonly *):hover {
         background: var(--p-form-field-filled-hover-background);
     }
 
     &.p-state-active {
         background: var(--p-checkbox-checked-background);
 
-        &.p-state-hover:not(.p-chkbox-readonly, .p-state-readonly, .p-state-readonly *),
-        &:not(.p-state-disabled, .p-chkbox-readonly, .p-state-readonly, .p-state-readonly *):hover {
+        &.p-state-hover:not(.p-checkbox-readonly, .p-state-readonly, .p-state-readonly *),
+        &:not(.p-state-disabled, .p-checkbox-readonly, .p-state-readonly, .p-state-readonly *):hover {
             background: var(--p-checkbox-checked-hover-background);
         }
     }
@@ -152,16 +152,16 @@
 }
 
 /*
- * sizes: p-chkbox-sm / p-chkbox-lg on the .p-chkbox (p:selectBooleanCheckbox styleClass) or on any parent
+ * sizes: p-checkbox-sm / p-checkbox-lg on the .p-checkbox (p:selectBooleanCheckbox styleClass) or on any parent
  * (p:selectManyCheckbox / p:triStateCheckbox styleClass, a wrapper): the size tokens replace the base ones
  */
-.p-chkbox-sm {
+.p-checkbox-sm {
     --p-checkbox-width: var(--p-checkbox-sm-width);
     --p-checkbox-height: var(--p-checkbox-sm-height);
     --p-checkbox-icon-size: var(--p-checkbox-icon-sm-size);
 }
 
-.p-chkbox-lg {
+.p-checkbox-lg {
     --p-checkbox-width: var(--p-checkbox-lg-width);
     --p-checkbox-height: var(--p-checkbox-lg-height);
     --p-checkbox-icon-size: var(--p-checkbox-icon-lg-size);
@@ -172,7 +172,7 @@
  * (Nora: primary, Metal: graphite), a rim in the selection text color keeps it visible. The doubled class wins over the
  * hover / focus rules above.
  */
-.p-state-highlight .p-chkbox .p-chkbox-box.p-state-active.p-state-active {
+.p-state-highlight .p-checkbox .p-checkbox-box.p-state-active.p-state-active {
     border-color: var(--p-highlight-color);
 }
 
@@ -182,7 +182,7 @@
  * The ripple of the press draws the same circle (ripple/ripple.css). No focus layer: the component focuses the input by
  * script, so it would stay after a click (:focus-visible); keyboard focus has the focus ring.
  */
-.p-chkbox .p-chkbox-box {
+.p-checkbox .p-checkbox-box {
     --_layer-color: var(--p-checkbox-hover-border-color);
     --_layer-opacity: 0%;
 
@@ -204,14 +204,14 @@
         --_layer-color: var(--p-checkbox-checked-border-color);
     }
 
-    &.p-state-hover:not(.p-chkbox-readonly, .p-state-readonly, .p-state-readonly *),
-    &:not(.p-state-disabled, .p-chkbox-readonly, .p-state-readonly, .p-state-readonly *):hover {
+    &.p-state-hover:not(.p-checkbox-readonly, .p-state-readonly, .p-state-readonly *),
+    &:not(.p-state-disabled, .p-checkbox-readonly, .p-state-readonly, .p-state-readonly *):hover {
         --_layer-opacity: var(--p-checkbox-hover-state-layer-opacity);
     }
 }
 
 @media (forced-colors: active) {
-    .p-chkbox .p-chkbox-box::before {
+    .p-checkbox .p-checkbox-box::before {
         display: none;
     }
 }

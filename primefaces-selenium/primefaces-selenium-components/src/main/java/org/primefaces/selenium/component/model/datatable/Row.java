@@ -230,7 +230,7 @@ public class Row {
      * @return the selection box element
      */
     public WebElement getSelectionBox() {
-        List<WebElement> boxes = webElement.findElements(By.cssSelector(".p-selection-column .p-chkbox-box, .p-selection-column .p-radiobutton-box"));
+        List<WebElement> boxes = webElement.findElements(By.cssSelector(".p-selection-column .p-checkbox-box, .p-selection-column .p-radiobutton-box"));
         if (!boxes.isEmpty()) {
             return boxes.get(0);
         }

@@ -158,7 +158,7 @@
         }
 
         /* no listbox token for the checkbox gap, the multiselect option gap is used */
-        .p-chkbox {
+        .p-checkbox {
             margin-inline-end: var(--p-multiselect-option-gap);
             vertical-align: middle;
         }
@@ -221,7 +221,7 @@
     }
 }
 
-.p-selectmanymenu .p-selectlistbox-chkbox {
+.p-selectmanymenu .p-selectlistbox-checkbox {
     width: var(--p-checkbox-width);
 }
 

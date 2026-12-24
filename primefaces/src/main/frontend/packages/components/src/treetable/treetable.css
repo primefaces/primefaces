@@ -85,7 +85,8 @@
             vertical-align: middle;
         }
 
-        .p-sortable-column-icon {
+        .p-treetable-sort-icon {
+            --_icon: var(--p-treetable-sort-icon);
             display: inline-block;
             vertical-align: middle;
             margin: 0;
@@ -95,10 +96,6 @@
             transition: color var(--p-treetable-transition-duration);
 
             /* the sort order is the state class of the icon (the component reads it, aria-sort is on one column only) */
-            &.p-treetable-sort-icon {
-                --_icon: var(--p-treetable-sort-icon);
-            }
-
             &.p-treetable-sort-asc-icon {
                 --_icon: var(--p-treetable-sort-asc-icon);
             }
@@ -134,7 +131,7 @@
             background: var(--p-treetable-header-cell-hover-background);
             color: var(--p-treetable-header-cell-hover-color);
 
-            .p-sortable-column-icon {
+            .p-treetable-sort-icon {
                 color: var(--p-treetable-sort-icon-hover-color);
             }
         }
@@ -148,7 +145,7 @@
             color: var(--p-treetable-header-cell-selected-color);
         }
 
-        .p-sortable-column-icon {
+        .p-treetable-sort-icon {
             color: var(--p-treetable-header-cell-selected-color);
         }
     }
@@ -269,14 +266,14 @@
             }
         }
 
-        > td .p-chkbox.p-selection {
+        > td .p-checkbox.p-selection {
             vertical-align: middle;
             margin: 0;
             margin-inline-end: var(--p-treetable-body-cell-gap);
         }
 
         /* the label is bare text: middle centers on the x-height, the nudge centers on the text (no layout change) */
-        > td > :is(.p-treetable-toggler, .p-chkbox.p-selection) {
+        > td > :is(.p-treetable-toggler, .p-checkbox.p-selection) {
             translate: 0 -0.15em;
         }
 
@@ -325,15 +322,15 @@
         height: var(--p-treetable-node-indent);
     }
 
-    .p-chkbox.p-selection {
+    .p-checkbox.p-selection {
         display: none;
     }
 
-    .p-treetable-selectable-node .p-chkbox.p-selection {
+    .p-treetable-selectable-node .p-checkbox.p-selection {
         display: inline-flex;
     }
 
-    &.p-treetable-checkbox-all .p-chkbox.p-selection {
+    &.p-treetable-checkbox-all .p-checkbox.p-selection {
         display: inline-flex;
     }
 
@@ -702,7 +699,7 @@
                 padding: 0;
             }
 
-            .p-sortable-column-icon,
+            .p-treetable-sort-icon,
             .p-sortable-column-badge,
             .p-column-resizer {
                 display: none;

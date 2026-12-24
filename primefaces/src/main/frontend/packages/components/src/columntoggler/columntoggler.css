@@ -2,7 +2,7 @@
  * ColumnToggler: p:columnToggler overlay of p:dataTable / p:treeTable (+ responsive column priorities)
  *
  * Markup (built by the component): .p-columntoggler > ul.p-columntoggler-items > li.p-columntoggler-all / li.p-columntoggler-item
- *                               each with a .p-chkbox and a label
+ *                               each with a .p-checkbox and a label
  * Tokens: the columntoggler block of presets/*.css (modelled on the PrimeUIX multiselect overlay)
  */
 .p-columntoggler {
@@ -46,8 +46,8 @@
         position: relative;
     }
 
-    .p-columntoggler-item .p-chkbox,
-    .p-columntoggler-all .p-chkbox {
+    .p-columntoggler-item .p-checkbox,
+    .p-columntoggler-all .p-checkbox {
         position: static;
         flex: 0 0 auto;
         margin: 0;
@@ -74,7 +74,7 @@
             transition: background var(--p-columntoggler-transition-duration), color var(--p-columntoggler-transition-duration);
 
             &:hover,
-            &:has(.p-chkbox-box.p-state-focus) {
+            &:has(.p-checkbox-box.p-state-focus) {
                 background: var(--p-columntoggler-option-focus-background);
                 color: var(--p-columntoggler-option-focus-color);
             }

@@ -50,7 +50,7 @@ public abstract class PickList extends AbstractComponent {
 
     private static final String ITEM_LABEL_ATTR = "data-item-label";
     private static final String ITEM_VALUE_ATTR = "data-item-value";
-    private static final By CHECK_SELECTOR = By.cssSelector("div[class*='p-chkbox']");
+    private static final By CHECK_SELECTOR = By.cssSelector("div[class*='p-checkbox']");
 
     @FindBy(css = "button[class*='p-picklist-button-add']")
     private WebElement add;
@@ -450,7 +450,7 @@ public abstract class PickList extends AbstractComponent {
      */
     public boolean isChecked(final String item) {
         final WebElement checkbox = getCheckbox(getItem(item));
-        return checkbox != null && PrimeSelenium.hasCssClass(checkbox.findElement(By.className("p-chkbox-box")), "p-state-active");
+        return checkbox != null && PrimeSelenium.hasCssClass(checkbox.findElement(By.className("p-checkbox-box")), "p-state-active");
     }
 
     /**
@@ -494,7 +494,7 @@ public abstract class PickList extends AbstractComponent {
      */
     public void toggleCheckbox(final String item) {
         final WebElement element = getItem(item);
-        final WebElement checkbox = getCheckbox(element).findElement(By.className("p-chkbox-box"));
+        final WebElement checkbox = getCheckbox(element).findElement(By.className("p-checkbox-box"));
         final boolean transfer = getClientConfiguration().optBoolean("transferOnCheckboxClick");
         final String behavior = transfer ? "transfer" : (isSelected(item) ? "unselect" : "select");
         final boolean fromSource = isInList(sourceList, element);

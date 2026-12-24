@@ -45,7 +45,7 @@ public abstract class TriStateManyCheckbox extends AbstractComponent {
      * @return the inputs
      */
     public List<WebElement> getInputs() {
-        return getRoot().findElements(By.cssSelector(".p-chkbox .p-hidden-accessible > input"));
+        return getRoot().findElements(By.cssSelector(".p-checkbox .p-hidden-accessible > input"));
     }
 
     /**
@@ -54,7 +54,7 @@ public abstract class TriStateManyCheckbox extends AbstractComponent {
      * @return the boxes
      */
     public List<WebElement> getBoxes() {
-        return getRoot().findElements(By.className("p-chkbox-box"));
+        return getRoot().findElements(By.className("p-checkbox-box"));
     }
 
     /**
@@ -64,7 +64,7 @@ public abstract class TriStateManyCheckbox extends AbstractComponent {
      * @return the icon
      */
     public WebElement getIcon(int index) {
-        return getBoxes().get(index).findElement(By.className("p-chkbox-icon"));
+        return getBoxes().get(index).findElement(By.className("p-checkbox-icon"));
     }
 
     /**
@@ -73,7 +73,7 @@ public abstract class TriStateManyCheckbox extends AbstractComponent {
      * @return the labels
      */
     public List<WebElement> getLabelElements() {
-        return getRoot().findElements(By.className("p-chkbox-label"));
+        return getRoot().findElements(By.className("p-checkbox-label"));
     }
 
     public int getItemsSize() {

@@ -473,7 +473,7 @@ Some variants are selected with a style class (`styleClass`, `panelStyleClass`):
 | Class | On | Effect |
 |---|---|---|
 | `p-selectonemenu-sm` / `-lg`, `p-selectcheckboxmenu-sm` / `-lg`, `p-cascadeselect-sm` / `-lg` | the component (`styleClass`) | small / large field (like `p-inputtext-sm` / `p-button-sm`) |
-| `p-chkbox-sm` / `-lg`, `p-radiobutton-sm` / `-lg` | the checkbox / radio or any ancestor (e.g. `p:selectManyCheckbox`) | small / large boxes |
+| `p-checkbox-sm` / `-lg`, `p-radiobutton-sm` / `-lg` | the checkbox / radio or any ancestor (e.g. `p:selectManyCheckbox`) | small / large boxes |
 | `p-badge-sm` | p:badge | small badge (`size` has large / xlarge) |
 | `p-select-checkmark` | p:selectOneMenu `panelStyleClass` | check in front of the selected option |
 | `p-listbox-checkmark` | p:selectOneListbox / p:selectManyMenu | check in front of selected options |

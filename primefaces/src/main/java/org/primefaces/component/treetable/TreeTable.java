@@ -101,7 +101,7 @@ public class TreeTable extends TreeTableBaseImpl {
     public static final String INDENT_CLASS = "p-treetable-indent";
     public static final String EMPTY_MESSAGE_ROW_CLASS = "p-component-content p-treetable-empty-message";
     public static final String PARTIAL_SELECTED_CLASS = "p-treetable-partialselected";
-    public static final String SORTABLE_COLUMN_ICON_CLASS = "p-sortable-column-icon p-icon p-icon-sort p-treetable-sort-icon";
+    public static final String SORTABLE_COLUMN_ICON_CLASS = "p-icon p-icon-sort p-treetable-sort-icon";
     public static final String SORTABLE_COLUMN_ASCENDING_ICON_CLASS = SORTABLE_COLUMN_ICON_CLASS + " p-treetable-sort-asc-icon";
     public static final String SORTABLE_COLUMN_DESCENDING_ICON_CLASS = SORTABLE_COLUMN_ICON_CLASS + " p-treetable-sort-desc-icon";
     public static final String SORTABLE_PRIORITY_CLASS = "p-sortable-column-badge p-hidden";

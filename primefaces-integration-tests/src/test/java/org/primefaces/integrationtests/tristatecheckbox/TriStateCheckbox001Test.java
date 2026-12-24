@@ -171,7 +171,7 @@ class TriStateCheckbox001Test extends AbstractPrimePageTest {
 
         // Assert - value should not be accepted
         assertEquals(null, triStateCheckbox.getValue());
-        assertCss(triStateCheckbox.getBox(), "p-chkbox-readonly");
+        assertCss(triStateCheckbox.getBox(), "p-checkbox-readonly");
         assertConfiguration(triStateCheckbox.getClientConfiguration());
     }
 

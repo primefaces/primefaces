@@ -44,7 +44,7 @@ export class HorizontalTree<Cfg extends HorizontalTreeCfg = HorizontalTreeCfg> e
         }
 
         if (this.isCheckboxSelection()) {
-            const checkboxSelector = '.p-chkbox-box:not(.p-state-disabled)';
+            const checkboxSelector = '.p-checkbox-box:not(.p-state-disabled)';
 
             this.jq.off('mouseleave.tree-checkbox mouseenter.tree-checkbox', checkboxSelector)
                 .on('mouseleave.tree-checkbox', checkboxSelector, null, (e) => {
@@ -142,20 +142,20 @@ export class HorizontalTree<Cfg extends HorizontalTreeCfg = HorizontalTreeCfg> e
     }
 
     override preselectCheckbox(): void {
-        this.jq.find('.p-chkbox-icon').not('.p-checkbox-checked-icon').each((_i, el) => {
+        this.jq.find('.p-checkbox-icon').not('.p-checkbox-checked-icon').each((_i, el) => {
             const icon = $(el),
                 node = icon.closest('.p-treenode'),
                 childrenContainer = this.getNodeChildrenContainer(node);
 
-            if (childrenContainer.find('.p-chkbox-icon.p-checkbox-checked-icon').length > 0) {
+            if (childrenContainer.find('.p-checkbox-icon.p-checkbox-checked-icon').length > 0) {
                 icon.addClass('p-checkbox-indeterminate-icon');
             }
         });
     }
 
     override toggleCheckboxNode(node: JQuery): void {
-        const checkbox = node.find('> .p-treenode-content > .p-chkbox'),
-            checked = checkbox.find('> .p-chkbox-box > .p-chkbox-icon').hasClass('p-checkbox-checked-icon');
+        const checkbox = node.find('> .p-treenode-content > .p-checkbox'),
+            checked = checkbox.find('> .p-checkbox-box > .p-checkbox-icon').hasClass('p-checkbox-checked-icon');
 
         this.toggleCheckboxState(checkbox, checked);
 
@@ -172,7 +172,7 @@ export class HorizontalTree<Cfg extends HorizontalTreeCfg = HorizontalTreeCfg> e
             node.parents('td.p-treenode-children-container').each((_i, el) => {
                 const childrenContainer = $(el),
                     parentNode = childrenContainer.prev('.p-treenode-parent'),
-                    parentsCheckbox = parentNode.find('> .p-treenode-content > .p-chkbox'),
+                    parentsCheckbox = parentNode.find('> .p-treenode-content > .p-checkbox'),
                     children = childrenContainer.find('> .p-treenode-children > table > tbody > tr > td.p-treenode').filter((_j, child) => {
                         // a non-selectable child can never be selected via its checkbox, so it must not keep its parent
                         // from being fully selected, see #14798
@@ -236,8 +236,8 @@ export class HorizontalTree<Cfg extends HorizontalTreeCfg = HorizontalTreeCfg> e
     }
 
     override partialCheck(checkbox: JQuery): void {
-        const box = checkbox.children('.p-chkbox-box'),
-            icon = box.children('.p-chkbox-icon'),
+        const box = checkbox.children('.p-checkbox-box'),
+            icon = box.children('.p-checkbox-icon'),
             treeNode = checkbox.closest('.p-treenode'),
             rowKey = this.getRowKey(treeNode);
 

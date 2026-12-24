@@ -31,8 +31,8 @@ export class SelectManyCheckbox<Cfg extends SelectManyCheckboxCfg = SelectManyCh
         if (this.cfg.custom) {
             const originalInputs = this.jq.find(':checkbox') as JQuery<HTMLInputElement>;
             this.originalInputs = originalInputs;
-            this.inputs = $('input:checkbox[name="' + this.id + '"].p-chkbox-clone') as JQuery<HTMLInputElement>;
-            this.outputs = this.inputs.parent().next('.p-chkbox-box');
+            this.inputs = $('input:checkbox[name="' + this.id + '"].p-checkbox-clone') as JQuery<HTMLInputElement>;
+            this.outputs = this.inputs.parent().next('.p-checkbox-box');
             this.labels = $();
 
             // labels
@@ -55,7 +55,7 @@ export class SelectManyCheckbox<Cfg extends SelectManyCheckboxCfg = SelectManyCh
             }
         }
         else {
-            this.outputs = this.jq.find('.p-chkbox-box:not(.p-state-disabled)');
+            this.outputs = this.jq.find('.p-checkbox-box:not(.p-state-disabled)');
             this.inputs = this.jq.find(':checkbox:not(:disabled)') as JQuery<HTMLInputElement>;
             this.labels = this.jq.find('label');
         }
@@ -129,7 +129,7 @@ export class SelectManyCheckbox<Cfg extends SelectManyCheckboxCfg = SelectManyCh
         const target = $(PrimeFaces.escapeClientId(label.attr('for') ?? ''));
 
         // checks if target is input or not(custom labels)
-        return target.is(':input') ? target.parent().next() : target.children('.p-chkbox-box');
+        return target.is(':input') ? target.parent().next() : target.children('.p-checkbox-box');
     }
 
     /**
@@ -162,7 +162,7 @@ export class SelectManyCheckbox<Cfg extends SelectManyCheckboxCfg = SelectManyCh
      */
     private check(input: JQuery<HTMLInputElement>, checkbox: JQuery): void {
         checkbox.addClass('p-state-active');
-        checkbox.children('.p-chkbox-icon').addClass('p-checkbox-checked-icon');
+        checkbox.children('.p-checkbox-icon').addClass('p-checkbox-checked-icon');
         input.attr('aria-checked', 'true');
         input.prop('checked', true);
 
@@ -179,7 +179,7 @@ export class SelectManyCheckbox<Cfg extends SelectManyCheckboxCfg = SelectManyCh
      */
     private uncheck(input: JQuery<HTMLInputElement>, checkbox: JQuery): void {
         checkbox.removeClass('p-state-active');
-        checkbox.children('.p-chkbox-icon').removeClass('p-checkbox-checked-icon');
+        checkbox.children('.p-checkbox-icon').removeClass('p-checkbox-checked-icon');
         input.attr('aria-checked', 'false');
         input.prop('checked', false);
 

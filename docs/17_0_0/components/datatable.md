@@ -1436,7 +1436,7 @@ structural style classes;
 | .p-datatable-header | Table header
 | .p-datatable-footer | Table footer
 | .p-sortable-column | Sortable columns
-| .p-sortable-column-icon | Icon of a sortable icon
+| .p-datatable-sort-icon | Icon of a sortable icon
 | .p-expanded-row-content | Content of an expanded row
 | .p-row-toggler | Row toggler for row expansion
 | .p-editable-column | Columns with a cell editor

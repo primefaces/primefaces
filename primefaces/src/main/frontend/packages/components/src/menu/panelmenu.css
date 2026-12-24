@@ -226,10 +226,10 @@
             color: var(--p-panelmenu-item-icon-focus-color);
         }
 
-        &:not(.p-state-disabled):hover span.p-panelmenu-icon,
-        &.p-state-hover span.p-panelmenu-icon,
-        &:has(> .p-menuitem-outline) span.p-panelmenu-icon,
-        &:not(.p-state-disabled):focus-visible span.p-panelmenu-icon {
+        &:not(.p-state-disabled):hover span.p-panelmenu-submenu-icon,
+        &.p-state-hover span.p-panelmenu-submenu-icon,
+        &:has(> .p-menuitem-outline) span.p-panelmenu-submenu-icon,
+        &:not(.p-state-disabled):focus-visible span.p-panelmenu-submenu-icon {
             color: var(--p-panelmenu-submenu-icon-focus-color);
         }
 

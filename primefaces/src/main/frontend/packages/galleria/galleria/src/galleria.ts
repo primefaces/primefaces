@@ -377,7 +377,7 @@ class GalleriaItems {
         const navigator = (type: 'prev' | 'next') => $('<button type="button" class="p-galleria-item-nav p-galleria-link"></button>')
             .addClass('p-galleria-item-' + type)
             .attr('aria-label', PrimeFaces.getAriaLabel(type === 'prev' ? 'previous' : 'next'))
-            .append('<span class="p-galleria-item-' + type + '-icon p-icon p-icon-' + type + ' p-galleria-' + type + '-icon"></span>');
+            .append('<span class="p-icon p-icon-' + type + ' p-galleria-' + type + '-icon"></span>');
         this.prevButton = cfg.showItemNavigators ? navigator('prev') : $();
         this.nextButton = cfg.showItemNavigators ? navigator('next') : $();
 
