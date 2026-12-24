@@ -66,7 +66,7 @@ public class CustomTimelineView implements Serializable {
                 String availability = (r == 0 ? "Unavailable" : (r == 1 ? "Available" : "Maybe"));
 
                 // create an event with content, start / end dates, editable flag, group name and custom style class
-                TimelineEvent event = TimelineEvent.builder()
+                TimelineEvent<String> event = TimelineEvent.<String>builder()
                         .data(availability)
                         .startDate(start)
                         .endDate(end)

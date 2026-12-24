@@ -54,7 +54,7 @@ public class RectanglesView implements Serializable {
         LatLng sw = new LatLng(36.885233, 30.702323);
 
         //Rectangle
-        Rectangle<Long> rect = new Rectangle(new LatLngBounds(sw, ne));
+        Rectangle<Long> rect = new Rectangle<>(new LatLngBounds(sw, ne));
         rect.setData(1L);
         rect.setStrokeColor("#d93c3c");
         rect.setFillColor("#d93c3c");

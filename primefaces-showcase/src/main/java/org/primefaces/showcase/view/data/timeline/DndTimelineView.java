@@ -73,7 +73,7 @@ public class DndTimelineView implements Serializable {
         dndEvent.setEnd(e.getEndDate());
 
         // create a timeline event (not editable)
-        TimelineEvent event = TimelineEvent.builder()
+        TimelineEvent<Event> event = TimelineEvent.<Event>builder()
                 .data(dndEvent)
                 .startDate(e.getStartDate())
                 .endDate(e.getEndDate())

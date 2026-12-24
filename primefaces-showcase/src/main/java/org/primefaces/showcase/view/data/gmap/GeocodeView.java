@@ -41,15 +41,15 @@ import jakarta.inject.Named;
 @RequestScoped
 public class GeocodeView {
 
-    private MapModel geoModel;
-    private MapModel revGeoModel;
+    private MapModel<Void> geoModel;
+    private MapModel<Void> revGeoModel;
     private String centerGeoMap = "41.850033, -87.6500523";
     private String centerRevGeoMap = "41.850033, -87.6500523";
 
     @PostConstruct
     public void init() {
-        geoModel = new DefaultMapModel();
-        revGeoModel = new DefaultMapModel();
+        geoModel = new DefaultMapModel<>();
+        revGeoModel = new DefaultMapModel<>();
     }
 
     public void onGeocode(GeocodeEvent event) {
@@ -61,7 +61,7 @@ public class GeocodeView {
 
             for (int i = 0; i < results.size(); i++) {
                 GeocodeResult result = results.get(i);
-                geoModel.addOverlay(new Marker(result.getLatLng(), result.getAddress()));
+                geoModel.addOverlay(new Marker<>(result.getLatLng(), result.getAddress()));
             }
         }
     }
@@ -72,15 +72,15 @@ public class GeocodeView {
 
         if (addresses != null && !addresses.isEmpty()) {
             centerRevGeoMap = coord.getLat() + "," + coord.getLng();
-            revGeoModel.addOverlay(new Marker(coord, addresses.get(0)));
+            revGeoModel.addOverlay(new Marker<>(coord, addresses.get(0)));
         }
     }
 
-    public MapModel getGeoModel() {
+    public MapModel<Void> getGeoModel() {
         return geoModel;
     }
 
-    public MapModel getRevGeoModel() {
+    public MapModel<Void> getRevGeoModel() {
         return revGeoModel;
     }
 

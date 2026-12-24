@@ -51,7 +51,7 @@ public class ColumnManagerView implements Serializable {
 
     private List<Product> products;
 
-    private TreeNode<Product> availableColumns;
+    private TreeNode<Object> availableColumns;
 
     @Inject
     private ProductService service;
@@ -64,16 +64,16 @@ public class ColumnManagerView implements Serializable {
     }
 
     private void createAvailableColumns() {
-        availableColumns = new DefaultTreeNode("Root", null);
-        TreeNode root = new DefaultTreeNode("Columns", availableColumns);
+        availableColumns = new DefaultTreeNode<>("Root", null);
+        TreeNode<Object> root = new DefaultTreeNode<>("Columns", availableColumns);
         root.setExpanded(true);
-        TreeNode id = new DefaultTreeNode("column", new ColumnModel("Id", "id"), root);
-        TreeNode code = new DefaultTreeNode("column", new ColumnModel("Code", "code"), root);
-        TreeNode name = new DefaultTreeNode("column", new ColumnModel("Name", "name"), root);
-        TreeNode description = new DefaultTreeNode("column", new ColumnModel("Description", "description"), root);
-        TreeNode price = new DefaultTreeNode("column", new ColumnModel("Price", "price"), root);
-        TreeNode category = new DefaultTreeNode("column", new ColumnModel("Category", "category"), root);
-        TreeNode quantity = new DefaultTreeNode("column", new ColumnModel("Quantity", "quantity"), root);
+        TreeNode<Object> id = new DefaultTreeNode<>("column", new ColumnModel("Id", "id"), root);
+        TreeNode<Object> code = new DefaultTreeNode<>("column", new ColumnModel("Code", "code"), root);
+        TreeNode<Object> name = new DefaultTreeNode<>("column", new ColumnModel("Name", "name"), root);
+        TreeNode<Object> description = new DefaultTreeNode<>("column", new ColumnModel("Description", "description"), root);
+        TreeNode<Object> price = new DefaultTreeNode<>("column", new ColumnModel("Price", "price"), root);
+        TreeNode<Object> category = new DefaultTreeNode<>("column", new ColumnModel("Category", "category"), root);
+        TreeNode<Object> quantity = new DefaultTreeNode<>("column", new ColumnModel("Quantity", "quantity"), root);
     }
 
     public void createDynamicColumns() {
@@ -103,8 +103,8 @@ public class ColumnManagerView implements Serializable {
         this.columns.add(dropColumnIndex, new ColumnModel(property.toUpperCase(), property));
 
         //remove from nodes
-        TreeNode<?> root = availableColumns.getChildren().get(0);
-        for (TreeNode node : root.getChildren()) {
+        TreeNode<Object> root = availableColumns.getChildren().get(0);
+        for (TreeNode<Object> node : root.getChildren()) {
             ColumnModel model = (ColumnModel) node.getData();
             if (model.getProperty().equals(property)) {
                 root.getChildren().remove(node);
@@ -121,7 +121,7 @@ public class ColumnManagerView implements Serializable {
         ColumnModel model = this.columns.remove(colIndex);
 
         //add to nodes
-        TreeNode property = new DefaultTreeNode("column", model, availableColumns.getChildren().get(0));
+        TreeNode<Object> property = new DefaultTreeNode<>("column", model, availableColumns.getChildren().get(0));
     }
 
     public List<Product> getProducts() {
@@ -132,7 +132,7 @@ public class ColumnManagerView implements Serializable {
         return columns;
     }
 
-    public TreeNode getAvailableColumns() {
+    public TreeNode<Object> getAvailableColumns() {
         return availableColumns;
     }
 

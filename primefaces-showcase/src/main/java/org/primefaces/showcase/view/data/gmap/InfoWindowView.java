@@ -65,7 +65,7 @@ public class InfoWindowView implements Serializable {
     }
 
     public void onMarkerSelect(OverlaySelectEvent<String> event) {
-        marker = (Marker) event.getOverlay();
+        marker = (Marker<String>) event.getOverlay();
     }
 
     public Marker<String> getMarker() {

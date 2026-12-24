@@ -24,6 +24,7 @@
 package org.primefaces.showcase.view.data.tree;
 
 import org.primefaces.model.TreeNode;
+import org.primefaces.showcase.domain.Document;
 import org.primefaces.showcase.service.DocumentService;
 
 import java.io.Serializable;
@@ -39,9 +40,9 @@ import jakarta.inject.Named;
 @ViewScoped
 public class ContextMenuView implements Serializable {
 
-    private TreeNode root;
+    private TreeNode<Document> root;
 
-    private TreeNode selectedNode;
+    private TreeNode<Document> selectedNode;
 
     @Inject
     private DocumentService service;
@@ -51,15 +52,15 @@ public class ContextMenuView implements Serializable {
         root = service.createDocuments();
     }
 
-    public TreeNode getRoot() {
+    public TreeNode<Document> getRoot() {
         return root;
     }
 
-    public TreeNode getSelectedNode() {
+    public TreeNode<Document> getSelectedNode() {
         return selectedNode;
     }
 
-    public void setSelectedNode(TreeNode selectedNode) {
+    public void setSelectedNode(TreeNode<Document> selectedNode) {
         this.selectedNode = selectedNode;
     }
 

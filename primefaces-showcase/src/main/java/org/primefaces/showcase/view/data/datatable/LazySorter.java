@@ -40,12 +40,13 @@ public class LazySorter implements Comparator<Customer> {
     }
 
     @Override
+    @SuppressWarnings("unchecked")
     public int compare(Customer customer1, Customer customer2) {
         try {
             Object value1 = ShowcaseUtil.getPropertyValueViaReflection(customer1, sortField);
             Object value2 = ShowcaseUtil.getPropertyValueViaReflection(customer2, sortField);
 
-            int value = ((Comparable) value1).compareTo(value2);
+            int value = ((Comparable<Object>) value1).compareTo(value2);
 
             return SortOrder.ASCENDING.equals(sortOrder) ? value : -1 * value;
         }
