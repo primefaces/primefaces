@@ -66,6 +66,8 @@
 :where(.p-not-contains-icon) { --_icon: var(--p-icon-not-contains); }
 :where(.p-between-icon) { --_icon: var(--p-icon-between); }
 :where(.p-not-between-icon) { --_icon: var(--p-icon-not-between); }
+:where(.p-empty-icon) { --_icon: var(--p-icon-empty); }
+:where(.p-not-empty-icon) { --_icon: var(--p-icon-not-empty); }
 :where(.p-info-icon) { --_icon: var(--p-icon-info); }
 :where(.p-success-icon) { --_icon: var(--p-icon-success); }
 :where(.p-warn-icon) { --_icon: var(--p-icon-warn); }

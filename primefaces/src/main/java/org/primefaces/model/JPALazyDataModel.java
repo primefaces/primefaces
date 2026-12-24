@@ -39,11 +39,13 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.EnumSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Supplier;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
@@ -245,7 +247,8 @@ public class JPALazyDataModel<T> extends LazyDataModel<T> implements Serializabl
             Locale locale = LocaleUtils.getCurrentLocale(context);
             PropertyDescriptorResolver propResolver = PrimeApplicationContext.getCurrentInstance(context).getPropertyDescriptorResolver();
             for (FilterMeta filter : filterBy) {
-                if (filter.getField() == null || filter.getFilterValue() == null || filter.isGlobalFilter()) {
+                // a filter without a value is skipped, unless its match mode needs none (e.g. empty)
+                if (filter.getField() == null || filter.getFilterValue() == null && !filter.isActive() || filter.isGlobalFilter()) {
                     continue;
                 }
 
@@ -253,15 +256,21 @@ public class JPALazyDataModel<T> extends LazyDataModel<T> implements Serializabl
                 Object filterValue = filter.getFilterValue();
                 Object convertedFilterValue;
 
-                Class<?> filterValueClass = filterValue.getClass();
-                if (filterValueClass.isArray() || Collection.class.isAssignableFrom(filterValueClass)) {
+                Class<?> filterValueClass = filterValue == null ? null : filterValue.getClass();
+                if (filterValueClass == null) {
+                    convertedFilterValue = null;
+                }
+                else if (filterValueClass.isArray() || Collection.class.isAssignableFrom(filterValueClass)) {
                     convertedFilterValue = filterValue;
                 }
                 else {
                     convertedFilterValue = ComponentUtils.convertToType(filterValue, pd.getPropertyType(), LOGGER);
                 }
 
-                Expression fieldExpression = resolveFieldExpression(cb, cq, root, filter.getField());
+                // a match mode without a value (e.g. empty) with a LEFT JOIN: a row without e.g. a company has an empty company.name
+                Expression fieldExpression = filter.getMatchMode() != null && !filter.getMatchMode().requiresValue()
+                        ? resolveFieldExpression(cb, cq, root, filter.getField(), JoinType.LEFT)
+                        : resolveFieldExpression(cb, cq, root, filter.getField());
 
                 Predicate predicate = createPredicate(filter, pd, root, cb, fieldExpression, convertedFilterValue, locale);
                 predicates.add(predicate);
@@ -335,11 +344,41 @@ public class JPALazyDataModel<T> extends LazyDataModel<T> implements Serializabl
                 Iterator<Object> iterNotBetween = filterValueAsCollection.get().iterator();
                 return cb.and(cb.greaterThanOrEqualTo(fieldExpression, (Comparable) iterNotBetween.next()),
                     cb.lessThanOrEqualTo(fieldExpression, (Comparable) iterNotBetween.next())).not();
+            case EMPTY:
+                return createEmptyPredicate(pd, cb, fieldExpression);
+            case NOT_EMPTY:
+                return createEmptyPredicate(pd, cb, fieldExpression).not();
             case GLOBAL:
                 throw new UnsupportedOperationException("MatchMode.GLOBAL currently not supported!");
         }
 
         return null;
+    }
+
+    /**
+     * The predicate of {@link MatchMode#EMPTY} (like {@link FilterMeta#isEmpty(Object)}): <code>null</code>, for a String
+     * property also blank, for a {@link Collection} property (e.g. an {@code @ElementCollection}) no elements.
+     */
+    protected Predicate createEmptyPredicate(PropertyDescriptor pd, CriteriaBuilder cb, Expression fieldExpression) {
+        Class<?> type = pd.getPropertyType();
+        if (Collection.class.isAssignableFrom(type)) {
+            // isNull() of a collection fails (Hibernate)
+            return cb.isEmpty(fieldExpression);
+        }
+        if (CharSequence.class.isAssignableFrom(type)) {
+            // the length, not = '': Oracle treats '' as NULL, so TRIM(x) = '' is never true
+            Expression<String> trimmed = cb.trim(fieldExpression.as(String.class));
+            return cb.or(cb.isNull(trimmed), cb.equal(cb.length(trimmed), 0));
+        }
+        return cb.isNull(fieldExpression);
+    }
+
+    /**
+     * All match modes, also the ones that need no filter value, e.g. {@link MatchMode#EMPTY}.
+     */
+    @Override
+    public Set<MatchMode> getSupportedMatchModes() {
+        return EnumSet.allOf(MatchMode.class);
     }
 
     protected String getStringFilterValue(Object filterValue, Locale locale) {
@@ -380,6 +419,13 @@ public class JPALazyDataModel<T> extends LazyDataModel<T> implements Serializabl
     }
 
     protected Expression resolveFieldExpression(CriteriaBuilder cb, CriteriaQuery<?> cq, Root<T> root, String fieldName) {
+        return resolveFieldExpression(cb, cq, root, fieldName, JoinType.INNER);
+    }
+
+    /**
+     * The expression of a field, a nested field (e.g. {@code company.name}) joins with the given {@link JoinType}.
+     */
+    protected Expression resolveFieldExpression(CriteriaBuilder cb, CriteriaQuery<?> cq, Root<T> root, String fieldName, JoinType joinType) {
         Join<?, ?> join = null;
 
         // join if required; e.g. company.name -> join to company and get "name" field from the joined table
@@ -388,10 +434,10 @@ public class JPALazyDataModel<T> extends LazyDataModel<T> implements Serializabl
             fieldName = fieldName.substring(currentName.length() + 1);
 
             if (join == null) {
-                join = root.join(currentName, JoinType.INNER);
+                join = root.join(currentName, joinType);
             }
             else {
-                join = join.join(currentName, JoinType.INNER);
+                join = join.join(currentName, joinType);
             }
         }
 

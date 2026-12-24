@@ -25,9 +25,12 @@ package org.primefaces.model;
 
 import org.primefaces.mock.FacesContextMock;
 
+import java.beans.PropertyDescriptor;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 import jakarta.faces.component.UIComponent;
 import jakarta.faces.context.FacesContext;
@@ -146,6 +149,56 @@ class JPALazyDataModelTest {
 
         Mockito.verify(fixture.countQuery).where(all);
         Mockito.verify(fixture.ctx.criteriaBuilder, Mockito.never()).and(Mockito.<Predicate[]>any());
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void emptyPredicate() throws Exception {
+        JpaContext ctx = createJpaContext();
+        JPALazyDataModel<TestEntity> model = createModel(ctx.entityManager, null);
+        CriteriaBuilder cb = ctx.criteriaBuilder;
+        Expression<Object> field = Mockito.mock(Expression.class);
+        Expression<String> fieldAsString = Mockito.mock(Expression.class);
+        Expression<String> trimmed = Mockito.mock(Expression.class);
+        Expression<Integer> length = Mockito.mock(Expression.class);
+        Predicate isNull = Mockito.mock(Predicate.class);
+        Predicate trimmedIsNull = Mockito.mock(Predicate.class);
+        Predicate blank = Mockito.mock(Predicate.class);
+        Predicate nullOrBlank = Mockito.mock(Predicate.class);
+        Predicate notNullOrBlank = Mockito.mock(Predicate.class);
+        Mockito.when(cb.isNull(field)).thenReturn(isNull);
+        Mockito.when(field.as(String.class)).thenReturn(fieldAsString);
+        Mockito.when(cb.trim(fieldAsString)).thenReturn(trimmed);
+        Mockito.when(cb.isNull(trimmed)).thenReturn(trimmedIsNull);
+        Mockito.when(cb.length(trimmed)).thenReturn(length);
+        Mockito.when(cb.equal(length, 0)).thenReturn(blank);
+        Mockito.when(cb.or(trimmedIsNull, blank)).thenReturn(nullOrBlank);
+        Mockito.when(nullOrBlank.not()).thenReturn(notNullOrBlank);
+
+        // a String property: null or blank, by the length of the trimmed value (Oracle: '' is NULL, = '' is never true)
+        PropertyDescriptor name = new PropertyDescriptor("name", TestEntity.class);
+        FilterMeta empty = FilterMeta.builder().field("name").matchMode(MatchMode.EMPTY).build();
+        assertSame(nullOrBlank, model.createPredicate(empty, name, ctx.root, cb, field, null, Locale.ROOT));
+        FilterMeta notEmpty = FilterMeta.builder().field("name").matchMode(MatchMode.NOT_EMPTY).build();
+        assertSame(notNullOrBlank, model.createPredicate(notEmpty, name, ctx.root, cb, field, null, Locale.ROOT));
+        Mockito.verify(cb, Mockito.never()).equal(Mockito.any(Expression.class), Mockito.eq(""));
+
+        // other properties: null
+        PropertyDescriptor other = Mockito.mock(PropertyDescriptor.class);
+        Mockito.doReturn(Integer.class).when(other).getPropertyType();
+        assertSame(isNull, model.createPredicate(empty, other, ctx.root, cb, field, null, Locale.ROOT));
+
+        // a collection property (e.g. @ElementCollection): no elements, isNull() fails in Hibernate
+        Expression<Collection<String>> tags = Mockito.mock(Expression.class);
+        Predicate isEmpty = Mockito.mock(Predicate.class);
+        Predicate isNotEmpty = Mockito.mock(Predicate.class);
+        Mockito.when(cb.isEmpty(tags)).thenReturn(isEmpty);
+        Mockito.when(isEmpty.not()).thenReturn(isNotEmpty);
+        PropertyDescriptor collection = Mockito.mock(PropertyDescriptor.class);
+        Mockito.doReturn(List.class).when(collection).getPropertyType();
+        assertSame(isEmpty, model.createPredicate(empty, collection, ctx.root, cb, tags, null, Locale.ROOT));
+        assertSame(isNotEmpty, model.createPredicate(notEmpty, collection, ctx.root, cb, tags, null, Locale.ROOT));
+        Mockito.verify(cb, Mockito.never()).isNull(tags);
     }
 
     @Test
