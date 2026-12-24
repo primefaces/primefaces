@@ -169,7 +169,8 @@ public abstract class DialogBase extends UIPanel implements PrimeClientComponent
     @Property(defaultValue = "false", description = "Fits dialog in the viewport.")
     public abstract boolean isFitViewport();
 
-    @Property(defaultValue = "fixed", description = "Position type of the dialog, valid values are 'fixed' and 'absolute'.")
+    @Property(defaultValue = "fixed", description = "Position type of the dialog, valid values are 'fixed' and 'absolute'.",
+            allowedValues = {"fixed", "absolute"})
     public abstract String getPositionType();
 
     @Property(defaultValue = "true", description = "In responsive mode, dialog adjusts itself based on screen width.")

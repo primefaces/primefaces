@@ -132,7 +132,8 @@ public abstract class AutoCompleteBase extends AbstractPrimeHtmlInputText implem
     @Property(description = "Event to trigger autocomplete query.")
     public abstract String getQueryEvent();
 
-    @Property(description = "Dropdown mode. Options: 'current', 'blank'.")
+    @Property(description = "Dropdown mode. Options: 'current', 'blank'.",
+            allowedValues = {"blank", "current"})
     public abstract String getDropdownMode();
 
     @Property(description = "When enabled, automatically highlights first suggestion.", defaultValue = "true")
@@ -174,7 +175,8 @@ public abstract class AutoCompleteBase extends AbstractPrimeHtmlInputText implem
     @Property(description = "When enabled, escapes HTML in suggestions.", defaultValue = "true")
     public abstract boolean isEscape();
 
-    @Property(description = "Query mode. Options: 'server', 'client', 'hybrid'.", defaultValue = "server")
+    @Property(description = "Query mode. Options: 'server', 'client', 'hybrid'.", defaultValue = "server",
+            allowedValues = {"server", "client", "hybrid"})
     public abstract String getQueryMode();
 
     @Property(description = "Tabindex for the dropdown button.")

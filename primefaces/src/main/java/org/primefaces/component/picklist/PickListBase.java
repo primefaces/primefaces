@@ -121,10 +121,12 @@ public abstract class PickListBase extends PrimeUIInput implements PrimeClientCo
     @Property(defaultValue = "false", description = "Shows checkbox for each item.")
     public abstract boolean isShowCheckbox();
 
-    @Property(defaultValue = "tooltip", description = "Defines how labels are displayed. Valid values are 'tooltip' and 'inline'.")
+    @Property(defaultValue = "tooltip", description = "Defines how labels are displayed. Valid values are 'tooltip' and 'inline'.",
+            allowedValues = {"tooltip", "inline"})
     public abstract String getLabelDisplay();
 
-    @Property(defaultValue = "horizontal", description = "Defines layout orientation. Valid values are 'horizontal' and 'vertical'.")
+    @Property(defaultValue = "horizontal", description = "Defines layout orientation. Valid values are 'horizontal' and 'vertical'.",
+            allowedValues = {"horizontal", "vertical"})
     public abstract String getOrientation();
 
     @Property(defaultValue = "false", description = "In responsive mode, picklist adjusts itself based on screen size.")

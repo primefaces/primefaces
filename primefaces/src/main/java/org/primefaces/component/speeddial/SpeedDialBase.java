@@ -56,14 +56,16 @@ public abstract class SpeedDialBase extends AbstractMenu implements PrimeClientC
     public abstract boolean isVisible();
 
     @Property(defaultValue = "up",
-        description = "Specifies the opening direction of actions. Valid values are up, down, left, right, up-left, up-right, down-left and down-right.")
+        description = "Specifies the opening direction of actions. Valid values are up, down, left, right, up-left, up-right, down-left and down-right.",
+            allowedValues = {"up", "down", "left", "right", "up-left", "up-right", "down-left", "down-right"})
     public abstract String getDirection();
 
     @Property(defaultValue = "30", description = "Transition delay step for each action item.")
     public abstract int getTransitionDelay();
 
     @Property(defaultValue = "linear",
-        description = "Specifies the opening type of actions. Valid values are linear, circle, semi-circle and quarter-circle.")
+        description = "Specifies the opening type of actions. Valid values are linear, circle, semi-circle and quarter-circle.",
+            allowedValues = {"linear", "circle", "semi-circle", "quarter-circle"})
     public abstract String getType();
 
     @Property(defaultValue = "0", description = "Radius for circle types.")

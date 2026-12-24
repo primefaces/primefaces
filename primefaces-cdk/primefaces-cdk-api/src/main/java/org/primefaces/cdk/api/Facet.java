@@ -61,4 +61,11 @@ public @interface Facet {
      * @return the facet description
      */
     String description() default "";
+
+    /**
+     * Whether the facet is deprecated. The replacement belongs into the {@link #description()}.
+     *
+     * @return true if deprecated, false otherwise
+     */
+    boolean deprecated() default false;
 }

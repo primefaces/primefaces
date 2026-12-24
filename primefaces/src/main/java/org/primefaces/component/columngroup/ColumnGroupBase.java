@@ -42,6 +42,7 @@ public abstract class ColumnGroupBase extends UIComponentBase {
         return COMPONENT_FAMILY;
     }
 
-    @Property(description = "Type of group, valid values are header and footer.")
+    @Property(description = "Type of group, valid values are header and footer.",
+            allowedValues = {"header", "footer"})
     public abstract String getType();
 }

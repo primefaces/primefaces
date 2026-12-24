@@ -75,7 +75,8 @@ public abstract class ProgressBarBase extends UIComponentBase implements PrimeCl
     @Property(defaultValue = "true", description = "Defines whether ajax requests are global.")
     public abstract boolean isGlobal();
 
-    @Property(defaultValue = "determinate", description = "Mode of the progress bar, valid values are 'determinate' and 'indeterminate'.")
+    @Property(defaultValue = "determinate", description = "Mode of the progress bar, valid values are 'determinate' and 'indeterminate'.",
+            allowedValues = {"determinate", "indeterminate"})
     public abstract String getMode();
 
     @Property(defaultValue = "500", description = "Duration of the animation in milliseconds.")
@@ -84,6 +85,7 @@ public abstract class ProgressBarBase extends UIComponentBase implements PrimeCl
     @Property(description = "Title attribute of the progress bar.")
     public abstract String getTitle();
 
-    @Property(description = "Severity of the progress bar, valid values are 'info', 'success', 'warning', 'danger'.")
+    @Property(description = "Severity of the progress bar, valid values are 'info', 'success', 'warning', 'danger'.",
+            allowedValues = {"info", "success", "warning", "danger"})
     public abstract String getSeverity();
 }

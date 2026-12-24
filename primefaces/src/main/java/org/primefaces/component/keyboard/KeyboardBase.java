@@ -47,7 +47,8 @@ public abstract class KeyboardBase extends AbstractPrimeHtmlInputText implements
     @Property(description = "When enabled, masks input as password.", defaultValue = "false")
     public abstract boolean isPassword();
 
-    @Property(description = "Mode to show the keyboard. Options: 'focus', 'click', 'button'.", defaultValue = "focus")
+    @Property(description = "Mode to show the keyboard. Options: 'focus', 'click', 'button'.", defaultValue = "focus",
+            allowedValues = {"focus", "click", "button"})
     public abstract String getShowMode();
 
     @Property(description = "Image URL for the keyboard toggle button.")

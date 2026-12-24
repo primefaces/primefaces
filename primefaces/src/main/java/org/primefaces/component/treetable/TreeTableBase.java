@@ -152,7 +152,8 @@ public abstract class TreeTableBase extends UITree implements PrimeClientCompone
     @Property(defaultValue = "false", description = "Controls incell editing.")
     public abstract boolean isEditable();
 
-    @Property(defaultValue = "row", description = "Defines edit mode, valid values are \"row\" and \"cell\".")
+    @Property(defaultValue = "row", description = "Defines edit mode, valid values are \"row\" and \"cell\".",
+            allowedValues = {"row", "cell"})
     public abstract String getEditMode();
 
     @Property(defaultValue = "false", description = "Defines if cell editors of row should be displayed as editable or not. False means display mode.")
@@ -164,7 +165,8 @@ public abstract class TreeTableBase extends UITree implements PrimeClientCompone
     @Property(defaultValue = "true", description = "Disables text selection on row click.")
     public abstract boolean isDisabledTextSelection();
 
-    @Property(implicitDefaultValue = "fit", description = "Defines the resize behavior, valid values are \"fit\" and expand.")
+    @Property(implicitDefaultValue = "fit", description = "Defines the resize behavior, valid values are \"fit\" and expand.",
+            allowedValues = {"fit", "expand"})
     public abstract String getResizeMode();
 
     @Property(implicitDefaultValue = "keyup", description = "Client side event to invoke filtering."
@@ -183,7 +185,8 @@ public abstract class TreeTableBase extends UITree implements PrimeClientCompone
         return FILTER_PRUNE_DESCENDANTS.equals(getFilterPrune());
     }
 
-    @Property(defaultValue = "eager", description = "Defines the cell edit behavior, valid values are \"eager\" and \"lazy\".")
+    @Property(defaultValue = "eager", description = "Defines the cell edit behavior, valid values are \"eager\" and \"lazy\".",
+            allowedValues = {"eager", "lazy"})
     public abstract String getCellEditMode();
 
     @Property(defaultValue = "click", description = "Defines a client side event to open cell on editable table.")
@@ -192,7 +195,8 @@ public abstract class TreeTableBase extends UITree implements PrimeClientCompone
     @Property(defaultValue = "false", description = "Defines whether columns are allowed to be unsorted.")
     public abstract boolean isAllowUnsorting();
 
-    @Property(defaultValue = "multiple", description = "Defines sorting mode, valid values are \"single\" and \"multiple\".")
+    @Property(defaultValue = "multiple", description = "Defines sorting mode, valid values are \"single\" and \"multiple\".",
+            allowedValues = {"single", "multiple"})
     public abstract String getSortMode();
 
     @Property(defaultValue = "true", description = "Saves the changes in cell editing on blur, when set to false changes are discarded.")
@@ -204,7 +208,8 @@ public abstract class TreeTableBase extends UITree implements PrimeClientCompone
     @Property(defaultValue = "false", description = "Whether to display striped rows to visually separate content.")
     public abstract boolean isStripedRows();
 
-    @Property(defaultValue = "regular", description = "Size of the table content, valid values are \"small\", \"regular\" and \"large\".")
+    @Property(defaultValue = "regular", description = "Size of the table content, valid values are \"small\", \"regular\" and \"large\".",
+            allowedValues = {"small", "regular", "large"})
     public abstract String getSize();
 
     @Property(description = "If XML data exporter in use, this allows customization of the row tag in the XML.")

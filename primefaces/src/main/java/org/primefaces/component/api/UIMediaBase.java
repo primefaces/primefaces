@@ -165,7 +165,8 @@ public abstract class UIMediaBase extends UIComponentBase implements StyleAware 
     @Property(description = "Specifies an image to be shown while the video is downloading, or until the user hits the play button.")
     public abstract String getPoster();
 
-    @Property(description = "Specifies if and how the author thinks the media should be loaded when the page loads. Values are auto, metadata, and none.")
+    @Property(description = "Specifies if and how the author thinks the media should be loaded when the page loads. Values are auto, metadata, and none.",
+            allowedValues = {"auto", "metadata", "none"})
     public abstract String getPreload();
 
     @Property(description = "Media source value.")

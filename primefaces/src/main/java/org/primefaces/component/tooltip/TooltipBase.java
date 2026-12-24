@@ -85,7 +85,8 @@ public abstract class TooltipBase extends UIOutput implements PrimeClientCompone
     @Property(description = "Client side callback to execute after tooltip is shown.")
     public abstract String getOnShow();
 
-    @Property(description = "Position of the tooltip, valid values are right, left, top and bottom.", defaultValue = "right")
+    @Property(description = "Position of the tooltip, valid values are right, left, top and bottom.", defaultValue = "right",
+            allowedValues = {"right", "left", "top", "bottom"})
     public abstract String getPosition();
 
     @Property(description = "When enabled, event delegation is used for better performance.", defaultValue = "false")

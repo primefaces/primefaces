@@ -89,7 +89,8 @@ public abstract class OrderListBase extends PrimeUIInput implements PrimeClientC
     @Property(defaultValue = "Move Bottom", description = "Label for move bottom button.")
     public abstract String getMoveBottomLabel();
 
-    @Property(defaultValue = "left", description = "Location of the controls, valid values are \"left\" and \"right\".")
+    @Property(defaultValue = "left", description = "Location of the controls, valid values are \"left\" and \"right\".",
+            allowedValues = {"left", "right", "none"})
     public abstract String getControlsLocation();
 
     @Property(defaultValue = "false", description = "In responsive mode, the layout of OrderList is optimized for smaller screens.")

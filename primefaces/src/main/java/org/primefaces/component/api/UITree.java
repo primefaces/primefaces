@@ -221,7 +221,8 @@ public abstract class UITree extends UIComponentBase implements NamingContainer 
         getStateHelper().put(PropertyKeys.value, _value);
     }
 
-    @Property(description = "Defines the selectionMode, valid values are \"single\", \"multiple\" and \"checkbox\".")
+    @Property(description = "Defines the selectionMode, valid values are \"single\", \"multiple\" and \"checkbox\".",
+            allowedValues = {"single", "multiple", "checkbox"})
     public java.lang.String getSelectionMode() {
         return (String) getStateHelper().eval(PropertyKeys.selectionMode, null);
     }

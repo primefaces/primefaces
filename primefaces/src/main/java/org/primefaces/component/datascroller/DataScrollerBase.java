@@ -66,7 +66,8 @@ public abstract class DataScrollerBase extends PrimeUIData implements PrimeClien
     @Property(defaultValue = "0", description = "Number of items to fetch.")
     public abstract int getChunkSize();
 
-    @Property(defaultValue = "document", description = "Defines the target to listen for scroll event, valid values are \"document\" and \"inline\".")
+    @Property(defaultValue = "document", description = "Defines the target to listen for scroll event, valid values are \"document\" and \"inline\".",
+            allowedValues = {"document", "inline"})
     public abstract String getMode();
 
     @Property(description = "Defines pixel height of the viewport in inline mode.")

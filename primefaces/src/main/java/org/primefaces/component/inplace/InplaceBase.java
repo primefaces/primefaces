@@ -70,10 +70,12 @@ public abstract class InplaceBase extends UIComponentBase implements PrimeClient
     @Property(description = "Label to display when value is empty.")
     public abstract String getEmptyLabel();
 
-    @Property(defaultValue = "fade", description = "Effect to use when toggling, valid values are \"fade\", \"slide\" and \"none\".")
+    @Property(defaultValue = "fade", description = "Effect to use when toggling, valid values are \"fade\", \"slide\" and \"none\".",
+            allowedValues = {"fade", "slide", "none"})
     public abstract String getEffect();
 
-    @Property(defaultValue = "normal", description = "Speed of the effect, valid values are \"slow\", \"normal\" and \"fast\".")
+    @Property(defaultValue = "normal", description = "Speed of the effect, valid values are \"slow\", \"normal\" and \"fast\".",
+            allowedValues = {"slow", "normal", "fast"})
     public abstract String getEffectSpeed();
 
     @Property(defaultValue = "false", description = "Disables the component.")
@@ -94,7 +96,8 @@ public abstract class InplaceBase extends UIComponentBase implements PrimeClient
     @Property(defaultValue = "true", description = "Makes the component toggleable.")
     public abstract boolean isToggleable();
 
-    @Property(defaultValue = "output", description = "Mode of the component, valid values are \"output\" and \"input\".")
+    @Property(defaultValue = "output", description = "Mode of the component, valid values are \"output\" and \"input\".",
+            allowedValues = {"output", "input"})
     public abstract String getMode();
 
     @Property(defaultValue = "0", description = "Position of the element in the tabbing order.")

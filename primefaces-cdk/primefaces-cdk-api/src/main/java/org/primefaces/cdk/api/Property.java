@@ -118,6 +118,22 @@ public @interface Property {
      */
     boolean internal() default false;
 
+    /**
+     * Whether the property is deprecated. The replacement belongs into the {@link #description()}.
+     *
+     * @return true if deprecated, false otherwise
+     */
+    boolean deprecated() default false;
+
+    /**
+     * The complete list of values the property accepts, e.g. {@code {"small", "large"}}.
+     *
+     * <p>Leave it empty if any other value is possible, as tools report all other values as an error.</p>
+     *
+     * @return the allowed values, empty if not restricted
+     */
+    String[] allowedValues() default {};
+
 
     public static final class Literal extends AnnotationLiteral<Property> implements Property {
 
@@ -128,9 +144,11 @@ public @interface Property {
         private final boolean skipAccessors;
         private final Class<?> type;
         private final boolean internal;
+        private final boolean deprecated;
+        private final String[] allowedValues;
 
         private Literal(String description, boolean required, String defaultValue, String implicitDefaultValue, boolean skipAccessors,
-                               Class<?> type, boolean internal) {
+                               Class<?> type, boolean internal, boolean deprecated, String[] allowedValues) {
             this.description = description;
             this.required = required;
             this.defaultValue = defaultValue;
@@ -138,21 +156,30 @@ public @interface Property {
             this.skipAccessors = skipAccessors;
             this.type = type;
             this.internal = internal;
+            this.deprecated = deprecated;
+            this.allowedValues = allowedValues.clone();
         }
 
         public static Literal of(Property property) {
             return new Literal(property.description(), property.required(), property.defaultValue(),
-                    property.implicitDefaultValue(), property.skipAccessors(), property.type(), property.internal());
+                    property.implicitDefaultValue(), property.skipAccessors(), property.type(), property.internal(),
+                    property.deprecated(), property.allowedValues());
         }
 
         public static Literal of(String description, boolean required, String defaultValue, String implicitDefaultValue, boolean skipAccessors,
                                  Class<?> type, boolean internal) {
-            return new Literal(description, required, defaultValue, implicitDefaultValue, skipAccessors, type, internal);
+            return of(description, required, defaultValue, implicitDefaultValue, skipAccessors, type, internal, false, new String[0]);
+        }
+
+        public static Literal of(String description, boolean required, String defaultValue, String implicitDefaultValue, boolean skipAccessors,
+                                 Class<?> type, boolean internal, boolean deprecated, String[] allowedValues) {
+            return new Literal(description, required, defaultValue, implicitDefaultValue, skipAccessors, type, internal, deprecated, allowedValues);
         }
 
         public static Literal of(PrimePropertyKeys key) {
             return new Literal(key.getDescription(), key.isRequired(), key.getDefaultValue(),
-                    key.getImplicitDefaultValue(), false, key.getType(), key.isHidden());
+                    key.getImplicitDefaultValue(), false, key.getType(), key.isHidden(),
+                    key.isDeprecated(), key.getAllowedValues());
         }
 
         @Override
@@ -191,6 +218,16 @@ public @interface Property {
         }
 
         @Override
+        public boolean deprecated() {
+            return deprecated;
+        }
+
+        @Override
+        public String[] allowedValues() {
+            return allowedValues.clone();
+        }
+
+        @Override
         public Class<? extends Annotation> annotationType() {
             return Property.class;
         }
@@ -205,6 +242,8 @@ public @interface Property {
                     ", callSuper=" + skipAccessors +
                     ", type=" + type +
                     ", hide=" + internal +
+                    ", deprecated=" + deprecated +
+                    ", allowedValues=" + String.join(",", allowedValues) +
                     '}';
         }
     }

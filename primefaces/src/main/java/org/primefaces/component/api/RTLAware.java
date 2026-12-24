@@ -27,7 +27,8 @@ import org.primefaces.cdk.api.Property;
 
 public interface RTLAware {
 
-    @Property(defaultValue = "ltr", description = "Defines text direction, valid values are ltr and rtl.")
+    @Property(defaultValue = "ltr", description = "Defines text direction, valid values are ltr and rtl.",
+            allowedValues = {"ltr", "rtl"})
     String getDir();
 
     default boolean isRTL() {

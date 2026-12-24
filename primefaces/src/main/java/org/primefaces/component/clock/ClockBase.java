@@ -48,7 +48,8 @@ public abstract class ClockBase extends UIOutput implements PrimeClientComponent
     @Property(description = "Datetime format.")
     public abstract String getPattern();
 
-    @Property(description = "Mode of the client, valid values are client and server.", defaultValue = "client")
+    @Property(description = "Mode of the client, valid values are client and server.", defaultValue = "client",
+            allowedValues = {"client", "server"})
     public abstract String getMode();
 
     @Property(description = "Syncs time periodically in server mode.", defaultValue = "false")
@@ -61,6 +62,7 @@ public abstract class ClockBase extends UIOutput implements PrimeClientComponent
             implicitDefaultValue = "TimeZone.getDefault()")
     public abstract Object getTimeZone();
 
-    @Property(description = "Display mode, valid values are digital(default) and analog.", defaultValue = "digital")
+    @Property(description = "Display mode, valid values are digital(default) and analog.", defaultValue = "digital",
+            allowedValues = {"digital", "analog"})
     public abstract String getDisplayMode();
 }

@@ -54,20 +54,22 @@ public abstract class OutputPanelBase extends UIPanel implements PrimeClientComp
         return COMPONENT_FAMILY;
     }
 
-    @Facet(description = "Deprecated, use p:deferred instead. Facet to render when the panel is loading.")
+    @Facet(description = "Deprecated, use p:deferred instead. Facet to render when the panel is loading.", deprecated = true)
     public abstract UIComponent getLoadingFacet();
 
-    @Property(defaultValue = "false", description = "Deprecated, use p:deferred instead. When true, panel content is loaded lazily.")
+    @Property(defaultValue = "false", description = "Deprecated, use p:deferred instead. When true, panel content is loaded lazily.", deprecated = true)
     public abstract boolean isDeferred();
 
     @Property(defaultValue = "load", description = "Deprecated, use p:deferred instead."
-            + " Mode of deferred loading, valid values are \"load\" and \"visible\".")
+            + " Mode of deferred loading, valid values are \"load\" and \"visible\".", deprecated = true,
+            allowedValues = {"load", "visible"})
     public abstract String getDeferredMode();
 
-    @Property(defaultValue = "block", description = "Layout of the panel, valid values are \"block\" and \"inline\".")
+    @Property(defaultValue = "block", description = "Layout of the panel, valid values are \"block\" and \"inline\".",
+            allowedValues = {"block", "inline"})
     public abstract String getLayout();
 
-    @Property(description = "Deprecated, use p:deferred instead. Whether the panel content is loaded.")
+    @Property(description = "Deprecated, use p:deferred instead. Whether the panel content is loaded.", deprecated = true)
     public abstract Boolean getLoaded();
 
 }

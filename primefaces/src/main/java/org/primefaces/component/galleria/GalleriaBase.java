@@ -113,13 +113,15 @@ public abstract class GalleriaBase extends UITabPanel implements PrimeClientComp
     @Property(defaultValue = "4000", description = "Time in milliseconds between item transitions.")
     public abstract int getTransitionInterval();
 
-    @Property(defaultValue = "bottom", description = "Position of thumbnails. Valid values are \"bottom\", \"top\", \"left\" and \"right\".")
+    @Property(defaultValue = "bottom", description = "Position of thumbnails. Valid values are \"bottom\", \"top\", \"left\" and \"right\".",
+            allowedValues = {"top", "bottom", "left", "right"})
     public abstract String getThumbnailsPosition();
 
     @Property(defaultValue = "450px", description = "Height of the viewport in vertical layout.")
     public abstract String getVerticalViewPortHeight();
 
-    @Property(defaultValue = "bottom", description = "Position of indicators. Valid values are \"bottom\", \"top\", \"left\" and \"right\".")
+    @Property(defaultValue = "bottom", description = "Position of indicators. Valid values are \"bottom\", \"top\", \"left\" and \"right\".",
+            allowedValues = {"top", "bottom", "left", "right"})
     public abstract String getIndicatorsPosition();
 
     @Property(defaultValue = "0", description = "Specifies the tab order of element in tab navigation.")

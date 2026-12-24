@@ -46,13 +46,16 @@ public abstract class NotificationBarBase extends UIComponentBase implements Pri
         return COMPONENT_FAMILY;
     }
 
-    @Property(defaultValue = "top", description = "Position of the notification bar, valid values are \"top\" and \"bottom\".")
+    @Property(defaultValue = "top", description = "Position of the notification bar, valid values are \"top\" and \"bottom\".",
+            allowedValues = {"top", "bottom"})
     public abstract String getPosition();
 
-    @Property(defaultValue = "fade", description = "Effect to use when showing/hiding the notification bar, valid values are \"fade\", \"slide\" and \"none\".")
+    @Property(defaultValue = "fade", description = "Effect to use when showing/hiding the notification bar, valid values are \"fade\", \"slide\" and \"none\".",
+            allowedValues = {"fade", "slide", "none"})
     public abstract String getEffect();
 
-    @Property(defaultValue = "normal", description = "Speed of the effect, valid values are \"slow\", \"normal\" and \"fast\".")
+    @Property(defaultValue = "normal", description = "Speed of the effect, valid values are \"slow\", \"normal\" and \"fast\".",
+            allowedValues = {"slow", "normal", "fast"})
     public abstract String getEffectSpeed();
 
     @Property(defaultValue = "false", description = "Displays the notification bar automatically on page load.")

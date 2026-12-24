@@ -90,7 +90,8 @@ public abstract class SplitButtonBase extends HtmlCommandButton implements AjaxS
     @Property(description = "Displays an input filter for the list.")
     public abstract boolean isFilter();
 
-    @Property(description = "Match mode for filtering, valid values are startsWith (default), contains, endsWith and custom.")
+    @Property(description = "Match mode for filtering, valid values are startsWith (default), contains, endsWith and custom.",
+            allowedValues = {"startsWith", "contains", "endsWith", "custom"})
     public abstract String getFilterMatchMode();
 
     @Property(description = "Client side function to use in custom filterMatchMode.")
@@ -115,7 +116,8 @@ public abstract class SplitButtonBase extends HtmlCommandButton implements AjaxS
             + " If the value is \"true\", the overlay is not rendered on page load to improve performance.")
     public abstract boolean isDynamic();
 
-    @Property(description = "Defines the size of the button, valid values are \"small\" and \"large\".")
+    @Property(description = "Defines the size of the button, valid values are \"small\" and \"large\".",
+            allowedValues = {"small", "large"})
     public abstract String getSize();
 
 }

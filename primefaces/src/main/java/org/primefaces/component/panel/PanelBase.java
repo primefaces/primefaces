@@ -104,7 +104,8 @@ public abstract class PanelBase extends UIPanel implements PrimeClientComponent,
     @Property(description = "Title attribute for menu element on panel header.")
     public abstract String getMenuTitle();
 
-    @Property(defaultValue = "vertical", description = "Defines the orientation of the toggle animation, valid values are \"vertical\" and \"horizontal\".")
+    @Property(defaultValue = "vertical", description = "Defines the orientation of the toggle animation, valid values are \"vertical\" and \"horizontal\".",
+            allowedValues = {"vertical", "horizontal"})
     public abstract String getToggleOrientation();
 
     @Property(description = "Defines if the panel is toggleable by clicking on the whole panel header.")

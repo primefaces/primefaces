@@ -59,7 +59,7 @@ public abstract class AccordionPanelBase extends UITabPanel implements PrimeClie
     @Property(description = "Active tab index(es)/key(s). Use 'none'/'-1' to collapse all, or 'all' to expand all.")
     public abstract String getActive();
 
-    @Property(defaultValue = "0", description = "(Deprecated, use active instead!) Active tab index(es). Supports '-1' or 'all'.")
+    @Property(defaultValue = "0", description = "(Deprecated, use active instead!) Active tab index(es). Supports '-1' or 'all'.", deprecated = true)
     public abstract String getActiveIndex();
 
     @Property(description = "Client side callback to execute when a tab is changed.")
@@ -86,7 +86,8 @@ public abstract class AccordionPanelBase extends UITabPanel implements PrimeClie
     @Property(defaultValue = "500", description = "Speed of toggling in milliseconds.")
     public abstract int getToggleSpeed();
 
-    @Property(description = "Scrolls the active tab into view. Valid values are start, center, end, nearest.")
+    @Property(description = "Scrolls the active tab into view. Valid values are start, center, end, nearest.",
+            allowedValues = {"start", "center", "end", "nearest"})
     public abstract String getScrollIntoView();
 
     @Override

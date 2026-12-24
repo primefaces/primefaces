@@ -55,4 +55,8 @@ public interface PrimeFacetKeys {
      * @return the facet description
      */
     String getDescription();
+
+    default boolean isDeprecated() {
+        return false;
+    }
 }

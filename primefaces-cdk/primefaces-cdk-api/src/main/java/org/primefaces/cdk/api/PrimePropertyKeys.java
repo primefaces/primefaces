@@ -113,6 +113,14 @@ public interface PrimePropertyKeys {
      */
     boolean isHidden();
 
+    default boolean isDeprecated() {
+        return false;
+    }
+
+    default String[] getAllowedValues() {
+        return new String[0];
+    }
+
 
     public static final class Literal implements PrimePropertyKeys {
 

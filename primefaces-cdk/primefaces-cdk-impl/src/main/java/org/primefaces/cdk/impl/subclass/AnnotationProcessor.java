@@ -42,6 +42,7 @@ import org.primefaces.cdk.impl.container.PropertyInfo;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.HashSet;
@@ -371,10 +372,14 @@ public class AnnotationProcessor extends AbstractProcessor {
             }
             String implicitDefaultValue = prop.getAnnotation().implicitDefaultValue().replace("\"", "\\\"");
             boolean required = prop.getAnnotation().required();
+            String allowedValues = Arrays.stream(prop.getAnnotation().allowedValues())
+                    .map(value -> ", \"" + value.replace("\"", "\\\"") + "\"")
+                    .collect(Collectors.joining());
             w.print("        " + escapeKeyword(prop.getName())
                     + "(\"" + prop.getName() + "\", " + type.replaceAll("<[^>]+>", "") + ".class"
                     + ", \"" + description + "\", " + required
-                    + ", \"" + defaultValue + "\", \"" + implicitDefaultValue + "\", " + prop.getAnnotation().internal() + ")");
+                    + ", \"" + defaultValue + "\", \"" + implicitDefaultValue + "\", " + prop.getAnnotation().internal()
+                    + ", " + prop.getAnnotation().deprecated() + allowedValues + ")");
             w.println(i < props.size() - 1 ? "," : "");
         }
         w.println(";");
@@ -386,9 +391,11 @@ public class AnnotationProcessor extends AbstractProcessor {
         w.println("        private final String _defaultValue;");
         w.println("        private final String _implicitDefaultValue;");
         w.println("        private final boolean _hidden;");
+        w.println("        private final boolean _deprecated;");
+        w.println("        private final String[] _allowedValues;");
         w.println();
         w.println("        PropertyKeys(String name, Class<?> type, String description, boolean required, String defaultValue, String implicitDefaultValue,"
-                + " boolean hidden) {");
+                + " boolean hidden, boolean deprecated, String... allowedValues) {");
         w.println("            this._name = name;");
         w.println("            this._type = type;");
         w.println("            this._description = description;");
@@ -396,6 +403,8 @@ public class AnnotationProcessor extends AbstractProcessor {
         w.println("            this._defaultValue = defaultValue;");
         w.println("            this._implicitDefaultValue = implicitDefaultValue;");
         w.println("            this._hidden = hidden;");
+        w.println("            this._deprecated = deprecated;");
+        w.println("            this._allowedValues = allowedValues;");
         w.println("        }");
         w.println();
         w.println("        @Override public String getName()              { return _name; }");
@@ -406,6 +415,8 @@ public class AnnotationProcessor extends AbstractProcessor {
         w.println("        @Override public String getDefaultValue()      { return _defaultValue; }");
         w.println("        @Override public String getImplicitDefaultValue() { return _implicitDefaultValue; }");
         w.println("        @Override public boolean isHidden() { return _hidden; }");
+        w.println("        @Override public boolean isDeprecated() { return _deprecated; }");
+        w.println("        @Override public String[] getAllowedValues() { return _allowedValues.clone(); }");
         w.println("    }");
         w.println();
         w.println("    @Override");
@@ -424,21 +435,24 @@ public class AnnotationProcessor extends AbstractProcessor {
             FacetInfo facet = facets.get(i);
             String description = facet.getAnnotation().description().replace("\"", "\\\"");
             w.print("        " + escapeKeyword(facet.getName())
-                    + "(\"" + facet.getName() + "\", \"" + description + "\")");
+                    + "(\"" + facet.getName() + "\", \"" + description + "\", " + facet.getAnnotation().deprecated() + ")");
             w.println(i < facets.size() - 1 ? "," : "");
         }
         w.println(";");
         w.println();
         w.println("        private final String _name;");
         w.println("        private final String _description;");
+        w.println("        private final boolean _deprecated;");
         w.println();
-        w.println("        FacetKeys(String name, String description) {");
+        w.println("        FacetKeys(String name, String description, boolean deprecated) {");
         w.println("            this._name = name;");
         w.println("            this._description = description;");
+        w.println("            this._deprecated = deprecated;");
         w.println("        }");
         w.println();
         w.println("        @Override public String getName()        { return _name; }");
         w.println("        @Override public String getDescription() { return _description; }");
+        w.println("        @Override public boolean isDeprecated()  { return _deprecated; }");
         w.println("    }");
         w.println();
         w.println("    @Override");

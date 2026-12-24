@@ -49,10 +49,12 @@ public abstract class BadgeBase extends UIComponentBase implements PrimeClientCo
     @Property(description = "Value to display inside the badge.")
     public abstract String getValue();
 
-    @Property(description = "Severity type of the badge")
+    @Property(description = "Severity type of the badge",
+            allowedValues = {"info", "success", "warning", "danger", "help", "secondary"})
     public abstract String getSeverity();
 
-    @Property(description = "Size of the badge, valid options are \"large\" and \"xlarge\".")
+    @Property(description = "Size of the badge, valid options are \"large\" and \"xlarge\".",
+            allowedValues = {"large", "xlarge"})
     public abstract String getSize();
 
     @Property(defaultValue = "true", description = "Whether to hide the badge (but render the children).")

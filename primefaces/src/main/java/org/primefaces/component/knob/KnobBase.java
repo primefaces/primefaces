@@ -88,6 +88,7 @@ public abstract class KnobBase extends PrimeUIInput implements PrimeClientCompon
     @Property(description = "Client side callback to execute when value changes.")
     public abstract String getOnchange();
 
-    @Property(defaultValue = "butt", description = "Line cap style, valid values are \"butt\" and \"round\".")
+    @Property(defaultValue = "butt", description = "Line cap style, valid values are \"butt\" and \"round\".",
+            allowedValues = {"butt", "round"})
     public abstract String getLineCap();
 }

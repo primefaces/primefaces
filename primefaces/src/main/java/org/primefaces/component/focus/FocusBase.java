@@ -50,7 +50,8 @@ public abstract class FocusBase extends UIComponentBase {
     @Property(description = "Search expression for the context/search area to find the focusable component.")
     public abstract String getContext();
 
-    @Property(defaultValue = "error", description = "Minimum severity level to be used when finding the first invalid component.")
+    @Property(defaultValue = "error", description = "Minimum severity level to be used when finding the first invalid component.",
+            allowedValues = {"info", "warn", "error", "fatal"})
     public abstract String getMinSeverity();
 
 }

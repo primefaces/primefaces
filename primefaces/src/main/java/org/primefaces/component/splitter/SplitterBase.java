@@ -52,7 +52,8 @@ public abstract class SplitterBase extends UIComponentBase implements PrimeClien
         return COMPONENT_FAMILY;
     }
 
-    @Property(defaultValue = "horizontal", description = "Orientation of the panels, valid values are \"horizontal\" and \"vertical\".")
+    @Property(defaultValue = "horizontal", description = "Orientation of the panels, valid values are \"horizontal\" and \"vertical\".",
+            allowedValues = {"horizontal", "vertical"})
     public abstract String getLayout();
 
     @Property(defaultValue = "4", description = "Size of the divider in pixels.")
@@ -62,7 +63,8 @@ public abstract class SplitterBase extends UIComponentBase implements PrimeClien
     public abstract String getStateKey();
 
     @Property(defaultValue = "session", description = "Defines where a stateful splitter keeps its state."
-            + " Valid values are \"session\" for sessionStorage and \"local\" for localStorage.")
+            + " Valid values are \"session\" for sessionStorage and \"local\" for localStorage.",
+            allowedValues = {"session", "local"})
     public abstract String getStateStorage();
 
     @Property(description = "Client-side callback to execute after resizing end.")

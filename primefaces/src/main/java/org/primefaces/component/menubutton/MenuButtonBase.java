@@ -58,7 +58,8 @@ public abstract class MenuButtonBase extends AbstractMenu implements PrimeClient
     @Property(description = "Icon of the menu button.")
     public abstract String getIcon();
 
-    @Property(defaultValue = "left", description = "Position of the icon, valid values are left and right.")
+    @Property(defaultValue = "left", description = "Position of the icon, valid values are left and right.",
+            allowedValues = {"left", "right"})
     public abstract String getIconPos();
 
     @Property(defaultValue = "@(body)", description = "Appends the overlay to the element defined by search expression.")
@@ -99,7 +100,8 @@ public abstract class MenuButtonBase extends AbstractMenu implements PrimeClient
     @Property(description = "Icon class to display in place of the button label. If specified, the icon will be shown instead of the value (label).")
     public abstract String getButtonIcon();
 
-    @Property(description = "Defines the size of the button, valid values are \"small\" and \"large\".")
+    @Property(description = "Defines the size of the button, valid values are \"small\" and \"large\".",
+            allowedValues = {"small", "large"})
     public abstract String getSize();
 
 }

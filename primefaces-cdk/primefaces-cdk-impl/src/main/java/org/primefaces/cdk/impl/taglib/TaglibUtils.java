@@ -184,7 +184,8 @@ public final class TaglibUtils {
                     functionName,
                     clazz.getName(),
                     signature.toString(),
-                    annotation.description()
+                    annotation.description(),
+                    annotation.deprecated()
             );
 
             functions.add(info);

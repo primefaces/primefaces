@@ -61,7 +61,8 @@ public abstract class PollBase extends UIComponentBase implements AjaxSource, Pr
     @Property(description = "Stops polling when true.")
     public abstract boolean isStop();
 
-    @Property(description = "Type of interval value. Valid values are \"second\" and \"millisecond\".", defaultValue = "second")
+    @Property(description = "Type of interval value. Valid values are \"second\" and \"millisecond\".", defaultValue = "second",
+            allowedValues = {"second", "millisecond"})
     public abstract String getIntervalType();
 
     @Property(description = "Client side callback to execute when the poller is activated. Return false to prevent poller from starting.")

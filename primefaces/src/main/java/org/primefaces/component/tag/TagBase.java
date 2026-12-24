@@ -48,7 +48,8 @@ public abstract class TagBase extends UIOutput implements StyleAware {
     @Property(description = "Icon of the tag.")
     public abstract String getIcon();
 
-    @Property(description = "Severity of the tag, valid options are \"info\", \"success\", \"warning\", \"danger\", \"help\", and \"secondary\".")
+    @Property(description = "Severity of the tag, valid options are \"info\", \"success\", \"warning\", \"danger\", \"help\", and \"secondary\".",
+            allowedValues = {"info", "success", "warning", "danger", "help", "secondary"})
     public abstract String getSeverity();
 
     @Property(defaultValue = "false", description = "Whether to display the tag with rounded corners.")

@@ -52,13 +52,15 @@ public abstract class LinkButtonBase extends HtmlOutcomeTargetLink implements UI
     @Property(description = "Icon of the button.")
     public abstract String getIcon();
 
-    @Property(defaultValue = "left", description = "Position of the icon, valid values are \"left\" and \"right\".")
+    @Property(defaultValue = "left", description = "Position of the icon, valid values are \"left\" and \"right\".",
+            allowedValues = {"left", "right"})
     public abstract String getIconPos();
 
     @Property(description = "Defines a string value that labels the current element for accessibility.")
     public abstract String getAriaLabel();
 
-    @Property(description = "Defines the size of the button, valid values are \"small\" and \"large\".")
+    @Property(description = "Defines the size of the button, valid values are \"small\" and \"large\".",
+            allowedValues = {"small", "large"})
     public abstract String getSize();
 
 }

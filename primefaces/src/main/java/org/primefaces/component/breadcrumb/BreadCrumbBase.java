@@ -55,7 +55,8 @@ public abstract class BreadCrumbBase extends AbstractMenu implements PrimeClient
     @Property(description = "MenuModel instance to create menus programmatically")
     public abstract org.primefaces.model.menu.MenuModel getModel();
 
-    @Property(defaultValue = "icon", description = "Defines display mode of root link, valid values are \"icon\" and \"text\".")
+    @Property(defaultValue = "icon", description = "Defines display mode of root link, valid values are \"icon\" and \"text\".",
+            allowedValues = {"icon", "text"})
     public abstract String getHomeDisplay();
 
     @Override

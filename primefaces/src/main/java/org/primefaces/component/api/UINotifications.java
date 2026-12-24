@@ -32,7 +32,8 @@ public abstract class UINotifications extends UIMessages implements UINotificati
     @Property(defaultValue = "true", description = "Defines whether html would be escaped or not.")
     public abstract boolean isEscape();
 
-    @Property(description = "Type of the \"for\" attribute. Valid values are \"key\" and \"expression\".")
+    @Property(description = "Type of the \"for\" attribute. Valid values are \"key\" and \"expression\".",
+            allowedValues = {"key", "expression"})
     public abstract String getForType();
 
     @Property(description = "Defines a list of keys and clientIds, which should NOT be rendered by this component. Separated by space or comma.")

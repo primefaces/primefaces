@@ -67,7 +67,8 @@ public abstract class AbstractMenu extends UIPanel implements MenuItemAware, RTL
     @Property(defaultValue = "0", description = "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().")
     public abstract int getHideDelay();
 
-    @Property(description = "Event to toggle the submenus, valid values are \"hover\" and \"click\".")
+    @Property(description = "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
+            allowedValues = {"hover", "click"})
     public abstract String getToggleEvent();
 
     public abstract MenuModel getModel();

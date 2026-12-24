@@ -94,7 +94,8 @@ public abstract class UIMenuItemBase extends UICommand implements AjaxSource, UI
     public abstract String getIcon();
 
     @Override
-    @Property(defaultValue = "left", description = "Position of the icon, valid values are \"left\" and \"right\".")
+    @Property(defaultValue = "left", description = "Position of the icon, valid values are \"left\" and \"right\".",
+            allowedValues = {"left", "right"})
     public abstract String getIconPos();
 
     @Override

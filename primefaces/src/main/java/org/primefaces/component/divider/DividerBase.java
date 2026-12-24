@@ -44,10 +44,12 @@ public abstract class DividerBase extends UIComponentBase implements Separator {
         return COMPONENT_FAMILY;
     }
 
-    @Property(description = "Alignment of the content, options are 'left', 'center', 'right' for horizontal and 'top', 'center', 'bottom' for vertical.")
+    @Property(description = "Alignment of the content, options are 'left', 'center', 'right' for horizontal and 'top', 'center', 'bottom' for vertical.",
+            allowedValues = {"left", "center", "right", "top", "bottom"})
     public abstract String getAlign();
 
-    @Property(defaultValue = "horizontal", description = "Specifies the orientation, valid values are \"horizontal\" and \"vertical\".")
+    @Property(defaultValue = "horizontal", description = "Specifies the orientation, valid values are \"horizontal\" and \"vertical\".",
+            allowedValues = {"horizontal", "vertical"})
     public abstract String getLayout();
 
     @Property(defaultValue = "solid", description = "Border style type, \"solid\", \"dashed\" and \"dotted\".")

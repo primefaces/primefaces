@@ -47,7 +47,8 @@ public abstract class ScrollTopBase extends UIComponentBase implements PrimeClie
     }
 
     @Property(description = "Target of the ScrollTop, valid values are \"window\" and \"parent\".",
-            defaultValue = "window")
+            defaultValue = "window",
+            allowedValues = {"window", "parent"})
     public abstract String getTarget();
 
     @Property(description = "Defines the threshold value of the vertical scroll position of the target to toggle the visibility.",

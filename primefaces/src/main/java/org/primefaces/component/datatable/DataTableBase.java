@@ -121,7 +121,8 @@ public abstract class DataTableBase extends UIPageableData implements PrimeClien
     public abstract String getScrollWidth();
 
     @Property(implicitDefaultValue = "Detected though the \"selection\" value expression.",
-            description = "Enables data selection, valid values are \"single\" and \"multiple\".")
+            description = "Enables data selection, valid values are \"single\" and \"multiple\".",
+            allowedValues = {"single", "multiple"})
     public abstract String getSelectionMode();
 
     @Property(description = "Reference to the selection data.")
@@ -168,13 +169,15 @@ public abstract class DataTableBase extends UIPageableData implements PrimeClien
     @Property(defaultValue = "false", description = "Controls incell editing.")
     public abstract boolean isEditable();
 
-    @Property(defaultValue = "multiple", description = "Defines sorting mode, valid values are \"single\" and \"multiple\".")
+    @Property(defaultValue = "multiple", description = "Defines sorting mode, valid values are \"single\" and \"multiple\".",
+            allowedValues = {"single", "multiple"})
     public abstract String getSortMode();
 
     @Property(defaultValue = "false", description = "Defines whether columns are allowed to be unsorted.")
     public abstract boolean isAllowUnsorting();
 
-    @Property(defaultValue = "row", description = "Defines edit mode, valid values are \"row\" and \"cell\".")
+    @Property(defaultValue = "row", description = "Defines edit mode, valid values are \"row\" and \"cell\".",
+            allowedValues = {"row", "cell"})
     public abstract String getEditMode();
 
     @Property(defaultValue = "false", description = "Defines if cell editors of row should be displayed as editable or not. False means display mode.")
@@ -206,7 +209,8 @@ public abstract class DataTableBase extends UIPageableData implements PrimeClien
             + " The value `new` always unselects other rows, `add` preserves the currently selected rows, and `none` disables row selection.")
     public abstract String getSelectionRowMode();
 
-    @Property(defaultValue = "multiple", description = "Defines row expand mode, valid values are \"single\" and \"multiple\".")
+    @Property(defaultValue = "multiple", description = "Defines row expand mode, valid values are \"single\" and \"multiple\".",
+            allowedValues = {"single", "multiple"})
     public abstract String getRowExpandMode();
 
     @Property(defaultValue = "false", description = "In native mode, treetable uses native checkboxes.")
@@ -215,7 +219,8 @@ public abstract class DataTableBase extends UIPageableData implements PrimeClien
     @Property(defaultValue = "0", description = "Number of columns to freeze")
     public abstract int getFrozenColumns();
 
-    @Property(defaultValue = "left", description = "Defines the alignment of frozen columns, valid values are 'left' and 'right'.")
+    @Property(defaultValue = "left", description = "Defines the alignment of frozen columns, valid values are 'left' and 'right'.",
+            allowedValues = {"left", "right"})
     public abstract String getFrozenColumnsAlignment();
 
     @Property(defaultValue = "false", description = "When enabled, rows can be reordered using dragdrop.")
@@ -241,7 +246,8 @@ public abstract class DataTableBase extends UIPageableData implements PrimeClien
     @Property(defaultValue = "false", description = "Adds hover effect to rows, default is false. Hover is always on when selection is enabled.")
     public abstract boolean isRowHover();
 
-    @Property(implicitDefaultValue = "fit", description = "Defines the resize behavior, valid values are \"fit\" and expand.")
+    @Property(implicitDefaultValue = "fit", description = "Defines the resize behavior, valid values are \"fit\" and expand.",
+            allowedValues = {"fit", "expand"})
     public abstract String getResizeMode();
 
     @Property(description = "Label to read by screen readers on checkbox and radio selection.")
@@ -253,7 +259,8 @@ public abstract class DataTableBase extends UIPageableData implements PrimeClien
     @Property(defaultValue = "false", description = "Caches the next page asynchronously.")
     public abstract boolean isClientCache();
 
-    @Property(defaultValue = "eager", description = "Defines the cell edit behavior, valid values are \"eager\" and \"lazy\".")
+    @Property(defaultValue = "eager", description = "Defines the cell edit behavior, valid values are \"eager\" and \"lazy\".",
+            allowedValues = {"eager", "lazy"})
     public abstract String getCellEditMode();
 
     @Property(defaultValue = "false", description = "Loads data on demand as the scrollbar gets close to the bottom.")
@@ -270,7 +277,8 @@ public abstract class DataTableBase extends UIPageableData implements PrimeClien
     @Override
     public abstract Object getFilterMatchModeOptions();
 
-    @Property(defaultValue = "regular", description = "Size of the table content, valid values are \"small\", \"regular\" and \"large\".")
+    @Property(defaultValue = "regular", description = "Size of the table content, valid values are \"small\", \"regular\" and \"large\".",
+            allowedValues = {"small", "regular", "large"})
     public abstract String getSize();
 
     @Property(implicitDefaultValue = "td,span:not(.p-c)", description = "Defines the element used to reorder rows using dragdrop.")
@@ -294,7 +302,8 @@ public abstract class DataTableBase extends UIPageableData implements PrimeClien
     @Property(defaultValue = "true", description = "Defines if headerText and footerText values on columns are escaped or not.")
     public abstract boolean isEscapeText();
 
-    @Property(defaultValue = "eager", description = "Defines the row edit behavior, valid values are \"eager\" and \"lazy\".")
+    @Property(defaultValue = "eager", description = "Defines the row edit behavior, valid values are \"eager\" and \"lazy\".",
+            allowedValues = {"eager", "lazy"})
     public abstract String getRowEditMode();
 
     @Property(description = "Selector to position on the page according to other fixing elements on the top of the table.")

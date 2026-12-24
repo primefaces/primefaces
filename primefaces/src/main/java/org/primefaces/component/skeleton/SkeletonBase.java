@@ -45,7 +45,8 @@ public abstract class SkeletonBase extends UIComponentBase implements StyleAware
         return COMPONENT_FAMILY;
     }
 
-    @Property(defaultValue = "rectangle", description = "Shape of the element, options are \"rectangle\" and \"circle\".")
+    @Property(defaultValue = "rectangle", description = "Shape of the element, options are \"rectangle\" and \"circle\".",
+            allowedValues = {"rectangle", "circle"})
     public abstract String getShape();
 
     @Property(description = "Size of the Circle or Square.")
@@ -60,6 +61,7 @@ public abstract class SkeletonBase extends UIComponentBase implements StyleAware
     @Property(description = "Border radius of the element.", implicitDefaultValue = "Value from theme.")
     public abstract String getBorderRadius();
 
-    @Property(defaultValue = "wave", description = "Animation type, valid options are \"wave\" and \"none\".")
+    @Property(defaultValue = "wave", description = "Animation type, valid options are \"wave\" and \"none\".",
+            allowedValues = {"wave", "none"})
     public abstract String getAnimation();
 }

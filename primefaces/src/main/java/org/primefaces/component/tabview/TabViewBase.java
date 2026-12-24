@@ -69,7 +69,7 @@ public abstract class TabViewBase extends UITabPanel implements PrimeClientCompo
     @Property(description = "Index or key of the active tab.")
     public abstract String getActive();
 
-    @Property(defaultValue = "0", description = "(Deprecated, use active instead!) Index of the active tab.")
+    @Property(defaultValue = "0", description = "(Deprecated, use active instead!) Index of the active tab.", deprecated = true)
     public abstract int getActiveIndex();
 
     @Property(description = "Animation effect to use when changing tabs.")
@@ -87,7 +87,8 @@ public abstract class TabViewBase extends UITabPanel implements PrimeClientCompo
     @Property(description = "Client side callback to execute when a tab is shown.")
     public abstract String getOnTabShow();
 
-    @Property(defaultValue = "top", description = "Specifies the position of tab headers. Valid values are \"top\", \"bottom\", \"left\" and \"right\".")
+    @Property(defaultValue = "top", description = "Specifies the position of tab headers. Valid values are \"top\", \"bottom\", \"left\" and \"right\".",
+            allowedValues = {"top", "bottom", "left", "right"})
     public abstract String getOrientation();
 
     @Property(description = "Client side callback to execute when a tab is closed.")

@@ -82,7 +82,8 @@ public abstract class TreeBase extends UITree implements PrimeClientComponent, R
     @Property(defaultValue = "false", description = "When enabled, Displays slide effect during toggling of a node.")
     public abstract boolean isAnimate();
 
-    @Property(defaultValue = "vertical", description = "Defines the orientation of the tree, valid values are \"vertical\" and \"horizontal\".")
+    @Property(defaultValue = "vertical", description = "Defines the orientation of the tree, valid values are \"vertical\" and \"horizontal\".",
+            allowedValues = {"vertical", "horizontal"})
     public abstract String getOrientation();
 
     @Property(defaultValue = "false", description = "Controls dragging of tree nodes.")
@@ -95,10 +96,12 @@ public abstract class TreeBase extends UITree implements PrimeClientComponent, R
     public abstract String getDragdropScope();
 
     @Property(defaultValue = "self",
-            description = "Defines parent-child relationship when a node is dragged, valid values are \"self\", \"parent\" and \"ancestor\".")
+            description = "Defines parent-child relationship when a node is dragged, valid values are \"self\", \"parent\" and \"ancestor\".",
+            allowedValues = {"self", "parent", "ancestor"})
     public abstract String getDragMode();
 
-    @Property(defaultValue = "none", description = "Defines parent-child restrictions when a node is dropped valid values are \"none\" and \"sibling\".")
+    @Property(defaultValue = "none", description = "Defines parent-child restrictions when a node is dropped valid values are \"none\" and \"sibling\".",
+            allowedValues = {"none", "sibling"})
     public abstract String getDropRestrict();
 
     @Property(defaultValue = "move",
@@ -127,7 +130,8 @@ public abstract class TreeBase extends UITree implements PrimeClientComponent, R
     @Property(description = "Method returning whether the dragged node(s) can be dropped on the dropped node.")
     public abstract jakarta.el.MethodExpression getOnDrop();
 
-    @Property(defaultValue = "lenient", description = "Mode for filtering valid values are \"lenient\" and \"strict\".")
+    @Property(defaultValue = "lenient", description = "Mode for filtering valid values are \"lenient\" and \"strict\".",
+            allowedValues = {"lenient", "strict"})
     public abstract String getFilterMode();
 
     @Property(description = "Custom implementation to filter TreeNodes against a constraint.")

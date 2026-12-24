@@ -70,7 +70,8 @@ public abstract class PanelGridBase extends UIPanel implements StyleAware {
     @Property(description = "Comma separated list of CSS classes to apply to columns.")
     public abstract String getColumnClasses();
 
-    @Property(defaultValue = "grid", description = "Layout mode, valid values are \"grid\", \"tabular\", \"flex\" and \"tailwind\".")
+    @Property(defaultValue = "grid", description = "Layout mode, valid values are \"grid\", \"tabular\", \"flex\" and \"tailwind\".",
+            allowedValues = {"grid", "tabular", "flex", "tailwind"})
     public abstract String getLayout();
 
     @Property(defaultValue = "grid", description = "ARIA role attribute.")

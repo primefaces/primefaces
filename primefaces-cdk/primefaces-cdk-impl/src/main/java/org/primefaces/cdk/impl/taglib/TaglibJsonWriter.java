@@ -142,6 +142,9 @@ public final class TaglibJsonWriter {
             put(function, "description", info.getDescription());
             function.put("class", info.getClazz());
             function.put("signature", info.getSignature());
+            if (info.isDeprecated()) {
+                function.put("deprecated", true);
+            }
             functionsJson.put(info.getName(), function);
         }
         root.put("functions", functionsJson);
@@ -176,6 +179,12 @@ public final class TaglibJsonWriter {
             }
             String defaultValue = isEmpty(property.implicitDefaultValue()) ? property.defaultValue() : property.implicitDefaultValue();
             put(attribute, "default", defaultValue);
+            if (property.deprecated()) {
+                attribute.put("deprecated", true);
+            }
+            if (property.allowedValues().length > 0) {
+                attribute.put("allowedValues", List.of(property.allowedValues()));
+            }
             result.put(entry.getKey(), attribute);
         }
         return result;
@@ -188,6 +197,9 @@ public final class TaglibJsonWriter {
             if (key instanceof PrimeFacetKeys facetKey) {
                 Map<String, Object> facet = new LinkedHashMap<>();
                 put(facet, "description", facetKey.getDescription());
+                if (facetKey.isDeprecated()) {
+                    facet.put("deprecated", true);
+                }
                 result.put(facetKey.getName(), facet);
             }
         }
@@ -265,6 +277,9 @@ public final class TaglibJsonWriter {
         if (value instanceof Map<?, ?> map) {
             writeObject(sb, map, indent);
         }
+        else if (value instanceof List<?> list) {
+            writeArray(sb, list, indent);
+        }
         else if (value instanceof Boolean || value instanceof Number) {
             sb.append(value);
         }
@@ -292,6 +307,17 @@ public final class TaglibJsonWriter {
         }
         indent(sb, indent);
         sb.append('}');
+    }
+
+    private static void writeArray(StringBuilder sb, List<?> list, int indent) {
+        sb.append('[');
+        for (int i = 0; i < list.size(); i++) {
+            if (i > 0) {
+                sb.append(", ");
+            }
+            writeValue(sb, list.get(i), indent);
+        }
+        sb.append(']');
     }
 
     private static void indent(StringBuilder sb, int indent) {

@@ -65,7 +65,8 @@ public abstract class SelectManyButtonBase extends UISelectMany implements Prime
     @Property(description = "User presentable name.")
     public abstract String getLabel();
 
-    @Property(description = "Layout of the buttons, valid values are custom or default.")
+    @Property(description = "Layout of the buttons, valid values are custom or default.",
+            allowedValues = {"default", "custom"})
     public abstract String getLayout();
 
     @Property(description = "Client side callback to execute on state change.")
@@ -74,6 +75,7 @@ public abstract class SelectManyButtonBase extends UISelectMany implements Prime
     @Property(description = "Position of the element in the tabbing order.")
     public abstract String getTabindex();
 
-    @Property(description = "Defines the size of the button, valid values are \"small\" and \"large\".")
+    @Property(description = "Defines the size of the button, valid values are \"small\" and \"large\".",
+            allowedValues = {"small", "large"})
     public abstract String getSize();
 }

@@ -77,7 +77,8 @@ public abstract class DroppableBase extends UIComponentBase implements PrimeClie
 
     @Property(implicitDefaultValue = "intersect",
         description = "Specifies which mode to use for testing whether a draggable is hovering over a droppable. " +
-            "Possible values: 'fit', 'intersect', 'pointer', 'touch'.")
+            "Possible values: 'fit', 'intersect', 'pointer', 'touch'.",
+            allowedValues = {"fit", "intersect", "pointer", "touch"})
     public abstract String getTolerance();
 
     @Property(description = "Id of the datasource component to bind drag data.")

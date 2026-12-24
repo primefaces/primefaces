@@ -153,7 +153,7 @@ public abstract class ScheduleBase extends UIComponentBase implements PrimeClien
     @Property(description = "Determines the time-text that will be displayed on each event. (Moment.js - format)")
     public abstract String getTimeFormat();
 
-    @Property(description = "Deprecated, use columnHeaderFormat instead. Format for column headers.")
+    @Property(description = "Deprecated, use columnHeaderFormat instead. Format for column headers.", deprecated = true)
     public abstract String getColumnFormat();
 
     @Property(description = "Format for column headers. (eg `timeGridWeek: {weekday: 'narrow'}` or"

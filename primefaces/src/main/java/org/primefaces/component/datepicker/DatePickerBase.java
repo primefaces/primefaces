@@ -83,7 +83,8 @@ public abstract class DatePickerBase extends UICalendar implements PrimeClientCo
     public abstract String getYearRange();
 
     @Override
-    @Property(description = "Selection mode. Options: 'single', 'multiple', 'range'. Defaults to 'range' when view is 'week', otherwise 'single'.")
+    @Property(description = "Selection mode. Options: 'single', 'multiple', 'range'. Defaults to 'range' when view is 'week', otherwise 'single'.",
+            allowedValues = {"single", "multiple", "range"})
     public abstract String getSelectionMode();
 
     @Property(description = "When enabled, shows dates from other months.", defaultValue = "false")
@@ -101,13 +102,15 @@ public abstract class DatePickerBase extends UICalendar implements PrimeClientCo
     @Property(description = "When enabled, shows month navigator.", defaultValue = "false")
     public abstract boolean isMonthNavigator();
 
-    @Property(description = "Year navigator mode. Options: 'false', 'true', 'dropdown'.", defaultValue = "false")
+    @Property(description = "Year navigator mode. Options: 'false', 'true', 'dropdown'.", defaultValue = "false",
+            allowedValues = {"false", "true", "input", "select"})
     public abstract String getYearNavigator();
 
     @Property(description = "When enabled, shows time picker.", defaultValue = "false")
     public abstract boolean isShowTime();
 
-    @Property(description = "Hour format. Options: '12' for 12-hour, '24' for 24-hour.")
+    @Property(description = "Hour format. Options: '12' for 12-hour, '24' for 24-hour.",
+            allowedValues = {"12", "24"})
     public abstract String getHourFormat();
 
     @Property(description = "When enabled, shows seconds in time picker.", defaultValue = "false")
@@ -152,7 +155,8 @@ public abstract class DatePickerBase extends UICalendar implements PrimeClientCo
     @Property(description = "Number of months to display.", defaultValue = "1")
     public abstract int getNumberOfMonths();
 
-    @Property(description = "View mode. Options: 'date', 'month', 'year', 'week'.")
+    @Property(description = "View mode. Options: 'date', 'month', 'year', 'week'.",
+            allowedValues = {"date", "month", "year", "week"})
     public abstract String getView();
 
     @Property(description = "When enabled, automatically detects display mode.", defaultValue = "true")

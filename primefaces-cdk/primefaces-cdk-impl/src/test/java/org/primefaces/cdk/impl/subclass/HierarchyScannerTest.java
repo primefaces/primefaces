@@ -196,6 +196,45 @@ class HierarchyScannerTest {
         Assertions.assertTrue(widgetVar.getAnnotation().internal(), "child internal=true must win");
     }
 
+    /** Child re-declares a property without {@code deprecated} and {@code allowedValues} - both are inherited. */
+    @Test
+    void child_inheritsDeprecatedAndAllowedValues() {
+        JavaFileObject parent = JavaFileObjects.forSourceString(
+                "com.example.ParentBase",
+                """
+                package com.example;
+                import org.primefaces.cdk.api.Property;
+                public abstract class ParentBase {
+                    @Property(description = "Size", deprecated = true, allowedValues = {"small", "large"})
+                    public abstract String getSize();
+                    @Property(description = "Layout", allowedValues = {"grid", "list"})
+                    public abstract String getLayout();
+                }
+                """);
+        JavaFileObject child = JavaFileObjects.forSourceString(
+                "com.example.ChildBase",
+                """
+                package com.example;
+                import org.primefaces.cdk.api.Property;
+                public abstract class ChildBase extends ParentBase {
+                    @Property(defaultValue = "small")
+                    public abstract String getSize();
+                    @Property(allowedValues = "grid")
+                    public abstract String getLayout();
+                }
+                """);
+
+        HierarchyScannerResult result = compile("com.example.ChildBase", parent, child);
+
+        PropertyInfo size = findPropertyByName(result, "size");
+        Assertions.assertTrue(size.getAnnotation().deprecated());
+        Assertions.assertArrayEquals(new String[] {"small", "large"}, size.getAnnotation().allowedValues());
+
+        PropertyInfo layout = findPropertyByName(result, "layout");
+        Assertions.assertFalse(layout.getAnnotation().deprecated());
+        Assertions.assertArrayEquals(new String[] {"grid"}, layout.getAnnotation().allowedValues(), "child values must win");
+    }
+
     /** Interface {@code @Property} is picked up when no {@code PropertyKeys} enum is present. */
     @Test
     void annotatedInterface_propertiesCollected() {

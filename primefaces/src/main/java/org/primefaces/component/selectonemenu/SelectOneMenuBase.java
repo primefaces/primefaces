@@ -100,7 +100,8 @@ public abstract class SelectOneMenuBase extends HtmlSelectOneMenu implements Pri
             defaultValue = "false")
     public abstract boolean isFilter();
 
-    @Property(description = "Match mode for filtering, valid values are startsWith (default), contains, endsWith and custom.")
+    @Property(description = "Match mode for filtering, valid values are startsWith (default), contains, endsWith and custom.",
+            allowedValues = {"startsWith", "contains", "endsWith", "custom"})
     public abstract String getFilterMatchMode();
 
     @Property(description = "Client side function to use in custom filterMatchMode.")
@@ -153,7 +154,8 @@ public abstract class SelectOneMenuBase extends HtmlSelectOneMenu implements Pri
     public abstract String getPlaceholder();
 
     @Property(description = "Calculates a fixed width based on the width of the maximum option label. Possible values: auto, true, false.",
-            defaultValue = "auto")
+            defaultValue = "auto",
+            allowedValues = {"auto", "true", "false"})
     public abstract String getAutoWidth();
 
     @Property(description = "Defines if dynamic loading is enabled for the element's panel."

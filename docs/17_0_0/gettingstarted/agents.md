@@ -5,7 +5,7 @@ PrimeFaces provides machine-readable resources for AI coding agents (Claude Code
 | Resource | Content |
 | --- | --- |
 | [`llms.txt`](https://raw.githubusercontent.com/primefaces/primefaces/master/llms.txt) | Entry point for LLMs: conventions, common pitfalls and links to the docs and the taglib |
-| [`primefaces.taglib.json`](https://raw.githubusercontent.com/primefaces/primefaces/master/primefaces/src/generated-sources/primefaces.taglib.json) | All components, behaviors, validators, tag handlers and EL functions with their attributes (type, default, description), facets and AJAX events. Generated from the sources on every build. |
+| [`primefaces.taglib.json`](https://raw.githubusercontent.com/primefaces/primefaces/master/primefaces/src/generated-sources/primefaces.taglib.json) | All components, behaviors, validators, tag handlers and EL functions with their attributes (type, default, description, allowed values, deprecation), facets and AJAX events. Generated from the sources on every build, also part of the jar as `META-INF/primefaces.taglib.json`. |
 | [Docs](https://github.com/primefaces/primefaces/tree/master/docs/17_0_0) | The Markdown sources of this documentation |
 
 The taglib JSON is versioned with the sources: use the file from `master` for PrimeFaces 17 and from the `16.X` branch for PrimeFaces 16.

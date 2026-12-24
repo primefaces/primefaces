@@ -63,7 +63,8 @@ public abstract class DraggableBase extends UIComponentBase implements PrimeClie
     @Property(description = "Id of the component to make draggable.")
     public abstract String getFor();
 
-    @Property(description = "Constrains dragging to either the horizontal (x) or vertical (y) axis. Possible values: 'x', 'y'.")
+    @Property(description = "Constrains dragging to either the horizontal (x) or vertical (y) axis. Possible values: 'x', 'y'.",
+            allowedValues = {"x", "y"})
     public abstract String getAxis();
 
     @Property(description = "Constrains dragging to within the bounds of the specified element or region. " +
@@ -74,7 +75,8 @@ public abstract class DraggableBase extends UIComponentBase implements PrimeClie
         "Possible values: 'original', 'clone', or a function that returns a DOM element.")
     public abstract String getHelper();
 
-    @Property(implicitDefaultValue = "both", description = "Defines how snap elements are detected. Possible values: 'inner', 'outer', 'both'.")
+    @Property(implicitDefaultValue = "both", description = "Defines how snap elements are detected. Possible values: 'inner', 'outer', 'both'.",
+            allowedValues = {"inner", "outer", "both"})
     public abstract String getSnapMode();
 
     @Property(defaultValue = "20", description = "Distance in pixels from the snap element edges at which snapping should occur.")

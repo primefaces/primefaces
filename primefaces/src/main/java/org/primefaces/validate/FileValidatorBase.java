@@ -38,7 +38,8 @@ public abstract class FileValidatorBase extends PrimeValidator {
 
     @Property(description = "What happens if a selection exceeds the fileLimit (advanced mode only):"
             + " \"selection\" rejects the whole selection, \"file\" accepts files until the limit is reached and rejects the rest.",
-            implicitDefaultValue = "selection")
+            implicitDefaultValue = "selection",
+            allowedValues = {"selection", "file"})
     public abstract String getFileLimitMode();
 
     @Property(description = "Individual file size limit in bytes.", implicitDefaultValue = "unlimited")

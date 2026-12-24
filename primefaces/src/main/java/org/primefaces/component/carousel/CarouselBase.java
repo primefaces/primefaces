@@ -85,7 +85,8 @@ public abstract class CarouselBase extends UITabPanel implements PrimeClientComp
     @Property(description = "A list of breakpoint ResponsiveOption for responsive design.")
     public abstract List<ResponsiveOption> getResponsiveOptions();
 
-    @Property(defaultValue = "horizontal", description = "Specifies the layout of the component, valid values are \"horizontal\" and \"vertical\".")
+    @Property(defaultValue = "horizontal", description = "Specifies the layout of the component, valid values are \"horizontal\" and \"vertical\".",
+            allowedValues = {"horizontal", "vertical"})
     public abstract String getOrientation();
 
     @Property(defaultValue = "300px", description = "Height of the viewport in vertical layout.")

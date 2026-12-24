@@ -242,7 +242,7 @@ public class SearchExpressionUtils {
      */
     // used by p:resolveWidgetVar
     @Deprecated(since = "17.0.0", forRemoval = true)
-    @Function(description = "Deprecated, use p:resolveRef instead.")
+    @Function(description = "Deprecated, use p:resolveRef instead.", deprecated = true)
     public static String resolveWidgetVar(String expression, UIComponent component) {
         return resolveRef(expression, component);
     }
@@ -254,7 +254,7 @@ public class SearchExpressionUtils {
      */
     // used by p:closestWidgetVar
     @Deprecated(since = "17.0.0", forRemoval = true)
-    @Function(description = "Deprecated, use p:closestRef instead.")
+    @Function(description = "Deprecated, use p:closestRef instead.", deprecated = true)
     public static String closestWidgetVar(UIComponent component) {
         return closestRef(component);
     }

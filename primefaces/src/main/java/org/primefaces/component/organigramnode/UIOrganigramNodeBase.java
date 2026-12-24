@@ -49,7 +49,8 @@ public abstract class UIOrganigramNodeBase extends UIComponentBase implements St
     @Property(description = "Icon of the node.")
     public abstract String getIcon();
 
-    @Property(description = "Position of the icon, valid values are \"left\" and \"right\".")
+    @Property(description = "Position of the icon, valid values are \"left\" and \"right\".",
+            allowedValues = {"left", "right"})
     public abstract String getIconPos();
 
     @Property(description = "Icon to display when node is expanded.")

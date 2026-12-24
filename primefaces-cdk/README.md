@@ -146,6 +146,12 @@ Defines a component property with StateHelper integration and generates `Propert
 @Property(description = "Enables pagination", defaultValue = "false", required = false)
 public abstract boolean isPaginator();
 
+@Property(description = "Defines the size, valid values are small and large.", allowedValues = {"small", "large"})
+public abstract String getSize();
+
+@Property(description = "Deprecated, use size instead.", deprecated = true)
+public abstract String getOldSize();
+
 @Property(description = "Number of rows")
 public abstract int getRows();
 ```

@@ -44,10 +44,12 @@ public abstract class CaptchaBase extends PrimeUIInput implements PrimeClientCom
         return COMPONENT_FAMILY;
     }
 
-    @Property(defaultValue = "g-recaptcha", description = "Which captcha to use, either 'g-recaptcha' for Google reCaptcha or 'h-captcha` for hCaptcha.")
+    @Property(defaultValue = "g-recaptcha", description = "Which captcha to use, either 'g-recaptcha' for Google reCaptcha or 'h-captcha` for hCaptcha.",
+            allowedValues = {"g-recaptcha", "h-captcha"})
     public abstract String getType();
 
-    @Property(defaultValue = "auto", description = "Theme of the captcha either 'light', 'dark', or 'auto'.")
+    @Property(defaultValue = "auto", description = "Theme of the captcha either 'light', 'dark', or 'auto'.",
+            allowedValues = {"light", "dark", "auto"})
     public abstract String getTheme();
 
     @Property(defaultValue = "en", description = "Key of the supported languages.")

@@ -66,7 +66,8 @@ public abstract class DataViewBase extends UIPageableData
     @Facet(description = "Empty message content of the dataview.")
     public abstract UIComponent getEmptyMessageFacet();
 
-    @Property(defaultValue = "list", description = "Layout of the items, valid values are \"list\" and \"grid\".")
+    @Property(defaultValue = "list", description = "Layout of the items, valid values are \"list\" and \"grid\".",
+            allowedValues = {"list", "grid"})
     public abstract String getLayout();
 
     @Property(description = "Inline style of each row (grid-cell) in grid layout.")

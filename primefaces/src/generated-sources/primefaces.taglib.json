@@ -19,7 +19,8 @@
         "activeIndex": {
           "description": "(Deprecated, use active instead!) Active tab index(es). Supports '-1' or 'all'.",
           "type": "String",
-          "default": "0"
+          "default": "0",
+          "deprecated": true
         },
         "binding": {
           "description": "An EL expression referring to a server side UIComponent instance in a backing bean.",
@@ -34,7 +35,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "dynamic": {
           "description": "When enabled, only active tab contents are rendered.",
@@ -85,7 +87,8 @@
         },
         "scrollIntoView": {
           "description": "Scrolls the active tab into view. Valid values are start, center, end, nearest.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["start", "center", "end", "nearest"]
         },
         "style": {
           "description": "Inline style of the component.",
@@ -123,7 +126,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -178,7 +182,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -239,7 +244,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -443,7 +449,8 @@
         },
         "preload": {
           "description": "Specifies if and how the author thinks the media should be loaded when the page loads. Values are auto, metadata, and none.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["auto", "metadata", "none"]
         },
         "rendered": {
           "description": "Boolean value to specify the rendering of the component, when set to false component will not be rendered.",
@@ -554,7 +561,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -568,7 +576,8 @@
         },
         "dropdownMode": {
           "description": "Dropdown mode. Options: 'current', 'blank'.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["blank", "current"]
         },
         "dropdownTabindex": {
           "description": "Tabindex for the dropdown button.",
@@ -841,7 +850,8 @@
         "queryMode": {
           "description": "Query mode. Options: 'server', 'client', 'hybrid'.",
           "type": "String",
-          "default": "server"
+          "default": "server",
+          "allowedValues": ["server", "client", "hybrid"]
         },
         "readonly": {
           "description": "Specifies that an input field is read-only.",
@@ -942,7 +952,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -1169,11 +1180,13 @@
         "shape": {
           "description": "Shape of the avatar, valid options are \"square\" and \"circle\".",
           "type": "String",
-          "default": "square"
+          "default": "square",
+          "allowedValues": ["square", "circle"]
         },
         "size": {
           "description": "Size of the avatar, valid options are \"large\" and \"xlarge\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["large", "xlarge"]
         },
         "style": {
           "description": "Inline style of the component.",
@@ -1261,11 +1274,13 @@
         },
         "severity": {
           "description": "Severity type of the badge",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["info", "success", "warning", "danger", "help", "secondary"]
         },
         "size": {
           "description": "Size of the badge, valid options are \"large\" and \"xlarge\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["large", "xlarge"]
         },
         "style": {
           "description": "Inline style of the component.",
@@ -1286,7 +1301,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -1316,7 +1332,8 @@
         "format": {
           "description": "Format of the generated barcode, valid values are \"svg\" and \"png\".",
           "type": "String",
-          "default": "svg"
+          "default": "svg",
+          "allowedValues": ["svg", "png"]
         },
         "height": {
           "description": "Specifies the height of an element.",
@@ -1325,7 +1342,8 @@
         "hrp": {
           "description": "The barcode human readable placement of text either \"none\", \"top\", or \"bottom\".",
           "type": "String",
-          "default": "bottom"
+          "default": "bottom",
+          "allowedValues": ["none", "top", "bottom"]
         },
         "id": {
           "description": "Unique identifier of the component in a namingContainer.",
@@ -1503,7 +1521,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -1526,7 +1545,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -1536,7 +1556,8 @@
         "homeDisplay": {
           "description": "Defines display mode of root link, valid values are \"icon\" and \"text\".",
           "type": "String",
-          "default": "icon"
+          "default": "icon",
+          "allowedValues": ["icon", "text"]
         },
         "id": {
           "description": "Unique identifier of the component in a namingContainer.",
@@ -1587,11 +1608,13 @@
         },
         "toggleEvent": {
           "description": "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["hover", "click"]
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -1747,7 +1770,8 @@
         },
         "size": {
           "description": "Defines the size of the button, valid values are \"small\" and \"large\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["small", "large"]
         },
         "style": {
           "description": "Specifies an inline CSS style for an element.",
@@ -1776,7 +1800,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -1910,12 +1935,14 @@
         "theme": {
           "description": "Theme of the captcha either 'light', 'dark', or 'auto'.",
           "type": "String",
-          "default": "auto"
+          "default": "auto",
+          "allowedValues": ["light", "dark", "auto"]
         },
         "type": {
           "description": "Which captcha to use, either 'g-recaptcha' for Google reCaptcha or 'h-captcha` for hCaptcha.",
           "type": "String",
-          "default": "g-recaptcha"
+          "default": "g-recaptcha",
+          "allowedValues": ["g-recaptcha", "h-captcha"]
         },
         "validator": {
           "description": "A method expression referring to a method validating the input.",
@@ -1938,7 +1965,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -2066,7 +2094,8 @@
         "orientation": {
           "description": "Specifies the layout of the component, valid values are \"horizontal\" and \"vertical\".",
           "type": "String",
-          "default": "horizontal"
+          "default": "horizontal",
+          "allowedValues": ["horizontal", "vertical"]
         },
         "page": {
           "description": "Index of the first page.",
@@ -2128,7 +2157,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -2260,7 +2290,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -2368,7 +2399,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -2442,7 +2474,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -2499,7 +2532,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -2562,7 +2596,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -2821,7 +2856,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -2973,7 +3009,8 @@
         "align": {
           "description": "Position of the chronoline bar relative to the content. Valid values are \"left\", \"right\" for vertical layout and \"top\", \"bottom\" for horizontal layout.",
           "type": "String",
-          "default": "left"
+          "default": "left",
+          "allowedValues": ["left", "right", "top", "bottom", "alternate"]
         },
         "binding": {
           "description": "An EL expression referring to a server side UIComponent instance in a backing bean.",
@@ -2988,7 +3025,8 @@
         "layout": {
           "description": "Orientation of the chronoline, valid values are \"vertical\" and \"horizontal\".",
           "type": "String",
-          "default": "vertical"
+          "default": "vertical",
+          "allowedValues": ["vertical", "horizontal"]
         },
         "rendered": {
           "description": "Boolean value to specify the rendering of the component, when set to false component will not be rendered.",
@@ -3046,7 +3084,8 @@
         "displayMode": {
           "description": "Display mode, valid values are digital(default) and analog.",
           "type": "String",
-          "default": "digital"
+          "default": "digital",
+          "allowedValues": ["digital", "analog"]
         },
         "id": {
           "description": "Unique identifier of the component in a namingContainer.",
@@ -3056,7 +3095,8 @@
         "mode": {
           "description": "Mode of the client, valid values are client and server.",
           "type": "String",
-          "default": "client"
+          "default": "client",
+          "allowedValues": ["client", "server"]
         },
         "pattern": {
           "description": "Datetime format.",
@@ -3088,7 +3128,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -3145,7 +3186,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -3206,7 +3248,8 @@
         "mode": {
           "description": "Display mode. Options: 'popup', 'inline'.",
           "type": "String",
-          "default": "popup"
+          "default": "popup",
+          "allowedValues": ["popup", "inline"]
         },
         "onblur": {
           "description": "Fires when an element loses focus.",
@@ -3406,7 +3449,8 @@
         "themeMode": {
           "description": "Theme mode. Options: 'auto', 'light', 'dark'.",
           "type": "String",
-          "default": "auto"
+          "default": "auto",
+          "allowedValues": ["auto", "light", "dark"]
         },
         "title": {
           "description": "Specifies extra information about an element (displayed as a tooltip).",
@@ -3435,7 +3479,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -3687,7 +3732,8 @@
         "filterPosition": {
           "description": "Location of the column filter with respect to header content. Options are 'bottom'(default) and 'top'.",
           "type": "String",
-          "default": "bottom"
+          "default": "bottom",
+          "allowedValues": ["bottom", "top"]
         },
         "filterStyle": {
           "description": "Inline style of the filter element.",
@@ -3847,7 +3893,8 @@
         },
         "type": {
           "description": "Type of group, valid values are header and footer.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["header", "footer"]
         }
       }
     },
@@ -3894,7 +3941,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -4020,7 +4068,8 @@
         "filterPosition": {
           "description": "Location of the column filter with respect to header content. Options are 'bottom'(default) and 'top'.",
           "type": "String",
-          "default": "bottom"
+          "default": "bottom",
+          "allowedValues": ["bottom", "top"]
         },
         "filterStyle": {
           "description": "Inline style of the filter element.",
@@ -4401,7 +4450,8 @@
         },
         "size": {
           "description": "Defines the size of the button, valid values are \"small\" and \"large\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["small", "large"]
         },
         "style": {
           "description": "Specifies an inline CSS style for an element.",
@@ -4442,7 +4492,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -4700,7 +4751,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -4744,7 +4796,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "dismissibleMask": {
           "description": "Closes dialog by clicking on the modal background mask.",
@@ -4816,7 +4869,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         },
         "width": {
           "description": "Width of the dialog.",
@@ -4891,7 +4945,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -4928,7 +4983,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "If true, prevents menu from being shown",
@@ -5000,7 +5056,8 @@
         },
         "toggleEvent": {
           "description": "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["hover", "click"]
         },
         "touchable": {
           "description": "Enable touch if supported by device. NULL uses global default or primefaces.TOUCHABLE. Default: globally enabled.",
@@ -5008,7 +5065,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -5087,7 +5145,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -5137,7 +5196,8 @@
         "mode": {
           "description": "Defines the target to listen for scroll event, valid values are \"document\" and \"inline\".",
           "type": "String",
-          "default": "document"
+          "default": "document",
+          "allowedValues": ["document", "inline"]
         },
         "ref": {
           "description": "Name of the client side component, e.g. to access it via PF('name').",
@@ -5197,7 +5257,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -5243,7 +5304,8 @@
         "cellEditMode": {
           "description": "Defines the cell edit behavior, valid values are \"eager\" and \"lazy\".",
           "type": "String",
-          "default": "eager"
+          "default": "eager",
+          "allowedValues": ["eager", "lazy"]
         },
         "cellNavigation": {
           "description": "Enables cell navigation with the keyboard for WCAG and screen reader compliance.",
@@ -5272,7 +5334,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disableContextMenuIfEmpty": {
           "description": "Decides whether to disable context menu or not if a table has no records.",
@@ -5301,7 +5364,8 @@
         "editMode": {
           "description": "Defines edit mode, valid values are \"row\" and \"cell\".",
           "type": "String",
-          "default": "row"
+          "default": "row",
+          "allowedValues": ["row", "cell"]
         },
         "editable": {
           "description": "Controls incell editing.",
@@ -5376,7 +5440,8 @@
         "frozenColumnsAlignment": {
           "description": "Defines the alignment of frozen columns, valid values are 'left' and 'right'.",
           "type": "String",
-          "default": "left"
+          "default": "left",
+          "allowedValues": ["left", "right"]
         },
         "frozenRows": {
           "description": "Number of rows to freeze starting from the beginning.",
@@ -5497,7 +5562,8 @@
         "resizeMode": {
           "description": "Defines the resize behavior, valid values are \"fit\" and expand.",
           "type": "String",
-          "default": "fit"
+          "default": "fit",
+          "allowedValues": ["fit", "expand"]
         },
         "rowDragSelector": {
           "description": "Defines the element used to reorder rows using dragdrop.",
@@ -5507,12 +5573,14 @@
         "rowEditMode": {
           "description": "Defines the row edit behavior, valid values are \"eager\" and \"lazy\".",
           "type": "String",
-          "default": "eager"
+          "default": "eager",
+          "allowedValues": ["eager", "lazy"]
         },
         "rowExpandMode": {
           "description": "Defines row expand mode, valid values are \"single\" and \"multiple\".",
           "type": "String",
-          "default": "multiple"
+          "default": "multiple",
+          "allowedValues": ["single", "multiple"]
         },
         "rowHover": {
           "description": "Adds hover effect to rows, default is false. Hover is always on when selection is enabled.",
@@ -5593,7 +5661,8 @@
         "selectionMode": {
           "description": "Enables data selection, valid values are \"single\" and \"multiple\".",
           "type": "String",
-          "default": "Detected though the \"selection\" value expression."
+          "default": "Detected though the \"selection\" value expression.",
+          "allowedValues": ["single", "multiple"]
         },
         "selectionPageOnly": {
           "description": "When using paginator and checkbox selection mode the select all checkbox in header will select the current page if true or all rows if false. When false, individual row unselections after 'select all' are preserved even across page navigation.",
@@ -5623,7 +5692,8 @@
         "size": {
           "description": "Size of the table content, valid values are \"small\", \"regular\" and \"large\".",
           "type": "String",
-          "default": "regular"
+          "default": "regular",
+          "allowedValues": ["small", "regular", "large"]
         },
         "skipChildren": {
           "description": "Ignores processing of children during lifecycle, improves performance if table only has output components.",
@@ -5637,7 +5707,8 @@
         "sortMode": {
           "description": "Defines sorting mode, valid values are \"single\" and \"multiple\".",
           "type": "String",
-          "default": "multiple"
+          "default": "multiple",
+          "allowedValues": ["single", "multiple"]
         },
         "stickyHeader": {
           "description": "Sticky header stays in window viewport during scrolling.",
@@ -5699,7 +5770,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -5878,7 +5950,8 @@
         "layout": {
           "description": "Layout of the items, valid values are \"list\" and \"grid\".",
           "type": "String",
-          "default": "list"
+          "default": "list",
+          "allowedValues": ["list", "grid"]
         },
         "lazy": {
           "description": "Defines if lazy loading is enabled for the data component.",
@@ -5975,7 +6048,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -6148,7 +6222,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -6188,7 +6263,8 @@
         },
         "hourFormat": {
           "description": "Hour format. Options: '12' for 12-hour, '24' for 24-hour.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["12", "24"]
         },
         "id": {
           "description": "Unique identifier of the component in a namingContainer.",
@@ -6492,7 +6568,8 @@
         },
         "selectionMode": {
           "description": "Selection mode. Options: 'single', 'multiple', 'range'. Defaults to 'range' when view is 'week', otherwise 'single'.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["single", "multiple", "range"]
         },
         "shortYearCutoff": {
           "description": "Cutoff year for two-digit year interpretation.",
@@ -6638,7 +6715,8 @@
         },
         "view": {
           "description": "View mode. Options: 'date', 'month', 'year', 'week'.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["date", "month", "year", "week"]
         },
         "weekCalculator": {
           "description": "Week calculator algorithm. Options: 'ISO', 'US'.",
@@ -6646,12 +6724,14 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         },
         "yearNavigator": {
           "description": "Year navigator mode. Options: 'false', 'true', 'dropdown'.",
           "type": "String",
-          "default": "false"
+          "default": "false",
+          "allowedValues": ["false", "true", "input", "select"]
         },
         "yearRange": {
           "description": "Year range for navigation. Format: 'start:end'.",
@@ -6839,7 +6919,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -6862,7 +6943,8 @@
         "layout": {
           "description": "Layout of the container, valid values are \"block\" and \"inline\".",
           "type": "String",
-          "default": "block"
+          "default": "block",
+          "allowedValues": ["block", "inline"]
         },
         "loaded": {
           "description": "Marks the content as loaded: with true it is rendered directly, without load request and load listener. With false or no value the component decides itself.",
@@ -6893,7 +6975,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -6955,7 +7038,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -7036,7 +7120,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "dismissibleMask": {
           "description": "Closes dialog by clicking on the modal background mask.",
@@ -7128,7 +7213,8 @@
         "positionType": {
           "description": "Position type of the dialog, valid values are 'fixed' and 'absolute'.",
           "type": "String",
-          "default": "fixed"
+          "default": "fixed",
+          "allowedValues": ["fixed", "absolute"]
         },
         "ref": {
           "description": "Name of the client side component, e.g. to access it via PF('name').",
@@ -7174,7 +7260,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         },
         "width": {
           "description": "Width of the dialog.",
@@ -7244,7 +7331,8 @@
       "attributes": {
         "align": {
           "description": "Alignment of the content, options are 'left', 'center', 'right' for horizontal and 'top', 'center', 'bottom' for vertical.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["left", "center", "right", "top", "bottom"]
         },
         "binding": {
           "description": "An EL expression referring to a server side UIComponent instance in a backing bean.",
@@ -7259,7 +7347,8 @@
         "layout": {
           "description": "Specifies the orientation, valid values are \"horizontal\" and \"vertical\".",
           "type": "String",
-          "default": "horizontal"
+          "default": "horizontal",
+          "allowedValues": ["horizontal", "vertical"]
         },
         "rendered": {
           "description": "Boolean value to specify the rendering of the component, when set to false component will not be rendered.",
@@ -7319,7 +7408,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "halign": {
           "description": "Horizontal alignment. left, center, or right",
@@ -7367,11 +7457,13 @@
         },
         "toggleEvent": {
           "description": "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["hover", "click"]
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -7388,7 +7480,8 @@
         },
         "axis": {
           "description": "Constrains dragging to either the horizontal (x) or vertical (y) axis. Possible values: 'x', 'y'.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["x", "y"]
         },
         "binding": {
           "description": "An EL expression referring to a server side UIComponent instance in a backing bean.",
@@ -7495,7 +7588,8 @@
         "snapMode": {
           "description": "Defines how snap elements are detected. Possible values: 'inner', 'outer', 'both'.",
           "type": "String",
-          "default": "both"
+          "default": "both",
+          "allowedValues": ["inner", "outer", "both"]
         },
         "snapTolerance": {
           "description": "Distance in pixels from the snap element edges at which snapping should occur.",
@@ -7508,7 +7602,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         },
         "zindex": {
           "description": "Controls the z-index of the helper element during dragging.",
@@ -7586,11 +7681,13 @@
         "tolerance": {
           "description": "Specifies which mode to use for testing whether a draggable is hovering over a droppable. Possible values: 'fit', 'intersect', 'pointer', 'touch'.",
           "type": "String",
-          "default": "intersect"
+          "default": "intersect",
+          "allowedValues": ["fit", "intersect", "pointer", "touch"]
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -7658,7 +7755,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -7811,7 +7909,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -8091,7 +8190,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -8130,7 +8230,8 @@
         "minSeverity": {
           "description": "Minimum severity level to be used when finding the first invalid component.",
           "type": "String",
-          "default": "error"
+          "default": "error",
+          "allowedValues": ["info", "warn", "error", "fatal"]
         },
         "rendered": {
           "description": "Boolean value to specify the rendering of the component, when set to false component will not be rendered.",
@@ -8216,7 +8317,8 @@
         "indicatorsPosition": {
           "description": "Position of indicators. Valid values are \"bottom\", \"top\", \"left\" and \"right\".",
           "type": "String",
-          "default": "bottom"
+          "default": "bottom",
+          "allowedValues": ["top", "bottom", "left", "right"]
         },
         "numVisible": {
           "description": "Number of items per page.",
@@ -8293,7 +8395,8 @@
         "thumbnailsPosition": {
           "description": "Position of thumbnails. Valid values are \"bottom\", \"top\", \"left\" and \"right\".",
           "type": "String",
-          "default": "bottom"
+          "default": "bottom",
+          "allowedValues": ["top", "bottom", "left", "right"]
         },
         "transitionInterval": {
           "description": "Time in milliseconds between item transitions.",
@@ -8319,7 +8422,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -8452,7 +8556,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         },
         "zoom": {
           "description": "Defines the initial zoom level.",
@@ -8697,7 +8802,8 @@
         },
         "forType": {
           "description": "Type of the \"for\" attribute. Valid values are \"key\" and \"expression\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["key", "expression"]
         },
         "globalOnly": {
           "description": "When true, only facesmessages with no clientIds are displayed.",
@@ -8760,7 +8866,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -9006,7 +9113,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -9068,7 +9176,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         },
         "width": {
           "description": "Width of the images.",
@@ -9203,7 +9312,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         },
         "zoomOnTouch": {
           "description": "Enable to zoom the image by dragging touch.",
@@ -9278,7 +9388,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -9311,12 +9422,14 @@
         "effect": {
           "description": "Effect to use when toggling, valid values are \"fade\", \"slide\" and \"none\".",
           "type": "String",
-          "default": "fade"
+          "default": "fade",
+          "allowedValues": ["fade", "slide", "none"]
         },
         "effectSpeed": {
           "description": "Speed of the effect, valid values are \"slow\", \"normal\" and \"fast\".",
           "type": "String",
-          "default": "normal"
+          "default": "normal",
+          "allowedValues": ["slow", "normal", "fast"]
         },
         "emptyLabel": {
           "description": "Label to display when value is empty.",
@@ -9339,7 +9452,8 @@
         "mode": {
           "description": "Mode of the component, valid values are \"output\" and \"input\".",
           "type": "String",
-          "default": "output"
+          "default": "output",
+          "allowedValues": ["output", "input"]
         },
         "ref": {
           "description": "Name of the client side component, e.g. to access it via PF('name').",
@@ -9376,7 +9490,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -9441,7 +9556,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -9702,7 +9818,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -9896,7 +10013,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -10204,7 +10322,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -10484,7 +10603,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -10562,7 +10682,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -10856,7 +10977,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -11047,7 +11169,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -11284,7 +11407,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -11483,7 +11607,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -11730,7 +11855,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -11926,7 +12052,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -11989,7 +12116,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -12214,7 +12342,8 @@
         "showMode": {
           "description": "Mode to show the keyboard. Options: 'focus', 'click', 'button'.",
           "type": "String",
-          "default": "focus"
+          "default": "focus",
+          "allowedValues": ["focus", "click", "button"]
         },
         "size": {
           "description": "Number of characters used to determine the width of the input element.",
@@ -12263,7 +12392,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -12456,7 +12586,8 @@
         "lineCap": {
           "description": "Line cap style, valid values are \"butt\" and \"round\".",
           "type": "String",
-          "default": "butt"
+          "default": "butt",
+          "allowedValues": ["butt", "round"]
         },
         "max": {
           "description": "Maximum value.",
@@ -12532,7 +12663,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         },
         "width": {
           "description": "Width of the knob, in pixels or a CSS length (e.g. 50%), the height follows if it is not set.",
@@ -12575,7 +12707,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -12810,7 +12943,8 @@
         "iconPos": {
           "description": "Position of the icon, valid values are \"left\" and \"right\".",
           "type": "String",
-          "default": "left"
+          "default": "left",
+          "allowedValues": ["left", "right"]
         },
         "id": {
           "description": "Unique identifier of the component in a namingContainer.",
@@ -12901,7 +13035,8 @@
         },
         "size": {
           "description": "Defines the size of the button, valid values are \"small\" and \"large\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["small", "large"]
         },
         "style": {
           "description": "Specifies an inline CSS style for an element.",
@@ -12931,7 +13066,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -12963,7 +13099,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -13150,7 +13287,8 @@
         },
         "preload": {
           "description": "Specifies if and how the author thinks the media should be loaded when the page loads. Values are auto, metadata, and none.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["auto", "metadata", "none"]
         },
         "rendered": {
           "description": "Boolean value to specify the rendering of the component, when set to false component will not be rendered.",
@@ -13225,7 +13363,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -13244,7 +13383,8 @@
         "orientation": {
           "description": "Defines the orientation of the root menuitems, valid values are \"horizontal\" and \"vertical\".",
           "type": "String",
-          "default": "horizontal"
+          "default": "horizontal",
+          "allowedValues": ["horizontal", "vertical"]
         },
         "ref": {
           "description": "Name of the client side component, e.g. to access it via PF('name').",
@@ -13276,11 +13416,13 @@
         },
         "toggleEvent": {
           "description": "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["hover", "click"]
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -13329,7 +13471,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -13394,7 +13537,8 @@
         },
         "toggleEvent": {
           "description": "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["hover", "click"]
         },
         "toggleable": {
           "description": "Defines whether clicking the header of a submenu toggles the visibility of children menuitems.",
@@ -13412,7 +13556,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -13466,7 +13611,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disableOnAjax": {
           "description": "If true, the button will be disabled during Ajax requests triggered by its menu items.",
@@ -13490,7 +13636,8 @@
         "iconPos": {
           "description": "Position of the icon, valid values are left and right.",
           "type": "String",
-          "default": "left"
+          "default": "left",
+          "allowedValues": ["left", "right"]
         },
         "id": {
           "description": "Unique identifier of the component in a namingContainer.",
@@ -13526,7 +13673,8 @@
         },
         "size": {
           "description": "Defines the size of the button, valid values are \"small\" and \"large\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["small", "large"]
         },
         "style": {
           "description": "Inline style of the component.",
@@ -13547,7 +13695,8 @@
         },
         "toggleEvent": {
           "description": "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["hover", "click"]
         },
         "value": {
           "description": "Label of the button",
@@ -13555,7 +13704,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -13578,7 +13728,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -13624,11 +13775,13 @@
         },
         "toggleEvent": {
           "description": "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["hover", "click"]
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -13731,7 +13884,8 @@
         "iconPos": {
           "description": "Position of the icon, valid values are \"left\" and \"right\".",
           "type": "String",
-          "default": "left"
+          "default": "left",
+          "allowedValues": ["left", "right"]
         },
         "id": {
           "description": "Unique identifier of the component in a namingContainer.",
@@ -13874,7 +14028,8 @@
         "display": {
           "description": "Defines display mode. Valid values are \"text\", \"icon\" and \"both\".",
           "type": "String",
-          "default": "both"
+          "default": "both",
+          "allowedValues": ["text", "icon", "both", "tooltip"]
         },
         "escape": {
           "description": "Defines whether html would be escaped or not.",
@@ -13891,7 +14046,8 @@
         },
         "forType": {
           "description": "Type of the \"for\" attribute. Valid values are \"key\" and \"expression\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["key", "expression"]
         },
         "id": {
           "description": "Unique identifier of the component in a namingContainer.",
@@ -13942,7 +14098,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -13977,7 +14134,8 @@
         },
         "forType": {
           "description": "Type of the \"for\" attribute. Valid values are \"key\" and \"expression\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["key", "expression"]
         },
         "globalOnly": {
           "description": "When true, only facesmessages with no clientIds are displayed.",
@@ -14038,7 +14196,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -14087,7 +14246,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -14207,7 +14367,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -14245,12 +14406,14 @@
         "effect": {
           "description": "Effect to use when showing/hiding the notification bar, valid values are \"fade\", \"slide\" and \"none\".",
           "type": "String",
-          "default": "fade"
+          "default": "fade",
+          "allowedValues": ["fade", "slide", "none"]
         },
         "effectSpeed": {
           "description": "Speed of the effect, valid values are \"slow\", \"normal\" and \"fast\".",
           "type": "String",
-          "default": "normal"
+          "default": "normal",
+          "allowedValues": ["slow", "normal", "fast"]
         },
         "id": {
           "description": "Unique identifier of the component in a namingContainer.",
@@ -14260,7 +14423,8 @@
         "position": {
           "description": "Position of the notification bar, valid values are \"top\" and \"bottom\".",
           "type": "String",
-          "default": "top"
+          "default": "top",
+          "allowedValues": ["top", "bottom"]
         },
         "ref": {
           "description": "Name of the client side component, e.g. to access it via PF('name').",
@@ -14282,7 +14446,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -14300,7 +14465,8 @@
         "controlsLocation": {
           "description": "Location of the controls, valid values are \"left\" and \"right\".",
           "type": "String",
-          "default": "left"
+          "default": "left",
+          "allowedValues": ["left", "right", "none"]
         },
         "converter": {
           "description": "EL expression resolves to a converter instance or literal converter ID defining a component converter.",
@@ -14415,7 +14581,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -14496,7 +14663,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         },
         "zoom": {
           "description": "Enables zoom functionality.",
@@ -14552,7 +14720,8 @@
         },
         "iconPos": {
           "description": "Position of the icon, valid values are \"left\" and \"right\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["left", "right"]
         },
         "id": {
           "description": "Unique identifier of the component in a namingContainer.",
@@ -14605,7 +14774,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "escape": {
           "type": "boolean",
@@ -14622,7 +14792,8 @@
         "indicateRequired": {
           "description": "Defines how required field indicator is displayed. Valid values are \"auto\", \"on\", \"off\".",
           "type": "String",
-          "default": "auto"
+          "default": "auto",
+          "allowedValues": ["auto", "autoSkipDisabled", "true", "false"]
         },
         "lang": {
           "type": "String"
@@ -14719,12 +14890,15 @@
         "deferred": {
           "description": "Deprecated, use p:deferred instead. When true, panel content is loaded lazily.",
           "type": "boolean",
-          "default": "false"
+          "default": "false",
+          "deprecated": true
         },
         "deferredMode": {
           "description": "Deprecated, use p:deferred instead. Mode of deferred loading, valid values are \"load\" and \"visible\".",
           "type": "String",
-          "default": "load"
+          "default": "load",
+          "deprecated": true,
+          "allowedValues": ["load", "visible"]
         },
         "id": {
           "description": "Unique identifier of the component in a namingContainer.",
@@ -14734,11 +14908,13 @@
         "layout": {
           "description": "Layout of the panel, valid values are \"block\" and \"inline\".",
           "type": "String",
-          "default": "block"
+          "default": "block",
+          "allowedValues": ["block", "inline"]
         },
         "loaded": {
           "description": "Deprecated, use p:deferred instead. Whether the panel content is loaded.",
-          "type": "Boolean"
+          "type": "Boolean",
+          "deprecated": true
         },
         "ref": {
           "description": "Name of the client side component, e.g. to access it via PF('name').",
@@ -14760,12 +14936,14 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
         "loading": {
-          "description": "Deprecated, use p:deferred instead. Facet to render when the panel is loading."
+          "description": "Deprecated, use p:deferred instead. Facet to render when the panel is loading.",
+          "deprecated": true
         }
       },
       "events": {
@@ -14893,7 +15071,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -14990,7 +15169,8 @@
         "toggleOrientation": {
           "description": "Defines the orientation of the toggle animation, valid values are \"vertical\" and \"horizontal\".",
           "type": "String",
-          "default": "vertical"
+          "default": "vertical",
+          "allowedValues": ["vertical", "horizontal"]
         },
         "toggleSpeed": {
           "description": "Speed of toggling in milliseconds.",
@@ -15018,7 +15198,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -15083,7 +15264,8 @@
         "layout": {
           "description": "Layout mode, valid values are \"grid\", \"tabular\", \"flex\" and \"tailwind\".",
           "type": "String",
-          "default": "grid"
+          "default": "grid",
+          "allowedValues": ["grid", "tabular", "flex", "tailwind"]
         },
         "rendered": {
           "description": "Boolean value to specify the rendering of the component, when set to false component will not be rendered.",
@@ -15132,7 +15314,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -15193,11 +15376,13 @@
         },
         "toggleEvent": {
           "description": "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["hover", "click"]
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -15239,7 +15424,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -15529,7 +15715,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -15788,7 +15975,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         },
         "width": {
           "description": "Width of the camera viewfinder.",
@@ -15897,7 +16085,8 @@
         "labelDisplay": {
           "description": "Defines how labels are displayed. Valid values are 'tooltip' and 'inline'.",
           "type": "String",
-          "default": "tooltip"
+          "default": "tooltip",
+          "allowedValues": ["tooltip", "inline"]
         },
         "onTransfer": {
           "description": "Client side callback to execute when items are transferred.",
@@ -15906,7 +16095,8 @@
         "orientation": {
           "description": "Defines layout orientation. Valid values are 'horizontal' and 'vertical'.",
           "type": "String",
-          "default": "horizontal"
+          "default": "horizontal",
+          "allowedValues": ["horizontal", "vertical"]
         },
         "ref": {
           "description": "Name of the client side component, e.g. to access it via PF('name').",
@@ -16011,7 +16201,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -16106,7 +16297,8 @@
         "intervalType": {
           "description": "Type of interval value. Valid values are \"second\" and \"millisecond\".",
           "type": "String",
-          "default": "second"
+          "default": "second",
+          "allowedValues": ["second", "millisecond"]
         },
         "listener": {
           "description": "An action listener to process when command is executed.",
@@ -16180,7 +16372,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -16238,7 +16431,8 @@
         "mode": {
           "description": "Mode of the progress bar, valid values are 'determinate' and 'indeterminate'.",
           "type": "String",
-          "default": "determinate"
+          "default": "determinate",
+          "allowedValues": ["determinate", "indeterminate"]
         },
         "ref": {
           "description": "Name of the client side component, e.g. to access it via PF('name').",
@@ -16252,7 +16446,8 @@
         },
         "severity": {
           "description": "Severity of the progress bar, valid values are 'info', 'success', 'warning', 'danger'.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["info", "success", "warning", "danger"]
         },
         "style": {
           "description": "Inline style of the component.",
@@ -16273,7 +16468,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -16354,7 +16550,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -16461,7 +16658,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -16710,7 +16908,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -16890,7 +17089,8 @@
         },
         "columnFormat": {
           "description": "Deprecated, use columnHeaderFormat instead. Format for column headers.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         },
         "columnHeaderFormat": {
           "description": "Format for column headers. (eg `timeGridWeek: {weekday: 'narrow'}` or `timeGridWeek: {weekday: 'short'}, timeGridDay: {day: 'numeric'}`)",
@@ -16899,7 +17099,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "displayEventEnd": {
           "description": "Whether or not to display an event's end time text when it is rendered on the calendar. Value can be a boolean to globally configure for all views or a comma separated list such as \"month:false,basicWeek:true\" to configure per view.",
@@ -17080,7 +17281,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -17163,7 +17365,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -17209,7 +17412,8 @@
         "target": {
           "description": "Target of the ScrollTop, valid values are \"window\" and \"parent\".",
           "type": "String",
-          "default": "window"
+          "default": "window",
+          "allowedValues": ["window", "parent"]
         },
         "threshold": {
           "description": "Defines the threshold value of the vertical scroll position of the target to toggle the visibility.",
@@ -17218,7 +17422,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -17382,7 +17587,8 @@
         },
         "size": {
           "description": "Defines the size of the button, valid values are \"small\" and \"large\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["small", "large"]
         },
         "style": {
           "description": "Specifies an inline CSS style for an element.",
@@ -17420,7 +17626,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -17674,7 +17881,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -17816,7 +18024,8 @@
         },
         "filterMatchMode": {
           "description": "Match mode for filtering, valid values are startsWith (default), contains, endsWith and custom.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["startsWith", "contains", "endsWith", "custom"]
         },
         "filterNormalize": {
           "description": "Defines if filtering would be done using normalized values (accents will be removed from characters).",
@@ -18029,7 +18238,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -18101,7 +18311,8 @@
         },
         "layout": {
           "description": "Layout of the buttons, valid values are custom or default.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["default", "custom"]
         },
         "onchange": {
           "description": "Client side callback to execute on state change.",
@@ -18127,7 +18338,8 @@
         },
         "size": {
           "description": "Defines the size of the button, valid values are \"small\" and \"large\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["small", "large"]
         },
         "style": {
           "description": "Inline style of the component.",
@@ -18161,7 +18373,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -18375,7 +18588,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -18504,7 +18718,8 @@
         },
         "filterMatchMode": {
           "description": "Match mode for filtering, valid values are startsWith (default), contains, endsWith and custom.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["startsWith", "contains", "endsWith", "custom"]
         },
         "filterNormalize": {
           "description": "Defines if filtering would be done using normalized values (accents will be removed from characters).",
@@ -18676,7 +18891,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -18806,7 +19022,8 @@
         },
         "layout": {
           "description": "Layout of the selectOneButton, valid values are 'custom' or 'default'.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["default", "custom"]
         },
         "onchange": {
           "description": "Javascript to execute when the value of the button changes.",
@@ -18832,7 +19049,8 @@
         },
         "size": {
           "description": "Defines the size of the button, valid values are \"small\" and \"large\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["small", "large"]
         },
         "style": {
           "description": "Inline style of the component.",
@@ -18872,7 +19090,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -18945,7 +19164,8 @@
         },
         "filterMatchMode": {
           "description": "Match mode for filtering, valid values are startsWith (default), contains, endsWith and custom.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["startsWith", "contains", "endsWith", "custom"]
         },
         "filterNormalize": {
           "description": "Defines if filtering would be done using normalized values (accents will be removed from characters).",
@@ -19104,7 +19324,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -19210,7 +19431,8 @@
         "autoWidth": {
           "description": "Calculates a fixed width based on the width of the maximum option label. Possible values: auto, true, false.",
           "type": "String",
-          "default": "auto"
+          "default": "auto",
+          "allowedValues": ["auto", "true", "false"]
         },
         "autocomplete": {
           "description": "Controls browser autocomplete behavior for editable input field.",
@@ -19236,7 +19458,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -19270,7 +19493,8 @@
         },
         "filterMatchMode": {
           "description": "Match mode for filtering, valid values are startsWith (default), contains, endsWith and custom.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["startsWith", "contains", "endsWith", "custom"]
         },
         "filterNormalize": {
           "description": "Defines if filtering would be done using normalized values (accents will be removed from characters).",
@@ -19464,7 +19688,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -19752,7 +19977,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -19849,7 +20075,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -19922,7 +20149,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -20196,7 +20424,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -20340,7 +20569,8 @@
         "animation": {
           "description": "Animation type, valid options are \"wave\" and \"none\".",
           "type": "String",
-          "default": "wave"
+          "default": "wave",
+          "allowedValues": ["wave", "none"]
         },
         "binding": {
           "description": "An EL expression referring to a server side UIComponent instance in a backing bean.",
@@ -20370,7 +20600,8 @@
         "shape": {
           "description": "Shape of the element, options are \"rectangle\" and \"circle\".",
           "type": "String",
-          "default": "rectangle"
+          "default": "rectangle",
+          "allowedValues": ["rectangle", "circle"]
         },
         "size": {
           "description": "Size of the Circle or Square.",
@@ -20424,7 +20655,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -20479,7 +20711,8 @@
         },
         "toggleEvent": {
           "description": "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["hover", "click"]
         },
         "trigger": {
           "description": "Target component to attach the overlay menu.",
@@ -20492,7 +20725,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -20638,7 +20872,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -20729,12 +20964,14 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "direction": {
           "description": "Specifies the opening direction of actions. Valid values are up, down, left, right, up-left, up-right, down-left and down-right.",
           "type": "String",
-          "default": "up"
+          "default": "up",
+          "allowedValues": ["up", "down", "left", "right", "up-left", "up-right", "down-left", "down-right"]
         },
         "disabled": {
           "description": "Whether the component is disabled.",
@@ -20846,7 +21083,8 @@
         },
         "toggleEvent": {
           "description": "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["hover", "click"]
         },
         "transitionDelay": {
           "description": "Transition delay step for each action item.",
@@ -20856,7 +21094,8 @@
         "type": {
           "description": "Specifies the opening type of actions. Valid values are linear, circle, semi-circle and quarter-circle.",
           "type": "String",
-          "default": "linear"
+          "default": "linear",
+          "allowedValues": ["linear", "circle", "semi-circle", "quarter-circle"]
         },
         "visible": {
           "description": "Specifies the visibility of the overlay.",
@@ -20865,7 +21104,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -20920,7 +21160,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -21207,7 +21448,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -21426,7 +21668,8 @@
         },
         "filterMatchMode": {
           "description": "Match mode for filtering, valid values are startsWith (default), contains, endsWith and custom.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["startsWith", "contains", "endsWith", "custom"]
         },
         "filterNormalize": {
           "description": "Defines if filtering would be done using normalized values (accents will be removed from characters).",
@@ -21605,7 +21848,8 @@
         },
         "size": {
           "description": "Defines the size of the button, valid values are \"small\" and \"large\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["small", "large"]
         },
         "style": {
           "description": "Specifies an inline CSS style for an element.",
@@ -21641,7 +21885,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -21669,7 +21914,8 @@
         "layout": {
           "description": "Orientation of the panels, valid values are \"horizontal\" and \"vertical\".",
           "type": "String",
-          "default": "horizontal"
+          "default": "horizontal",
+          "allowedValues": ["horizontal", "vertical"]
         },
         "onResizeEnd": {
           "description": "Client-side callback to execute after resizing end.",
@@ -21692,7 +21938,8 @@
         "stateStorage": {
           "description": "Defines where a stateful splitter keeps its state. Valid values are \"session\" for sessionStorage and \"local\" for localStorage.",
           "type": "String",
-          "default": "session"
+          "default": "session",
+          "allowedValues": ["session", "local"]
         },
         "step": {
           "description": "Step size when pressing arrow keys to resize panel.",
@@ -21709,7 +21956,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -21815,7 +22063,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -21843,7 +22092,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "expanded": {
           "description": "Whether to display stack as expanded or not.",
@@ -21895,11 +22145,13 @@
         },
         "toggleEvent": {
           "description": "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["hover", "click"]
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -21926,7 +22178,8 @@
         "display": {
           "description": "Defines display mode, valid values are text, icon and both(default).",
           "type": "String",
-          "default": "both"
+          "default": "both",
+          "allowedValues": ["text", "icon", "both"]
         },
         "escape": {
           "description": "Defines whether html would be escaped or not.",
@@ -21972,7 +22225,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -22012,7 +22266,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -22063,11 +22318,13 @@
         },
         "toggleEvent": {
           "description": "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["hover", "click"]
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -22113,7 +22370,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -22342,7 +22600,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -22361,7 +22620,8 @@
         "orientation": {
           "description": "Orientation of the tab items relative to where you want to put the content, valid values are \"top\", \"left\", \"right\" and \"bottom\".",
           "type": "String",
-          "default": "top"
+          "default": "top",
+          "allowedValues": ["top", "bottom", "left", "right"]
         },
         "ref": {
           "description": "Name of the client side component, e.g. to access it via PF('name').",
@@ -22393,11 +22653,13 @@
         },
         "toggleEvent": {
           "description": "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["hover", "click"]
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -22414,7 +22676,8 @@
         "activeIndex": {
           "description": "(Deprecated, use active instead!) Index of the active tab.",
           "type": "int",
-          "default": "0"
+          "default": "0",
+          "deprecated": true
         },
         "binding": {
           "description": "An EL expression referring to a server side UIComponent instance in a backing bean.",
@@ -22429,7 +22692,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "dynamic": {
           "description": "When enabled, only active tab contents are rendered.",
@@ -22480,7 +22744,8 @@
         "orientation": {
           "description": "Specifies the position of tab headers. Valid values are \"top\", \"bottom\", \"left\" and \"right\".",
           "type": "String",
-          "default": "top"
+          "default": "top",
+          "allowedValues": ["top", "bottom", "left", "right"]
         },
         "prependId": {
           "description": "Whether to prepend the component id to its children.",
@@ -22532,7 +22797,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -22596,7 +22862,8 @@
         },
         "severity": {
           "description": "Severity of the tag, valid options are \"info\", \"success\", \"warning\", \"danger\", \"help\", and \"secondary\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["info", "success", "warning", "danger", "help", "secondary"]
         },
         "style": {
           "description": "Inline style of the component.",
@@ -22661,7 +22928,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -22731,7 +22999,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -22880,7 +23149,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -22976,7 +23246,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -23031,7 +23302,8 @@
         },
         "toggleEvent": {
           "description": "Event to toggle the submenus, valid values are \"hover\" and \"click\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["hover", "click"]
         },
         "trigger": {
           "description": "Target component to attach the overlay menu.",
@@ -23044,7 +23316,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -23083,7 +23356,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "dropAccept": {
           "description": "Selector to define the accepted draggables.",
@@ -23333,7 +23607,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         },
         "width": {
           "description": "The width of the timeline in pixels or as a percentage.",
@@ -23538,7 +23813,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -23596,7 +23872,8 @@
         "align": {
           "description": "Defines the alignment within toolbar, valid values are left and right.",
           "type": "String",
-          "default": "left"
+          "default": "left",
+          "allowedValues": ["left", "right"]
         },
         "binding": {
           "description": "An EL expression referring to a server side UIComponent instance in a backing bean.",
@@ -23705,7 +23982,8 @@
         "position": {
           "description": "Position of the tooltip, valid values are right, left, top and bottom.",
           "type": "String",
-          "default": "right"
+          "default": "right",
+          "allowedValues": ["right", "left", "top", "bottom"]
         },
         "ref": {
           "description": "Name of the client side component, e.g. to access it via PF('name').",
@@ -23751,7 +24029,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       }
     },
@@ -23784,7 +24063,8 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Disables the tree.",
@@ -23794,7 +24074,8 @@
         "dragMode": {
           "description": "Defines parent-child relationship when a node is dragged, valid values are \"self\", \"parent\" and \"ancestor\".",
           "type": "String",
-          "default": "self"
+          "default": "self",
+          "allowedValues": ["self", "parent", "ancestor"]
         },
         "dragdropScope": {
           "description": "Scope key to group a set of tree components for transferring nodes using drag and drop.",
@@ -23818,7 +24099,8 @@
         "dropRestrict": {
           "description": "Defines parent-child restrictions when a node is dropped valid values are \"none\" and \"sibling\".",
           "type": "String",
-          "default": "none"
+          "default": "none",
+          "allowedValues": ["none", "sibling"]
         },
         "droppable": {
           "description": "Controls dropping of tree nodes.",
@@ -23856,7 +24138,8 @@
         "filterMode": {
           "description": "Mode for filtering valid values are \"lenient\" and \"strict\".",
           "type": "String",
-          "default": "lenient"
+          "default": "lenient",
+          "allowedValues": ["lenient", "strict"]
         },
         "filterPlaceholder": {
           "description": "Placeholder for the filter input element.",
@@ -23892,7 +24175,8 @@
         "orientation": {
           "description": "Defines the orientation of the tree, valid values are \"vertical\" and \"horizontal\".",
           "type": "String",
-          "default": "vertical"
+          "default": "vertical",
+          "allowedValues": ["vertical", "horizontal"]
         },
         "propagateSelectionDown": {
           "description": "Defines downwards selection propagation for checkbox mode.",
@@ -23928,7 +24212,8 @@
         },
         "selectionMode": {
           "description": "Defines the selectionMode, valid values are \"single\", \"multiple\" and \"checkbox\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["single", "multiple", "checkbox"]
         },
         "showUnselectableCheckbox": {
           "description": "Defines if in checkbox selection mode, a readonly checkbox should be displayed for an unselectable node.",
@@ -23963,7 +24248,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -24064,7 +24350,8 @@
         "cellEditMode": {
           "description": "Defines the cell edit behavior, valid values are \"eager\" and \"lazy\".",
           "type": "String",
-          "default": "eager"
+          "default": "eager",
+          "allowedValues": ["eager", "lazy"]
         },
         "cellSeparator": {
           "description": "Separator text to use in output mode of editable cells with multiple components.",
@@ -24093,7 +24380,8 @@
         "editMode": {
           "description": "Defines edit mode, valid values are \"row\" and \"cell\".",
           "type": "String",
-          "default": "row"
+          "default": "row",
+          "allowedValues": ["row", "cell"]
         },
         "editable": {
           "description": "Controls incell editing.",
@@ -24250,7 +24538,8 @@
         "resizeMode": {
           "description": "Defines the resize behavior, valid values are \"fit\" and expand.",
           "type": "String",
-          "default": "fit"
+          "default": "fit",
+          "allowedValues": ["fit", "expand"]
         },
         "rowStyleClass": {
           "description": "Style class for each row.",
@@ -24293,7 +24582,8 @@
         },
         "selectionMode": {
           "description": "Defines the selectionMode, valid values are \"single\", \"multiple\" and \"checkbox\".",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["single", "multiple", "checkbox"]
         },
         "showGridlines": {
           "description": "When enables, cell borders are displayed.",
@@ -24308,7 +24598,8 @@
         "size": {
           "description": "Size of the table content, valid values are \"small\", \"regular\" and \"large\".",
           "type": "String",
-          "default": "regular"
+          "default": "regular",
+          "allowedValues": ["small", "regular", "large"]
         },
         "skipChildren": {
           "description": "Ignores processing of children during lifecycle, improves performance if table only has output components.",
@@ -24322,7 +24613,8 @@
         "sortMode": {
           "description": "Defines sorting mode, valid values are \"single\" and \"multiple\".",
           "type": "String",
-          "default": "multiple"
+          "default": "multiple",
+          "allowedValues": ["single", "multiple"]
         },
         "stickyHeader": {
           "description": "Sticky header stays in window viewport during scrolling.",
@@ -24360,7 +24652,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "facets": {
@@ -24491,7 +24784,8 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr"
+          "default": "ltr",
+          "allowedValues": ["ltr", "rtl"]
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -24749,7 +25043,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -25014,7 +25309,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -25208,7 +25504,8 @@
         },
         "preload": {
           "description": "Specifies if and how the author thinks the media should be loaded when the page loads. Values are auto, metadata, and none.",
-          "type": "String"
+          "type": "String",
+          "allowedValues": ["auto", "metadata", "none"]
         },
         "rendered": {
           "description": "Boolean value to specify the rendering of the component, when set to false component will not be rendered.",
@@ -25335,7 +25632,8 @@
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
-          "type": "String"
+          "type": "String",
+          "deprecated": true
         }
       },
       "events": {
@@ -25608,7 +25906,8 @@
         "fileLimitMode": {
           "description": "What happens if a selection exceeds the fileLimit (advanced mode only): \"selection\" rejects the whole selection, \"file\" accepts files until the limit is reached and rejects the rest.",
           "type": "String",
-          "default": "selection"
+          "default": "selection",
+          "allowedValues": ["selection", "file"]
         },
         "sizeLimit": {
           "description": "Individual file size limit in bytes.",
@@ -25758,7 +26057,8 @@
         "allSuffix": {
           "description": "Deprecated. Use the key ALL_VALUES to access all values, which is and was always available.The suffix mapping for an array with all enum values.",
           "type": "String",
-          "default": "ALL_VALUES"
+          "default": "ALL_VALUES",
+          "deprecated": true
         },
         "type": {
           "description": "The enum class.",
@@ -25797,7 +26097,8 @@
     "closestWidgetVar": {
       "description": "Deprecated, use p:closestRef instead.",
       "class": "org.primefaces.expression.SearchExpressionUtils",
-      "signature": "java.lang.String closestWidgetVar(jakarta.faces.component.UIComponent)"
+      "signature": "java.lang.String closestWidgetVar(jakarta.faces.component.UIComponent)",
+      "deprecated": true
     },
     "dir": {
       "description": "Gets the direction of the current request, ltr or rtl: the one chosen by the user (primefaces.THEME_CONFIGURATOR) or primefaces.DIR.",
@@ -25877,7 +26178,8 @@
     "resolveWidgetVar": {
       "description": "Deprecated, use p:resolveRef instead.",
       "class": "org.primefaces.expression.SearchExpressionUtils",
-      "signature": "java.lang.String resolveWidgetVar(java.lang.String,jakarta.faces.component.UIComponent)"
+      "signature": "java.lang.String resolveWidgetVar(java.lang.String,jakarta.faces.component.UIComponent)",
+      "deprecated": true
     },
     "shouldRenderFacet": {
       "description": "Returns true when facet and one of the first level children is rendered.",

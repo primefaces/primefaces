@@ -29,12 +29,14 @@ public class FunctionInfo {
     private String clazz;
     private String signature;
     private String description;
+    private boolean deprecated;
 
-    public FunctionInfo(String name, String clazz, String signature, String description) {
+    public FunctionInfo(String name, String clazz, String signature, String description, boolean deprecated) {
         this.name = name;
         this.clazz = clazz;
         this.signature = signature;
         this.description = description;
+        this.deprecated = deprecated;
     }
 
     public String getName() {
@@ -67,5 +69,13 @@ public class FunctionInfo {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public boolean isDeprecated() {
+        return deprecated;
+    }
+
+    public void setDeprecated(boolean deprecated) {
+        this.deprecated = deprecated;
     }
 }

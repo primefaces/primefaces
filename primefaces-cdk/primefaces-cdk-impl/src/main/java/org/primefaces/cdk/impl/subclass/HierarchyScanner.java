@@ -129,7 +129,11 @@ public class HierarchyScanner {
                             implicitDefaultValue,
                             p.getAnnotation().skipAccessors(),
                             p.getAnnotation().type(),
-                            p.getAnnotation().internal()));
+                            p.getAnnotation().internal(),
+                            before.getAnnotation().deprecated() || p.getAnnotation().deprecated(),
+                            p.getAnnotation().allowedValues().length > 0
+                                    ? p.getAnnotation().allowedValues()
+                                    : before.getAnnotation().allowedValues()));
 
                     if (!p.isGetterExists() && before.isImplementedGetterExists()) {
                         p.setGetterExists(true);
@@ -373,7 +377,8 @@ public class HierarchyScanner {
 
             PropertyInfo propertyInfo = new PropertyInfo(propName,
                     Property.Literal.of(annotation.description(), annotation.required(), annotation.defaultValue(),
-                            annotation.implicitDefaultValue(), annotation.skipAccessors(), null, annotation.internal()),
+                            annotation.implicitDefaultValue(), annotation.skipAccessors(), null, annotation.internal(),
+                            annotation.deprecated(), annotation.allowedValues()),
                     getter.getReturnType().toString());
 
             propertyInfo.setGetterExists(true);

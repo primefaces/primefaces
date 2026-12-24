@@ -65,7 +65,8 @@ public abstract class StaticMessageBase extends UIComponentBase implements Prime
     @Property(description = "The message detail.")
     public abstract String getDetail();
 
-    @Property(description = "Defines display mode, valid values are text, icon and both(default).", defaultValue = "both")
+    @Property(description = "Defines display mode, valid values are text, icon and both(default).", defaultValue = "both",
+            allowedValues = {"text", "icon", "both"})
     public abstract String getDisplay();
 
     @Property(description = "The icon to display.", implicitDefaultValue = "severity")

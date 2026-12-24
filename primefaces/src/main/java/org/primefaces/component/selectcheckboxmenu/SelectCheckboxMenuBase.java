@@ -79,7 +79,8 @@ public abstract class SelectCheckboxMenuBase extends HtmlSelectManyCheckbox impl
             defaultValue = "false")
     public abstract boolean isFilter();
 
-    @Property(description = "Match mode for filtering, valid values are startsWith (default), contains, endsWith and custom.")
+    @Property(description = "Match mode for filtering, valid values are startsWith (default), contains, endsWith and custom.",
+            allowedValues = {"startsWith", "contains", "endsWith", "custom"})
     public abstract String getFilterMatchMode();
 
     @Property(description = "Client side function to use in custom filterMatchMode.")

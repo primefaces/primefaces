@@ -51,10 +51,12 @@ public abstract class AvatarBase extends UIComponentBase implements StyleAware {
     @Property(description = "Icon of the avatar.")
     public abstract String getIcon();
 
-    @Property(description = "Size of the avatar, valid options are \"large\" and \"xlarge\".")
+    @Property(description = "Size of the avatar, valid options are \"large\" and \"xlarge\".",
+            allowedValues = {"large", "xlarge"})
     public abstract String getSize();
 
-    @Property(defaultValue = "square", description = "Shape of the avatar, valid options are \"square\" and \"circle\".")
+    @Property(defaultValue = "square", description = "Shape of the avatar, valid options are \"square\" and \"circle\".",
+            allowedValues = {"square", "circle"})
     public abstract String getShape();
 
     @Property(defaultValue = "false", description = "Whether to generate a dynamic color based on the label.")

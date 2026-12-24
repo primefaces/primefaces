@@ -59,7 +59,7 @@ public class ImportEnumTagHandler extends TagHandler {
             type = String.class)
     private final TagAttribute var;
 
-    @Property(description = "Deprecated. Use the key ALL_VALUES to access all values, which is and was always available."
+    @Property(deprecated = true, description = "Deprecated. Use the key ALL_VALUES to access all values, which is and was always available."
             + "The suffix mapping for an array with all enum values.",
             type = String.class,
             defaultValue = "ALL_VALUES")

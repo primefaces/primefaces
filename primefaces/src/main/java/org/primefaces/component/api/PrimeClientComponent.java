@@ -53,7 +53,7 @@ public interface PrimeClientComponent {
      *
      * @return the name of the client side component set via {@code widgetVar}
      */
-    @Property(description = "Deprecated, use ref instead. Name of the client side component.")
+    @Property(description = "Deprecated, use ref instead. Name of the client side component.", deprecated = true)
     String getWidgetVar();
 
     default String resolveRef() {

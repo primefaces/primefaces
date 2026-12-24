@@ -53,13 +53,15 @@ public abstract class ColorPickerBase extends AbstractPrimeHtmlInputText impleme
         return COMPONENT_FAMILY;
     }
 
-    @Property(description = "Display mode. Options: 'popup', 'inline'.", defaultValue = "popup")
+    @Property(description = "Display mode. Options: 'popup', 'inline'.", defaultValue = "popup",
+            allowedValues = {"popup", "inline"})
     public abstract String getMode();
 
     @Property(description = "Color picker theme.", defaultValue = "default")
     public abstract String getTheme();
 
-    @Property(description = "Theme mode. Options: 'auto', 'light', 'dark'.", defaultValue = "auto")
+    @Property(description = "Theme mode. Options: 'auto', 'light', 'dark'.", defaultValue = "auto",
+            allowedValues = {"auto", "light", "dark"})
     public abstract String getThemeMode();
 
     @Property(description = "Color format. Options: 'hex', 'rgb', 'hsl', 'hsv'.", defaultValue = "hex")

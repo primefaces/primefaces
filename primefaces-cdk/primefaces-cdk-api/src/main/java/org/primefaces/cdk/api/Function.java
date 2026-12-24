@@ -58,4 +58,11 @@ public @interface Function {
      * @return the function description
      */
     String description() default "";
+
+    /**
+     * Whether the function is deprecated. The replacement belongs into the {@link #description()}.
+     *
+     * @return true if deprecated, false otherwise
+     */
+    boolean deprecated() default false;
 }

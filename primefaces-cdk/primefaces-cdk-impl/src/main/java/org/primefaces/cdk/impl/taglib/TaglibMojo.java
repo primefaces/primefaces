@@ -43,6 +43,7 @@ import java.net.URLClassLoader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -118,7 +119,7 @@ public class TaglibMojo extends AbstractMojo {
     private String prefix;
 
     /**
-     * Optional JSON taglib output file (for tooling/LLMs); not generated if not set
+     * Optional copy of the JSON taglib (for tooling/LLMs), which is always written next to the XML taglib
      */
     @Parameter
     private File jsonOutputFile;
@@ -197,9 +198,15 @@ public class TaglibMojo extends AbstractMojo {
 
             getLog().info("Generated " + taglibFile.getAbsolutePath());
 
+            // Save the same metadata as JSON next to it, so that it is part of the jar
+            File jsonFile = new File(outputDirectory, shortName + ".taglib.json");
+            new TaglibJsonWriter(uri, shortName, prefix, displayName, description).write(jsonFile,
+                    functionInfos, componentInfos, behaviorInfos, converterInfos, validatorInfos, tagHandlerInfos);
+            getLog().info("Generated " + jsonFile.getAbsolutePath());
+
             if (jsonOutputFile != null) {
-                new TaglibJsonWriter(uri, shortName, prefix, displayName, description).write(jsonOutputFile,
-                        functionInfos, componentInfos, behaviorInfos, converterInfos, validatorInfos, tagHandlerInfos);
+                Files.createDirectories(jsonOutputFile.toPath().toAbsolutePath().getParent());
+                Files.copy(jsonFile.toPath(), jsonOutputFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
                 getLog().info("Generated " + jsonOutputFile.getAbsolutePath());
             }
             getLog().info("Taglib contains " + componentInfos.size() + " components and " + behaviorInfos.size() + " behaviors");

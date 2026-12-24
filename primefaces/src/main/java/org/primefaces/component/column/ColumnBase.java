@@ -74,7 +74,8 @@ public abstract class ColumnBase extends UIColumn implements org.primefaces.comp
     public abstract Object getFilterMatchModeOptions();
 
     @Property(description = "Location of the column filter with respect to header content. Options are 'bottom'(default) and 'top'.",
-            defaultValue = "bottom")
+            defaultValue = "bottom",
+            allowedValues = {"bottom", "top"})
     public abstract String getFilterPosition();
 
     @Property(description = "Placeholder for plain input text style filters.")

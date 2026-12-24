@@ -66,7 +66,8 @@ public abstract class SelectOneButtonBase extends UISelectOne implements PrimeCl
     @Property(description = "Label of the button.")
     public abstract String getLabel();
 
-    @Property(description = "Layout of the selectOneButton, valid values are 'custom' or 'default'.")
+    @Property(description = "Layout of the selectOneButton, valid values are 'custom' or 'default'.",
+            allowedValues = {"default", "custom"})
     public abstract String getLayout();
 
     @Property(description = "Javascript to execute when the value of the button changes.")
@@ -80,7 +81,8 @@ public abstract class SelectOneButtonBase extends UISelectOne implements PrimeCl
             defaultValue = "true")
     public abstract boolean isUnselectable();
 
-    @Property(description = "Defines the size of the button, valid values are \"small\" and \"large\".")
+    @Property(description = "Defines the size of the button, valid values are \"small\" and \"large\".",
+            allowedValues = {"small", "large"})
     public abstract String getSize();
 
 }

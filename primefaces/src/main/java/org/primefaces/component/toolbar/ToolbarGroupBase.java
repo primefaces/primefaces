@@ -43,7 +43,8 @@ public abstract class ToolbarGroupBase extends UIComponentBase implements StyleA
         return COMPONENT_FAMILY;
     }
 
-    @Property(description = "Defines the alignment within toolbar, valid values are left and right.", defaultValue = "left")
+    @Property(description = "Defines the alignment within toolbar, valid values are left and right.", defaultValue = "left",
+            allowedValues = {"left", "right"})
     public abstract String getAlign();
 
 }
