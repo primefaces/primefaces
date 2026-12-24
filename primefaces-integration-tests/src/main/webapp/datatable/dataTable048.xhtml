@@ -32,7 +32,7 @@
 
                 <p:column field="popularity" filterMatchMode="equals" headerText="Popularity 2">
                     <f:facet name="filter">
-                        <p:selectOneMenu id="filterPopularity2" onchange="PF('datatable').filter()" multiple="true" updateLabel="true">
+                        <p:selectOneMenu id="filterPopularity2" onchange="PF('datatable').filter()">
                             <f:converter converterId="jakarta.faces.BigDecimal" />
                             <f:selectItems value="#{dataTable048.popularities}"/>
                         </p:selectOneMenu>

@@ -23,8 +23,6 @@
  */
 package org.primefaces.showcase.view.data.dataexporter;
 
-import org.primefaces.component.datatable.DataTable;
-import org.primefaces.component.export.Exporter;
 import org.primefaces.showcase.domain.Product;
 import org.primefaces.showcase.service.ProductService;
 
@@ -42,15 +40,12 @@ public class DataExporterView implements Serializable {
 
     private List<Product> products;
 
-    private Exporter<DataTable> textExporter;
-
     @Inject
     private ProductService service;
 
     @PostConstruct
     public void init() {
         products = service.getProducts(100);
-        textExporter = new TextExporter();
     }
 
     public List<Product> getProducts() {
@@ -59,14 +54,6 @@ public class DataExporterView implements Serializable {
 
     public void setService(ProductService service) {
         this.service = service;
-    }
-
-    public Exporter<DataTable> getTextExporter() {
-        return textExporter;
-    }
-
-    public void setTextExporter(Exporter<DataTable> textExporter) {
-        this.textExporter = textExporter;
     }
 
 }

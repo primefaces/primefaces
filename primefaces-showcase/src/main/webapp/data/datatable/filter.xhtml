@@ -106,7 +106,7 @@
                 Enter selects, Escape or Tab close it.
             </p>
             <h:form>
-                <p:dataTable var="customer" value="#{dtFilterView.customers4}" widgetVar="customersTable5"
+                <p:dataTable var="customer" value="#{dtFilterView.customers4}" ref="customersTable5"
                     emptyMessage="No customers found with given criteria"
                     filteredValue="#{dtFilterView.filteredCustomers4}" filterMatchModeOptions="text"
                     paginator="true" rows="10">

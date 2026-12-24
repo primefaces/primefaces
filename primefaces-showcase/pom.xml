@@ -216,6 +216,13 @@
                 <groupId>org.primefaces</groupId>
                 <artifactId>primefaces-maven-plugin</artifactId>
                 <version>${project.version}</version>
+                <configuration>
+                    <failOnError>true</failOnError>
+                    <ignore>
+                        <!-- only read by ShowcaseUtil -->
+                        <ignore>p:tabView.static-tabs</ignore>
+                    </ignore>
+                </configuration>
                 <executions>
                     <execution>
                         <phase>process-classes</phase>
@@ -223,9 +230,6 @@
                             <goal>check-tags</goal>
                             <goal>check-el</goal>
                         </goals>
-                        <configuration>
-                            <failOnError>false</failOnError>
-                        </configuration>
                     </execution>
                 </executions>
             </plugin>

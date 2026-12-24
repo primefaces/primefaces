@@ -24,7 +24,6 @@
 package org.primefaces.integrationtests.datatable;
 
 import org.primefaces.event.CellEditEvent;
-import org.primefaces.event.RowEditEvent;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -67,8 +66,9 @@ public class DataTable007Cell implements Serializable {
         }
     }
 
-    public void onCellCancel(RowEditEvent<ProgrammingLanguage> event) {
-        FacesMessage msg = new FacesMessage("Edit Cancelled", Integer.toString(event.getObject().getId()));
+    public void onCellCancel(CellEditEvent<Object> event) {
+        ProgrammingLanguage lang = (ProgrammingLanguage) event.getRowData();
+        FacesMessage msg = new FacesMessage("Edit Cancelled", Integer.toString(lang.getId()));
         FacesContext.getCurrentInstance().addMessage(null, msg);
     }
 

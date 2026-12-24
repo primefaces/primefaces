@@ -23,6 +23,7 @@
  */
 package org.primefaces.integrationtests.treetable;
 
+import org.primefaces.component.treetable.TreeTable;
 import org.primefaces.integrationtests.general.utilities.TestUtils;
 import org.primefaces.model.TreeNode;
 
@@ -32,6 +33,7 @@ import java.util.Arrays;
 import java.util.stream.Collectors;
 
 import jakarta.annotation.PostConstruct;
+import jakarta.faces.context.FacesContext;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
@@ -54,6 +56,13 @@ public class TreeTable004 implements Serializable {
     @PostConstruct
     public void init() {
         root = service.createDocuments();
+    }
+
+    public void resetTable() {
+        TreeTable treeTable = (TreeTable) FacesContext.getCurrentInstance().getViewRoot().findComponent("form:treeTable");
+        treeTable.reset();
+
+        init();
     }
 
     public void showSelectedNodes() {

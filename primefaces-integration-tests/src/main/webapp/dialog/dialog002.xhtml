@@ -16,9 +16,9 @@
                 <p:autoUpdate />
             </p:messages>
 
-            <p:commandButton id="buttonShowDialog" value="Show Dialog" onsuccess="PF('dlg').show();" button="type" />
+            <p:commandButton id="buttonShowDialog" value="Show Dialog" onsuccess="PF('dlg').show();" />
 
-            <p:dialog header="Modal Dialog" id="dlg" ref="dlg" modal="true" height="100" closeable="true">
+            <p:dialog header="Modal Dialog" id="dlg" ref="dlg" modal="true" height="100" closable="true">
                 <p:ajax event="close" listener="#{dialog001.handleClose}" />
 
                 Hello I am text but not focusable!

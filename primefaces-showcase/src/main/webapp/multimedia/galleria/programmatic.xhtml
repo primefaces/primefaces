@@ -22,8 +22,8 @@
         <h:form>
             <div class="card">
                 <div class="py-2">
-                    <p:commandButton icon="pi pi-minus" onclick="PF('galleria').prev()" class="p-button-secondary" />
-                    <p:commandButton icon="pi pi-plus" onclick="PF('galleria').next()" class="p-button-secondary ml-2" />
+                    <p:commandButton icon="pi pi-minus" onclick="PF('galleria').prev()" styleClass="p-button-secondary" />
+                    <p:commandButton icon="pi pi-plus" onclick="PF('galleria').next()" styleClass="p-button-secondary ml-2" />
                 </div>
 
                 <p:galleria ref="galleria" value="#{galleriaView.photos}" var="photo" activeIndex="2" numVisible="5" responsiveOptions="#{galleriaView.responsiveOptions1}" style="max-width: 640px">

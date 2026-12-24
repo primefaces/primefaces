@@ -96,7 +96,7 @@
                             <f:setPropertyActionListener value="#{product}" target="#{crudView.selectedProduct}" />
                             <p:resetInput target=":dialogs:manage-product-content" />
                         </p:commandButton>
-                        <p:commandButton class="p-button-warning rounded-button" icon="pi pi-trash"
+                        <p:commandButton styleClass="p-button-warning rounded-button" icon="pi pi-trash"
                                          process="@this"
                                          oncomplete="PF('deleteProductDialog').show()">
                             <f:setPropertyActionListener value="#{product}" target="#{crudView.selectedProduct}" />
@@ -109,7 +109,7 @@
             <h:form id="dialogs">
                 <p:dialog header="Product Details" showEffect="fade" modal="true" ref="manageProductDialog"
                     responsive="true">
-                    <p:outputPanel id="manage-product-content" class="p-fluid">
+                    <p:outputPanel id="manage-product-content" styleClass="p-fluid">
                         <p:outputPanel rendered="#{not empty crudView.selectedProduct}">
                             <p:graphicImage name="images/product/#{crudView.selectedProduct.image}" library="demo"
                                 styleClass="product-image" rendered="#{not empty crudView.selectedProduct.image}" />
@@ -149,7 +149,7 @@
                         <p:commandButton value="Save" icon="pi pi-check" actionListener="#{crudView.saveProduct}"
                             update="manage-product-content" process="manage-product-content @this" />
                         <p:commandButton value="Cancel" icon="pi pi-times" onclick="PF('manageProductDialog').hide()"
-                            class="p-button-secondary" type="button" />
+                            styleClass="p-button-secondary" type="button" />
                     </f:facet>
                 </p:dialog>
 

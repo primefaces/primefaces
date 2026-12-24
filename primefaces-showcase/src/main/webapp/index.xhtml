@@ -73,9 +73,9 @@
                                 <p:inputText styleClass="w-full" placeholder="colleague@company.com"/>
                             </div>
                             <div class="ldeck-field">
-                                <p:selectOneMenu styleClass="w-full">
+                                <p:selectOneMenu value="edit" styleClass="w-full">
                                     <f:selectItem itemValue="view"  itemLabel="Can view"/>
-                                    <f:selectItem itemValue="edit"  itemLabel="Can edit" itemSelected="true"/>
+                                    <f:selectItem itemValue="edit"  itemLabel="Can edit"/>
                                     <f:selectItem itemValue="admin" itemLabel="Admin"/>
                                 </p:selectOneMenu>
                             </div>
@@ -190,7 +190,7 @@
                             <div class="ldeck-title">
                                 <i class="pi pi-chart-pie"></i> p:chart
                             </div>
-                            <p:chart type="doughnut" value="#{landingData.componentChart}"
+                            <p:chart value="#{landingData.componentChart}"
                                      style="width:100%;height:170px;" styleClass="ldeck-chart"/>
                         </div>
 
