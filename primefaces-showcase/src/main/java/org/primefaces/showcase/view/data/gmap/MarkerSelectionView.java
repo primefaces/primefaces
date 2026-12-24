@@ -67,7 +67,7 @@ public class MarkerSelectionView implements Serializable {
     }
 
     public void onMarkerSelect(OverlaySelectEvent<Long> event) {
-        marker = (Marker) event.getOverlay();
+        marker = (Marker<Long>) event.getOverlay();
 
         FacesContext.getCurrentInstance().addMessage(null,
                 new FacesMessage(FacesMessage.SEVERITY_INFO,

@@ -38,42 +38,42 @@ import jakarta.inject.Named;
 @ViewScoped
 public class BasicView implements Serializable {
 
-    private TreeNode root;
+    private TreeNode<String> root;
 
     @PostConstruct
     public void init() {
-        root = new DefaultTreeNode("Files", null);
-        TreeNode node0 = new DefaultTreeNode("Documents", root);
-        TreeNode node1 = new DefaultTreeNode("Events", root);
-        TreeNode node2 = new DefaultTreeNode("Movies", root);
+        root = new DefaultTreeNode<>("Files", null);
+        TreeNode<String> node0 = new DefaultTreeNode<>("Documents", root);
+        TreeNode<String> node1 = new DefaultTreeNode<>("Events", root);
+        TreeNode<String> node2 = new DefaultTreeNode<>("Movies", root);
 
-        TreeNode node00 = new DefaultTreeNode("Work", node0);
-        TreeNode node01 = new DefaultTreeNode("Home", node0);
+        TreeNode<String> node00 = new DefaultTreeNode<>("Work", node0);
+        TreeNode<String> node01 = new DefaultTreeNode<>("Home", node0);
 
-        node00.getChildren().add(new DefaultTreeNode("Expenses.doc"));
-        node00.getChildren().add(new DefaultTreeNode("Resume.doc"));
-        node01.getChildren().add(new DefaultTreeNode("Invoices.txt"));
+        node00.getChildren().add(new DefaultTreeNode<>("Expenses.doc"));
+        node00.getChildren().add(new DefaultTreeNode<>("Resume.doc"));
+        node01.getChildren().add(new DefaultTreeNode<>("Invoices.txt"));
 
-        TreeNode node10 = new DefaultTreeNode("Meeting", node1);
-        TreeNode node11 = new DefaultTreeNode("Product Launch", node1);
-        TreeNode node12 = new DefaultTreeNode("Report Review", node1);
+        TreeNode<String> node10 = new DefaultTreeNode<>("Meeting", node1);
+        TreeNode<String> node11 = new DefaultTreeNode<>("Product Launch", node1);
+        TreeNode<String> node12 = new DefaultTreeNode<>("Report Review", node1);
 
-        TreeNode node20 = new DefaultTreeNode("Al Pacino", node2);
-        TreeNode node21 = new DefaultTreeNode("Robert De Niro", node2);
+        TreeNode<String> node20 = new DefaultTreeNode<>("Al Pacino", node2);
+        TreeNode<String> node21 = new DefaultTreeNode<>("Robert De Niro", node2);
 
-        node20.getChildren().add(new DefaultTreeNode("Scarface"));
-        node20.getChildren().add(new DefaultTreeNode("Serpico"));
+        node20.getChildren().add(new DefaultTreeNode<>("Scarface"));
+        node20.getChildren().add(new DefaultTreeNode<>("Serpico"));
 
-        node21.getChildren().add(new DefaultTreeNode("Goodfellas"));
-        node21.getChildren().add(new DefaultTreeNode("Untouchables"));
+        node21.getChildren().add(new DefaultTreeNode<>("Goodfellas"));
+        node21.getChildren().add(new DefaultTreeNode<>("Untouchables"));
 
     }
 
-    public TreeNode getRoot() {
+    public TreeNode<String> getRoot() {
         return root;
     }
 
-    public boolean customFilter(TreeNode treeNode, Object filter, Locale locale) {
+    public boolean customFilter(TreeNode<String> treeNode, Object filter, Locale locale) {
         if (treeNode.getData() == null || filter == null) {
             return true;
         }
@@ -81,7 +81,7 @@ public class BasicView implements Serializable {
         if (LangUtils.isBlank(filterText)) {
             return true;
         }
-        return ((String) treeNode.getData()).toLowerCase(locale).contains(filterText);
+        return treeNode.getData().toLowerCase(locale).contains(filterText);
     }
 
 }
