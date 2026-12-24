@@ -42,7 +42,8 @@ public abstract class ColumnGroupBase extends UIComponentBase {
         return COMPONENT_FAMILY;
     }
 
-    @Property(description = "Type of group, valid values are header and footer.",
-            allowedValues = {"header", "footer"})
+    @Property(description = "Type of group, valid values are header and footer. For DataTable with frozen columns:"
+            + " frozenHeader, scrollableHeader, frozenFooter and scrollableFooter.",
+            allowedValues = {"header", "footer", "frozenHeader", "scrollableHeader", "frozenFooter", "scrollableFooter"})
     public abstract String getType();
 }

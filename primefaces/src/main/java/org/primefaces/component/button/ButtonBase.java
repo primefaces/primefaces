@@ -57,7 +57,8 @@ public abstract class ButtonBase extends HtmlOutcomeTargetButton implements Prim
     @Property(description = "Icon of the button.")
     public abstract String getIcon();
 
-    @Property(defaultValue = "left", description = "Position of the icon.")
+    @Property(defaultValue = "left", description = "Position of the icon, valid values are \"left\" and \"right\".",
+            allowedValues = {"left", "right"})
     public abstract String getIconPos();
 
     @Property(defaultValue = "_self", description = "The window target.")

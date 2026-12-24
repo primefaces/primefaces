@@ -60,7 +60,7 @@ public abstract class UIMediaBase extends UIComponentBase implements StyleAware 
     @Property(description = "When specified, helps the browser select what controls to show. Values are nodownload, nofullscreen and noremoteplayback.")
     public abstract String getControlslist();
 
-    @Property(description = "Indicates whether to use CORS to fetch the related media file. Values are anonymous and user-credentials.")
+    @Property(description = "Indicates whether to use CORS to fetch the related media file. Values are anonymous and use-credentials.")
     public abstract String getCrossorigin();
 
     @Property(description = "Sets or returns the current playback position in seconds.")

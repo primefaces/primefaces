@@ -47,7 +47,7 @@ public abstract class MessageBase extends UIMessage implements UINotification, P
         return COMPONENT_FAMILY;
     }
 
-    @Property(defaultValue = "both", description = "Defines display mode. Valid values are \"text\", \"icon\" and \"both\".",
+    @Property(defaultValue = "both", description = "Defines display mode. Valid values are \"text\", \"icon\", \"both\" and \"tooltip\".",
             allowedValues = {"text", "icon", "both", "tooltip"})
     public abstract String getDisplay();
 

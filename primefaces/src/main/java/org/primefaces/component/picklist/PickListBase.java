@@ -112,7 +112,8 @@ public abstract class PickListBase extends PrimeUIInput implements PrimeClientCo
     public abstract String getTargetFilterPlaceholder();
 
     @Property(description = "Match mode for filtering, " +
-        "valid values are 'startsWith', 'endsWith', 'contains', 'exact', 'lt', 'lte', 'gt', 'gte', 'equals', 'in' and 'custom'.")
+        "valid values are 'startsWith' (default), 'contains', 'endsWith' and 'custom'.",
+            allowedValues = {"startsWith", "contains", "endsWith", "custom"})
     public abstract String getFilterMatchMode();
 
     @Property(description = "Client side function to use for custom filtering.")

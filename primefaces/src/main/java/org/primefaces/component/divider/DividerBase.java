@@ -52,6 +52,7 @@ public abstract class DividerBase extends UIComponentBase implements Separator {
             allowedValues = {"horizontal", "vertical"})
     public abstract String getLayout();
 
-    @Property(defaultValue = "solid", description = "Border style type, \"solid\", \"dashed\" and \"dotted\".")
+    @Property(defaultValue = "solid", description = "Border style type, \"solid\", \"dashed\" and \"dotted\".",
+            allowedValues = {"solid", "dashed", "dotted"})
     public abstract String getType();
 }

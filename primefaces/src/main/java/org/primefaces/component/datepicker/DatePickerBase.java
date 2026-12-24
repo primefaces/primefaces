@@ -102,7 +102,7 @@ public abstract class DatePickerBase extends UICalendar implements PrimeClientCo
     @Property(description = "When enabled, shows month navigator.", defaultValue = "false")
     public abstract boolean isMonthNavigator();
 
-    @Property(description = "Year navigator mode. Options: 'false', 'true', 'dropdown'.", defaultValue = "false",
+    @Property(description = "Year navigator mode. Options: 'false', 'true' or 'input' for an input field, 'select' for a dropdown.", defaultValue = "false",
             allowedValues = {"false", "true", "input", "select"})
     public abstract String getYearNavigator();
 

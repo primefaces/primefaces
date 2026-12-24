@@ -72,7 +72,8 @@ public abstract class SplitButtonBase extends HtmlCommandButton implements AjaxS
     @Property(description = "Icon of the button.")
     public abstract String getIcon();
 
-    @Property(defaultValue = "left", description = "Position of the icon.")
+    @Property(defaultValue = "left", description = "Position of the icon, valid values are \"left\" and \"right\".",
+            allowedValues = {"left", "right"})
     public abstract String getIconPos();
 
     @Property(description = "Displays button inline instead of fitting the content width, only used by mobile.")

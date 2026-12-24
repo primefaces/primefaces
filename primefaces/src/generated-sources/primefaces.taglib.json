@@ -35,8 +35,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "dynamic": {
           "description": "When enabled, only active tab contents are rendered.",
@@ -297,7 +296,7 @@
           "type": "String"
         },
         "crossorigin": {
-          "description": "Indicates whether to use CORS to fetch the related media file. Values are anonymous and user-credentials.",
+          "description": "Indicates whether to use CORS to fetch the related media file. Values are anonymous and use-credentials.",
           "type": "String"
         },
         "currentTime": {
@@ -561,8 +560,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -1545,8 +1543,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -1681,9 +1678,10 @@
           "type": "String"
         },
         "iconPos": {
-          "description": "Position of the icon.",
+          "description": "Position of the icon, valid values are \"left\" and \"right\".",
           "type": "String",
-          "default": "left"
+          "default": "left",
+          "allowedValues": ["left", "right"]
         },
         "id": {
           "description": "Unique identifier of the component in a namingContainer.",
@@ -2596,8 +2594,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -3007,7 +3004,7 @@
       "rendererType": "org.primefaces.component.ChronolineRenderer",
       "attributes": {
         "align": {
-          "description": "Position of the chronoline bar relative to the content. Valid values are \"left\", \"right\" for vertical layout and \"top\", \"bottom\" for horizontal layout.",
+          "description": "Position of the chronoline bar relative to the content. Valid values are \"left\", \"right\" for vertical layout and \"top\", \"bottom\" for horizontal layout, \"alternate\" for both.",
           "type": "String",
           "default": "left",
           "allowedValues": ["left", "right", "top", "bottom", "alternate"]
@@ -3186,8 +3183,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -3892,9 +3888,9 @@
           "default": "true"
         },
         "type": {
-          "description": "Type of group, valid values are header and footer.",
+          "description": "Type of group, valid values are header and footer. For DataTable with frozen columns: frozenHeader, scrollableHeader, frozenFooter and scrollableFooter.",
           "type": "String",
-          "allowedValues": ["header", "footer"]
+          "allowedValues": ["header", "footer", "frozenHeader", "scrollableHeader", "frozenFooter", "scrollableFooter"]
         }
       }
     },
@@ -4300,9 +4296,10 @@
           "type": "String"
         },
         "iconPos": {
-          "description": "Position of the icon.",
+          "description": "Position of the icon, valid values are \"left\" and \"right\".",
           "type": "String",
-          "default": "left"
+          "default": "left",
+          "allowedValues": ["left", "right"]
         },
         "id": {
           "description": "Unique identifier of the component in a namingContainer.",
@@ -4796,8 +4793,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "dismissibleMask": {
           "description": "Closes dialog by clicking on the modal background mask.",
@@ -4983,8 +4979,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "If true, prevents menu from being shown",
@@ -5334,8 +5329,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disableContextMenuIfEmpty": {
           "description": "Decides whether to disable context menu or not if a table has no records.",
@@ -6222,8 +6216,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -6728,7 +6721,7 @@
           "deprecated": true
         },
         "yearNavigator": {
-          "description": "Year navigator mode. Options: 'false', 'true', 'dropdown'.",
+          "description": "Year navigator mode. Options: 'false', 'true' or 'input' for an input field, 'select' for a dropdown.",
           "type": "String",
           "default": "false",
           "allowedValues": ["false", "true", "input", "select"]
@@ -6953,7 +6946,8 @@
         "mode": {
           "description": "When the content is loaded: \"load\" (right after the component was rendered), \"visible\" (when the component enters the viewport) or \"manual\" (via the client API).",
           "type": "String",
-          "default": "load"
+          "default": "load",
+          "allowedValues": ["load", "visible", "manual"]
         },
         "ref": {
           "description": "Name of the client side component, e.g. to access it via PF('name').",
@@ -7032,9 +7026,8 @@
           "required": true
         },
         "var": {
-          "description": "Name of the iterator variable that references each element in the data set.",
-          "type": "String",
-          "required": true
+          "description": "Name of the iterator variable that references each element, only used by the element facet.",
+          "type": "String"
         },
         "widgetVar": {
           "description": "Deprecated, use ref instead. Name of the client side component.",
@@ -7120,8 +7113,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "dismissibleMask": {
           "description": "Closes dialog by clicking on the modal background mask.",
@@ -7370,7 +7362,8 @@
         "type": {
           "description": "Border style type, \"solid\", \"dashed\" and \"dotted\".",
           "type": "String",
-          "default": "solid"
+          "default": "solid",
+          "allowedValues": ["solid", "dashed", "dotted"]
         }
       }
     },
@@ -7408,8 +7401,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "halign": {
           "description": "Horizontal alignment. left, center, or right",
@@ -9556,8 +9548,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -10013,8 +10004,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -10682,8 +10672,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -11169,8 +11158,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -11607,8 +11595,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -12116,8 +12103,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -13135,7 +13121,7 @@
           "type": "String"
         },
         "crossorigin": {
-          "description": "Indicates whether to use CORS to fetch the related media file. Values are anonymous and user-credentials.",
+          "description": "Indicates whether to use CORS to fetch the related media file. Values are anonymous and use-credentials.",
           "type": "String"
         },
         "currentTime": {
@@ -13363,8 +13349,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -13471,8 +13456,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -13611,8 +13595,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disableOnAjax": {
           "description": "If true, the button will be disabled during Ajax requests triggered by its menu items.",
@@ -13728,8 +13711,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -14026,7 +14008,7 @@
           "default": "generated"
         },
         "display": {
-          "description": "Defines display mode. Valid values are \"text\", \"icon\" and \"both\".",
+          "description": "Defines display mode. Valid values are \"text\", \"icon\", \"both\" and \"tooltip\".",
           "type": "String",
           "default": "both",
           "allowedValues": ["text", "icon", "both", "tooltip"]
@@ -14463,7 +14445,7 @@
           "default": "generated"
         },
         "controlsLocation": {
-          "description": "Location of the controls, valid values are \"left\" and \"right\".",
+          "description": "Location of the controls, valid values are \"left\", \"right\" and \"none\".",
           "type": "String",
           "default": "left",
           "allowedValues": ["left", "right", "none"]
@@ -14774,8 +14756,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "escape": {
           "type": "boolean",
@@ -14790,7 +14771,7 @@
           "default": "generated"
         },
         "indicateRequired": {
-          "description": "Defines how required field indicator is displayed. Valid values are \"auto\", \"on\", \"off\".",
+          "description": "Defines how required field indicator is displayed. Valid values are \"auto\", \"autoSkipDisabled\", \"true\" and \"false\".",
           "type": "String",
           "default": "auto",
           "allowedValues": ["auto", "autoSkipDisabled", "true", "false"]
@@ -15314,8 +15295,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -15424,8 +15404,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -16047,8 +16026,9 @@
           "type": "String"
         },
         "filterMatchMode": {
-          "description": "Match mode for filtering, valid values are 'startsWith', 'endsWith', 'contains', 'exact', 'lt', 'lte', 'gt', 'gte', 'equals', 'in' and 'custom'.",
-          "type": "String"
+          "description": "Match mode for filtering, valid values are 'startsWith' (default), 'contains', 'endsWith' and 'custom'.",
+          "type": "String",
+          "allowedValues": ["startsWith", "contains", "endsWith", "custom"]
         },
         "filterNormalize": {
           "description": "Normalizes the filter input by removing accents.",
@@ -17099,8 +17079,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "displayEventEnd": {
           "description": "Whether or not to display an event's end time text when it is rendered on the calendar. Value can be a boolean to globally configure for all views or a comma separated list such as \"month:false,basicWeek:true\" to configure per view.",
@@ -19458,8 +19437,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -20149,8 +20127,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -20655,8 +20632,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -20964,8 +20940,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "direction": {
           "description": "Specifies the opening direction of actions. Valid values are up, down, left, right, up-left, up-right, down-left and down-right.",
@@ -21160,8 +21135,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -21695,9 +21669,10 @@
           "type": "String"
         },
         "iconPos": {
-          "description": "Position of the icon.",
+          "description": "Position of the icon, valid values are \"left\" and \"right\".",
           "type": "String",
-          "default": "left"
+          "default": "left",
+          "allowedValues": ["left", "right"]
         },
         "id": {
           "description": "Unique identifier of the component in a namingContainer.",
@@ -22092,8 +22067,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "expanded": {
           "description": "Whether to display stack as expanded or not.",
@@ -22266,8 +22240,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -22600,8 +22573,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -22692,8 +22664,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "dynamic": {
           "description": "When enabled, only active tab contents are rendered.",
@@ -23246,8 +23217,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "hideDelay": {
           "description": "Delay in milliseconds before hiding the submenu, if 0 not hidden until document.click().",
@@ -23356,8 +23326,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "dropAccept": {
           "description": "Selector to define the accepted draggables.",
@@ -24063,8 +24032,7 @@
         "dir": {
           "description": "Defines text direction, valid values are ltr and rtl.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Disables the tree.",
@@ -24784,8 +24752,7 @@
         "dir": {
           "description": "Direction indication for text that does not inherit directionality.",
           "type": "String",
-          "default": "ltr",
-          "allowedValues": ["ltr", "rtl"]
+          "default": "ltr"
         },
         "disabled": {
           "description": "Specifies that an element should be disabled.",
@@ -25352,7 +25319,7 @@
           "type": "String"
         },
         "crossorigin": {
-          "description": "Indicates whether to use CORS to fetch the related media file. Values are anonymous and user-credentials.",
+          "description": "Indicates whether to use CORS to fetch the related media file. Values are anonymous and use-credentials.",
           "type": "String"
         },
         "currentTime": {

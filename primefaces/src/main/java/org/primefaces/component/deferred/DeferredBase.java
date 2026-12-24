@@ -58,7 +58,8 @@ public abstract class DeferredBase extends UIPanel implements PrimeClientCompone
     public abstract UIComponent getLoadingFacet();
 
     @Property(defaultValue = "load", description = "When the content is loaded: \"load\" (right after the component was rendered),"
-            + " \"visible\" (when the component enters the viewport) or \"manual\" (via the client API).")
+            + " \"visible\" (when the component enters the viewport) or \"manual\" (via the client API).",
+            allowedValues = {"load", "visible", "manual"})
     public abstract String getMode();
 
     @Property(defaultValue = "block", description = "Layout of the container, valid values are \"block\" and \"inline\".",

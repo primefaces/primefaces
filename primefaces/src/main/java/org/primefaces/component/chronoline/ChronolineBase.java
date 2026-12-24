@@ -54,7 +54,7 @@ public abstract class ChronolineBase extends PrimeUIData implements StyleAware {
     public abstract UIComponent getMarkerFacet();
 
     @Property(description = "Position of the chronoline bar relative to the content. Valid values are \"left\", \"right\" for vertical layout and \"top\", "
-            + "\"bottom\" for horizontal layout.", defaultValue = "left",
+            + "\"bottom\" for horizontal layout, \"alternate\" for both.", defaultValue = "left",
             allowedValues = {"left", "right", "top", "bottom", "alternate"})
     public abstract String getAlign();
 

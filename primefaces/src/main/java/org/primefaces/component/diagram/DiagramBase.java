@@ -64,6 +64,12 @@ public abstract class DiagramBase extends PrimeUIData implements PrimeClientComp
     public abstract UIComponent getElementFacet();
 
     @Override
+    @Property(description = "Name of the iterator variable that references each element, only used by the element facet.")
+    public String getVar() {
+        return super.getVar();
+    }
+
+    @Override
     @Property(internal = true)
     public abstract String getRowIndexVar();
 

@@ -45,7 +45,8 @@ public abstract class OutputLabelBase extends HtmlOutputLabel implements RTLAwar
         return COMPONENT_FAMILY;
     }
 
-    @Property(defaultValue = "auto", description = "Defines how required field indicator is displayed. Valid values are \"auto\", \"on\", \"off\".",
+    @Property(defaultValue = "auto", description = "Defines how required field indicator is displayed."
+            + " Valid values are \"auto\", \"autoSkipDisabled\", \"true\" and \"false\".",
             allowedValues = {"auto", "autoSkipDisabled", "true", "false"})
     public abstract String getIndicateRequired();
 
