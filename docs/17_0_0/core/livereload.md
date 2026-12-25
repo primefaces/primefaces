@@ -39,6 +39,11 @@ stylesheet used by it, was changed. If so, the page is reloaded; also after a re
 * For an exception, the overlay contains the stack trace, usually with the file and line of the mistake. No `ExceptionHandler` has to be
   registered for this. When the page is opened or reloaded manually, the error page or `ExceptionHandler` of the application is used as usual.
 
+## AJAX errors
+
+If an AJAX request fails, the overlay shows the stack trace, too. It has priority over the `ExceptionHandler`, `p:ajaxExceptionHandler`
+and error pages of the application: disable live reload to test them with AJAX requests.
+
 ## Limitations
 
 * The server has to see the changed file: it must serve the source folder, or the IDE has to copy the file on save.

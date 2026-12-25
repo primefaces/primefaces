@@ -13,7 +13,7 @@ Look into [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../
     * Works together with [Tailwind CSS](/core/tailwind.md) v4: the utilities use the tokens of the theme.
     * [User settings](/core/theming.md?id=user-settings) (`primefaces.THEME_CONFIGURATOR`): color scheme, density, input style and tokens chosen by the user are applied before the first paint, preset and direction come from cookies. The composite component [themeConfigurator](/core/theming.md?id=theme-configurator) (`xmlns:pc="jakarta.faces.composite/primefaces"`) lets the user change them; `#{p:theme()}` and `#{p:dir()}` return the preset and direction of the request.
 * Live reload
-    * The page is reloaded in the browser when one of its XHTML, CSS or JavaScript files was changed; stylesheets are replaced without a reload, errors are shown in an overlay. Enabled by default in the project stage `Development`, can be disabled with the context param `primefaces.LIVE_RELOAD`, see [Live Reload](/core/livereload.md).
+    * The page is reloaded in the browser when one of its XHTML, CSS or JavaScript files was changed; stylesheets are replaced without a reload, errors, also of AJAX requests, are shown in an overlay. Enabled by default in the project stage `Development`, can be disabled with the context param `primefaces.LIVE_RELOAD`, see [Live Reload](/core/livereload.md).
 * AI coding agents
     * `llms.txt` and a generated taglib JSON (all tags with attributes, facets and AJAX events) for AI coding agents, plus a sample `AGENTS.md`, see [AI Coding Agents](/gettingstarted/agents.md).
 * Maven plugin

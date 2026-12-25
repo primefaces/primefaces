@@ -23,8 +23,12 @@
  */
 package org.primefaces.application.livereload;
 
+import org.primefaces.util.EscapeUtils;
+
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.io.StringWriter;
+import java.io.Writer;
 import java.util.Iterator;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -39,8 +43,8 @@ import jakarta.faces.event.ExceptionQueuedEvent;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * Before the browser reloads a page, it requests it in the background to check if it can be rendered. This handler responds to such a
- * request with the exception instead of an error page, the browser shows it on top of the current page.
+ * Responds with the exception instead of an error page, the browser shows it on top of the current page. Used for AJAX requests and when
+ * the browser requests a changed page in the background, to check if it can be rendered before it is reloaded.
  */
 public class LiveReloadExceptionHandler extends ExceptionHandlerWrapper {
 
@@ -54,14 +58,21 @@ public class LiveReloadExceptionHandler extends ExceptionHandlerWrapper {
     }
 
     /**
-     * Adds the handler in front of all others, also those registered by the application, if the browser checks a changed page.
+     * Adds the handler in front of all others, also those registered by the application, if live reload is active.
      *
      * @param context the {@link FacesContext}
      */
     public static void init(FacesContext context) {
-        if (context.getExternalContext().getRequestHeaderMap().containsKey(REQUEST_HEADER) && context.isProjectStage(ProjectStage.Development)) {
+        if (context.isProjectStage(ProjectStage.Development)
+                && (context.getExternalContext().getRequestHeaderMap().containsKey(REQUEST_HEADER)
+                        || isAjaxRequest(context) && LiveReload.getInstance(context) != null)) {
             context.setExceptionHandler(new LiveReloadExceptionHandler(context.getExceptionHandler()));
         }
+    }
+
+    private static boolean isAjaxRequest(FacesContext context) {
+        // the PartialViewContext would read the request parameters before the encoding is set
+        return "partial/ajax".equals(context.getExternalContext().getRequestHeaderMap().get("Faces-Request"));
     }
 
     @Override
@@ -80,9 +91,14 @@ public class LiveReloadExceptionHandler extends ExceptionHandlerWrapper {
             events.remove();
         }
 
-        LOGGER.log(Level.SEVERE, "The changed page can not be rendered", throwable);
+        LOGGER.log(Level.SEVERE, "The request failed", throwable);
         try {
-            render(context, throwable);
+            if (isAjaxRequest(context)) {
+                renderAjax(context, throwable);
+            }
+            else {
+                render(context, throwable);
+            }
         }
         catch (IOException e) {
             throw new FacesException(e);
@@ -102,6 +118,28 @@ public class LiveReloadExceptionHandler extends ExceptionHandlerWrapper {
         PrintWriter writer = new PrintWriter(externalContext.getResponseOutputWriter());
         writer.print(ERROR_MARKER);
         throwable.printStackTrace(writer);
+        writer.flush();
+        context.responseComplete();
+    }
+
+    private void renderAjax(FacesContext context, Throwable throwable) throws IOException {
+        ExternalContext externalContext = context.getExternalContext();
+        if (!externalContext.isResponseCommitted()) {
+            externalContext.responseReset();
+            externalContext.setResponseContentType("text/xml");
+            externalContext.setResponseCharacterEncoding("UTF-8");
+        }
+
+        StringWriter stackTrace = new StringWriter();
+        throwable.printStackTrace(new PrintWriter(stackTrace, true));
+
+        // not the PartialResponseWriter: it may still have open elements of the failed response
+        Writer writer = externalContext.getResponseOutputWriter();
+        writer.write("<?xml version='1.0' encoding='UTF-8'?><partial-response><error><error-name>");
+        writer.write(throwable.getClass().getName());
+        writer.write("</error-name><error-message><![CDATA[");
+        writer.write(EscapeUtils.forCDATA(stackTrace.toString()));
+        writer.write("]]></error-message></error></partial-response>");
         writer.flush();
         context.responseComplete();
     }

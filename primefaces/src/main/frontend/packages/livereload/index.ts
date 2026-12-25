@@ -1,3 +1,4 @@
+import { registerAjaxErrorHandler } from "./src/ajaxerror.js";
 import { startLiveReload, type LiveReloadState } from "./src/livereload.js";
 
 declare global {
@@ -20,5 +21,7 @@ if (script) {
     else {
         window.PrimeFacesLiveReload = state;
         startLiveReload(state);
+        // the PrimeFaces core is loaded after this script
+        document.addEventListener("DOMContentLoaded", registerAjaxErrorHandler);
     }
 }
