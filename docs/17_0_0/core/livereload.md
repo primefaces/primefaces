@@ -30,16 +30,19 @@ is changed twice in a short time may not be compiled again. `0` is already the d
 The browser asks the server every second whether the XHTML file of the view, or a template, include, composite component, script or
 stylesheet used by it, was changed. If so, the page is reloaded; also after a restart of the application.
 
+* If only stylesheets were changed, they are replaced without reloading the page: input, open dialogs and the scroll position are kept.
 * Several changes within a second lead to a single reload.
 * A tab that is not visible (another tab is active, the browser is minimized) does not ask. It is reloaded once when it is visible again.
 * The page is requested once in the background before it is reloaded. If it can not be rendered (e.g. invalid XHTML), or now redirects to
-  another page (e.g. an error or login page), it is not reloaded: the problem is logged to the browser console and the page is reloaded
+  another page (e.g. an error or login page), it is not reloaded: an overlay shows the problem and the page is reloaded
   after the next change.
+* For an exception, the overlay contains the stack trace, usually with the file and line of the mistake. No `ExceptionHandler` has to be
+  registered for this. When the page is opened or reloaded manually, the error page or `ExceptionHandler` of the application is used as usual.
 
 ## Limitations
 
 * The server has to see the changed file: it must serve the source folder, or the IDE has to copy the file on save.
-* It is a normal reload: `@ViewScoped` beans and unsaved input are lost.
+* Except for stylesheets it is a normal reload: `@ViewScoped` beans and unsaved input are lost.
 * Because of the request in the background, the view is built twice for each reload, including `preRenderView` listeners and `@ViewScoped` beans.
 * Scripts and stylesheets are only detected if they are Faces resources (`h:outputScript`, `h:outputStylesheet`, `#{resource[...]}` in the
   view), not plain `<script>` and `<link>` tags or files imported by a stylesheet. SCSS and TypeScript have to be compiled first.

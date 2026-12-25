@@ -23,6 +23,8 @@
  */
 package org.primefaces.context;
 
+import org.primefaces.application.livereload.LiveReloadExceptionHandler;
+
 import jakarta.faces.FacesException;
 import jakarta.faces.context.FacesContext;
 import jakarta.faces.context.FacesContextFactory;
@@ -47,6 +49,8 @@ public class PrimeFacesContextFactory extends FacesContextFactory {
             return wrappedContext;
         }
 
-        return new PrimeFacesContext(wrappedContext);
+        PrimeFacesContext primeContext = new PrimeFacesContext(wrappedContext);
+        LiveReloadExceptionHandler.init(primeContext);
+        return primeContext;
     }
 }

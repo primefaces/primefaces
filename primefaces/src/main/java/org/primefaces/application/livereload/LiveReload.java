@@ -111,9 +111,25 @@ public class LiveReload {
      * @return the time in milliseconds
      */
     public long getLastChange(String viewId) {
+        return getLastChange(viewId, true);
+    }
+
+    /**
+     * Like {@link #getLastChange(String)}, but without stylesheets: they are replaced without reloading the page.
+     *
+     * @param viewId the view
+     * @return the time in milliseconds
+     */
+    public long getLastReload(String viewId) {
+        return getLastChange(viewId, false);
+    }
+
+    private long getLastChange(String viewId, boolean stylesheets) {
         long lastChange = started;
         for (String key : filesByView.getOrDefault(viewId, Set.of())) {
-            lastChange = Math.max(lastChange, files.get(key).check());
+            if (stylesheets || !key.endsWith(".css")) {
+                lastChange = Math.max(lastChange, files.get(key).check());
+            }
         }
         return lastChange;
     }

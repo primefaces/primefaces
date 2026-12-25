@@ -112,6 +112,19 @@ class LiveReloadTest {
     }
 
     @Test
+    void changedStylesheetNeedsNoReload() throws IOException {
+        liveReload.track("/view.xhtml", file("view.xhtml"));
+        liveReload.track("/view.xhtml", file("style.css"));
+
+        touch("style.css", 1000);
+        assertTrue(liveReload.getLastChange("/view.xhtml") > started);
+        assertEquals(started, liveReload.getLastReload("/view.xhtml"));
+
+        touch("view.xhtml", 1000);
+        assertTrue(liveReload.getLastReload("/view.xhtml") > started);
+    }
+
+    @Test
     void changeBeforeRequestIsPartOfPage() throws IOException, InterruptedException {
         URL view = file("view.xhtml");
         URL css = file("style.css");

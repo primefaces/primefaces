@@ -60,7 +60,8 @@ Running and testing the UI:
 - TODO: how to build and start the app, and the URL it runs on.
 - TODO: how to log in for testing (e.g. a test user from a seed file or an environment variable), so you can open the changed pages in a browser and check them yourself.
 - In the project stage `Development`, an open page reloads itself after a change of its XHTML, CSS or JavaScript files
-  (unsaved input is lost). Don't restart the app for these, only for Java changes.
+  (unsaved input is lost, except for CSS). If the changed page can not be rendered, an overlay shows the stack trace.
+  Don't restart the app for these, only for Java changes.
 ```
 
 Replace the TODOs with the conventions of your project. General PrimeFaces and Faces conventions

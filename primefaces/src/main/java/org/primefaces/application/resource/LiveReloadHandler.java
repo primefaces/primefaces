@@ -33,7 +33,7 @@ import jakarta.faces.context.FacesContext;
 import jakarta.servlet.http.HttpServletResponse;
 
 /**
- * Answers the polling of <code>livereload.js</code> with the time of the last change of the view.
+ * Answers the polling of <code>livereload.js</code> with the time of the last change of the view, and of the last change that needs a reload.
  */
 public class LiveReloadHandler extends BaseDynamicContentHandler {
 
@@ -51,7 +51,8 @@ public class LiveReloadHandler extends BaseDynamicContentHandler {
             externalContext.setResponseContentType("text/plain");
             // an open page still asks after a restart, but MyFaces creates the cache with the first view: reload the page to do so
             long lastChange = liveReload == null ? System.currentTimeMillis() : liveReload.getLastChange(viewId);
-            externalContext.getResponseOutputWriter().write(Long.toString(lastChange));
+            long lastReload = liveReload == null ? lastChange : liveReload.getLastReload(viewId);
+            externalContext.getResponseOutputWriter().write(lastChange + "," + lastReload);
         }
         context.responseComplete();
     }
