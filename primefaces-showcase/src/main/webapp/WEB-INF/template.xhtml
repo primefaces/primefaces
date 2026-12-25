@@ -62,7 +62,9 @@
             
             <ui:include src="./topbar.xhtml"></ui:include>
             <!-- theme configurator of PrimeFaces: palette button at the right edge + overlay -->
-            <pc:themeConfigurator id="themeConfigurator"/>
+            <h:form prependId="false">
+                <pc:themeConfigurator id="themeConfigurator"/>
+            </h:form>
             <div class="layout-mask"></div>
 
             <div class="layout-shell">

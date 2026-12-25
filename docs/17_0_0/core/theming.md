@@ -412,7 +412,8 @@ and keeps them across pages and visits without a flicker:
 The composite component `themeConfigurator` is a ready-made UI for all of them: preset, color scheme, input style,
 density, direction, primary color, surface, button shape, shadows, animations, ripple, border radius, typography,
 focus ring, form field padding and the CSS of the changes to copy. It needs no form (it can be placed inside of one) and
-no inline scripts.
+no inline scripts. In the project stage `Development`, Mojarra adds a warning ("The form component needs to have a UIForm in its
+ancestry") for its inputs, which is shown e.g. by a `p:growl`: put it into an own `<h:form prependId="false">` to avoid it.
 
 ```xml
 <html xmlns:pc="jakarta.faces.composite/primefaces">
