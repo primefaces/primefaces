@@ -175,8 +175,9 @@ export function globalAjaxSetup(): void {
         if (window.faces && faces.ajax) {
             faces.ajax.addOnError((data) => {
                 // serverError means a real server-side exception where a p:ajaxExceptionHandler or error-page mapping might exist
-                if (data.status === "serverError") {
-                    ajax.Utils.handleError(data.errorName, data.errorMessage);
+                if (isServerError(data)) {
+                    // MyFaces adds the status to the message
+                    ajax.Utils.handleError(data.errorName, data.errorMessage?.replace(/^serverError: /, ""));
                 }
                 // httpError, malformedXML, emptyResponse, clientError, timeout
                 // p:ajax reports the same error names, so a p:ajaxExceptionHandler can be registered for them
@@ -216,6 +217,11 @@ export function globalAjaxSetup(): void {
         // report it like faces.ajax does, so that a p:ajaxExceptionHandler can be registered for it
         ajax.Utils.handleError(ajax.ERROR_HTTP, errorMessage);
     });
+}
+
+function isServerError(data: faces.ajax.OnErrorCallbackData): data is faces.ajax.OnErrorCallbackDataServerError {
+    // MyFaces leaves the status empty and sets typeDetails instead
+    return data.status === "serverError" || (data as { typeDetails?: string }).typeDetails === "serverError";
 }
 
 // AJAX types
