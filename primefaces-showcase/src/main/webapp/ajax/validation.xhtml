@@ -21,7 +21,7 @@
 
     <ui:define name="implementation">
         <div class="card">
-            <h:form>
+            <h:form id="form">
                 <p:messages id="msgs"/>
 
                 <div class="formgrid grid p-fluid">
@@ -31,7 +31,7 @@
                             <p:inputText id="firstname" value="#{remoteValidationView.firstname}" required="true" label="Firstname">
                                 <f:validateLength minimum="2"/>
                             </p:inputText>
-                            <p:message for="firstname" display="icon"/>
+                            <p:message for="firstname" id="msgFirstname" display="icon"/>
                         </div>
                     </div>
                     <div class="field col-12 md:col-6">
@@ -46,7 +46,7 @@
                     </div>
                 </div>
 
-                <p:commandButton value="Save" update="@form" action="#{remoteValidationView.save}" icon="pi pi-check" />
+                <p:commandButton id="btnSave" value="Save" update="@form" action="#{remoteValidationView.save}" icon="pi pi-check" />
             </h:form>
         </div>
     </ui:define>
