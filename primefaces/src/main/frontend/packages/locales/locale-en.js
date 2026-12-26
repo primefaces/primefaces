@@ -186,6 +186,10 @@ if (window.PrimeFaces) {
   PrimeFaces.locales["en_AU"] = $.extend(true, {}, PrimeFaces.locales["en"], {
     dateFormat: "dd/mm/yy",
   });
+  // Canada
+  PrimeFaces.locales["en_CA"] = $.extend(true, {}, PrimeFaces.locales["en"], {
+    dateFormat: "yy-mm-dd",
+  });
   // Great Britain/UK
   PrimeFaces.locales["en_GB"] = $.extend(true, {}, PrimeFaces.locales["en"], {
     firstDayOfWeek: 1,
