@@ -55,8 +55,8 @@
     "propagating-hammerjs": "3.0.0",
     "quill": "2.0.3",
     "vis-data": "8.0.6",
-    "vis-timeline": "8.8.1",
-    "vis-util": "6.0.4"
+    "vis-timeline": "8.8.3",
+    "vis-util": "6.1.0"
   },
   "devDependencies": {
     "@types/culori": "4.0.1",
