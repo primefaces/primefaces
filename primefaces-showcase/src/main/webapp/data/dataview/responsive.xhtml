@@ -10,7 +10,7 @@
     </ui:define>
 
     <ui:define name="description">
-        The grid layout of DataView offers basic responsiveness. It can be refined with <b>gridRowStyleClass</b>, which
+        The grid layout of DataView offers basic responsiveness. It can be refined with <b>gridRowClass</b>, which
         adds style classes to each grid cell; this demo uses it to set the width of the cells on large screens. With
         <b>flex="true"</b>, or with the context parameter <b>primefaces.FLEX</b> for the whole application, the grid uses
         <a href="https://primeflex.org/" target="_blank" rel="noopener noreferrer">PrimeFlex</a> instead of Grid CSS.
@@ -25,7 +25,7 @@
             <h:form id="form">
                 <p:dataView var="product" value="#{dataGridView.products}" rows="12" paginator="true"
                             paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
-                            layout="grid" gridRowStyleClass="lg:col-6 xl:col-4" flex="true">
+                            layout="grid" gridRowClass="lg:col-6 xl:col-4" flex="true">
 
                     <p:dataViewGridItem>
                         <div class="product-grid-item card border-1">

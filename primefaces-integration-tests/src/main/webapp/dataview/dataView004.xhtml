@@ -11,14 +11,14 @@
 
         <h:form id="form">
             <p:dataView id="list" value="#{dataView004.progLanguages}" var="lang" varStatus="status" paginator="true" rows="2"
-                        itemStyleClass="lang-#{lang.id}#{status.first ? ' first' : ''}#{status.last ? ' last' : ''}">
+                        itemClass="lang-#{lang.id}#{status.first ? ' first' : ''}#{status.last ? ' last' : ''}">
                 <p:dataViewListItem>
                     #{status.index}: #{lang.name}
                 </p:dataViewListItem>
             </p:dataView>
 
             <p:dataView id="grid" value="#{dataView004.progLanguages}" var="lang" varStatus="status" layout="grid"
-                        itemStyleClass="#{status.even ? 'even' : 'odd'}">
+                        itemClass="#{status.even ? 'even' : 'odd'}">
                 <p:dataViewGridItem columns="2">
                     #{status.index}: #{lang.name}
                 </p:dataViewGridItem>

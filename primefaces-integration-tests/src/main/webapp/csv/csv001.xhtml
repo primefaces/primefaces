@@ -36,7 +36,7 @@
 
             <p:panelGrid id="gridName" columns="4" layout="flex"
                          columnClasses="col-12 xl:col-3, col-12 xl:col-2, col-12 xl:col-5, col-12 xl:col-2"
-                         contentStyleClass="align-items-baseline p-fluid">
+                         contentClass="align-items-baseline p-fluid">
                 <p:outputLabel for="name" value="Name (3-50 characters):"/>
                 <p:inputText id="name" value="#{csv001.text}" required="true" label="Name">
                     <f:validateLength minimum="3" maximum="50"/>
@@ -48,7 +48,7 @@
 
             <p:panelGrid id="gridNumber" columns="4" layout="flex"
                          columnClasses="col-12 xl:col-3, col-12 xl:col-2, col-12 xl:col-5, col-12 xl:col-2"
-                         contentStyleClass="align-items-baseline p-fluid">
+                         contentClass="align-items-baseline p-fluid">
                 <p:outputLabel for="number" value="Number:"/>
                 <p:inputNumber id="number" value="#{csv001.integer}" label="Number"
                                required="true">
@@ -61,7 +61,7 @@
 
             <p:panelGrid id="gridEverythingElse" columns="4" layout="flex"
                          columnClasses="col-12 xl:col-3, col-12 xl:col-2, col-12 xl:col-5, col-12 xl:col-2"
-                         contentStyleClass="align-items-baseline p-fluid">
+                         contentClass="align-items-baseline p-fluid">
                 <p:outputLabel for="double" value="Double (5.5 - 8.5):"/>
                 <p:inputText id="double" value="#{csv001.doubleNumber}"
                              converterMessage="Cannot convert to double." required="true">

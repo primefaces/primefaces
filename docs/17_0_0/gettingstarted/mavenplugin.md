@@ -52,8 +52,9 @@ beans, their types, tag libraries and composite components from the project and 
 
 `check-tags`:
 
-    [ERROR] src/main/webapp/index.xhtml:37 p:skeleton: unknown attribute "class", did you mean "styleClass"?
+    [ERROR] src/main/webapp/index.xhtml:37 p:skeleton: unknown attribute "styleClas", did you mean "styleClass"?
     [WARNING] Deprecated attribute "widgetVar" of p:dataTable, 2 usages in 2 files: src/main/webapp/cars.xhtml:16, src/main/webapp/users.xhtml:8
+    [WARNING] Attribute "panelStyleClass" of p:selectOneMenu has been relocated to "panelClass", 1 usages in 1 files: src/main/webapp/cars.xhtml:21
     [INFO] 343 files checked, 1 errors, 3 warnings
 
 `check-el`:

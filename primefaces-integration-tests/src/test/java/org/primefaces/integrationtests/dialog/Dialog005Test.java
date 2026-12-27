@@ -39,7 +39,7 @@ class Dialog005Test extends AbstractPrimePageTest {
 
     @Test
     @Order(1)
-    @DisplayName("Dialog: #15384 boxStyle/boxStyleClass and contentStyle/contentStyleClass")
+    @DisplayName("Dialog: #15384 boxStyle/boxClass and contentStyle/contentClass")
     void boxAndContentStyle(Page page) {
         // Arrange
         Dialog dialog = page.dialog;
@@ -65,8 +65,8 @@ class Dialog005Test extends AbstractPrimePageTest {
 
     @Test
     @Order(2)
-    @DisplayName("Dialog: #15384 boxStyleClass width is kept after maximize restore")
-    void boxStyleClassAfterMaximize(Page page) {
+    @DisplayName("Dialog: #15384 boxClass width is kept after maximize restore")
+    void boxClassAfterMaximize(Page page) {
         // Arrange
         Dialog dialog = page.dialog;
         dialog.show();

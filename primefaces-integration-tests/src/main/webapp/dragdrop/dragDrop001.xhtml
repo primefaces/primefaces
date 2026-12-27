@@ -41,7 +41,7 @@
                 </div>
 
                 <h:panelGroup id="dropArea" layout="block" styleClass="drop-area">Drop here</h:panelGroup>
-                <p:droppable id="drop" for="dropArea" accept=".accepted" activeStyleClass="drop-active">
+                <p:droppable id="drop" for="dropArea" accept=".accepted" activeClass="drop-active">
                     <p:ajax listener="#{dragDrop001.onDrop}" update="msgs dropCount"/>
                 </p:droppable>
             </div>

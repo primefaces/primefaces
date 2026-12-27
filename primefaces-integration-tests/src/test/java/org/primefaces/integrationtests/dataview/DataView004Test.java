@@ -49,7 +49,7 @@ class DataView004Test extends AbstractPrimePageTest {
 
     @Test
     @Order(1)
-    @DisplayName("DataView: varStatus and itemStyleClass in list layout, also after paging")
+    @DisplayName("DataView: varStatus and itemClass in list layout, also after paging")
     void listLayout(Page page) {
         // Assert
         List<WebElement> rows = page.list.getRowsWebElement();
@@ -75,7 +75,7 @@ class DataView004Test extends AbstractPrimePageTest {
 
     @Test
     @Order(2)
-    @DisplayName("DataView: varStatus and itemStyleClass in grid layout")
+    @DisplayName("DataView: varStatus and itemClass in grid layout")
     void gridLayout(Page page) {
         // Assert
         List<WebElement> columns = page.grid.getRowsWebElement();

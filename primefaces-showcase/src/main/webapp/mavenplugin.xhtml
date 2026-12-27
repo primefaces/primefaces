@@ -22,10 +22,11 @@ mvn org.primefaces:primefaces-maven-plugin:#{app.primeFacesVersion}:check-el
 
             <h5>Findings</h5>
 <pre class="line-numbers"><code class="language-none">
-[ERROR] src/main/webapp/index.xhtml:37 p:skeleton: unknown attribute "class", did you mean "styleClass"?
+[ERROR] src/main/webapp/index.xhtml:37 p:skeleton: unknown attribute "styleClas", did you mean "styleClass"?
 [ERROR] src/main/webapp/index.xhtml:52 my:address: missing required attribute "value"
 [ERROR] src/main/webapp/cars.xhtml:34 CarView: unknown method "resett()" in "\#{carView.resett()}", did you mean "reset"?
 [WARNING] Deprecated attribute "widgetVar" of p:dataTable, 2 usages in 2 files: src/main/webapp/cars.xhtml:16, src/main/webapp/users.xhtml:8
+[WARNING] Attribute "panelStyleClass" of p:selectOneMenu has been relocated to "panelClass", 1 usages in 1 files: src/main/webapp/cars.xhtml:21
 
 </code></pre>
 

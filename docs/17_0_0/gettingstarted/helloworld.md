@@ -26,3 +26,8 @@ to your page to begin using the components. Here is a simple page like `test.xht
 
 When you run this page through the Faces Servlet mapping (e.g. `*.xhtml`), you should see a rich text editor
 when you run the page with `test.xhtml`.
+
+## Check your pages
+
+Unknown attributes are silently ignored at runtime. The [Maven Plugin](/gettingstarted/mavenplugin.md) finds them, deprecated or
+relocated attributes and mistakes in EL expressions at build time.

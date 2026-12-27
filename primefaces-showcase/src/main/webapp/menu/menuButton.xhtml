@@ -11,7 +11,7 @@
 
     <ui:define name="description">
         MenuButton displays a group of menuitems in a popup menu that is opened with a button. The examples show Ajax,
-        non-Ajax and navigation menuitems, the style of the button with <b>buttonStyle</b> and <b>buttonStyleClass</b>,
+        non-Ajax and navigation menuitems, the style of the button with <b>buttonStyle</b> and <b>buttonClass</b>,
         an icon in place of the label with <b>buttonIcon</b> and the <b>size</b> of the button. The button is disabled
         during the Ajax requests of its menuitems.
     </ui:define>
@@ -35,7 +35,7 @@
                 </p:menuButton>
 
                 <h5>Button style</h5>
-                <p:menuButton value="Options" buttonStyleClass="p-button-outlined" buttonStyle="border-radius: 0 1rem">
+                <p:menuButton value="Options" buttonClass="p-button-outlined" buttonStyle="border-radius: 0 1rem">
                     <p:menuitem value="Save (Non-Ajax)" action="#{menuView.save}" ajax="false" update="messages" icon="pi pi-save"/>
                     <p:menuitem value="Update" action="#{menuView.update}" update="messages" icon="pi pi-refresh"/>
                     <p:menuitem value="Delete" action="#{menuView.delete}" update="messages" icon="pi pi-times"/>

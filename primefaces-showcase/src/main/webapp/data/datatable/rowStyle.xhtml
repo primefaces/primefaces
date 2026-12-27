@@ -20,7 +20,7 @@
     </ui:define>
 
     <ui:define name="description">
-        <b>rowStyleClass</b> adds a style class and <b>rowTitle</b> a title to a row. Both are evaluated for each row, so
+        <b>rowClass</b> adds a style class and <b>rowTitle</b> a title to a row. Both are evaluated for each row, so
         they can depend on the row data. The table below highlights the products that cost $50 or less and shows their
         price as the title of the row.
     </ui:define>
@@ -32,7 +32,7 @@
     <ui:define name="implementation">
         <div class="card">
             <p:dataTable var="product" value="#{dtBasicView.products}"
-                         rowStyleClass="#{product.price le 50.0 ? 'cheap' : null}"
+                         rowClass="#{product.price le 50.0 ? 'cheap' : null}"
                          rowTitle="#{product.price le 50.0 ? product.price : null}">
 
                 <p:column headerText="Code">
