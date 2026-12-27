@@ -31,7 +31,6 @@ import org.primefaces.selenium.component.Schedule;
 import org.primefaces.selenium.component.model.Msg;
 
 import java.time.LocalDate;
-import java.time.ZoneOffset;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
@@ -51,13 +50,15 @@ class Schedule002Test extends AbstractPrimePageTest {
     void dropExternalElement(Page page) {
         // Arrange
         Schedule schedule = page.schedule;
-        WebElement today = schedule.findElement(By.cssSelector(".fc-daygrid-day.fc-day-today"));
+        // first visible day: always in the top row, whereas "today" may be below the viewport late in the month
+        WebElement day = schedule.findElement(By.cssSelector(".fc-daygrid-day"));
+        LocalDate date = LocalDate.parse(day.getAttribute("data-date"));
 
         // Act
         Actions actions = new Actions(page.getWebDriver())
                 .clickAndHold(page.item)
                 .moveByOffset(5, 5)
-                .moveToElement(today)
+                .moveToElement(day)
                 .moveByOffset(1, 1)
                 .release();
         PrimeSelenium.guardAjax(actions.build()).perform();
@@ -65,7 +66,7 @@ class Schedule002Test extends AbstractPrimePageTest {
         // Assert
         Msg msg = page.messages.getMessage(0);
         assertEquals("Dropped", msg.getSummary());
-        assertEquals("item1 " + LocalDate.now(ZoneOffset.UTC).atStartOfDay() + " true", msg.getDetail());
+        assertEquals("item1 " + date.atStartOfDay() + " true", msg.getDetail());
         PrimeSelenium.waitGui().until(d -> schedule.getEventElement("item1") != null);
         assertNoJavascriptErrors();
     }
