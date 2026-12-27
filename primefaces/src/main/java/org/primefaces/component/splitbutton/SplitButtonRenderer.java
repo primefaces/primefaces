@@ -222,7 +222,7 @@ public class SplitButtonRenderer extends MenuItemAwareRenderer<SplitButton> {
 
         writer.startElement("button", component);
         writer.writeAttribute("id", id, "id");
-        writer.writeAttribute("name", id, "name");
+        // no "name": a native submit, e.g. if the onclick of the item returns early, must not execute the command of the SplitButton
         writer.writeAttribute("type", isSubmit ? "submit" : "button", null);
         writer.writeAttribute("class", component.resolveStyleClass(menuitem.getValue(), menuitem.getIcon(), disabled), "styleClass");
         if (menuitem.getTitle() != null) {
@@ -231,6 +231,11 @@ public class SplitButtonRenderer extends MenuItemAwareRenderer<SplitButton> {
         if (menuitem.getAriaLabel() != null) {
             writer.writeAttribute(HTML.ARIA_LABEL, menuitem.getAriaLabel(), null);
         }
+
+        // style is applied to the parent div, title and type depend on the item
+        List<String> attrs = new ArrayList<>(HTML.BUTTON_WITHOUT_CLICK_ATTRS);
+        attrs.removeAll(List.of("style", "title", "type"));
+        renderPassThruAttributes(context, component, attrs);
 
         if (onclick != null && !menuitem.isDisabled()) {
             if (menuitem.requiresConfirmation()) {
@@ -432,8 +437,17 @@ public class SplitButtonRenderer extends MenuItemAwareRenderer<SplitButton> {
 
         ResponseWriter writer = context.getResponseWriter();
         MenuItem defaultItem = findDefaultItem(component);
+        // without the default item the list could start with a separator
+        boolean skipSeparator = defaultItem != null && (!isSubmenu || elements.contains(defaultItem));
 
         for (MenuElement element : elements) {
+            if (skipSeparator) {
+                if (element instanceof Separator) {
+                    continue;
+                }
+                skipSeparator = !hasOtherMenuItem(List.of(element), defaultItem);
+            }
+
             if (element instanceof MenuItem menuItem) {
                 if (menuItem.isRendered() && menuItem != defaultItem) {
                     String containerStyle = menuItem.getContainerStyle();

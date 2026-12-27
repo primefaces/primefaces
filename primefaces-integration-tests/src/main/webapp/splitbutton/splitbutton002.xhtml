@@ -14,7 +14,8 @@
         <h:form id="form">
             <h:outputText id="invoked" value="#{splitButton002.invoked}"/>
 
-            <p:splitButton id="ajax" value="Ignored" action="#{splitButton002.invoke('ignored')}" firstItemAsDefault="true">
+            <p:splitButton id="ajax" value="Ignored" action="#{splitButton002.invoke('ignored')}" firstItemAsDefault="true"
+                           title="Ignored" tabindex="5" lang="en">
                 <p:menuitem value="Hidden" action="#{splitButton002.invoke('hidden')}" update="invoked" rendered="false"/>
                 <p:menuitem id="ajaxFirst" value="First" title="First title" icon="pi pi-check" action="#{splitButton002.invoke('first')}" update="invoked"/>
                 <p:menuitem value="Second" action="#{splitButton002.invoke('second')}" update="invoked"/>
@@ -52,9 +53,22 @@
                 <p:submenu label="Group A">
                     <p:menuitem value="First" action="#{splitButton002.invoke('submenuFirst')}" update="invoked"/>
                 </p:submenu>
+                <p:divider/>
                 <p:submenu label="Group B">
                     <p:menuitem value="Second" action="#{splitButton002.invoke('submenuSecond')}" update="invoked"/>
                 </p:submenu>
+            </p:splitButton>
+
+            <p:splitButton id="separator" firstItemAsDefault="true">
+                <p:menuitem value="First"/>
+                <p:divider/>
+                <p:menuitem value="Second"/>
+                <p:divider/>
+                <p:menuitem value="Third"/>
+            </p:splitButton>
+
+            <p:splitButton id="nativeSubmit" action="#{splitButton002.invoke('ignored')}" ajax="false" firstItemAsDefault="true">
+                <p:menuitem value="First" onclick="if (true) return;" action="#{splitButton002.invoke('first')}" update="invoked"/>
             </p:splitButton>
 
             <p:splitButton id="empty" value="Own" action="#{splitButton002.invoke('own')}" update="invoked" firstItemAsDefault="true"/>

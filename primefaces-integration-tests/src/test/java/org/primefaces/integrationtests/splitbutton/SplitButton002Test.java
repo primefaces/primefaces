@@ -210,6 +210,7 @@ class SplitButton002Test extends AbstractPrimePageTest {
         button.show();
         assertEquals(List.of("Second"), getMenuitems(button));
         assertEquals(1, button.getMenu().findElements(By.tagName("h3")).size());
+        assertEquals(0, button.getMenu().findElements(By.className("p-divider")).size());
         assertNoJavascriptErrors();
     }
 
@@ -226,6 +227,44 @@ class SplitButton002Test extends AbstractPrimePageTest {
 
         // Assert
         assertEquals("own", page.invoked.getText());
+        assertNoJavascriptErrors();
+    }
+
+    @Test
+    @Order(11)
+    @DisplayName("SplitButton: #11307 attributes of the SplitButton which are not related to the command are rendered")
+    void passThruAttributes(Page page) {
+        // Arrange
+        WebElement button = page.ajax.getButton();
+
+        // Assert
+        assertEquals("5", button.getAttribute("tabindex"));
+        assertEquals("en", button.getAttribute("lang"));
+        assertEquals("First title", button.getAttribute("title"));
+    }
+
+    @Test
+    @Order(12)
+    @DisplayName("SplitButton: #11307 own command is not executed when the onclick of the item skips the command")
+    void nativeSubmit(Page page) {
+        // Act
+        PrimeSelenium.guardHttp(page.nativeSubmit.getButton()).click();
+
+        // Assert
+        assertEquals("none", page.invoked.getText());
+        assertNoJavascriptErrors();
+    }
+
+    @Test
+    @Order(13)
+    @DisplayName("SplitButton: #11307 menu does not start with a separator")
+    void separator(Page page) {
+        // Act
+        page.separator.show();
+
+        // Assert - only the one between the second and the third item is left
+        assertEquals(List.of("Second", "Third"), getMenuitems(page.separator));
+        assertEquals(1, page.separator.getMenu().findElements(By.className("p-divider")).size());
         assertNoJavascriptErrors();
     }
 
@@ -274,6 +313,12 @@ class SplitButton002Test extends AbstractPrimePageTest {
 
         @FindBy(id = "form:submenu")
         SplitButton submenu;
+
+        @FindBy(id = "form:separator")
+        SplitButton separator;
+
+        @FindBy(id = "form:nativeSubmit")
+        SplitButton nativeSubmit;
 
         @FindBy(id = "form:empty")
         SplitButton empty;
