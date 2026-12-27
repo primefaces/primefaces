@@ -4,7 +4,7 @@
  * Markup: .p-steps (.p-steps-readonly) > ul > li.p-steps-item
  *         (p-state-highlight = current step, p-state-disabled = not reachable, p-steps-item-executable = clickable)
  *         > a.p-menuitem-link > span.p-steps-number (number or span.p-steps-number-icon) + span.p-steps-title
- * Like PrimeUIX: a separator line runs through the middle of the numbers, the label is below the number.
+ * Like PrimeUIX: a separator line connects the middle of the numbers, the label is below the number.
  */
 .p-steps {
     position: relative;
@@ -26,28 +26,28 @@
         /* like PrimeUIX: inactive (.p-state-disabled) steps are not dimmed, the muted number/label colors mark them */
         opacity: 1;
 
-        /* separator through the middle of the numbers */
-        &::before {
+        /* separator: one segment on each side of the number, so it never shines through a translucent number */
+        &::before,
+        &::after {
             content: ' ';
             /* 2px line and 2px number border like PrimeUIX, centered on the number */
             border-top: 2px solid var(--p-steps-separator-background);
-            width: 100%;
+            width: calc(50% - var(--p-steps-item-number-size) / 2);
             top: calc(var(--p-steps-item-number-size) / 2 - 1px);
-            inset-inline-start: 0;
             display: block;
             position: absolute;
         }
 
-        &:first-child::before {
-            width: 50%;
-            inset-inline-start: 50%;
+        &::before {
+            inset-inline-start: 0;
         }
 
-        &:last-child::before {
-            width: 50%;
+        &::after {
+            inset-inline-end: 0;
         }
 
-        &:only-child::before {
+        &:first-child::before,
+        &:last-child::after {
             display: none;
         }
 

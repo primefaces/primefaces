@@ -9,6 +9,11 @@
     overflow: hidden;
 }
 
+/* scroll lock of blockScroll: !important, as unlayered application CSS (body { overflow: auto }) would win otherwise */
+body.p-overflow-hidden {
+    overflow: hidden !important;
+}
+
 .p-reset {
     margin: 0;
     padding: 0;
