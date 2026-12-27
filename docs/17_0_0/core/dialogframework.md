@@ -213,6 +213,28 @@ public void handleReturn(SelectEvent<Car> event) {
     Car car = event.getObject();
 }
 ```
+
+### Dialog closed by the user
+_dialogReturn_ is only fired when the dialog is closed with `closeDynamic`. To get notified when the dialog is closed
+without returning, i.e. with the close icon, the escape key (`closeOnEscape`), a click on the mask or the client side
+method `hide()`, use the _dialogClose_ ajax behavior event of the component that triggered the dialog.
+Exactly one of the two events is fired when a dialog is closed.
+
+```xhtml
+<p:commandButton value="View Cars" action="#{hostBean.viewCars}">
+    <p:ajax event="dialogReturn" listener="#{hostBean.handleReturn}" />
+    <p:ajax event="dialogClose" listener="#{hostBean.handleClose}" />
+</p:commandButton>
+```
+
+```java
+public void handleClose(CloseEvent event) {
+    // the dialog was closed without a result
+}
+```
+
+_dialogClose_ is fired after the dialog was hidden, it cannot be used to prevent closing the dialog.
+
 ## Remarks on Dialog Framework
 
 - Calls to DialogFramework API within a non-ajax are ignored.

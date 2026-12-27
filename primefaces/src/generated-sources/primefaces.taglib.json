@@ -4774,6 +4774,10 @@
         "dialogReturn": {
           "description": "Fired when a dialog is closed.",
           "eventClass": "org.primefaces.event.SelectEvent"
+        },
+        "dialogClose": {
+          "description": "Fired when a dialog of the dialog framework is closed by the user, without returning via closeDynamic.",
+          "eventClass": "org.primefaces.event.CloseEvent"
         }
       }
     },
@@ -5039,6 +5043,10 @@
         "dialogReturn": {
           "description": "Fired when a dialog is closed.",
           "eventClass": "org.primefaces.event.SelectEvent"
+        },
+        "dialogClose": {
+          "description": "Fired when a dialog of the dialog framework is closed by the user, without returning via closeDynamic.",
+          "eventClass": "org.primefaces.event.CloseEvent"
         }
       }
     },
@@ -14739,6 +14747,10 @@
         "dialogReturn": {
           "description": "Fires when a dialog returns a value.",
           "eventClass": "org.primefaces.event.SelectEvent"
+        },
+        "dialogClose": {
+          "description": "Fires when a dialog of the dialog framework is closed by the user, without returning via closeDynamic.",
+          "eventClass": "org.primefaces.event.CloseEvent"
         }
       }
     },

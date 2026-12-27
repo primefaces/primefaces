@@ -31,6 +31,7 @@ import org.primefaces.cdk.api.Property;
 import org.primefaces.component.api.AjaxSource;
 import org.primefaces.component.api.Confirmable;
 import org.primefaces.component.api.PrimeClientComponent;
+import org.primefaces.event.CloseEvent;
 import org.primefaces.event.SelectEvent;
 
 import jakarta.el.MethodExpression;
@@ -41,7 +42,9 @@ import jakarta.faces.event.AjaxBehaviorEvent;
 @FacesComponentBase
 @FacesBehaviorEvents({
     @FacesBehaviorEvent(name = "click", event = AjaxBehaviorEvent.class, description = "Fires when the button is clicked.", defaultEvent = true),
-    @FacesBehaviorEvent(name = "dialogReturn", event = SelectEvent.class, description = "Fired when a dialog is closed.")
+    @FacesBehaviorEvent(name = "dialogReturn", event = SelectEvent.class, description = "Fired when a dialog is closed."),
+    @FacesBehaviorEvent(name = "dialogClose", event = CloseEvent.class,
+            description = "Fired when a dialog of the dialog framework is closed by the user, without returning via closeDynamic.")
 })
 public abstract class CommandLinkBase extends HtmlCommandLink implements AjaxSource, PrimeClientComponent, Confirmable {
 

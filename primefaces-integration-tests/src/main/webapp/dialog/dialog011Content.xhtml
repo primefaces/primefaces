@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+        <title>Dialog framework close event</title>
+    </h:head>
+    <h:body>
+        <h:form id="form">
+            <p:commandButton id="close" value="Close" action="#{dialog011.close}" process="@this" />
+            <p:commandButton id="nested" value="Nested" action="#{dialog011.open}" process="@this">
+                <p:ajax event="dialogReturn" listener="#{dialog011.onDialogReturn}" update="log" />
+                <p:ajax event="dialogClose" listener="#{dialog011.onDialogClose}" update="log" />
+            </p:commandButton>
+            <h:outputText id="log" value="#{dialog011.log}" />
+        </h:form>
+    </h:body>
+</f:view>
+</html>

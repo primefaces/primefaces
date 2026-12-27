@@ -44,6 +44,8 @@ Look into [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../
     * Row variants `p-rows-striped` (list and table mode), `p-rows-gridlines`, `p-rows-sm` and `p-rows-lg` (table mode with `p:column` children), set with `panelClass` (AutoComplete, SelectOneMenu) or `styleClass` (SelectOneListbox, SelectManyMenu).
 * SelectManyMenu
     * Added `showToggleAll` property to display a checkbox that selects or unselects all items, and `showSelectionCount` property to display the number of selected items.
+* Dialog Framework
+    * Added AJAX event `dialogClose` to CommandButton, CommandLink and MenuItem, fired when the user closes the dialog without returning a value, see [Dialog Framework](/core/dialogframework.md?id=dialog-closed-by-the-user).
 * Media
     * Added `title` property (accessible name of the `object` element) and `fallback` facet (content shown when the media cannot be displayed).
 * DatePicker
