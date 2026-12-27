@@ -65,8 +65,12 @@ public class SplitButton extends SplitButtonBaseImpl {
     private String confirmationScript;
 
     public String resolveStyleClass() {
-        boolean iconBlank = LangUtils.isBlank(getIcon());
-        boolean valueBlank = getValue() == null;
+        return resolveStyleClass(getValue(), getIcon(), isDisabled());
+    }
+
+    public String resolveStyleClass(Object value, String icon, boolean disabled) {
+        boolean iconBlank = LangUtils.isBlank(icon);
+        boolean valueBlank = value == null;
         boolean modelBlank = getModel() == null;
         String styleClass = "";
 
@@ -93,7 +97,7 @@ public class SplitButton extends SplitButtonBaseImpl {
             styleClass = BUTTON_ICON_ONLY_BUTTON_CLASS;
         }
 
-        if (isDisabled()) {
+        if (disabled) {
             styleClass = styleClass + " p-state-disabled";
         }
 

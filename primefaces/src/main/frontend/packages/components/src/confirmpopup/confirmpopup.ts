@@ -151,6 +151,10 @@ export class ConfirmPopup<Cfg extends ConfirmPopupCfg = ConfirmPopupCfg> extends
                                 source.off("click").on("click", originalOnClick);
                             }
                         }
+                        else if (source.attr('type') === "button") {
+                            // #13736: regular button just execute its javascript
+                            PrimeFaces.csp.executeEvent(id ?? document.createElement("div"), js, e);
+                        }
                         else {
                             // command is ajax=false
                             if (command.prop('onclick')) {

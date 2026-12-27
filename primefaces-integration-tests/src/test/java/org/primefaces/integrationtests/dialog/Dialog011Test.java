@@ -47,7 +47,7 @@ class Dialog011Test extends AbstractPrimePageTest {
 
     @ParameterizedTest
     @Order(1)
-    @ValueSource(strings = {"button", "link", "item"})
+    @ValueSource(strings = {"button", "link", "item", "splitItem"})
     @DisplayName("Dialog Framework: #2696 dialogClose is fired when the close icon is clicked")
     void closeIcon(String source) {
         // Arrange
@@ -97,7 +97,7 @@ class Dialog011Test extends AbstractPrimePageTest {
 
     @ParameterizedTest
     @Order(4)
-    @ValueSource(strings = {"button", "link", "item"})
+    @ValueSource(strings = {"button", "link", "item", "splitItem"})
     @DisplayName("Dialog Framework: #2696 closeDynamic only fires dialogReturn")
     void closeDynamic(String source) {
         // Arrange

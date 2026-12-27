@@ -121,4 +121,7 @@ public abstract class SplitButtonBase extends HtmlCommandButton implements AjaxS
             allowedValues = {"small", "large"})
     public abstract String getSize();
 
+    @Property(defaultValue = "false", description = "If true, the first rendered menu item is used as the default command and is not shown in the menu."
+            + " It provides the value, icon, title, disabled state and command of the button.")
+    public abstract boolean isFirstItemAsDefault();
 }

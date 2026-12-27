@@ -77,7 +77,7 @@ public class ConfirmBehavior extends ConfirmBehaviorBaseImpl {
         String noButtonLabel = JSONObject.quote(getNoButtonLabel());
         String noButtonIcon = JSONObject.quote(getNoButtonIcon());
 
-        source = (source == null) ? component.getClientId(context) : source;
+        source = (source == null) ? behaviorContext.getSourceId() : source;
 
         if (component instanceof Confirmable confirmable1) {
             String sourceProperty = (source == null || "this".equals(source)) ? "source:this" : "source:\"" + source + "\"";

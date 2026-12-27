@@ -99,12 +99,8 @@ public class MenuItemAwareRenderer<T extends UIComponent> extends OutcomeTargetR
         ResponseWriter writer = context.getResponseWriter();
         setConfirmationScript(context, menuitem);
 
-        String onclick = menuitem.getOnclick();
-        boolean isLink = isMenuItemLink(context, source, menuitem);
-        boolean isSubmitting = isMenuItemSubmitting(context, source, menuitem);
-
         //GET
-        if (isLink) {
+        if (isMenuItemLink(context, source, menuitem)) {
             String targetURL = getTargetURL(context, (UIOutcomeTarget) menuitem);
             writer.writeAttribute("href", targetURL, null);
 
@@ -117,7 +113,32 @@ public class MenuItemAwareRenderer<T extends UIComponent> extends OutcomeTargetR
             writer.writeAttribute("href", "#", null);
         }
 
-        if (isSubmitting) {
+        String onclick = buildMenuItemOnclick(context, source, menuitem);
+        if (onclick != null) {
+            if (menuitem.requiresConfirmation()) {
+                writer.writeAttribute("data-pfconfirmcommand", onclick, null);
+                writer.writeAttribute("onclick", menuitem.getConfirmationScript(), "onclick");
+            }
+            else {
+                writer.writeAttribute("onclick", onclick, null);
+            }
+        }
+
+        encodeDialogBehaviors(context, menuitem);
+    }
+
+    /**
+     * Builds the script which executes the command of the menu item, including its own <code>onclick</code>.
+     *
+     * @param context the FacesContext
+     * @param source the menu component
+     * @param menuitem the menu item
+     * @return the script or <code>null</code> if there is nothing to execute
+     */
+    protected String buildMenuItemOnclick(FacesContext context, UIComponent source, MenuItem menuitem) {
+        String onclick = menuitem.getOnclick();
+
+        if (isMenuItemSubmitting(context, source, menuitem)) {
             String menuClientId = source.getClientId(context);
             UIForm form = ComponentTraversalUtils.closestForm(source);
             if (form == null) {
@@ -145,22 +166,18 @@ public class MenuItemAwareRenderer<T extends UIComponent> extends OutcomeTargetR
                         : buildNonAjaxRequest(context, ((UIComponent) menuitem), form, ((UIComponent) menuitem).getClientId(context), true);
             }
 
-            if (isLink) {
+            if (isMenuItemLink(context, source, menuitem)) {
                 // allow CTRL+CLICK link to open new tab
                 command = "if(PF.metaKey(event)){return true};" + command;
             }
             onclick = (onclick == null) ? command : onclick + ";" + command;
         }
 
-        if (onclick != null) {
-            if (menuitem.requiresConfirmation()) {
-                writer.writeAttribute("data-pfconfirmcommand", onclick, null);
-                writer.writeAttribute("onclick", menuitem.getConfirmationScript(), "onclick");
-            }
-            else {
-                writer.writeAttribute("onclick", onclick, null);
-            }
-        }
+        return onclick;
+    }
+
+    protected void encodeDialogBehaviors(FacesContext context, MenuItem menuitem) throws IOException {
+        ResponseWriter writer = context.getResponseWriter();
 
         if (menuitem instanceof DialogReturnAware) {
             List<ClientBehaviorContext.Parameter> behaviorParams = new ArrayList<>(1);
@@ -231,6 +248,10 @@ public class MenuItemAwareRenderer<T extends UIComponent> extends OutcomeTargetR
     }
 
     protected void setConfirmationScript(FacesContext context, MenuItem item) {
+        setConfirmationScript(context, item, item.getClientId());
+    }
+
+    protected void setConfirmationScript(FacesContext context, MenuItem item, String sourceId) {
         if (item instanceof ClientBehaviorHolder holder) {
             Map<String, List<ClientBehavior>> behaviors = holder.getClientBehaviors();
             List<ClientBehavior> clickBehaviors = (behaviors == null) ? null : behaviors.get("click");
@@ -240,7 +261,7 @@ public class MenuItemAwareRenderer<T extends UIComponent> extends OutcomeTargetR
                     ClientBehavior clientBehavior = clickBehaviors.get(i);
                     if (clientBehavior instanceof ConfirmBehavior) {
                         ClientBehaviorContext cbc = ClientBehaviorContext.createClientBehaviorContext(
-                                context, (UIComponent) item, "click", item.getClientId(), Collections.emptyList());
+                                context, (UIComponent) item, "click", sourceId, Collections.emptyList());
                         clientBehavior.getScript(cbc);
                         break;
                     }

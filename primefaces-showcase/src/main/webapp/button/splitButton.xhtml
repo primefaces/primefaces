@@ -53,6 +53,13 @@
                 <p:splitButton value="Save" model="#{buttonView.model}" action="#{buttonView.save}"
                                    update="messages" icon="pi pi-save"/>
 
+                <h5>First Item as Default</h5>
+                <p:splitButton firstItemAsDefault="true">
+                    <p:menuitem value="Save" action="#{buttonView.save}" update="messages" icon="pi pi-save"/>
+                    <p:menuitem value="Update" action="#{buttonView.update}" update="messages" icon="pi pi-refresh"/>
+                    <p:menuitem value="Delete" action="#{buttonView.delete}" ajax="false" icon="pi pi-times"/>
+                </p:splitButton>
+
                 <h5>Advanced</h5>
                 <p:splitButton value="Save" action="#{buttonView.save}" update="messages" icon="pi pi-save"
                                filter="true" filterMatchMode="startsWith">

@@ -16,6 +16,27 @@ requests as well as regular navigation to an external url.
     <p:menuitem value="Homepage" url="http://www.primefaces.org" icon="pi pi-external-link"/>
 </p:splitButton>
 ```
+
+## First Item as Default
+By default the button has its own command. Set `firstItemAsDefault="true"` to use the first menu item instead, e.g. when
+the available commands depend on the state of the page. The first rendered item provides the value, icon, title, disabled
+state and command of the button and is not shown in the menu.
+
+```xhtml
+<p:splitButton firstItemAsDefault="true">
+    <p:menuitem value="Publish" action="#{buttonBean.publish}" update="messages" rendered="#{buttonBean.publishable}"/>
+    <p:menuitem value="Save" action="#{buttonBean.save}" update="messages" icon="pi pi-save"/>
+    <p:menuitem value="Delete" action="#{buttonBean.delete}" update="messages" icon="pi pi-times"/>
+</p:splitButton>
+```
+
+* The command related attributes of the SplitButton itself, like `value`, `icon`, `action`, `update` and `onclick`, are ignored.
+They are only used when there is no menu item.
+* If the first item is disabled, the button is disabled, the other items are still available in the menu.
+* The dropdown button is not rendered when there is only one item.
+* Items in a `p:submenu` and items of a `model` are supported, items with custom content are never used as default.
+* `p:confirm` and the dialog framework events of the item work as usual.
+
 ## Client Side API
 Component: `PrimeFaces.component.SplitButton`
 

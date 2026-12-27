@@ -22,6 +22,12 @@
                     <p:ajax event="dialogClose" listener="#{dialog011.onDialogClose}" update="log" />
                 </p:menuitem>
             </p:menu>
+            <p:splitButton firstItemAsDefault="true">
+                <p:menuitem id="splitItem" value="Split item" action="#{dialog011.open}" process="@this">
+                    <p:ajax event="dialogReturn" listener="#{dialog011.onDialogReturn}" update="log" />
+                    <p:ajax event="dialogClose" listener="#{dialog011.onDialogClose}" update="log" />
+                </p:menuitem>
+            </p:splitButton>
             <h:outputText id="log" value="#{dialog011.log}" />
         </h:form>
     </h:body>
