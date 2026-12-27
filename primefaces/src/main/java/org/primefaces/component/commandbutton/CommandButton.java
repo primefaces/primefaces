@@ -51,6 +51,9 @@ public class CommandButton extends CommandButtonBaseImpl implements DialogReturn
         if (isDialogReturnEvent(event, context)) {
             queueDialogReturnEvent(event, context, this, super::queueEvent);
         }
+        else if (isDialogCloseEvent(event, context)) {
+            queueDialogCloseEvent(event, this, super::queueEvent);
+        }
         else {
             super.queueEvent(event);
         }

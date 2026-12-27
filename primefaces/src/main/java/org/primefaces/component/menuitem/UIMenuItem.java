@@ -68,6 +68,9 @@ public class UIMenuItem extends UIMenuItemBaseImpl implements DialogReturnAware 
         if (isDialogReturnEvent(e, context)) {
             queueDialogReturnEvent(e, context, this, super::queueEvent);
         }
+        else if (isDialogCloseEvent(e, context)) {
+            queueDialogCloseEvent(e, this, super::queueEvent);
+        }
         else {
             super.queueEvent(e);
         }

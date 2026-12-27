@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head />
+    <h:body>
+        <h:form id="form">
+            <p:commandButton id="button" value="Button" action="#{dialog011.open}" process="@this">
+                <p:ajax event="dialogReturn" listener="#{dialog011.onDialogReturn}" update="log" />
+                <p:ajax event="dialogClose" listener="#{dialog011.onDialogClose}" update="log" />
+            </p:commandButton>
+            <p:commandLink id="link" value="Link" action="#{dialog011.open}" process="@this">
+                <p:ajax event="dialogReturn" listener="#{dialog011.onDialogReturn}" update="log" />
+                <p:ajax event="dialogClose" listener="#{dialog011.onDialogClose}" update="log" />
+            </p:commandLink>
+            <p:commandButton id="noEvents" value="No events" action="#{dialog011.open}" process="@this" />
+            <p:menu>
+                <p:menuitem id="item" value="Item" action="#{dialog011.open}" process="@this">
+                    <p:ajax event="dialogReturn" listener="#{dialog011.onDialogReturn}" update="log" />
+                    <p:ajax event="dialogClose" listener="#{dialog011.onDialogClose}" update="log" />
+                </p:menuitem>
+            </p:menu>
+            <h:outputText id="log" value="#{dialog011.log}" />
+        </h:form>
+    </h:body>
+</f:view>
+</html>

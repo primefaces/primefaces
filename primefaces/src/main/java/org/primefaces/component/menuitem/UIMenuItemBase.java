@@ -32,6 +32,7 @@ import org.primefaces.component.api.AjaxSource;
 import org.primefaces.component.api.DialogReturnAware;
 import org.primefaces.component.api.StyleAware;
 import org.primefaces.component.api.UIOutcomeTarget;
+import org.primefaces.event.CloseEvent;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.model.menu.MenuItem;
 import org.primefaces.util.Callbacks;
@@ -45,7 +46,9 @@ import jakarta.faces.event.AjaxBehaviorEvent;
 @FacesComponentBase
 @FacesBehaviorEvents({
     @FacesBehaviorEvent(name = "click", event = AjaxBehaviorEvent.class, description = "Fires when menu item is clicked.", defaultEvent = true),
-    @FacesBehaviorEvent(name = DialogReturnAware.EVENT_DIALOG_RETURN, event = SelectEvent.class, description = "Fires when a dialog returns a value.")
+    @FacesBehaviorEvent(name = DialogReturnAware.EVENT_DIALOG_RETURN, event = SelectEvent.class, description = "Fires when a dialog returns a value."),
+    @FacesBehaviorEvent(name = DialogReturnAware.EVENT_DIALOG_CLOSE, event = CloseEvent.class,
+            description = "Fires when a dialog of the dialog framework is closed by the user, without returning via closeDynamic.")
 })
 public abstract class UIMenuItemBase extends UICommand implements AjaxSource, UIOutcomeTarget, MenuItem,
         StyleAware {

@@ -170,6 +170,12 @@ public class MenuItemAwareRenderer<T extends UIComponent> extends OutcomeTargetR
             if (dialogReturnBehavior != null) {
                 writer.writeAttribute(DialogReturnAware.ATTRIBUTE_DIALOG_RETURN_SCRIPT, dialogReturnBehavior, null);
             }
+
+            String dialogCloseBehavior = getEventBehaviors(context, (ClientBehaviorHolder) menuitem, DialogReturnAware.EVENT_DIALOG_CLOSE,
+                    behaviorParams);
+            if (dialogCloseBehavior != null) {
+                writer.writeAttribute(DialogReturnAware.ATTRIBUTE_DIALOG_CLOSE_SCRIPT, dialogCloseBehavior, null);
+            }
         }
     }
 

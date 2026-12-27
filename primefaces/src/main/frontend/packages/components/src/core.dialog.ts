@@ -23,6 +23,7 @@ export class DialogHandler {
     openDialog(cfg: PrimeFaces.hook.dialog.DialogConfiguration): void {
         var rootWindow = this.findRootWindow(),
             dialogId = cfg.sourceComponentId + '_dlg';
+        const dialogHandler = this;
 
         if (rootWindow.document.getElementById(dialogId)) {
             return;
@@ -222,6 +223,12 @@ export class DialogHandler {
                             }
                         }
 
+                        // closeDialog marks the dialog and calls dialogReturn, otherwise the user closed it (close icon, escape, mask).
+                        // This function was created by the window of the source component, it is closed if its frame was removed.
+                        if (!this.jq.attr('data-queuedforremoval') && !window.closed) {
+                            dialogHandler.callSourceBehavior(window, cfg.sourceRef, cfg.sourceComponentId, 'dialogClose', {});
+                        }
+
                         const $dialogComponent = this,
                             dialogFrame = this.content.children('iframe');
 
@@ -314,7 +321,6 @@ export class DialogHandler {
         const dlgsLength = dlgs.length;
         const dlg = dlgs.eq(dlgsLength - 1);
         const parentDlg = dlgsLength > 1 ? dlgs.eq(dlgsLength - 2) : null;
-        let dialogReturnBehavior: PrimeFaces.component.Behavior | undefined = undefined;
         let windowContext: Window | null | undefined = null;
 
         const dlgComponent = rootWindow.PF(dlg.attr('data-p-ref') ?? "") as PrimeFaces.Component<"Dialog"> | undefined;
@@ -346,45 +352,63 @@ export class DialogHandler {
             }
         }
 
+        this.callSourceBehavior(windowContext, sourceRef, sourceComponentId, 'dialogReturn', {
+            params: [
+                { name: sourceComponentId + '_pfdlgcid', value: cfg.pfdlgcid }
+            ]
+        });
+
+        dlgComponent.hide();
+    }
+
+    /**
+     * Calls the behavior of the component that opened a dialog, if it has a behavior for the given event.
+     * @param sourceWindow Window that contains the component that opened the dialog.
+     * @param sourceRef Name of the client side component that opened the dialog, if it has one.
+     * @param sourceComponentId Client ID of the component that opened the dialog.
+     * @param event Name of the event, i.e. `dialogReturn` or `dialogClose`.
+     * @param ext Additional options for the AJAX request of the behavior.
+     */
+    private callSourceBehavior(
+        sourceWindow: Window | null | undefined,
+        sourceRef: string | undefined,
+        sourceComponentId: string | undefined,
+        event: "dialogReturn" | "dialogClose",
+        ext: Partial<PrimeFaces.ajax.ConfigurationExtender>
+    ): void {
+        let behavior: PrimeFaces.component.Behavior | undefined = undefined;
+
         if (sourceRef) {
-            const sourceComponent = windowContext?.PF(sourceRef);
-            dialogReturnBehavior = sourceComponent?.cfg.behaviors?.['dialogReturn'];
+            const sourceComponent = sourceWindow?.PF(sourceRef);
+            behavior = sourceComponent?.cfg.behaviors?.[event];
         }
         else if (sourceComponentId) {
-            const sourceComponent = windowContext?.document.getElementById(sourceComponentId);
-            const dialogReturnBehaviorStr = sourceComponent ? $(sourceComponent).data('dialogreturn') : "";
-            if (dialogReturnBehaviorStr) {
-                const dialogFunction = '(function(ext){this.' + dialogReturnBehaviorStr + '})';
-                const nonceValue = windowContext?.PrimeFaces.csp.NONCE_VALUE;
-                if (nonceValue && windowContext) {
-                    dialogReturnBehavior = PrimeFaces.csp.evalResult(dialogFunction, nonceValue, windowContext) as PrimeFaces.component.Behavior | undefined;
+            const sourceComponent = sourceWindow?.document.getElementById(sourceComponentId);
+            const behaviorStr = sourceComponent ? $(sourceComponent).data(event.toLowerCase()) : "";
+            if (behaviorStr) {
+                const behaviorFunction = '(function(ext){this.' + behaviorStr + '})';
+                const nonceValue = sourceWindow?.PrimeFaces.csp.NONCE_VALUE;
+                if (nonceValue && sourceWindow) {
+                    behavior = PrimeFaces.csp.evalResult(behaviorFunction, nonceValue, sourceWindow) as PrimeFaces.component.Behavior | undefined;
                 }
                 else {
-                    dialogReturnBehavior = windowContext?.eval(dialogFunction) as PrimeFaces.component.Behavior | undefined;
+                    behavior = sourceWindow?.eval(behaviorFunction) as PrimeFaces.component.Behavior | undefined;
                 }
             }
         }
 
-        if (dialogReturnBehavior) {
-            var ext = {
-                params: [
-                    { name: sourceComponentId + '_pfdlgcid', value: cfg.pfdlgcid }
-                ]
-            };
-
+        if (behavior) {
             // TODO Possible issue: All other behaviors are called with the component
             // as the "this context". Only here are we passing "window" instead, which
             // does not type check and may also be confusing for users. We should
             // change the following line as follows, then the @ts-expect-error
             // can also be removed.
             //
-            // dialogReturnBehavior.call(dlgComponent, ext);
+            // behavior.call(dlgComponent, ext);
 
             // @ts-expect-error See comment above.
-            dialogReturnBehavior.call(windowContext, ext);
+            behavior.call(sourceWindow, ext);
         }
-
-        dlgComponent.hide();
     }
 
     /**

@@ -23,6 +23,7 @@
  */
 package org.primefaces.component.api;
 
+import org.primefaces.event.CloseEvent;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.util.Constants;
 
@@ -38,6 +39,8 @@ public interface DialogReturnAware {
 
     String EVENT_DIALOG_RETURN = "dialogReturn";
     String ATTRIBUTE_DIALOG_RETURN_SCRIPT = "data-dialogreturn";
+    String EVENT_DIALOG_CLOSE = "dialogClose";
+    String ATTRIBUTE_DIALOG_CLOSE_SCRIPT = "data-dialogclose";
 
     default boolean isDialogReturnEvent(FacesEvent event, FacesContext context) {
         if (event instanceof AjaxBehaviorEvent) {
@@ -45,6 +48,16 @@ public interface DialogReturnAware {
             String eventName = params.get(Constants.RequestParams.PARTIAL_BEHAVIOR_EVENT_PARAM);
 
             return EVENT_DIALOG_RETURN.equals(eventName);
+        }
+        return false;
+    }
+
+    default boolean isDialogCloseEvent(FacesEvent event, FacesContext context) {
+        if (event instanceof AjaxBehaviorEvent) {
+            Map<String, String> params = context.getExternalContext().getRequestParameterMap();
+            String eventName = params.get(Constants.RequestParams.PARTIAL_BEHAVIOR_EVENT_PARAM);
+
+            return EVENT_DIALOG_CLOSE.equals(eventName);
         }
         return false;
     }
@@ -58,5 +71,12 @@ public interface DialogReturnAware {
         session.remove(dcid);
 
         queueEvent.accept(new SelectEvent<>(source, behaviorEvent.getBehavior(), selectedValue));
+    }
+
+    default void queueDialogCloseEvent(FacesEvent event, UIComponent source, Consumer<FacesEvent> queueEvent) {
+        CloseEvent closeEvent = new CloseEvent(source, ((AjaxBehaviorEvent) event).getBehavior());
+        closeEvent.setPhaseId(event.getPhaseId());
+
+        queueEvent.accept(closeEvent);
     }
 }
