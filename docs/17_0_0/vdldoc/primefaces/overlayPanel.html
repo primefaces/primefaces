@@ -85,7 +85,7 @@
                             <td class="colFirst">Component Type</td><td class="colLast"><code>org.primefaces.component.OverlayPanel</code></td>
                         </tr>
                         <tr class="altColor">
-                            <td class="colFirst">Handler Class</td><td class="colLast"><i>None</i></td>
+                            <td class="colFirst">Handler Class</td><td class="colLast"><code>org.primefaces.cdk.api.component.PrimeComponentHandler</code></td>
                         </tr>
                         <tr class="rowColor">
                             <td class="colFirst">Renderer Type</td><td class="colLast"><code>org.primefaces.component.OverlayPanelRenderer</code></td>
@@ -143,109 +143,115 @@
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">When true, overlay panel content is cached.Default is true.</td>
                         </tr>
-                        <tr id="collision" class="rowColor">
+                        <tr id="class" class="rowColor">
+                            <td class="colFirst"><a href="#class"><code>class</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of the component.</td>
+                        </tr>
+                        <tr id="collision" class="altColor">
                             <td class="colFirst"><a href="#collision"><code>collision</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">When the overlay panel collides with the viewport, it will be repositioned.Default is flip.</td>
                         </tr>
-                        <tr id="dismissable" class="altColor">
+                        <tr id="dismissable" class="rowColor">
                             <td class="colFirst"><a href="#dismissable"><code>dismissable</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">When true, overlay panel can be dismissed by clicking outside of it.Default is true.</td>
                         </tr>
-                        <tr id="dynamic" class="rowColor">
+                        <tr id="dynamic" class="altColor">
                             <td class="colFirst"><a href="#dynamic"><code>dynamic</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">When true, overlay panel content is loaded dynamically.Default is false.</td>
                         </tr>
-                        <tr id="for" class="altColor">
+                        <tr id="for" class="rowColor">
                             <td class="colFirst"><a href="#for"><code>for</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Target component to attach overlay panel to.</td>
                         </tr>
-                        <tr id="hideEvent" class="rowColor">
+                        <tr id="hideEvent" class="altColor">
                             <td class="colFirst"><a href="#hideEvent"><code>hideEvent</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Event name to hide the overlay panel.Default is click.</td>
                         </tr>
-                        <tr id="id" class="altColor">
+                        <tr id="id" class="rowColor">
                             <td class="colFirst"><a href="#id"><code>id</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Unique identifier of the component in a namingContainer.Default is generated.</td>
                         </tr>
-                        <tr id="modal" class="rowColor">
+                        <tr id="modal" class="altColor">
                             <td class="colFirst"><a href="#modal"><code>modal</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">When true, overlay panel is displayed as modal.Default is false.</td>
                         </tr>
-                        <tr id="my" class="altColor">
+                        <tr id="my" class="rowColor">
                             <td class="colFirst"><a href="#my"><code>my</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Position of the overlay panel relative to the target.Default is left top.</td>
                         </tr>
-                        <tr id="onHide" class="rowColor">
+                        <tr id="onHide" class="altColor">
                             <td class="colFirst"><a href="#onHide"><code>onHide</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Client-side callback to execute when overlay panel is hidden.</td>
                         </tr>
-                        <tr id="onShow" class="altColor">
+                        <tr id="onShow" class="rowColor">
                             <td class="colFirst"><a href="#onShow"><code>onShow</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Client-side callback to execute when overlay panel is shown.</td>
                         </tr>
-                        <tr id="ref" class="rowColor">
+                        <tr id="ref" class="altColor">
                             <td class="colFirst"><a href="#ref"><code>ref</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Name of the client side component, e.g. to access it via PF('name').Default is generated ('pf_' + componentClientId).</td>
                         </tr>
-                        <tr id="rendered" class="altColor">
+                        <tr id="rendered" class="rowColor">
                             <td class="colFirst"><a href="#rendered"><code>rendered</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Boolean value to specify the rendering of the component, when set to false component will not be rendered.Default is true.</td>
                         </tr>
-                        <tr id="showCloseIcon" class="rowColor">
+                        <tr id="showCloseIcon" class="altColor">
                             <td class="colFirst"><a href="#showCloseIcon"><code>showCloseIcon</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">When true, displays a close icon.Default is false.</td>
                         </tr>
-                        <tr id="showDelay" class="altColor">
+                        <tr id="showDelay" class="rowColor">
                             <td class="colFirst"><a href="#showDelay"><code>showDelay</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Integer</code>)
                     </td><td class="colLast">Delay in milliseconds before showing the overlay panel.Default is 0.</td>
                         </tr>
-                        <tr id="showEvent" class="rowColor">
+                        <tr id="showEvent" class="altColor">
                             <td class="colFirst"><a href="#showEvent"><code>showEvent</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Event name to show the overlay panel.Default is click.</td>
                         </tr>
-                        <tr id="style" class="altColor">
+                        <tr id="style" class="rowColor">
                             <td class="colFirst"><a href="#style"><code>style</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Inline style of the component.</td>
                         </tr>
-                        <tr id="styleClass" class="rowColor">
+                        <tr id="styleClass" class="altColor">
                             <td class="colFirst"><a href="#styleClass"><code>styleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Style class of the component.</td>
                         </tr>
-                        <tr id="widgetVar" class="altColor">
+                        <tr id="widgetVar" class="rowColor">
                             <td class="colFirst"><a href="#widgetVar"><code>widgetVar</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)

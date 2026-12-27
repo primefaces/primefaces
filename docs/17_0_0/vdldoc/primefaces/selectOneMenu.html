@@ -85,7 +85,7 @@
                             <td class="colFirst">Component Type</td><td class="colLast"><code>org.primefaces.component.SelectOneMenu</code></td>
                         </tr>
                         <tr class="altColor">
-                            <td class="colFirst">Handler Class</td><td class="colLast"><i>None</i></td>
+                            <td class="colFirst">Handler Class</td><td class="colLast"><code>org.primefaces.cdk.api.component.PrimeComponentHandler</code></td>
                         </tr>
                         <tr class="rowColor">
                             <td class="colFirst">Renderer Type</td><td class="colLast"><code>org.primefaces.component.SelectOneMenuRenderer</code></td>
@@ -155,215 +155,227 @@
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Defines if filtering would be case sensitive.Default is false.</td>
                         </tr>
-                        <tr id="converter" class="rowColor">
+                        <tr id="class" class="rowColor">
+                            <td class="colFirst"><a href="#class"><code>class</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Specifies one or more CSS class names for an element.</td>
+                        </tr>
+                        <tr id="converter" class="altColor">
                             <td class="colFirst"><a href="#converter"><code>converter</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>jakarta.faces.convert.Converter</code>)
                     </td><td class="colLast">EL expression resolves to a converter instance or literal converter ID defining a component converter.</td>
                         </tr>
-                        <tr id="converterMessage" class="altColor">
+                        <tr id="converterMessage" class="rowColor">
                             <td class="colFirst"><a href="#converterMessage"><code>converterMessage</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast"><i>No Description</i></td>
                         </tr>
-                        <tr id="dir" class="rowColor">
+                        <tr id="dir" class="altColor">
                             <td class="colFirst"><a href="#dir"><code>dir</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Direction indication for text that does not inherit directionality.Default is ltr.</td>
                         </tr>
-                        <tr id="disabled" class="altColor">
+                        <tr id="disabled" class="rowColor">
                             <td class="colFirst"><a href="#disabled"><code>disabled</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Specifies that an element should be disabled.Default is false.</td>
                         </tr>
-                        <tr id="disabledClass" class="rowColor">
+                        <tr id="disabledClass" class="altColor">
                             <td class="colFirst"><a href="#disabledClass"><code>disabledClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast"><i>No Description</i></td>
                         </tr>
-                        <tr id="dynamic" class="altColor">
+                        <tr id="dynamic" class="rowColor">
                             <td class="colFirst"><a href="#dynamic"><code>dynamic</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Defines if dynamic loading is enabled for the element's panel. If the value is "true", the overlay is not rendered on page load to improve performance.Default is false.</td>
                         </tr>
-                        <tr id="editable" class="rowColor">
+                        <tr id="editable" class="altColor">
                             <td class="colFirst"><a href="#editable"><code>editable</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">When true, allows the user to edit the dropdown value by typing directly into the input field.Default is false.</td>
                         </tr>
-                        <tr id="enabledClass" class="altColor">
+                        <tr id="enabledClass" class="rowColor">
                             <td class="colFirst"><a href="#enabledClass"><code>enabledClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast"><i>No Description</i></td>
                         </tr>
-                        <tr id="filter" class="rowColor">
+                        <tr id="filter" class="altColor">
                             <td class="colFirst"><a href="#filter"><code>filter</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Displays an input filter for the list.Default is false.</td>
                         </tr>
-                        <tr id="filterFunction" class="altColor">
+                        <tr id="filterFunction" class="rowColor">
                             <td class="colFirst"><a href="#filterFunction"><code>filterFunction</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Client side function to use in custom filterMatchMode.</td>
                         </tr>
-                        <tr id="filterMatchMode" class="rowColor">
+                        <tr id="filterMatchMode" class="altColor">
                             <td class="colFirst"><a href="#filterMatchMode"><code>filterMatchMode</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Match mode for filtering, valid values are startsWith (default), contains, endsWith and custom.</td>
                         </tr>
-                        <tr id="filterNormalize" class="altColor">
+                        <tr id="filterNormalize" class="rowColor">
                             <td class="colFirst"><a href="#filterNormalize"><code>filterNormalize</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Defines if filtering would be done using normalized values (accents will be removed from characters).Default is false.</td>
                         </tr>
-                        <tr id="filterPlaceholder" class="rowColor">
+                        <tr id="filterPlaceholder" class="altColor">
                             <td class="colFirst"><a href="#filterPlaceholder"><code>filterPlaceholder</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Watermark displayed in the filter input field before the user enters a value.</td>
                         </tr>
-                        <tr id="group" class="altColor">
+                        <tr id="group" class="rowColor">
                             <td class="colFirst"><a href="#group"><code>group</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast"><i>No Description</i></td>
                         </tr>
-                        <tr id="height" class="rowColor">
+                        <tr id="height" class="altColor">
                             <td class="colFirst"><a href="#height"><code>height</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Defines the height of the scrollable area.Default is 200.</td>
                         </tr>
-                        <tr id="hideNoSelectionOption" class="altColor">
+                        <tr id="hideNoSelectionOption" class="rowColor">
                             <td class="colFirst"><a href="#hideNoSelectionOption"><code>hideNoSelectionOption</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Flag indicating that, if this component is activated by the user, The "no selection option", if any, must be hidden.Default is false.</td>
                         </tr>
-                        <tr id="id" class="rowColor">
+                        <tr id="id" class="altColor">
                             <td class="colFirst"><a href="#id"><code>id</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Unique identifier of the component in a namingContainer.Default is generated.</td>
                         </tr>
-                        <tr id="immediate" class="altColor">
+                        <tr id="immediate" class="rowColor">
                             <td class="colFirst"><a href="#immediate"><code>immediate</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">When set true, process validations logic is executed at apply request values phase for this component.Default is false.</td>
                         </tr>
-                        <tr id="label" class="rowColor">
+                        <tr id="label" class="altColor">
                             <td class="colFirst"><a href="#label"><code>label</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">User presentable name used in conjuction with 'alwaysDisplayLabel' to display instead of selected item.</td>
                         </tr>
-                        <tr id="labelTemplate" class="altColor">
+                        <tr id="labelTemplate" class="rowColor">
                             <td class="colFirst"><a href="#labelTemplate"><code>labelTemplate</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Displays label of the element in a custom template. Valid placeholder is {0}.</td>
                         </tr>
-                        <tr id="lang" class="rowColor">
+                        <tr id="lang" class="altColor">
                             <td class="colFirst"><a href="#lang"><code>lang</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast"><i>No Description</i></td>
                         </tr>
-                        <tr id="maxlength" class="altColor">
+                        <tr id="maxlength" class="rowColor">
                             <td class="colFirst"><a href="#maxlength"><code>maxlength</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Integer</code>)
                     </td><td class="colLast">Maximum number of characters that may be entered in this field.Default is Integer.MAX_VALUE.</td>
                         </tr>
-                        <tr id="onblur" class="rowColor">
+                        <tr id="onblur" class="altColor">
                             <td class="colFirst"><a href="#onblur"><code>onblur</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Fires when an element loses focus.</td>
                         </tr>
-                        <tr id="onchange" class="altColor">
+                        <tr id="onchange" class="rowColor">
                             <td class="colFirst"><a href="#onchange"><code>onchange</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Fires when the value of an element has been changed.</td>
                         </tr>
-                        <tr id="onclick" class="rowColor">
+                        <tr id="onclick" class="altColor">
                             <td class="colFirst"><a href="#onclick"><code>onclick</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Fires when a mouse click on the element.</td>
                         </tr>
-                        <tr id="ondblclick" class="altColor">
+                        <tr id="ondblclick" class="rowColor">
                             <td class="colFirst"><a href="#ondblclick"><code>ondblclick</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Fires when a mouse double-click on the element.</td>
                         </tr>
-                        <tr id="onfocus" class="rowColor">
+                        <tr id="onfocus" class="altColor">
                             <td class="colFirst"><a href="#onfocus"><code>onfocus</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Fires when an element gets focus.</td>
                         </tr>
-                        <tr id="onkeydown" class="altColor">
+                        <tr id="onkeydown" class="rowColor">
                             <td class="colFirst"><a href="#onkeydown"><code>onkeydown</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Fires when a user is pressing a key.</td>
                         </tr>
-                        <tr id="onkeypress" class="rowColor">
+                        <tr id="onkeypress" class="altColor">
                             <td class="colFirst"><a href="#onkeypress"><code>onkeypress</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Fires when a user presses a key.</td>
                         </tr>
-                        <tr id="onkeyup" class="altColor">
+                        <tr id="onkeyup" class="rowColor">
                             <td class="colFirst"><a href="#onkeyup"><code>onkeyup</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Fires when a user releases a key.</td>
                         </tr>
-                        <tr id="onmousedown" class="rowColor">
+                        <tr id="onmousedown" class="altColor">
                             <td class="colFirst"><a href="#onmousedown"><code>onmousedown</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Fires when a mouse button is pressed down on an element.</td>
                         </tr>
-                        <tr id="onmousemove" class="altColor">
+                        <tr id="onmousemove" class="rowColor">
                             <td class="colFirst"><a href="#onmousemove"><code>onmousemove</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Fires when the mouse pointer is moving while it is over an element.</td>
                         </tr>
-                        <tr id="onmouseout" class="rowColor">
+                        <tr id="onmouseout" class="altColor">
                             <td class="colFirst"><a href="#onmouseout"><code>onmouseout</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Fires when the mouse pointer moves out of an element.</td>
                         </tr>
-                        <tr id="onmouseover" class="altColor">
+                        <tr id="onmouseover" class="rowColor">
                             <td class="colFirst"><a href="#onmouseover"><code>onmouseover</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Fires when the mouse pointer moves onto an element.</td>
                         </tr>
-                        <tr id="onmouseup" class="rowColor">
+                        <tr id="onmouseup" class="altColor">
                             <td class="colFirst"><a href="#onmouseup"><code>onmouseup</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Fires when a mouse button is released over an element.</td>
+                        </tr>
+                        <tr id="panelClass" class="rowColor">
+                            <td class="colFirst"><a href="#panelClass"><code>panelClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of the dropdown panel container element.</td>
                         </tr>
                         <tr id="panelStyle" class="altColor">
                             <td class="colFirst"><a href="#panelStyle"><code>panelStyle</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
@@ -375,7 +387,7 @@
                             <td class="colFirst"><a href="#panelStyleClass"><code>panelStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-                    </td><td class="colLast">Style class of the dropdown panel container element.</td>
+                    </td><td class="colLast">Style class of the dropdown panel container element. Relocated to panelClass.</td>
                         </tr>
                         <tr id="placeholder" class="altColor">
                             <td class="colFirst"><a href="#placeholder"><code>placeholder</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>

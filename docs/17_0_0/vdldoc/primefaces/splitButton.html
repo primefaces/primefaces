@@ -85,7 +85,7 @@
                             <td class="colFirst">Component Type</td><td class="colLast"><code>org.primefaces.component.SplitButton</code></td>
                         </tr>
                         <tr class="altColor">
-                            <td class="colFirst">Handler Class</td><td class="colLast"><i>None</i></td>
+                            <td class="colFirst">Handler Class</td><td class="colLast"><code>org.primefaces.cdk.api.component.PrimeComponentHandler</code></td>
                         </tr>
                         <tr class="rowColor">
                             <td class="colFirst">Renderer Type</td><td class="colLast"><code>org.primefaces.component.SplitButtonRenderer</code></td>
@@ -161,143 +161,155 @@
                                 (<i>must evaluate to </i><code>jakarta.faces.component.UIComponent</code>)
                     </td><td class="colLast">An EL expression referring to a server side UIComponent instance in a backing bean.Default is generated.</td>
                         </tr>
-                        <tr id="delay" class="altColor">
+                        <tr id="class" class="altColor">
+                            <td class="colFirst"><a href="#class"><code>class</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Specifies one or more CSS class names for an element.</td>
+                        </tr>
+                        <tr id="delay" class="rowColor">
                             <td class="colFirst"><a href="#delay"><code>delay</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">If less than delay milliseconds elapses between calls to request() only the most recent one is sent and all other requests are discarded. If this option is not specified, or if the value of delay is the literal string 'none' without the quotes, no delay is used.</td>
                         </tr>
-                        <tr id="dir" class="rowColor">
+                        <tr id="dir" class="altColor">
                             <td class="colFirst"><a href="#dir"><code>dir</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Direction indication for text that does not inherit directionality.</td>
                         </tr>
-                        <tr id="disabled" class="altColor">
+                        <tr id="disabled" class="rowColor">
                             <td class="colFirst"><a href="#disabled"><code>disabled</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Specifies that an element should be disabled.Default is false.</td>
                         </tr>
-                        <tr id="disableOnAjax" class="rowColor">
+                        <tr id="disableOnAjax" class="altColor">
                             <td class="colFirst"><a href="#disableOnAjax"><code>disableOnAjax</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">If true, the button will be disabled during Ajax requests triggered by the button or its menu items.Default is true.</td>
                         </tr>
-                        <tr id="dynamic" class="altColor">
+                        <tr id="dynamic" class="rowColor">
                             <td class="colFirst"><a href="#dynamic"><code>dynamic</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Defines if dynamic loading is enabled for the element's panel. If the value is "true", the overlay is not rendered on page load to improve performance.Default is false.</td>
                         </tr>
-                        <tr id="filter" class="rowColor">
+                        <tr id="filter" class="altColor">
                             <td class="colFirst"><a href="#filter"><code>filter</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Displays an input filter for the list.Default is false.</td>
                         </tr>
-                        <tr id="filterFunction" class="altColor">
+                        <tr id="filterFunction" class="rowColor">
                             <td class="colFirst"><a href="#filterFunction"><code>filterFunction</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Client side function to use in custom filterMatchMode.</td>
                         </tr>
-                        <tr id="filterInputAutoFocus" class="rowColor">
+                        <tr id="filterInputAutoFocus" class="altColor">
                             <td class="colFirst"><a href="#filterInputAutoFocus"><code>filterInputAutoFocus</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Defines if filter input should receive focus when overlay popup is displayed.Default is true.</td>
                         </tr>
-                        <tr id="filterMatchMode" class="altColor">
+                        <tr id="filterMatchMode" class="rowColor">
                             <td class="colFirst"><a href="#filterMatchMode"><code>filterMatchMode</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Match mode for filtering, valid values are startsWith (default), contains, endsWith and custom.</td>
                         </tr>
-                        <tr id="filterNormalize" class="rowColor">
+                        <tr id="filterNormalize" class="altColor">
                             <td class="colFirst"><a href="#filterNormalize"><code>filterNormalize</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Defines if filtering would be done using normalized values (accents will be removed from characters).Default is false.</td>
                         </tr>
-                        <tr id="filterPlaceholder" class="altColor">
+                        <tr id="filterPlaceholder" class="rowColor">
                             <td class="colFirst"><a href="#filterPlaceholder"><code>filterPlaceholder</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Watermark displayed in the filter input field before the user enters a value in an browser.</td>
                         </tr>
-                        <tr id="form" class="rowColor">
+                        <tr id="form" class="altColor">
                             <td class="colFirst"><a href="#form"><code>form</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Form to serialize for an ajax request.Default is The enclosing form.</td>
                         </tr>
-                        <tr id="global" class="altColor">
+                        <tr id="global" class="rowColor">
                             <td class="colFirst"><a href="#global"><code>global</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Global ajax requests are listened by ajaxStatus component, setting global to false will not trigger ajaxStatus.Default is true.</td>
                         </tr>
-                        <tr id="icon" class="rowColor">
+                        <tr id="icon" class="altColor">
                             <td class="colFirst"><a href="#icon"><code>icon</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Icon of the button.</td>
                         </tr>
-                        <tr id="iconPos" class="altColor">
+                        <tr id="iconPos" class="rowColor">
                             <td class="colFirst"><a href="#iconPos"><code>iconPos</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Position of the icon, valid values are "left" and "right".Default is left.</td>
                         </tr>
-                        <tr id="id" class="rowColor">
+                        <tr id="id" class="altColor">
                             <td class="colFirst"><a href="#id"><code>id</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Unique identifier of the component in a namingContainer.Default is generated.</td>
                         </tr>
-                        <tr id="ignoreAutoUpdate" class="altColor">
+                        <tr id="ignoreAutoUpdate" class="rowColor">
                             <td class="colFirst"><a href="#ignoreAutoUpdate"><code>ignoreAutoUpdate</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">If true, components which autoUpdate="true" will not be updated for this request. If not specified, or the value is false, no such indication is made.Default is false.</td>
                         </tr>
-                        <tr id="ignoreComponentNotFound" class="rowColor">
+                        <tr id="ignoreComponentNotFound" class="altColor">
                             <td class="colFirst"><a href="#ignoreComponentNotFound"><code>ignoreComponentNotFound</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">If true, unresolvable components (ComponentNotFoundException) referenced in the update/process attribute are ignored.Default is false.</td>
                         </tr>
-                        <tr id="immediate" class="altColor">
+                        <tr id="immediate" class="rowColor">
                             <td class="colFirst"><a href="#immediate"><code>immediate</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">When set true, process validations logic is executed at apply request values phase for this component.Default is false.</td>
                         </tr>
-                        <tr id="inline" class="rowColor">
+                        <tr id="inline" class="altColor">
                             <td class="colFirst"><a href="#inline"><code>inline</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Displays button inline instead of fitting the content width, only used by mobile.Default is false.</td>
                         </tr>
-                        <tr id="label" class="altColor">
+                        <tr id="label" class="rowColor">
                             <td class="colFirst"><a href="#label"><code>label</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">A localized user presentable name.</td>
                         </tr>
-                        <tr id="lang" class="rowColor">
+                        <tr id="lang" class="altColor">
                             <td class="colFirst"><a href="#lang"><code>lang</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast"><i>No Description</i></td>
                         </tr>
+                        <tr id="menuClass" class="rowColor">
+                            <td class="colFirst"><a href="#menuClass"><code>menuClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of the overlay menu element.</td>
+                        </tr>
                         <tr id="menuStyleClass" class="altColor">
                             <td class="colFirst"><a href="#menuStyleClass"><code>menuStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-                    </td><td class="colLast">Style class of the overlay menu element.</td>
+                    </td><td class="colLast">Style class of the overlay menu element. Relocated to menuClass.</td>
                         </tr>
                         <tr id="model" class="rowColor">
                             <td class="colFirst"><a href="#model"><code>model</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>

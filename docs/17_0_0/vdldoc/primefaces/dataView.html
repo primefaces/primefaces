@@ -85,7 +85,7 @@
                             <td class="colFirst">Component Type</td><td class="colLast"><code>org.primefaces.component.DataView</code></td>
                         </tr>
                         <tr class="altColor">
-                            <td class="colFirst">Handler Class</td><td class="colLast"><i>None</i></td>
+                            <td class="colFirst">Handler Class</td><td class="colLast"><code>org.primefaces.cdk.api.component.PrimeComponentHandler</code></td>
                         </tr>
                         <tr class="rowColor">
                             <td class="colFirst">Renderer Type</td><td class="colLast"><code>org.primefaces.component.DataViewRenderer</code></td>
@@ -113,29 +113,41 @@
                                 (<i>must evaluate to </i><code>jakarta.faces.component.UIComponent</code>)
                     </td><td class="colLast">An EL expression referring to a server side UIComponent instance in a backing bean.Default is generated.</td>
                         </tr>
-                        <tr id="currentPageReportTemplate" class="altColor">
+                        <tr id="class" class="altColor">
+                            <td class="colFirst"><a href="#class"><code>class</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of the component.</td>
+                        </tr>
+                        <tr id="currentPageReportTemplate" class="rowColor">
                             <td class="colFirst"><a href="#currentPageReportTemplate"><code>currentPageReportTemplate</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Template of the currentPageReport UI.Default is ({currentPage} of {totalPages}).</td>
                         </tr>
-                        <tr id="emptyMessage" class="rowColor">
+                        <tr id="emptyMessage" class="altColor">
                             <td class="colFirst"><a href="#emptyMessage"><code>emptyMessage</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Text to display when there is no data to display.Default is i18n.</td>
                         </tr>
-                        <tr id="first" class="altColor">
+                        <tr id="first" class="rowColor">
                             <td class="colFirst"><a href="#first"><code>first</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Integer</code>)
                     </td><td class="colLast">Index of the first data to display.Default is 0.</td>
                         </tr>
-                        <tr id="flex" class="rowColor">
+                        <tr id="flex" class="altColor">
                             <td class="colFirst"><a href="#flex"><code>flex</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Use modern FlexGrid CSS for this component.</td>
+                        </tr>
+                        <tr id="gridRowClass" class="rowColor">
+                            <td class="colFirst"><a href="#gridRowClass"><code>gridRowClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of each row (grid-cell) in grid layout.</td>
                         </tr>
                         <tr id="gridRowStyle" class="altColor">
                             <td class="colFirst"><a href="#gridRowStyle"><code>gridRowStyle</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
@@ -147,7 +159,7 @@
                             <td class="colFirst"><a href="#gridRowStyleClass"><code>gridRowStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-                    </td><td class="colLast">Style class of each row (grid-cell) in grid layout.</td>
+                    </td><td class="colLast">Style class of each row (grid-cell) in grid layout. Relocated to gridRowClass.</td>
                         </tr>
                         <tr id="id" class="altColor">
                             <td class="colFirst"><a href="#id"><code>id</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
@@ -155,139 +167,145 @@
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Unique identifier of the component in a namingContainer.Default is generated.</td>
                         </tr>
-                        <tr id="itemStyleClass" class="rowColor">
-                            <td class="colFirst"><a href="#itemStyleClass"><code>itemStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                        <tr id="itemClass" class="rowColor">
+                            <td class="colFirst"><a href="#itemClass"><code>itemClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Style class of each item, evaluated per item in both layouts.</td>
                         </tr>
-                        <tr id="layout" class="altColor">
+                        <tr id="itemStyleClass" class="altColor">
+                            <td class="colFirst"><a href="#itemStyleClass"><code>itemStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of each item, evaluated per item in both layouts. Relocated to itemClass.</td>
+                        </tr>
+                        <tr id="layout" class="rowColor">
                             <td class="colFirst"><a href="#layout"><code>layout</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Layout of the items, valid values are "list" and "grid".Default is list.</td>
                         </tr>
-                        <tr id="lazy" class="rowColor">
+                        <tr id="lazy" class="altColor">
                             <td class="colFirst"><a href="#lazy"><code>lazy</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Defines if lazy loading is enabled for the data component.Default is True, if the value-binding is instance of LazyDataModel..</td>
                         </tr>
-                        <tr id="multiViewState" class="altColor">
+                        <tr id="multiViewState" class="rowColor">
                             <td class="colFirst"><a href="#multiViewState"><code>multiViewState</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Whether to keep component state across views.Default is false.</td>
                         </tr>
-                        <tr id="pageLinks" class="rowColor">
+                        <tr id="pageLinks" class="altColor">
                             <td class="colFirst"><a href="#pageLinks"><code>pageLinks</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Integer</code>)
                     </td><td class="colLast">Maximum number of page links to display.Default is 10.</td>
                         </tr>
-                        <tr id="paginator" class="altColor">
+                        <tr id="paginator" class="rowColor">
                             <td class="colFirst"><a href="#paginator"><code>paginator</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Enables pagination.Default is false.</td>
                         </tr>
-                        <tr id="paginatorAlwaysVisible" class="rowColor">
+                        <tr id="paginatorAlwaysVisible" class="altColor">
                             <td class="colFirst"><a href="#paginatorAlwaysVisible"><code>paginatorAlwaysVisible</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Defines if paginator should be hidden if total data count is less than number of rows per page.Default is true.</td>
                         </tr>
-                        <tr id="paginatorPosition" class="altColor">
+                        <tr id="paginatorPosition" class="rowColor">
                             <td class="colFirst"><a href="#paginatorPosition"><code>paginatorPosition</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Position of the paginator.Default is bottom.</td>
                         </tr>
-                        <tr id="paginatorTemplate" class="rowColor">
+                        <tr id="paginatorTemplate" class="altColor">
                             <td class="colFirst"><a href="#paginatorTemplate"><code>paginatorTemplate</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Template of the paginator.Default is {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}.</td>
                         </tr>
-                        <tr id="ref" class="altColor">
+                        <tr id="ref" class="rowColor">
                             <td class="colFirst"><a href="#ref"><code>ref</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Name of the client side component, e.g. to access it via PF('name').Default is generated ('pf_' + componentClientId).</td>
                         </tr>
-                        <tr id="rendered" class="rowColor">
+                        <tr id="rendered" class="altColor">
                             <td class="colFirst"><a href="#rendered"><code>rendered</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Boolean value to specify the rendering of the component, when set to false component will not be rendered.Default is true.</td>
                         </tr>
-                        <tr id="rowIndexVar" class="altColor">
+                        <tr id="rowIndexVar" class="rowColor">
                             <td class="colFirst"><a href="#rowIndexVar"><code>rowIndexVar</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Name of iterator to refer each row index.</td>
                         </tr>
-                        <tr id="rows" class="rowColor">
+                        <tr id="rows" class="altColor">
                             <td class="colFirst"><a href="#rows"><code>rows</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Integer</code>)
                     </td><td class="colLast">Number of rows to display per page. Default value is 0 meaning to display all data available.Default is 0.</td>
                         </tr>
-                        <tr id="rowsPerPageTemplate" class="altColor">
+                        <tr id="rowsPerPageTemplate" class="rowColor">
                             <td class="colFirst"><a href="#rowsPerPageTemplate"><code>rowsPerPageTemplate</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Template of the rowsPerPage dropdown.</td>
                         </tr>
-                        <tr id="rowStatePreserved" class="rowColor">
+                        <tr id="rowStatePreserved" class="altColor">
                             <td class="colFirst"><a href="#rowStatePreserved"><code>rowStatePreserved</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Keeps state of its children on a per-row basis.Default is false.</td>
                         </tr>
-                        <tr id="rowTitle" class="altColor">
+                        <tr id="rowTitle" class="rowColor">
                             <td class="colFirst"><a href="#rowTitle"><code>rowTitle</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Title for each row.</td>
                         </tr>
-                        <tr id="style" class="rowColor">
+                        <tr id="style" class="altColor">
                             <td class="colFirst"><a href="#style"><code>style</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Inline style of the component.</td>
                         </tr>
-                        <tr id="styleClass" class="altColor">
+                        <tr id="styleClass" class="rowColor">
                             <td class="colFirst"><a href="#styleClass"><code>styleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Style class of the component.</td>
                         </tr>
-                        <tr id="touchable" class="rowColor">
+                        <tr id="touchable" class="altColor">
                             <td class="colFirst"><a href="#touchable"><code>touchable</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Enable touch if supported by device. NULL uses global default or primefaces.TOUCHABLE. Default: globally enabled.</td>
                         </tr>
-                        <tr id="value" class="altColor">
+                        <tr id="value" class="rowColor">
                             <td class="colFirst"><a href="#value"><code>value</code></a></td><td class="colOne"><code>true</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Object</code>)
                     </td><td class="colLast">Datasource of the component.</td>
                         </tr>
-                        <tr id="var" class="rowColor">
+                        <tr id="var" class="altColor">
                             <td class="colFirst"><a href="#var"><code>var</code></a></td><td class="colOne"><code>true</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Name of the iterator variable that references each element in the data set.</td>
                         </tr>
-                        <tr id="varStatus" class="altColor">
+                        <tr id="varStatus" class="rowColor">
                             <td class="colFirst"><a href="#varStatus"><code>varStatus</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Name of the exported request scoped variable for the status of the iteration.</td>
                         </tr>
-                        <tr id="widgetVar" class="rowColor">
+                        <tr id="widgetVar" class="altColor">
                             <td class="colFirst"><a href="#widgetVar"><code>widgetVar</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)

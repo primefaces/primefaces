@@ -119,109 +119,115 @@
                                 (<i>must evaluate to </i><code>jakarta.faces.component.UIComponent</code>)
                     </td><td class="colLast">An EL expression referring to a server side UIComponent instance in a backing bean.Default is generated.</td>
                         </tr>
-                        <tr id="disableOnAjax" class="rowColor">
+                        <tr id="class" class="rowColor">
+                            <td class="colFirst"><a href="#class"><code>class</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of the component.</td>
+                        </tr>
+                        <tr id="disableOnAjax" class="altColor">
                             <td class="colFirst"><a href="#disableOnAjax"><code>disableOnAjax</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">If true, next and back navigation buttons will be disabled during Ajax requests triggered by them.Default is true.</td>
                         </tr>
-                        <tr id="effect" class="altColor">
+                        <tr id="effect" class="rowColor">
                             <td class="colFirst"><a href="#effect"><code>effect</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Animation effect to use when showing and hiding wizard panel.Default is No animation.</td>
                         </tr>
-                        <tr id="effectDuration" class="rowColor">
+                        <tr id="effectDuration" class="altColor">
                             <td class="colFirst"><a href="#effectDuration"><code>effectDuration</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Integer</code>)
                     </td><td class="colLast">Duration of the animation effect in milliseconds.Default is 400.</td>
                         </tr>
-                        <tr id="flowListener" class="altColor">
+                        <tr id="flowListener" class="rowColor">
                             <td class="colFirst"><a href="#flowListener"><code>flowListener</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>jakarta.el.MethodExpression</code>)
                     </td><td class="colLast">Server side listener to invoke when wizard attempts to go forward or back.</td>
                         </tr>
-                        <tr id="highlightCompletedSteps" class="rowColor">
+                        <tr id="highlightCompletedSteps" class="altColor">
                             <td class="colFirst"><a href="#highlightCompletedSteps"><code>highlightCompletedSteps</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">If true, all completed steps are highlighted. If false, only the current step is highlighted.Default is false.</td>
                         </tr>
-                        <tr id="id" class="altColor">
+                        <tr id="id" class="rowColor">
                             <td class="colFirst"><a href="#id"><code>id</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Unique identifier of the component in a namingContainer.Default is generated.</td>
                         </tr>
-                        <tr id="nextLabel" class="rowColor">
+                        <tr id="nextLabel" class="altColor">
                             <td class="colFirst"><a href="#nextLabel"><code>nextLabel</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Label of next navigation button.Default is Next.</td>
                         </tr>
-                        <tr id="onback" class="altColor">
+                        <tr id="onback" class="rowColor">
                             <td class="colFirst"><a href="#onback"><code>onback</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Javascript event handler to be invoked when flow goes back.</td>
                         </tr>
-                        <tr id="onnext" class="rowColor">
+                        <tr id="onnext" class="altColor">
                             <td class="colFirst"><a href="#onnext"><code>onnext</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Javascript event handler to be invoked when flow goes forward.</td>
                         </tr>
-                        <tr id="ref" class="altColor">
+                        <tr id="ref" class="rowColor">
                             <td class="colFirst"><a href="#ref"><code>ref</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Name of the client side component, e.g. to access it via PF('name').Default is generated ('pf_' + componentClientId).</td>
                         </tr>
-                        <tr id="rendered" class="rowColor">
+                        <tr id="rendered" class="altColor">
                             <td class="colFirst"><a href="#rendered"><code>rendered</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Boolean value to specify the rendering of the component, when set to false component will not be rendered.Default is true.</td>
                         </tr>
-                        <tr id="showNavBar" class="altColor">
+                        <tr id="showNavBar" class="rowColor">
                             <td class="colFirst"><a href="#showNavBar"><code>showNavBar</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Specifies visibility of default navigator arrows.Default is true.</td>
                         </tr>
-                        <tr id="showStepStatus" class="rowColor">
+                        <tr id="showStepStatus" class="altColor">
                             <td class="colFirst"><a href="#showStepStatus"><code>showStepStatus</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Specifies visibility of default step title bar.Default is true.</td>
                         </tr>
-                        <tr id="step" class="altColor">
+                        <tr id="step" class="rowColor">
                             <td class="colFirst"><a href="#step"><code>step</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Id of the current step in flow.</td>
                         </tr>
-                        <tr id="style" class="rowColor">
+                        <tr id="style" class="altColor">
                             <td class="colFirst"><a href="#style"><code>style</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Inline style of the component.</td>
                         </tr>
-                        <tr id="styleClass" class="altColor">
+                        <tr id="styleClass" class="rowColor">
                             <td class="colFirst"><a href="#styleClass"><code>styleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Style class of the component.</td>
                         </tr>
-                        <tr id="updateModelOnPrev" class="rowColor">
+                        <tr id="updateModelOnPrev" class="altColor">
                             <td class="colFirst"><a href="#updateModelOnPrev"><code>updateModelOnPrev</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">If yes, the model will be updated when the "Back" button is clicked.Default is false.</td>
                         </tr>
-                        <tr id="widgetVar" class="altColor">
+                        <tr id="widgetVar" class="rowColor">
                             <td class="colFirst"><a href="#widgetVar"><code>widgetVar</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)

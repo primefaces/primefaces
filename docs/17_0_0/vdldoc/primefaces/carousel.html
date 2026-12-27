@@ -85,7 +85,7 @@
                             <td class="colFirst">Component Type</td><td class="colLast"><code>org.primefaces.component.Carousel</code></td>
                         </tr>
                         <tr class="altColor">
-                            <td class="colFirst">Handler Class</td><td class="colLast"><i>None</i></td>
+                            <td class="colFirst">Handler Class</td><td class="colLast"><code>org.primefaces.cdk.api.component.PrimeComponentHandler</code></td>
                         </tr>
                         <tr class="rowColor">
                             <td class="colFirst">Renderer Type</td><td class="colLast"><code>org.primefaces.component.CarouselRenderer</code></td>
@@ -125,41 +125,65 @@
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Defines if scrolling would be infinite.Default is false.</td>
                         </tr>
-                        <tr id="containerStyleClass" class="altColor">
-                            <td class="colFirst"><a href="#containerStyleClass"><code>containerStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                        <tr id="class" class="altColor">
+                            <td class="colFirst"><a href="#class"><code>class</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of the component.</td>
+                        </tr>
+                        <tr id="containerClass" class="rowColor">
+                            <td class="colFirst"><a href="#containerClass"><code>containerClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Style class of the carousel container.</td>
                         </tr>
-                        <tr id="contentStyleClass" class="rowColor">
-                            <td class="colFirst"><a href="#contentStyleClass"><code>contentStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                        <tr id="containerStyleClass" class="altColor">
+                            <td class="colFirst"><a href="#containerStyleClass"><code>containerStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of the carousel container. Relocated to containerClass.</td>
+                        </tr>
+                        <tr id="contentClass" class="rowColor">
+                            <td class="colFirst"><a href="#contentClass"><code>contentClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Style class of the carousel content.</td>
                         </tr>
-                        <tr id="footerText" class="altColor">
+                        <tr id="contentStyleClass" class="altColor">
+                            <td class="colFirst"><a href="#contentStyleClass"><code>contentStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of the carousel content. Relocated to contentClass.</td>
+                        </tr>
+                        <tr id="footerText" class="rowColor">
                             <td class="colFirst"><a href="#footerText"><code>footerText</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Text content of the footer.</td>
                         </tr>
-                        <tr id="headerText" class="rowColor">
+                        <tr id="headerText" class="altColor">
                             <td class="colFirst"><a href="#headerText"><code>headerText</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Text content of the header.</td>
                         </tr>
-                        <tr id="id" class="altColor">
+                        <tr id="id" class="rowColor">
                             <td class="colFirst"><a href="#id"><code>id</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Unique identifier of the component in a namingContainer.Default is generated.</td>
                         </tr>
+                        <tr id="indicatorsContentClass" class="altColor">
+                            <td class="colFirst"><a href="#indicatorsContentClass"><code>indicatorsContentClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of the carousel indicators content.</td>
+                        </tr>
                         <tr id="indicatorsContentStyleClass" class="rowColor">
                             <td class="colFirst"><a href="#indicatorsContentStyleClass"><code>indicatorsContentStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-                    </td><td class="colLast">Style class of the carousel indicators content.</td>
+                    </td><td class="colLast">Style class of the carousel indicators content. Relocated to indicatorsContentClass.</td>
                         </tr>
                         <tr id="numScroll" class="altColor">
                             <td class="colFirst"><a href="#numScroll"><code>numScroll</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>

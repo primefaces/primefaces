@@ -85,7 +85,7 @@
                             <td class="colFirst">Component Type</td><td class="colLast"><code>org.primefaces.component.Dialog</code></td>
                         </tr>
                         <tr class="altColor">
-                            <td class="colFirst">Handler Class</td><td class="colLast"><i>None</i></td>
+                            <td class="colFirst">Handler Class</td><td class="colLast"><code>org.primefaces.cdk.api.component.PrimeComponentHandler</code></td>
                         </tr>
                         <tr class="rowColor">
                             <td class="colFirst">Renderer Type</td><td class="colLast"><code>org.primefaces.component.DialogRenderer</code></td>
@@ -125,23 +125,35 @@
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Blocks scrolling of the document when dialog is modal.Default is false.</td>
                         </tr>
-                        <tr id="boxStyle" class="altColor">
+                        <tr id="boxClass" class="altColor">
+                            <td class="colFirst"><a href="#boxClass"><code>boxClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of the dialog box, the visible dialog inside the scrollable container.</td>
+                        </tr>
+                        <tr id="boxStyle" class="rowColor">
                             <td class="colFirst"><a href="#boxStyle"><code>boxStyle</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Inline style of the dialog box, the visible dialog inside the scrollable container.</td>
                         </tr>
-                        <tr id="boxStyleClass" class="rowColor">
+                        <tr id="boxStyleClass" class="altColor">
                             <td class="colFirst"><a href="#boxStyleClass"><code>boxStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-                    </td><td class="colLast">Style class of the dialog box, the visible dialog inside the scrollable container.</td>
+                    </td><td class="colLast">Style class of the dialog box, the visible dialog inside the scrollable container. Relocated to boxClass.</td>
                         </tr>
-                        <tr id="cache" class="altColor">
+                        <tr id="cache" class="rowColor">
                             <td class="colFirst"><a href="#cache"><code>cache</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Caches the content when dynamic loading is enabled.Default is true.</td>
+                        </tr>
+                        <tr id="class" class="altColor">
+                            <td class="colFirst"><a href="#class"><code>class</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of the component.</td>
                         </tr>
                         <tr id="closable" class="rowColor">
                             <td class="colFirst"><a href="#closable"><code>closable</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
@@ -155,205 +167,211 @@
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Closes dialog when escape key is pressed.Default is false.</td>
                         </tr>
-                        <tr id="contentStyle" class="rowColor">
+                        <tr id="contentClass" class="rowColor">
+                            <td class="colFirst"><a href="#contentClass"><code>contentClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of the dialog content.</td>
+                        </tr>
+                        <tr id="contentStyle" class="altColor">
                             <td class="colFirst"><a href="#contentStyle"><code>contentStyle</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Inline style of the dialog content.</td>
                         </tr>
-                        <tr id="contentStyleClass" class="altColor">
+                        <tr id="contentStyleClass" class="rowColor">
                             <td class="colFirst"><a href="#contentStyleClass"><code>contentStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-                    </td><td class="colLast">Style class of the dialog content.</td>
+                    </td><td class="colLast">Style class of the dialog content. Relocated to contentClass.</td>
                         </tr>
-                        <tr id="dir" class="rowColor">
+                        <tr id="dir" class="altColor">
                             <td class="colFirst"><a href="#dir"><code>dir</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Defines text direction, valid values are ltr and rtl.Default is ltr.</td>
                         </tr>
-                        <tr id="dismissibleMask" class="altColor">
+                        <tr id="dismissibleMask" class="rowColor">
                             <td class="colFirst"><a href="#dismissibleMask"><code>dismissibleMask</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Closes dialog by clicking on the modal background mask.Default is false.</td>
                         </tr>
-                        <tr id="draggable" class="rowColor">
+                        <tr id="draggable" class="altColor">
                             <td class="colFirst"><a href="#draggable"><code>draggable</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Makes dialog draggable.Default is true.</td>
                         </tr>
-                        <tr id="dynamic" class="altColor">
+                        <tr id="dynamic" class="rowColor">
                             <td class="colFirst"><a href="#dynamic"><code>dynamic</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Enables lazy loading of dialog content.Default is false.</td>
                         </tr>
-                        <tr id="fitViewport" class="rowColor">
+                        <tr id="fitViewport" class="altColor">
                             <td class="colFirst"><a href="#fitViewport"><code>fitViewport</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Fits dialog in the viewport.Default is false.</td>
                         </tr>
-                        <tr id="focus" class="altColor">
+                        <tr id="focus" class="rowColor">
                             <td class="colFirst"><a href="#focus"><code>focus</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Component to receive focus when dialog is opened.</td>
                         </tr>
-                        <tr id="footer" class="rowColor">
+                        <tr id="footer" class="altColor">
                             <td class="colFirst"><a href="#footer"><code>footer</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Footer text.</td>
                         </tr>
-                        <tr id="header" class="altColor">
+                        <tr id="header" class="rowColor">
                             <td class="colFirst"><a href="#header"><code>header</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Header text.</td>
                         </tr>
-                        <tr id="height" class="rowColor">
+                        <tr id="height" class="altColor">
                             <td class="colFirst"><a href="#height"><code>height</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Height of the dialog.</td>
                         </tr>
-                        <tr id="hideEffect" class="altColor">
+                        <tr id="hideEffect" class="rowColor">
                             <td class="colFirst"><a href="#hideEffect"><code>hideEffect</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Hide effect to be used when hiding dialog.</td>
                         </tr>
-                        <tr id="id" class="rowColor">
+                        <tr id="id" class="altColor">
                             <td class="colFirst"><a href="#id"><code>id</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Unique identifier of the component in a namingContainer.Default is generated.</td>
                         </tr>
-                        <tr id="maximizable" class="altColor">
+                        <tr id="maximizable" class="rowColor">
                             <td class="colFirst"><a href="#maximizable"><code>maximizable</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Makes dialog maximizable.Default is false.</td>
                         </tr>
-                        <tr id="minHeight" class="rowColor">
+                        <tr id="minHeight" class="altColor">
                             <td class="colFirst"><a href="#minHeight"><code>minHeight</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Integer</code>)
                     </td><td class="colLast">Minimum height in pixels.Default is Integer.MIN_VALUE.</td>
                         </tr>
-                        <tr id="minimizable" class="altColor">
+                        <tr id="minimizable" class="rowColor">
                             <td class="colFirst"><a href="#minimizable"><code>minimizable</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Makes dialog minimizable.Default is false.</td>
                         </tr>
-                        <tr id="minWidth" class="rowColor">
+                        <tr id="minWidth" class="altColor">
                             <td class="colFirst"><a href="#minWidth"><code>minWidth</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Integer</code>)
                     </td><td class="colLast">Minimum width in pixels.Default is Integer.MIN_VALUE.</td>
                         </tr>
-                        <tr id="modal" class="altColor">
+                        <tr id="modal" class="rowColor">
                             <td class="colFirst"><a href="#modal"><code>modal</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Makes dialog modal.Default is false.</td>
                         </tr>
-                        <tr id="my" class="rowColor">
+                        <tr id="my" class="altColor">
                             <td class="colFirst"><a href="#my"><code>my</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Position of the dialog relative to the target element.Default is center.</td>
                         </tr>
-                        <tr id="onHide" class="altColor">
+                        <tr id="onHide" class="rowColor">
                             <td class="colFirst"><a href="#onHide"><code>onHide</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Client-side callback to execute when dialog is hidden.</td>
                         </tr>
-                        <tr id="onShow" class="rowColor">
+                        <tr id="onShow" class="altColor">
                             <td class="colFirst"><a href="#onShow"><code>onShow</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Client-side callback to execute when dialog is shown.</td>
                         </tr>
-                        <tr id="position" class="altColor">
+                        <tr id="position" class="rowColor">
                             <td class="colFirst"><a href="#position"><code>position</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Position of the target element relative to the dialog.</td>
                         </tr>
-                        <tr id="positionType" class="rowColor">
+                        <tr id="positionType" class="altColor">
                             <td class="colFirst"><a href="#positionType"><code>positionType</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Position type of the dialog, valid values are 'fixed' and 'absolute'.Default is fixed.</td>
                         </tr>
-                        <tr id="ref" class="altColor">
+                        <tr id="ref" class="rowColor">
                             <td class="colFirst"><a href="#ref"><code>ref</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Name of the client side component, e.g. to access it via PF('name').Default is generated ('pf_' + componentClientId).</td>
                         </tr>
-                        <tr id="rendered" class="rowColor">
+                        <tr id="rendered" class="altColor">
                             <td class="colFirst"><a href="#rendered"><code>rendered</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Boolean value to specify the rendering of the component, when set to false component will not be rendered.Default is true.</td>
                         </tr>
-                        <tr id="resizable" class="altColor">
+                        <tr id="resizable" class="rowColor">
                             <td class="colFirst"><a href="#resizable"><code>resizable</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Makes dialog resizable.Default is true.</td>
                         </tr>
-                        <tr id="responsive" class="rowColor">
+                        <tr id="responsive" class="altColor">
                             <td class="colFirst"><a href="#responsive"><code>responsive</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">In responsive mode, dialog adjusts itself based on screen width.Default is true.</td>
                         </tr>
-                        <tr id="showEffect" class="altColor">
+                        <tr id="showEffect" class="rowColor">
                             <td class="colFirst"><a href="#showEffect"><code>showEffect</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Show effect to be used when displaying dialog.</td>
                         </tr>
-                        <tr id="showHeader" class="rowColor">
+                        <tr id="showHeader" class="altColor">
                             <td class="colFirst"><a href="#showHeader"><code>showHeader</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Renders dialog header.Default is true.</td>
                         </tr>
-                        <tr id="style" class="altColor">
+                        <tr id="style" class="rowColor">
                             <td class="colFirst"><a href="#style"><code>style</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Inline style of the component.</td>
                         </tr>
-                        <tr id="styleClass" class="rowColor">
+                        <tr id="styleClass" class="altColor">
                             <td class="colFirst"><a href="#styleClass"><code>styleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Style class of the component.</td>
                         </tr>
-                        <tr id="visible" class="altColor">
+                        <tr id="visible" class="rowColor">
                             <td class="colFirst"><a href="#visible"><code>visible</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Renders dialog as visible.Default is false.</td>
                         </tr>
-                        <tr id="widgetVar" class="rowColor">
+                        <tr id="widgetVar" class="altColor">
                             <td class="colFirst"><a href="#widgetVar"><code>widgetVar</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Deprecated, use ref instead. Name of the client side component.</td>
                         </tr>
-                        <tr id="width" class="altColor">
+                        <tr id="width" class="rowColor">
                             <td class="colFirst"><a href="#width"><code>width</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)

@@ -85,7 +85,7 @@
                             <td class="colFirst">Component Type</td><td class="colLast"><code>org.primefaces.component.Tab</code></td>
                         </tr>
                         <tr class="altColor">
-                            <td class="colFirst">Handler Class</td><td class="colLast"><i>None</i></td>
+                            <td class="colFirst">Handler Class</td><td class="colLast"><code>org.primefaces.cdk.api.component.PrimeComponentHandler</code></td>
                         </tr>
                         <tr class="rowColor">
                             <td class="colFirst">Renderer Type</td><td class="colLast"><i>None</i></td>
@@ -161,19 +161,25 @@
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Title text of the tab.</td>
                         </tr>
-                        <tr id="titleStyle" class="altColor">
+                        <tr id="titleClass" class="altColor">
+                            <td class="colFirst"><a href="#titleClass"><code>titleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class of the tab title.</td>
+                        </tr>
+                        <tr id="titleStyle" class="rowColor">
                             <td class="colFirst"><a href="#titleStyle"><code>titleStyle</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Inline style of the tab title.</td>
                         </tr>
-                        <tr id="titleStyleClass" class="rowColor">
+                        <tr id="titleStyleClass" class="altColor">
                             <td class="colFirst"><a href="#titleStyleClass"><code>titleStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-                    </td><td class="colLast">Style class of the tab title.</td>
+                    </td><td class="colLast">Style class of the tab title. Relocated to titleClass.</td>
                         </tr>
-                        <tr id="titletip" class="altColor">
+                        <tr id="titletip" class="rowColor">
                             <td class="colFirst"><a href="#titletip"><code>titletip</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)

@@ -85,7 +85,7 @@
                             <td class="colFirst">Component Type</td><td class="colLast"><code>org.primefaces.component.Droppable</code></td>
                         </tr>
                         <tr class="altColor">
-                            <td class="colFirst">Handler Class</td><td class="colLast"><i>None</i></td>
+                            <td class="colFirst">Handler Class</td><td class="colLast"><code>org.primefaces.cdk.api.component.PrimeComponentHandler</code></td>
                         </tr>
                         <tr class="rowColor">
                             <td class="colFirst">Renderer Type</td><td class="colLast"><code>org.primefaces.component.DroppableRenderer</code></td>
@@ -113,47 +113,59 @@
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Controls which draggable elements are accepted by the droppable. Can be a selector string or a function that returns true if the draggable should be accepted.Default is *.</td>
                         </tr>
-                        <tr id="activeStyleClass" class="altColor">
-                            <td class="colFirst"><a href="#activeStyleClass"><code>activeStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                        <tr id="activeClass" class="altColor">
+                            <td class="colFirst"><a href="#activeClass"><code>activeClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Style class to apply when an acceptable draggable is being dragged.</td>
                         </tr>
-                        <tr id="binding" class="rowColor">
+                        <tr id="activeStyleClass" class="rowColor">
+                            <td class="colFirst"><a href="#activeStyleClass"><code>activeStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class to apply when an acceptable draggable is being dragged. Relocated to activeClass.</td>
+                        </tr>
+                        <tr id="binding" class="altColor">
                             <td class="colFirst"><a href="#binding"><code>binding</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>jakarta.faces.component.UIComponent</code>)
                     </td><td class="colLast">An EL expression referring to a server side UIComponent instance in a backing bean.Default is generated.</td>
                         </tr>
-                        <tr id="datasource" class="altColor">
+                        <tr id="datasource" class="rowColor">
                             <td class="colFirst"><a href="#datasource"><code>datasource</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Id of the datasource component to bind drag data.</td>
                         </tr>
-                        <tr id="disabled" class="rowColor">
+                        <tr id="disabled" class="altColor">
                             <td class="colFirst"><a href="#disabled"><code>disabled</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Disables the droppable if set to true.Default is false.</td>
                         </tr>
-                        <tr id="for" class="altColor">
+                        <tr id="for" class="rowColor">
                             <td class="colFirst"><a href="#for"><code>for</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Id of the component to make droppable.</td>
                         </tr>
-                        <tr id="greedy" class="rowColor">
+                        <tr id="greedy" class="altColor">
                             <td class="colFirst"><a href="#greedy"><code>greedy</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">By default, when an element is dropped on nested droppables, each droppable will receive the element. Setting this to true prevents parent droppables from receiving the element.Default is false.</td>
                         </tr>
+                        <tr id="hoverClass" class="rowColor">
+                            <td class="colFirst"><a href="#hoverClass"><code>hoverClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Style class to apply when an acceptable draggable is being hovered over the droppable.</td>
+                        </tr>
                         <tr id="hoverStyleClass" class="altColor">
                             <td class="colFirst"><a href="#hoverStyleClass"><code>hoverStyleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-                    </td><td class="colLast">Style class to apply when an acceptable draggable is being hovered over the droppable.</td>
+                    </td><td class="colLast">Style class to apply when an acceptable draggable is being hovered over the droppable. Relocated to hoverClass.</td>
                         </tr>
                         <tr id="id" class="rowColor">
                             <td class="colFirst"><a href="#id"><code>id</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
