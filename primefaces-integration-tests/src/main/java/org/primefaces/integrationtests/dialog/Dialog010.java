@@ -26,6 +26,8 @@ package org.primefaces.integrationtests.dialog;
 import org.primefaces.PrimeFaces;
 import org.primefaces.model.DialogFrameworkOptions;
 
+import java.util.Map;
+
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.inject.Named;
 
@@ -36,7 +38,12 @@ public class Dialog010 {
     public void open(String outcome) {
         DialogFrameworkOptions options = DialogFrameworkOptions.builder()
                 .modal(true)
+                .iframeClass("my-iframe")
                 .build();
         PrimeFaces.current().dialog().openDynamic(outcome, options, null);
+    }
+
+    public void openWithOldKey(String outcome) {
+        PrimeFaces.current().dialog().openDynamic(outcome, Map.of("modal", true, "iframeStyleClass", "my-iframe"), null);
     }
 }

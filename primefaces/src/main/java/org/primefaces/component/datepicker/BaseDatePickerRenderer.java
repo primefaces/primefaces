@@ -110,7 +110,7 @@ public abstract class BaseDatePickerRenderer<T extends UICalendar> extends Input
         boolean disabled = false;
 
         if (popup) {
-            String inputStyleClass = createStyleClass(component, "inputStyleClass", UICalendar.INPUT_STYLE_CLASS);
+            String inputStyleClass = createStyleClass(component, "inputClass", UICalendar.INPUT_STYLE_CLASS);
             readonly = component.isReadonly() || component.isReadonlyInput();
             disabled = component.isDisabled();
 

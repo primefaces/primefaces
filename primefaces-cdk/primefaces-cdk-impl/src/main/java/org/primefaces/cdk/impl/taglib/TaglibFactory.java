@@ -42,6 +42,7 @@ import org.primefaces.cdk.spi.taglib.Taglib;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
@@ -163,18 +164,42 @@ public final class TaglibFactory {
                 continue;
             }
 
-            String implicitDefaultValue = property.implicitDefaultValue();
-            TagAttribute attribute = new TagAttribute();
-            attribute.setName(entry.getKey());
-            attribute.setDescription(property.description());
-            attribute.setType(property.type().getTypeName());
-            attribute.setRequired(property.required());
-            attribute.setDefaultValue(implicitDefaultValue == null || implicitDefaultValue.isEmpty() ? property.defaultValue() : implicitDefaultValue);
-            attribute.setDeprecated(property.deprecated());
-            attribute.setAllowedValues(List.of(property.allowedValues()));
-            attributes.add(attribute);
+            attributes.add(createAttribute(entry.getKey(), property));
+            if (!property.alias().isEmpty()) {
+                TagAttribute alias = createAttribute(property.alias(), property);
+                alias.setAliasOf(entry.getKey());
+                attributes.add(alias);
+            }
+            if (!property.relocatedFrom().isEmpty()) {
+                TagAttribute relocated = createAttribute(property.relocatedFrom(), property);
+                relocated.setRelocatedTo(entry.getKey());
+                relocated.setDeprecated(true);
+                relocated.setDescription(property.description() + " Relocated to " + entry.getKey() + ".");
+                attributes.add(relocated);
+            }
+        }
+        attributes.sort(Comparator.comparing(TagAttribute::getName));
+        for (int i = 1; i < attributes.size(); i++) {
+            String name = attributes.get(i).getName();
+            if (name.equals(attributes.get(i - 1).getName())) {
+                throw new IllegalStateException("The name \"" + name + "\" is used by more than one property, check alias and relocatedFrom");
+            }
         }
         return attributes;
+    }
+
+    private static TagAttribute createAttribute(String name, Property property) {
+        String implicitDefaultValue = property.implicitDefaultValue();
+
+        TagAttribute attribute = new TagAttribute();
+        attribute.setName(name);
+        attribute.setDescription(property.description());
+        attribute.setType(property.type().getTypeName());
+        attribute.setRequired(property.required());
+        attribute.setDefaultValue(implicitDefaultValue == null || implicitDefaultValue.isEmpty() ? property.defaultValue() : implicitDefaultValue);
+        attribute.setDeprecated(property.deprecated());
+        attribute.setAllowedValues(List.of(property.allowedValues()));
+        return attribute;
     }
 
     private static List<TagFacet> getFacets(Class<?> componentClass) {

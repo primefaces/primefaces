@@ -169,7 +169,7 @@ public class InputPhoneRenderer extends InputRenderer<InputPhone> {
         writer.writeAttribute("id", inputId, null);
         writer.writeAttribute("name", inputId, null);
         writer.writeAttribute("type", "tel", null);
-        writer.writeAttribute("class", createStyleClass(component, "inputStyleClass", InputPhone.INPUT_CLASS), null);
+        writer.writeAttribute("class", createStyleClass(component, "inputClass", InputPhone.INPUT_CLASS), null);
         if (LangUtils.isBlank(component.getAutocomplete())) {
             // an autocomplete attribute is rendered with the pass through attributes
             writer.writeAttribute("autocomplete", "tel", null);

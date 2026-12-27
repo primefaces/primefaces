@@ -73,8 +73,8 @@ public abstract class DataViewBase extends UIPageableData
     @Property(description = "Inline style of each row (grid-cell) in grid layout.")
     public abstract String getGridRowStyle();
 
-    @Property(description = "Style class of each row (grid-cell) in grid layout.")
-    public abstract String getGridRowStyleClass();
+    @Property(description = "Style class of each row (grid-cell) in grid layout.", relocatedFrom = "gridRowStyleClass")
+    public abstract String getGridRowClass();
 
     @Property(description = "Title for each row.")
     public abstract String getRowTitle();
@@ -82,6 +82,6 @@ public abstract class DataViewBase extends UIPageableData
     @Property(description = "Name of the exported request scoped variable for the status of the iteration.")
     public abstract String getVarStatus();
 
-    @Property(description = "Style class of each item, evaluated per item in both layouts.")
-    public abstract String getItemStyleClass();
+    @Property(description = "Style class of each item, evaluated per item in both layouts.", relocatedFrom = "itemStyleClass")
+    public abstract String getItemClass();
 }

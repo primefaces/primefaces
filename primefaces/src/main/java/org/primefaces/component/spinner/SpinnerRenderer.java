@@ -139,8 +139,8 @@ public class SpinnerRenderer extends InputRenderer<Spinner> {
         encodeInput(context, component);
 
         boolean valid = component.isValid();
-        String upButtonClass = getButtonClass(context, Spinner.UP_BUTTON_CLASS, component.getUpButtonStyleClass(), valid);
-        String downButtonClass = getButtonClass(context, Spinner.DOWN_BUTTON_CLASS, component.getDownButtonStyleClass(), valid);
+        String upButtonClass = getButtonClass(context, Spinner.UP_BUTTON_CLASS, component.getUpButtonClass(), valid);
+        String downButtonClass = getButtonClass(context, Spinner.DOWN_BUTTON_CLASS, component.getDownButtonClass(), valid);
 
         boolean stacked = SpinnerBase.BUTTONS_STACKED.equals(component.getButtons());
         String upIconClass = stacked ? Spinner.STACKED_UP_ICON_CLASS : Spinner.HORIZONTAL_UP_ICON_CLASS;

@@ -119,8 +119,8 @@ it’s parent.
 | widgetVar | null | String | Deprecated, use `ref` instead.
 | for | null | String | Id of the component to add droppable behavior
 | disabled | false | Boolean | Disables of enables droppable behavior
-| hoverStyleClass | null | String | Style class to apply when an acceptable draggable is dragged over.
-| activeStyleClass | null | String | Style class to apply when an acceptable draggable is being dragged.
+| hoverClass | null | String | Style class to apply when an acceptable draggable is dragged over.
+| activeClass | null | String | Style class to apply when an acceptable draggable is being dragged.
 | onDrop | null | String | Client side callback to execute when a draggable is dropped.
 | accept | null | String | Selector to define the accepted draggables.
 | scope | null | String | Scope key to match draggables and droppables.
@@ -226,7 +226,7 @@ public class TableBean {
             </p:dataTable>
         </p:outputPanel>
     </p:fieldset>
-    <p:droppable for="selectedCars" tolerance="pointer" activeStyleClass="p-state-highlight" datasource="availableCars" onDrop="handleDrop"/>
+    <p:droppable for="selectedCars" tolerance="pointer" activeClass="p-state-highlight" datasource="availableCars" onDrop="handleDrop"/>
         <p:ajax listener="#{tableBean.onCarDrop}" update="dropArea availableCars" />
     </p:droppable>
 </h:form>
@@ -265,5 +265,5 @@ droppable.
 <p:droppable for="forwardsonly" scope="forward" />
 ```
 ## Skinning
-_hoverStyleClass_ and _activeStyleClass_ attributes are used to change the style of the droppable when
+_hoverClass_ and _activeClass_ attributes are used to change the style of the droppable when
 interacting with a draggable.

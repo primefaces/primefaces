@@ -164,10 +164,10 @@ template.
 ```
 
 ## Iteration Status and Item Style
-`varStatus` exports the status of the iteration (`index`, `first`, `last`, `even`, `odd`, ...) and `itemStyleClass`
+`varStatus` exports the status of the iteration (`index`, `first`, `last`, `even`, `odd`, ...) and `itemClass`
 adds a style class to each item, evaluated per item in both layouts.
 ```xhtml
-<p:dataView var="car" value="#{bean.cars}" varStatus="status" itemStyleClass="#{status.odd ? 'odd' : null}">
+<p:dataView var="car" value="#{bean.cars}" varStatus="status" itemClass="#{status.odd ? 'odd' : null}">
     <p:dataViewListItem>
         #{status.index + 1}. #{car.brand}
     </p:dataViewListItem>

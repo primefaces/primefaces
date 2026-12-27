@@ -115,6 +115,8 @@ public final class TaglibJsonParser {
         attribute.setDefaultValue(json.optString("default", null));
         attribute.setDeprecated(json.optBoolean("deprecated"));
         attribute.setAllowedValues(parseStrings(json, "allowedValues"));
+        attribute.setAliasOf(json.optString("aliasOf", null));
+        attribute.setRelocatedTo(json.optString("relocatedTo", null));
         return attribute;
     }
 

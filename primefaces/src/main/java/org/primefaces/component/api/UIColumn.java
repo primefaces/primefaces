@@ -189,7 +189,7 @@ public interface UIColumn {
 
     String getFooterText();
 
-    String getFilterStyleClass();
+    String getFilterClass();
 
     String getFilterStyle();
 

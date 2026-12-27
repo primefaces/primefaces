@@ -100,8 +100,8 @@ public abstract class SelectCheckboxMenuBase extends HtmlSelectManyCheckbox impl
     @Property(description = "Inline style of the dropdown panel container element.")
     public abstract String getPanelStyle();
 
-    @Property(description = "Style class of the dropdown panel container element.")
-    public abstract String getPanelStyleClass();
+    @Property(description = "Style class of the dropdown panel container element.", relocatedFrom = "panelStyleClass")
+    public abstract String getPanelClass();
 
     @Property(description = "Name of iterator to be used in custom content display.")
     public abstract String getVar();

@@ -23,6 +23,7 @@
  */
 package org.primefaces.component.columns;
 
+import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.component.api.UIColumn;
 import org.primefaces.facelets.MethodRule;
 import org.primefaces.model.SortMeta;
@@ -30,11 +31,10 @@ import org.primefaces.model.SortMeta;
 import java.util.Locale;
 
 import jakarta.faces.view.facelets.ComponentConfig;
-import jakarta.faces.view.facelets.ComponentHandler;
 import jakarta.faces.view.facelets.MetaRule;
 import jakarta.faces.view.facelets.MetaRuleset;
 
-public class ColumnsHandler extends ComponentHandler {
+public class ColumnsHandler extends PrimeComponentHandler {
 
     private static final MetaRule SORT_FUNCTION = new MethodRule(Columns.PropertyKeys.sortFunction.name(),
             Integer.class,

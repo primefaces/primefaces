@@ -57,11 +57,11 @@ public abstract class DroppableBase extends UIComponentBase implements PrimeClie
     @Property(defaultValue = "false", description = "Disables the droppable if set to true.")
     public abstract boolean isDisabled();
 
-    @Property(description = "Style class to apply when an acceptable draggable is being hovered over the droppable.")
-    public abstract String getHoverStyleClass();
+    @Property(description = "Style class to apply when an acceptable draggable is being hovered over the droppable.", relocatedFrom = "hoverStyleClass")
+    public abstract String getHoverClass();
 
-    @Property(description = "Style class to apply when an acceptable draggable is being dragged.")
-    public abstract String getActiveStyleClass();
+    @Property(description = "Style class to apply when an acceptable draggable is being dragged.", relocatedFrom = "activeStyleClass")
+    public abstract String getActiveClass();
 
     @Property(description = "Client side callback to execute when an accepted draggable is dropped on the droppable. " +
         "Function receives (event, ui) where ui.draggable, ui.helper, ui.position, and ui.offset are available.")

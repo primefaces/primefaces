@@ -23,14 +23,14 @@
  */
 package org.primefaces.component.autocomplete;
 
+import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.facelets.MethodRule;
 
 import jakarta.faces.view.facelets.ComponentConfig;
-import jakarta.faces.view.facelets.ComponentHandler;
 import jakarta.faces.view.facelets.MetaRule;
 import jakarta.faces.view.facelets.MetaRuleset;
 
-public class AutoCompleteHandler extends ComponentHandler {
+public class AutoCompleteHandler extends PrimeComponentHandler {
 
     private static final MetaRule COMPLETE_METHOD = new MethodRule(AutoComplete.PropertyKeys.completeMethod.name(),
             Object.class,

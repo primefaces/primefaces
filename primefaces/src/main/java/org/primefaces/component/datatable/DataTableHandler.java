@@ -23,17 +23,17 @@
  */
 package org.primefaces.component.datatable;
 
+import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.component.api.PrimeUIData;
 import org.primefaces.facelets.MethodRule;
 
 import java.util.Locale;
 
 import jakarta.faces.view.facelets.ComponentConfig;
-import jakarta.faces.view.facelets.ComponentHandler;
 import jakarta.faces.view.facelets.MetaRule;
 import jakarta.faces.view.facelets.MetaRuleset;
 
-public class DataTableHandler extends ComponentHandler {
+public class DataTableHandler extends PrimeComponentHandler {
 
     private static final MetaRule DRAGGABLE_ROWS_FUNCTION = new MethodRule(DataTable.PropertyKeys.draggableRowsFunction.name(),
             null,

@@ -13,7 +13,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "dir": {
           "type": "String"
@@ -186,7 +187,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "dir": {
           "type": "String"
@@ -355,7 +357,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "footerClass": {
           "type": "String"
@@ -405,7 +408,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "dir": {
           "type": "String"
@@ -595,7 +599,8 @@
           "type": "String"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "coords": {
           "type": "String"
@@ -842,7 +847,8 @@
           "type": "String"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "columnClasses": {
           "type": "String"
@@ -1071,7 +1077,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "dir": {
           "type": "String"
@@ -1230,7 +1237,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "dir": {
           "type": "String"
@@ -1438,7 +1446,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "converter": {
           "type": "jakarta.faces.convert.Converter"
@@ -1678,7 +1687,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "converter": {
           "type": "jakarta.faces.convert.Converter"
@@ -1891,7 +1901,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "converter": {
           "type": "jakarta.faces.convert.Converter"
@@ -2098,7 +2109,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "cols": {
           "type": "int"
@@ -2305,7 +2317,8 @@
           "type": "String"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "coords": {
           "type": "String"
@@ -2494,7 +2507,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "dir": {
           "type": "String"
@@ -2576,7 +2590,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "dir": {
           "type": "String"
@@ -2664,7 +2679,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "converter": {
           "type": "jakarta.faces.convert.Converter"
@@ -2712,7 +2728,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "converter": {
           "type": "jakarta.faces.convert.Converter"
@@ -2879,7 +2896,8 @@
           "type": "String"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "converter": {
           "type": "jakarta.faces.convert.Converter"
@@ -3128,7 +3146,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "converter": {
           "type": "jakarta.faces.convert.Converter"
@@ -3194,7 +3213,8 @@
           "type": "String"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "columnClasses": {
           "type": "String"
@@ -3375,7 +3395,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "id": {
           "type": "String"
@@ -3509,7 +3530,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "converter": {
           "type": "jakarta.faces.convert.Converter"
@@ -3707,7 +3729,8 @@
           "type": "int"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "collectionType": {
           "type": "String"
@@ -3924,7 +3947,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "collectionType": {
           "type": "String"
@@ -4131,7 +4155,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "collectionType": {
           "type": "String"
@@ -4335,7 +4360,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "converter": {
           "type": "jakarta.faces.convert.Converter"
@@ -4539,7 +4565,8 @@
           "type": "jakarta.faces.component.UIComponent"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "converter": {
           "type": "jakarta.faces.convert.Converter"
@@ -4743,7 +4770,8 @@
           "type": "int"
         },
         "class": {
-          "type": "String"
+          "type": "String",
+          "aliasOf": "styleClass"
         },
         "converter": {
           "type": "jakarta.faces.convert.Converter"

@@ -48,7 +48,7 @@ class WizardRendererTest {
                 tab.setId(id);
                 tab.setRendered(!"hidden".equals(id));
                 if ("third".equals(id)) {
-                    tab.setTitleStyleClass("custom p-state-highlight");
+                    tab.setTitleClass("custom p-state-highlight");
                 }
                 wizard.getChildren().add(tab);
             }

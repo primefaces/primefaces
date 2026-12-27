@@ -93,7 +93,7 @@ public class TabMenuRenderer extends BaseMenuRenderer<TabMenu> {
         ResponseWriter writer = context.getResponseWriter();
         String containerStyle = item.getContainerStyle();
         String containerStyleClass = getStyleClassBuilder(context)
-                .add(item.getContainerStyleClass())
+                .add(item.getContainerClass())
                 .add(active, TabMenu.ACTIVE_TAB_HEADER_CLASS, TabMenu.INACTIVE_TAB_HEADER_CLASS)
                 .add(item.isDisabled(), "p-state-disabled", "p-state-default")
                 .add(item.getIcon() != null, "p-tabmenuitem-hasicon")

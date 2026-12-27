@@ -80,14 +80,14 @@ public abstract class SpeedDialBase extends AbstractMenu implements PrimeClientC
     @Property(description = "Inline style of the button element.")
     public abstract String getButtonStyle();
 
-    @Property(description = "Style class of the button element.")
-    public abstract String getButtonStyleClass();
+    @Property(description = "Style class of the button element.", relocatedFrom = "buttonStyleClass")
+    public abstract String getButtonClass();
 
     @Property(description = "Inline style of the mask element.")
     public abstract String getMaskStyle();
 
-    @Property(description = "Style class of the mask element.")
-    public abstract String getMaskStyleClass();
+    @Property(description = "Style class of the mask element.", relocatedFrom = "maskStyleClass")
+    public abstract String getMaskClass();
 
     @Property(description = "Icon of the button when speed dial is closed, e.g. pi pi-share-alt. Default: the icon token --p-speeddial-show-icon of the theme.")
     public abstract String getShowIcon();

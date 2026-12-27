@@ -61,7 +61,7 @@ validators of the component.
 
 ## Migration from PrimeFaces Extensions
 `pe:inputOtp` becomes `p:inputOtp` with the same attributes (`length`, `integerOnly`, `mask`, `separator` and the
-`separator` facet, `placeholder`, `ariaLabel`, `inputStyle`, `inputStyleClass`, `autocomplete`). The client side component is
+`separator` facet, `placeholder`, `ariaLabel`, `inputStyle`, `inputClass`, `autocomplete`). The client side component is
 `PrimeFaces.component.InputOtp`, `p:ajax` uses the events `change` (the focus leaves the component) and `complete` instead
 of the DOM events of each input.
 
@@ -78,7 +78,7 @@ of the DOM events of each input.
 ```
 
 ## Styling
-The inputs are input fields (`.p-inputfield`) styled like `p:inputText`. `inputStyleClass="p-inputtext-sm"` /
+The inputs are input fields (`.p-inputfield`) styled like `p:inputText`. `inputClass="p-inputtext-sm"` /
 `p-inputtext-lg` makes them smaller / larger.
 
 | Token | Description |

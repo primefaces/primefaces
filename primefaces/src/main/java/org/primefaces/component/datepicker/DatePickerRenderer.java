@@ -227,7 +227,7 @@ public class DatePickerRenderer extends BaseDatePickerRenderer<DatePicker> {
             .attr("showButtonBar", component.isShowButtonBar(), false)
             .attr("showMinMaxRange", component.isShowMinMaxRange(), true)
             .attr("autoMonthFormat", component.isAutoMonthFormat(), true)
-            .attr("panelStyleClass", component.getPanelStyleClass(), null)
+            .attr("panelStyleClass", component.getPanelClass(), null)
             .attr("panelStyle", component.getPanelStyle(), null)
             .attr("keepInvalid", component.isKeepInvalid(), false)
             .attr("maxDateCount", component.getMaxDateCount(), Integer.MAX_VALUE)

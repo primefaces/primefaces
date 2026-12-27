@@ -335,8 +335,8 @@ public class SelectCheckboxMenuRenderer extends SelectManyRenderer<SelectCheckbo
         ResponseWriter writer = context.getResponseWriter();
         String panelStyle = component.getPanelStyle();
         String panelStyleClass = SelectCheckboxMenu.PANEL_CLASS;
-        if (component.getPanelStyleClass() != null) {
-            panelStyleClass += " " + component.getPanelStyleClass();
+        if (component.getPanelClass() != null) {
+            panelStyleClass += " " + component.getPanelClass();
         }
 
         String maxScrollHeight = getMaxScrollHeight(component);
@@ -696,7 +696,7 @@ public class SelectCheckboxMenuRenderer extends SelectManyRenderer<SelectCheckbo
                     .attr("filterNormalize", component.isFilterNormalize(), false);
         }
 
-        wb.attr("panelStyle", component.getPanelStyle(), null).attr("panelStyleClass", component.getPanelStyleClass(), null);
+        wb.attr("panelStyle", component.getPanelStyle(), null).attr("panelStyleClass", component.getPanelClass(), null);
 
         encodeClientBehaviors(context, component);
 

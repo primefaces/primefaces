@@ -217,7 +217,7 @@ public abstract class InputRenderer<T extends UIComponent> extends CoreRenderer<
      * 4) user style class
      *
      * @param component the {@link UIInput} component to construct styleClass for
-     * @param styleClassProperty eg "styleClass" or "inputStyleClass"
+     * @param styleClassProperty eg "styleClass" or "inputClass"
      * @param defaultStyleClass the default style for the component if any
      * @return the properly constructed style class string
      */

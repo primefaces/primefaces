@@ -131,7 +131,7 @@ public class InputOtpRenderer extends InputRenderer<InputOtp> {
 
     protected void encodeInput(FacesContext context, InputOtp component, int index, String value) throws IOException {
         ResponseWriter writer = context.getResponseWriter();
-        String inputClass = createStyleClass(component, "inputStyleClass", InputOtp.INPUT_CLASS);
+        String inputClass = createStyleClass(component, "inputClass", InputOtp.INPUT_CLASS);
 
         writer.startElement("input", null);
         writer.writeAttribute("id", component.getInputClientId(index), null);

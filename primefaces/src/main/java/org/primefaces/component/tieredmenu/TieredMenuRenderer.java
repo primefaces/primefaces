@@ -121,7 +121,7 @@ public class TieredMenuRenderer extends BaseMenuRenderer<AbstractMenu> {
                     String containerStyle = menuItem.getContainerStyle();
                     String containerStyleClass = getStyleClassBuilder(context)
                             .add(Menu.MENUITEM_CLASS)
-                            .add(menuItem.getContainerStyleClass())
+                            .add(menuItem.getContainerClass())
                             .add(menuItem.getBadge() != null, "p-overlay-badge")
                             .build();
 

@@ -245,7 +245,7 @@ public class AccordionPanelRenderer extends CoreRenderer<AccordionPanel> {
         String headerStyleClass = getStyleClassBuilder(context)
             .add(active, AccordionPanel.ACTIVE_TAB_HEADER_CLASS, AccordionPanel.TAB_HEADER_CLASS)
             .add(tab.isDisabled(), "p-state-disabled")
-            .add(tab.getTitleStyleClass())
+            .add(tab.getTitleClass())
             .build();
 
         String contentStyleClass = getStyleClassBuilder(context)

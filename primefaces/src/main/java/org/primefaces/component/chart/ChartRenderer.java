@@ -59,7 +59,7 @@ public class ChartRenderer extends CoreRenderer<Chart> {
         String style = component.getStyle();
         String styleClass = component.getStyleClass();
         String canvasStyle = component.getCanvasStyle();
-        String canvasStyleClass = component.getCanvasStyleClass();
+        String canvasStyleClass = component.getCanvasClass();
         styleClass = (styleClass != null) ? "p-chart " + styleClass : "p-chart";
 
         writer.startElement("div", null);

@@ -255,13 +255,13 @@ public class WizardRenderer extends CoreRenderer<Wizard> {
                 UIComponent titleFacet = tab.getTitleFacet();
                 boolean active = tab == currentTab;
                 boolean completed = currentTab != null && !currentFound && !active && component.isHighlightCompletedSteps();
-                boolean userHighlight = tab.getTitleStyleClass() != null
-                        && Arrays.asList(tab.getTitleStyleClass().split("\\s+")).contains("p-state-highlight");
+                boolean userHighlight = tab.getTitleClass() != null
+                        && Arrays.asList(tab.getTitleClass().split("\\s+")).contains("p-state-highlight");
                 String titleStyleClass = getStyleClassBuilder(context)
                         .add(active || completed, Wizard.ACTIVE_STEP_CLASS, Wizard.STEP_CLASS)
                         .add(active, Wizard.CURRENT_STEP_CLASS)
                         .add(completed, Wizard.COMPLETED_STEP_CLASS)
-                        .add(tab.getTitleStyleClass())
+                        .add(tab.getTitleClass())
                         .build();
 
                 if (active) {

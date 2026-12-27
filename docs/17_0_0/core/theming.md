@@ -469,16 +469,16 @@ Some JavaScript driven animations (e.g. showing or collapsing panels) do not res
 
 ## Variants
 
-Some variants are selected with a style class (`styleClass`, `panelStyleClass`):
+Some variants are selected with a style class (`styleClass`, `panelClass`):
 
 | Class | On | Effect |
 |---|---|---|
 | `p-selectonemenu-sm` / `-lg`, `p-selectcheckboxmenu-sm` / `-lg`, `p-cascadeselect-sm` / `-lg` | the component (`styleClass`) | small / large field (like `p-inputtext-sm` / `p-button-sm`) |
 | `p-checkbox-sm` / `-lg`, `p-radiobutton-sm` / `-lg` | the checkbox / radio or any ancestor (e.g. `p:selectManyCheckbox`) | small / large boxes |
 | `p-badge-sm` | p:badge | small badge (`size` has large / xlarge) |
-| `p-select-checkmark` | p:selectOneMenu `panelStyleClass` | check in front of the selected option |
+| `p-select-checkmark` | p:selectOneMenu `panelClass` | check in front of the selected option |
 | `p-listbox-checkmark` | p:selectOneListbox / p:selectManyMenu | check in front of selected options |
-| `p-rows-striped`, `p-rows-gridlines`, `p-rows-sm` / `-lg` | p:selectOneListbox / p:selectManyMenu `styleClass`, p:selectOneMenu / p:autoComplete `panelStyleClass` (`components/src/base/rows.css`) | striped rows (list and table mode) / cell borders, small / large cells (table mode with `p:column` children; p:selectOneMenu cells always have borders) |
+| `p-rows-striped`, `p-rows-gridlines`, `p-rows-sm` / `-lg` | p:selectOneListbox / p:selectManyMenu `styleClass`, p:selectOneMenu / p:autoComplete `panelClass` (`components/src/base/rows.css`) | striped rows (list and table mode) / cell borders, small / large cells (table mode with `p:column` children; p:selectOneMenu cells always have borders) |
 | `p-message-outlined`, `p-message-simple`, `p-message-sm` / `-lg` | p:message, p:messages, p:staticMessage | outlined (border, no background) / simple (text only) / sizes; combinable |
 | `severity="secondary"` / `"contrast"` | p:staticMessage | additional severities |
 | `p-tag-contrast`, `p-badge-contrast` | p:tag, p:badge | contrast severity (also with `outlined` / `rounded`) |
@@ -487,7 +487,7 @@ Some variants are selected with a style class (`styleClass`, `panelStyleClass`):
 | `p-ajaxstatus-bar` | an element in the start facet of p:ajaxStatus | indeterminate progress bar at the top of the viewport |
 
 ```xml
-<p:selectOneMenu value="#{bean.city}" styleClass="p-selectonemenu-sm" panelStyleClass="p-select-checkmark">
+<p:selectOneMenu value="#{bean.city}" styleClass="p-selectonemenu-sm" panelClass="p-select-checkmark">
     <f:selectItems value="#{bean.cities}"/>
 </p:selectOneMenu>
 

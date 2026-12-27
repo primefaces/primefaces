@@ -78,7 +78,7 @@ public class DefaultMenuItem implements MenuItem, UIOutcomeTarget, AjaxSource, S
     private int timeout;
     private boolean disableClientWindow;
     private String containerStyle;
-    private String containerStyleClass;
+    private String containerClass;
     private String partialSubmitFilter;
     private String confirmationScript;
     private String form;
@@ -459,12 +459,28 @@ public class DefaultMenuItem implements MenuItem, UIOutcomeTarget, AjaxSource, S
     }
 
     @Override
-    public String getContainerStyleClass() {
-        return containerStyleClass;
+    public String getContainerClass() {
+        return containerClass;
     }
 
+    public void setContainerClass(String containerClass) {
+        this.containerClass = containerClass;
+    }
+
+    /**
+     * @deprecated use {@link #getContainerClass()}
+     */
+    @Deprecated(since = "17.0.0", forRemoval = true)
+    public String getContainerStyleClass() {
+        return getContainerClass();
+    }
+
+    /**
+     * @deprecated use {@link #setContainerClass(String)}
+     */
+    @Deprecated(since = "17.0.0", forRemoval = true)
     public void setContainerStyleClass(String containerStyleClass) {
-        this.containerStyleClass = containerStyleClass;
+        setContainerClass(containerStyleClass);
     }
 
     @Override
@@ -746,9 +762,17 @@ public class DefaultMenuItem implements MenuItem, UIOutcomeTarget, AjaxSource, S
             return this;
         }
 
-        public Builder containerStyleClass(String containerStyleClass) {
-            menuItem.setContainerStyleClass(containerStyleClass);
+        public Builder containerClass(String containerClass) {
+            menuItem.setContainerClass(containerClass);
             return this;
+        }
+
+        /**
+         * @deprecated use {@link #containerClass(String)}
+         */
+        @Deprecated(since = "17.0.0", forRemoval = true)
+        public Builder containerStyleClass(String containerStyleClass) {
+            return containerClass(containerStyleClass);
         }
 
         public Builder partialSubmitFilter(String partialSubmitFilter) {

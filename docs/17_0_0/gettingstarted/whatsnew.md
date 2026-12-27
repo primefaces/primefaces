@@ -41,7 +41,7 @@ Look into [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../
 * DataTable, TreeTable, DataView
     * A loading bar is shown at the top and the rows fade while paging, sorting or filtering (DataView: paging and layout change) takes longer than 250 ms. The component gets `p-state-loading` and `aria-busy="true"` while the request runs; paging is ignored until it is done.
 * AutoComplete, SelectOneMenu, SelectOneListbox, SelectManyMenu
-    * Row variants `p-rows-striped` (list and table mode), `p-rows-gridlines`, `p-rows-sm` and `p-rows-lg` (table mode with `p:column` children), set with `panelStyleClass` (AutoComplete, SelectOneMenu) or `styleClass` (SelectOneListbox, SelectManyMenu).
+    * Row variants `p-rows-striped` (list and table mode), `p-rows-gridlines`, `p-rows-sm` and `p-rows-lg` (table mode with `p:column` children), set with `panelClass` (AutoComplete, SelectOneMenu) or `styleClass` (SelectOneListbox, SelectManyMenu).
 * SelectManyMenu
     * Added `showToggleAll` property to display a checkbox that selects or unselects all items, and `showSelectionCount` property to display the number of selected items.
 * Media

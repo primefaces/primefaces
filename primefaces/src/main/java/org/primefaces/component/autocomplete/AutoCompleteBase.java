@@ -81,8 +81,8 @@ public abstract class AutoCompleteBase extends AbstractPrimeHtmlInputText implem
     @Property(description = "Property to use for item value.")
     public abstract Object getItemValue();
 
-    @Property(description = "CSS class for each item.")
-    public abstract String getItemStyleClass();
+    @Property(description = "CSS class for each item.", relocatedFrom = "itemStyleClass")
+    public abstract String getItemClass();
 
     @Property(description = "Maximum number of results to display.", defaultValue = "2147483647")
     public abstract int getMaxResults();
@@ -105,8 +105,8 @@ public abstract class AutoCompleteBase extends AbstractPrimeHtmlInputText implem
     @Property(description = "Inline style for the suggestions panel.")
     public abstract String getPanelStyle();
 
-    @Property(description = "CSS class for the suggestions panel.")
-    public abstract String getPanelStyleClass();
+    @Property(description = "CSS class for the suggestions panel.", relocatedFrom = "panelStyleClass")
+    public abstract String getPanelClass();
 
     @Property(description = "When enabled, allows multiple selections.", defaultValue = "false")
     public abstract boolean isMultiple();
@@ -145,8 +145,8 @@ public abstract class AutoCompleteBase extends AbstractPrimeHtmlInputText implem
     @Property(description = "Inline style for the input element.")
     public abstract String getInputStyle();
 
-    @Property(description = "CSS class for the input element.")
-    public abstract String getInputStyleClass();
+    @Property(description = "CSS class for the input element.", relocatedFrom = "inputStyleClass")
+    public abstract String getInputClass();
 
     @Property(description = "Tooltip text for group headers.")
     public abstract String getGroupByTooltip();

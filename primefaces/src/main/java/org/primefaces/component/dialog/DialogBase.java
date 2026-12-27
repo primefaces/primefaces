@@ -97,14 +97,14 @@ public abstract class DialogBase extends UIPanel implements PrimeClientComponent
     @Property(description = "Inline style of the dialog box, the visible dialog inside the scrollable container.")
     public abstract String getBoxStyle();
 
-    @Property(description = "Style class of the dialog box, the visible dialog inside the scrollable container.")
-    public abstract String getBoxStyleClass();
+    @Property(description = "Style class of the dialog box, the visible dialog inside the scrollable container.", relocatedFrom = "boxStyleClass")
+    public abstract String getBoxClass();
 
     @Property(description = "Inline style of the dialog content.")
     public abstract String getContentStyle();
 
-    @Property(description = "Style class of the dialog content.")
-    public abstract String getContentStyleClass();
+    @Property(description = "Style class of the dialog content.", relocatedFrom = "contentStyleClass")
+    public abstract String getContentClass();
 
     @Property(description = "Width of the dialog.")
     public abstract String getWidth();

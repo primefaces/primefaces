@@ -379,7 +379,8 @@ public class AnnotationProcessor extends AbstractProcessor {
                     + "(\"" + prop.getName() + "\", " + type.replaceAll("<[^>]+>", "") + ".class"
                     + ", \"" + description + "\", " + required
                     + ", \"" + defaultValue + "\", \"" + implicitDefaultValue + "\", " + prop.getAnnotation().internal()
-                    + ", " + prop.getAnnotation().deprecated() + allowedValues + ")");
+                    + ", " + prop.getAnnotation().deprecated() + ", \"" + prop.getAnnotation().alias() + "\", \""
+                    + prop.getAnnotation().relocatedFrom() + "\"" + allowedValues + ")");
             w.println(i < props.size() - 1 ? "," : "");
         }
         w.println(";");
@@ -392,10 +393,12 @@ public class AnnotationProcessor extends AbstractProcessor {
         w.println("        private final String _implicitDefaultValue;");
         w.println("        private final boolean _hidden;");
         w.println("        private final boolean _deprecated;");
+        w.println("        private final String _alias;");
+        w.println("        private final String _relocatedFrom;");
         w.println("        private final String[] _allowedValues;");
         w.println();
         w.println("        PropertyKeys(String name, Class<?> type, String description, boolean required, String defaultValue, String implicitDefaultValue,"
-                + " boolean hidden, boolean deprecated, String... allowedValues) {");
+                + " boolean hidden, boolean deprecated, String alias, String relocatedFrom, String... allowedValues) {");
         w.println("            this._name = name;");
         w.println("            this._type = type;");
         w.println("            this._description = description;");
@@ -404,6 +407,8 @@ public class AnnotationProcessor extends AbstractProcessor {
         w.println("            this._implicitDefaultValue = implicitDefaultValue;");
         w.println("            this._hidden = hidden;");
         w.println("            this._deprecated = deprecated;");
+        w.println("            this._alias = alias;");
+        w.println("            this._relocatedFrom = relocatedFrom;");
         w.println("            this._allowedValues = allowedValues;");
         w.println("        }");
         w.println();
@@ -416,6 +421,8 @@ public class AnnotationProcessor extends AbstractProcessor {
         w.println("        @Override public String getImplicitDefaultValue() { return _implicitDefaultValue; }");
         w.println("        @Override public boolean isHidden() { return _hidden; }");
         w.println("        @Override public boolean isDeprecated() { return _deprecated; }");
+        w.println("        @Override public String getAlias() { return _alias; }");
+        w.println("        @Override public String getRelocatedFrom() { return _relocatedFrom; }");
         w.println("        @Override public String[] getAllowedValues() { return _allowedValues.clone(); }");
         w.println("    }");
         w.println();

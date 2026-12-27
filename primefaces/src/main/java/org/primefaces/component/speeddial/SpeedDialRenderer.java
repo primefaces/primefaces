@@ -98,7 +98,7 @@ public class SpeedDialRenderer extends BaseMenuRenderer<SpeedDial> {
         ResponseWriter writer = context.getResponseWriter();
         String listClass = getStyleClassBuilder(context)
                 .add(SpeedDial.LIST_CLASS)
-                .add(component.getMaskStyleClass())
+                .add(component.getMaskClass())
                 .build();
 
         writer.startElement("ul", null);
@@ -202,7 +202,7 @@ public class SpeedDialRenderer extends BaseMenuRenderer<SpeedDial> {
                 .add(SpeedDial.BUTTON_CLASS)
                 .add(component.isRotateAnimation(), "p-speeddial-rotate")
                 .add(component.getHideIcon() != null, "p-speeddial-dual-icon")
-                .add(component.getButtonStyleClass())
+                .add(component.getButtonClass())
                 .build();
 
         writer.startElement("button", component);
@@ -253,7 +253,7 @@ public class SpeedDialRenderer extends BaseMenuRenderer<SpeedDial> {
         ResponseWriter writer = context.getResponseWriter();
         String styleClass = getStyleClassBuilder(context)
                 .add(SpeedDial.MASK_CLASS)
-                .add(speedDial.getMaskStyleClass())
+                .add(speedDial.getMaskClass())
                 .build();
         String maskStyle = speedDial.getMaskStyle();
 

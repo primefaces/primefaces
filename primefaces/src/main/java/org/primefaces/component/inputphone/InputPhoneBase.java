@@ -106,8 +106,8 @@ public abstract class InputPhoneBase extends AbstractPrimeHtmlInputText implemen
     @Property(description = "Inline style of the input.")
     public abstract String getInputStyle();
 
-    @Property(description = "Style class of the input.")
-    public abstract String getInputStyleClass();
+    @Property(description = "Style class of the input.", relocatedFrom = "inputStyleClass")
+    public abstract String getInputClass();
 
     @Property(defaultValue = "@(body)", description = "Appends the country panel to the element defined by search expression.")
     public abstract String getAppendTo();

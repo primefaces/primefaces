@@ -22,6 +22,12 @@
       "attributes": {"disabled": {}, "readonly": {}, "value": {}}
     },
     "oldPanel": {"deprecated": true},
+    "splitButton": {
+      "attributes": {
+        "class": {"aliasOf": "styleClass"}, "styleClass": {},
+        "menuClass": {}, "menuStyleClass": {"deprecated": true, "relocatedTo": "menuClass"}
+      }
+    },
     "outputPanel": {"facets": {"loading": {"deprecated": true}}},
     "cascadeSelect": {},
     "galleria": {},

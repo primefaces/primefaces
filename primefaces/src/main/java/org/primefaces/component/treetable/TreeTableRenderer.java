@@ -238,7 +238,7 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
 
     protected void encodeScrollableMarkup(FacesContext context, TreeTable component, TreeNode<?> root) throws IOException {
         String tableStyle = component.getTableStyle();
-        String tableStyleClass = component.getTableStyleClass();
+        String tableStyleClass = component.getTableClass();
         boolean hasPaginator = component.isPaginator();
         String paginatorPosition = component.getPaginatorPosition();
 
@@ -336,8 +336,8 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
         if (component.getTableStyle() != null) {
             writer.writeAttribute("style", component.getTableStyle(), null);
         }
-        if (component.getTableStyleClass() != null) {
-            writer.writeAttribute("class", component.getTableStyleClass(), null);
+        if (component.getTableClass() != null) {
+            writer.writeAttribute("class", component.getTableClass(), null);
         }
 
         encodeThead(context, component);
@@ -498,7 +498,7 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
                 .add(treeNode.getType())
                 .add(true, "p-node-level-", level)
                 .add(partialSelected, TreeTable.PARTIAL_SELECTED_CLASS)
-                .add(component.getRowStyleClass())
+                .add(component.getRowClass())
                 .add(component.isEditingRow(), TreeTable.EDITING_ROW_CLASS)
                 .build();
 
@@ -784,7 +784,7 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
 
             String filterStyleClass = getStyleClassBuilder(context)
                         .add(TreeTable.COLUMN_INPUT_FILTER_CLASS)
-                        .add(column.getFilterStyleClass())
+                        .add(column.getFilterClass())
                         .build();
 
             writer.startElement("input", null);

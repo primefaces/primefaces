@@ -69,6 +69,6 @@ public abstract class ChartBase extends UIComponentBase implements PrimeClientCo
     @Property(description = "Inline style of the canvas element.")
     public abstract String getCanvasStyle();
 
-    @Property(description = "Style class of the canvas element.")
-    public abstract String getCanvasStyleClass();
+    @Property(description = "Style class of the canvas element.", relocatedFrom = "canvasStyleClass")
+    public abstract String getCanvasClass();
 }

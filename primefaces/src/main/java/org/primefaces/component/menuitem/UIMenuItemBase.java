@@ -128,8 +128,8 @@ public abstract class UIMenuItemBase extends UICommand implements AjaxSource, UI
     public abstract String getContainerStyle();
 
     @Override
-    @Property(description = "Style class of the container element.")
-    public abstract String getContainerStyleClass();
+    @Property(description = "Style class of the container element.", relocatedFrom = "containerStyleClass")
+    public abstract String getContainerClass();
 
     @Override
     @Property(defaultValue = "true", description = "Defines if label of the component is escaped or not.")

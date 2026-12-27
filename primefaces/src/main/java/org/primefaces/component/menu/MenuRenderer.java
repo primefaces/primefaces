@@ -125,7 +125,7 @@ public class MenuRenderer extends BaseMenuRenderer<Menu> {
 
                     String containerStyleClass = getStyleClassBuilder(context)
                             .add(Menu.MENUITEM_CLASS)
-                            .add(menuItem.getContainerStyleClass())
+                            .add(menuItem.getContainerClass())
                             .build();
 
                     if (toggleable && isSubmenu) {

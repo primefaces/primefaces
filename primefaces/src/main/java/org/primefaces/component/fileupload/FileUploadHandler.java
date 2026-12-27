@@ -23,15 +23,15 @@
  */
 package org.primefaces.component.fileupload;
 
+import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.event.FileUploadEvent;
 import org.primefaces.facelets.MethodRule;
 
 import jakarta.faces.view.facelets.ComponentConfig;
-import jakarta.faces.view.facelets.ComponentHandler;
 import jakarta.faces.view.facelets.MetaRule;
 import jakarta.faces.view.facelets.MetaRuleset;
 
-public class FileUploadHandler extends ComponentHandler {
+public class FileUploadHandler extends PrimeComponentHandler {
 
     private static final MetaRule FILE_UPLOAD_LISTENER = new MethodRule(FileUpload.PropertyKeys.listener.name(),
             null,

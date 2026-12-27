@@ -212,7 +212,7 @@ public class AutoCompleteRenderer extends InputRenderer<AutoComplete> {
         String itemLabel;
         String inputStyle = component.getInputStyle();
         String defaultStyleClass = component.isDropdown() ? AutoComplete.INPUT_WITH_DROPDOWN_CLASS : AutoComplete.INPUT_CLASS;
-        String inputStyleClass = createStyleClass(component, AutoComplete.PropertyKeys.inputStyleClass.name(), defaultStyleClass);
+        String inputStyleClass = createStyleClass(component, AutoComplete.PropertyKeys.inputClass.name(), defaultStyleClass);
         String autocompleteProp = (component.getAutocomplete() != null) ? component.getAutocomplete() : "off";
 
         writer.startElement("input", null);
@@ -357,7 +357,7 @@ public class AutoCompleteRenderer extends InputRenderer<AutoComplete> {
 
     protected void encodePanel(FacesContext context, AutoComplete component) throws IOException {
         ResponseWriter writer = context.getResponseWriter();
-        String styleClass = component.getPanelStyleClass();
+        String styleClass = component.getPanelClass();
         styleClass = styleClass == null ? AutoComplete.PANEL_CLASS : AutoComplete.PANEL_CLASS + " " + styleClass;
 
         writer.startElement("span", null);
@@ -451,8 +451,8 @@ public class AutoCompleteRenderer extends InputRenderer<AutoComplete> {
 
                 String tokenValue = converter != null ? converter.getAsString(context, component, itemValue) : String.valueOf(itemValue);
                 String itemStyleClass = AutoComplete.TOKEN_DISPLAY_CLASS;
-                if (component.getItemStyleClass() != null) {
-                    itemStyleClass += " " + component.getItemStyleClass();
+                if (component.getItemClass() != null) {
+                    itemStyleClass += " " + component.getItemClass();
                 }
 
                 writer.startElement("li", null);
@@ -689,7 +689,7 @@ public class AutoCompleteRenderer extends InputRenderer<AutoComplete> {
             String itemLabel = component.getItemLabel();
             writer.writeAttribute("data-item-value", value, null);
             writer.writeAttribute("data-item-label", itemLabel, null);
-            writer.writeAttribute("data-item-class", component.getItemStyleClass(), null);
+            writer.writeAttribute("data-item-class", component.getItemClass(), null);
             writer.writeAttribute("data-item-group", component.getGroupBy(), null);
 
             if (key != null) {
@@ -711,7 +711,7 @@ public class AutoCompleteRenderer extends InputRenderer<AutoComplete> {
             String itemAsString = item.toString();
             writer.writeAttribute("data-item-label", itemAsString, null);
             writer.writeAttribute("data-item-value", itemAsString, null);
-            writer.writeAttribute("data-item-class", component.getItemStyleClass(), null);
+            writer.writeAttribute("data-item-class", component.getItemClass(), null);
 
             if (key != null) {
                 writer.writeAttribute("data-item-key", key, null);
@@ -753,7 +753,7 @@ public class AutoCompleteRenderer extends InputRenderer<AutoComplete> {
             String value = converter == null ? String.valueOf(component.getItemValue()) : converter.getAsString(context, component, component.getItemValue());
             writer.writeAttribute("data-item-value", value, null);
             writer.writeAttribute("data-item-label", component.getItemLabel(), null);
-            writer.writeAttribute("data-item-class", component.getItemStyleClass(), null);
+            writer.writeAttribute("data-item-class", component.getItemClass(), null);
             writer.writeAttribute("data-item-group", component.getGroupBy(), null);
 
             if (key != null) {

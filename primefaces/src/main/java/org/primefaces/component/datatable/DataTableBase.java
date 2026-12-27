@@ -131,8 +131,8 @@ public abstract class DataTableBase extends UIPageableData implements PrimeClien
     @Property(defaultValue = "false", description = "Enables live scrolling.")
     public abstract boolean isLiveScroll();
 
-    @Property(description = "Style class for each row.")
-    public abstract String getRowStyleClass();
+    @Property(description = "Style class for each row.", relocatedFrom = "rowStyleClass")
+    public abstract String getRowClass();
 
     @Property(description = "Title for each row.")
     public abstract String getRowTitle();
@@ -160,8 +160,8 @@ public abstract class DataTableBase extends UIPageableData implements PrimeClien
     @Property(description = "Inline style of the table element.")
     public abstract String getTableStyle();
 
-    @Property(description = "Style class of the table element.")
-    public abstract String getTableStyleClass();
+    @Property(description = "Style class of the table element.", relocatedFrom = "tableStyleClass")
+    public abstract String getTableClass();
 
     @Property(description = "Decides whether datatable columns can be reordered using dragdrop.")
     public abstract boolean isDraggableColumns();

@@ -62,7 +62,7 @@ public class DialogFrameworkOptions implements Serializable {
     private String onHide;
     private boolean blockScroll = false;
     private String styleClass;
-    private String iframeStyleClass;
+    private String iframeClass;
     private boolean resizeObserver = false;
     private boolean resizeObserverCenter = false;
 
@@ -300,12 +300,28 @@ public class DialogFrameworkOptions implements Serializable {
         this.styleClass = styleClass;
     }
 
-    public String getIframeStyleClass() {
-        return iframeStyleClass;
+    public String getIframeClass() {
+        return iframeClass;
     }
 
+    public void setIframeClass(String iframeClass) {
+        this.iframeClass = iframeClass;
+    }
+
+    /**
+     * @deprecated use {@link #getIframeClass()}
+     */
+    @Deprecated(since = "17.0.0", forRemoval = true)
+    public String getIframeStyleClass() {
+        return getIframeClass();
+    }
+
+    /**
+     * @deprecated use {@link #setIframeClass(String)}
+     */
+    @Deprecated(since = "17.0.0", forRemoval = true)
     public void setIframeStyleClass(String iframeStyleClass) {
-        this.iframeStyleClass = iframeStyleClass;
+        setIframeClass(iframeStyleClass);
     }
 
     public boolean isResizeObserver() {
@@ -387,8 +403,8 @@ public class DialogFrameworkOptions implements Serializable {
         if (LangUtils.isNotBlank(styleClass)) {
             opts.put("styleClass", styleClass);
         }
-        if (LangUtils.isNotBlank(iframeStyleClass)) {
-            opts.put("iframeStyleClass", iframeStyleClass);
+        if (LangUtils.isNotBlank(iframeClass)) {
+            opts.put("iframeClass", iframeClass);
         }
         opts.put("resizeObserver", resizeObserver);
         opts.put("resizeObserverCenter", resizeObserverCenter);
@@ -698,12 +714,20 @@ public class DialogFrameworkOptions implements Serializable {
 
         /**
          * One or more CSS classes for the iframe within the dialog.
-         * @param iframeStyleClass
+         * @param iframeClass
          * @return
          */
-        public DialogFrameworkOptions.Builder iframeStyleClass(String iframeStyleClass) {
-            options.setIframeStyleClass(iframeStyleClass);
+        public DialogFrameworkOptions.Builder iframeClass(String iframeClass) {
+            options.setIframeClass(iframeClass);
             return this;
+        }
+
+        /**
+         * @deprecated use {@link #iframeClass(String)}
+         */
+        @Deprecated(since = "17.0.0", forRemoval = true)
+        public DialogFrameworkOptions.Builder iframeStyleClass(String iframeStyleClass) {
+            return iframeClass(iframeStyleClass);
         }
 
         /**

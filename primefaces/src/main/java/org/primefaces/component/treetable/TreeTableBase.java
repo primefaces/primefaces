@@ -124,14 +124,14 @@ public abstract class TreeTableBase extends UITree implements PrimeClientCompone
     @Property(description = "Inline style of the table element.")
     public abstract String getTableStyle();
 
-    @Property(description = "Style class of the table element.")
-    public abstract String getTableStyleClass();
+    @Property(description = "Style class of the table element.", relocatedFrom = "tableStyleClass")
+    public abstract String getTableClass();
 
     @Property(defaultValue = "false", description = "Defines if columns can be resized or not.")
     public abstract boolean isResizableColumns();
 
-    @Property(description = "Style class for each row.")
-    public abstract String getRowStyleClass();
+    @Property(description = "Style class for each row.", relocatedFrom = "rowStyleClass")
+    public abstract String getRowClass();
 
     @Property(description = "Title for each row.")
     public abstract String getRowTitle();

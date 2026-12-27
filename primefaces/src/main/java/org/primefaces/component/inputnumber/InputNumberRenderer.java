@@ -201,7 +201,7 @@ public class InputNumberRenderer extends InputRenderer<InputNumber> {
 
         String inputStyle = component.getInputStyle();
         String style = inputStyle;
-        String styleClass = createStyleClass(component, InputNumber.PropertyKeys.inputStyleClass.name(), InputText.STYLE_CLASS) ;
+        String styleClass = createStyleClass(component, InputNumber.PropertyKeys.inputClass.name(), InputText.STYLE_CLASS) ;
         String inputMode = component.getInputmode();
         if (inputMode == null) {
             boolean isIntegral = isIntegral(context, component, component.getValue());

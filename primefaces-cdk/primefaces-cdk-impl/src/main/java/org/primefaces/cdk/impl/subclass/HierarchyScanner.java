@@ -133,7 +133,11 @@ public class HierarchyScanner {
                             before.getAnnotation().deprecated() || p.getAnnotation().deprecated(),
                             p.getAnnotation().allowedValues().length > 0
                                     ? p.getAnnotation().allowedValues()
-                                    : before.getAnnotation().allowedValues()));
+                                    : before.getAnnotation().allowedValues()).withNames(
+                            p.getAnnotation().alias().isEmpty() ? before.getAnnotation().alias() : p.getAnnotation().alias(),
+                            p.getAnnotation().relocatedFrom().isEmpty()
+                                    ? before.getAnnotation().relocatedFrom()
+                                    : p.getAnnotation().relocatedFrom()));
 
                     if (!p.isGetterExists() && before.isImplementedGetterExists()) {
                         p.setGetterExists(true);
@@ -296,7 +300,7 @@ public class HierarchyScanner {
                         CdkUtils.getWellKnownDescription(propertyName),
                         false,
                         CdkUtils.getWellKnownDefaultValue(propertyName),
-                        "", false, null, false);
+                        "", false, null, false).withNames(CdkUtils.getWellKnownAlias(propertyName), "");
 
                 PropertyInfo propertyInfo = new PropertyInfo(propertyName, property, getter.getReturnType().getName());
 
@@ -378,7 +382,8 @@ public class HierarchyScanner {
             PropertyInfo propertyInfo = new PropertyInfo(propName,
                     Property.Literal.of(annotation.description(), annotation.required(), annotation.defaultValue(),
                             annotation.implicitDefaultValue(), annotation.skipAccessors(), null, annotation.internal(),
-                            annotation.deprecated(), annotation.allowedValues()),
+                            annotation.deprecated(), annotation.allowedValues())
+                            .withNames(annotation.alias(), annotation.relocatedFrom()),
                     getter.getReturnType().toString());
 
             propertyInfo.setGetterExists(true);
@@ -423,7 +428,7 @@ public class HierarchyScanner {
                         CdkUtils.getWellKnownDescription(propertyName),
                         false,
                         CdkUtils.getWellKnownDefaultValue(propertyName),
-                        "", false, null, false);
+                        "", false, null, false).withNames(CdkUtils.getWellKnownAlias(propertyName), "");
 
                 PropertyInfo propertyInfo = new PropertyInfo(propertyName, property, getter.getReturnType().toString());
 

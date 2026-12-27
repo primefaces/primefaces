@@ -180,8 +180,8 @@ public class DynamicColumn implements UIColumn {
     }
 
     @Override
-    public String getFilterStyleClass() {
-        return columns.getFilterStyleClass();
+    public String getFilterClass() {
+        return columns.getFilterClass();
     }
 
     @Override

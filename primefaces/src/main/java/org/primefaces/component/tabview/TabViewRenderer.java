@@ -257,7 +257,7 @@ public class TabViewRenderer extends CoreRenderer<TabView> {
         String styleClass = getStyleClassBuilder(context)
                 .add(active, TabView.ACTIVE_TAB_HEADER_CLASS, TabView.INACTIVE_TAB_HEADER_CLASS)
                 .add(tab.isDisabled(), "p-state-disabled")
-                .add(tab.getTitleStyleClass())
+                .add(tab.getTitleClass())
                 .build();
         UIComponent titleFacet = tab.getTitleFacet();
         String tabindex = tab.isDisabled() ? "-1" : component.getTabindex();

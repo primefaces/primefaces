@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+
+<h:head/>
+
+<h:body>
+    <h:form id="form">
+        <!-- the old names are aliases, evaluated per row -->
+        <p:dataTable id="table" value="#{['A', 'B']}" var="item" class="my-table" tableStyleClass="my-inner-table" rowStyleClass="row-#{item}">
+            <p:column headerText="Name" class="cell-#{item}" filterBy="#{item}" filterStyleClass="my-filter">
+                <h:outputText value="#{item}"/>
+            </p:column>
+        </p:dataTable>
+
+        <ui:repeat value="#{['A', 'B']}" var="item">
+            <p:tag value="#{item}" class="tag-#{item}"/>
+        </ui:repeat>
+
+        <p:tabView id="tabView">
+            <p:tab title="Tab" titleStyleClass="my-title">Content</p:tab>
+        </p:tabView>
+
+        <p:menuButton id="menuButton" value="Menu" menuStyleClass="my-menu" buttonStyleClass="my-button">
+            <p:menuitem value="Item" class="my-item" containerStyleClass="my-container" url="#"/>
+        </p:menuButton>
+
+        <p:dialog id="dialog" header="Dialog" contentStyleClass="my-content" boxStyleClass="my-box">Content</p:dialog>
+
+        <p:commandButton id="update" value="Update" update="@form"/>
+    </h:form>
+</h:body>
+
+</html>

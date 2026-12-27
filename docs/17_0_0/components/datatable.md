@@ -249,7 +249,7 @@ filteredValue so that filtered list is still accessible after filtering.
 ```
 
 Filtering is triggered with keyup event and filter inputs can be styled using `filterStyle` ,
-`filterStyleClass` attributes. In addition, `filterMatchMode` defines the built-in matcher which is `startsWith` by default.
+`filterClass` attributes. In addition, `filterMatchMode` defines the built-in matcher which is `startsWith` by default.
 
 Following is a basic filtering datatable with these options demonstrated:
 

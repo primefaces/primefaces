@@ -78,7 +78,7 @@ public class MenuButtonRenderer extends TieredMenuRenderer {
         String value = button.getValue();
         String buttonIcon = button.getButtonIcon();
         String buttonClass = getStyleClassBuilder(context)
-                .add(button.getButtonStyleClass())
+                .add(button.getButtonClass())
                 .add(isIconLeft, HTML.BUTTON_TEXT_ICON_LEFT_BUTTON_CLASS, HTML.BUTTON_TEXT_ICON_RIGHT_BUTTON_CLASS)
                 .add(isValueBlank(value) && isValueBlank(buttonIcon), HTML.BUTTON_ICON_ONLY_BUTTON_CLASS)
                 .add(disabled, "p-state-disabled")
@@ -137,7 +137,7 @@ public class MenuButtonRenderer extends TieredMenuRenderer {
 
     protected void encodeMenu(FacesContext context, MenuButton button, String menuId) throws IOException {
         ResponseWriter writer = context.getResponseWriter();
-        String menuStyleClass = button.getMenuStyleClass();
+        String menuStyleClass = button.getMenuClass();
         menuStyleClass = (menuStyleClass == null) ? Menu.DYNAMIC_CONTAINER_CLASS : Menu.DYNAMIC_CONTAINER_CLASS + " " + menuStyleClass;
 
         writer.startElement("div", null);

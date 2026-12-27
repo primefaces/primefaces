@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="primefaces">
+
+<h:head/>
+
+<h:body>
+    <h:form id="form">
+        <p:panel id="alias" class="my-class"/>
+        <p:panel id="aliasEL" class="my-class-#{1 + 1}"/>
+        <p:panel id="property" styleClass="my-class"/>
+        <p:panel id="propertyEL" styleClass="my-class-#{1 + 1}"/>
+
+        <!-- styleClass inherited from Faces -->
+        <p:commandButton id="buttonAlias" class="my-class" value="Button" type="button"/>
+        <p:commandButton id="buttonProperty" styleClass="my-class" value="Button" type="button"/>
+
+        <!-- with own handler -->
+        <p:dataTable id="tableAlias" class="my-class" value="#{['A']}" var="item"/>
+        <p:dataTable id="tableProperty" styleClass="my-class" value="#{['A']}" var="item"/>
+
+        <!-- without own handler -->
+        <p:selectOneMenu id="menu" panelStyleClass="my-panel-#{1 + 1}">
+            <f:selectItem itemLabel="One" itemValue="1"/>
+        </p:selectOneMenu>
+        <p:selectOneMenu id="menuProperty" panelClass="my-panel">
+            <f:selectItem itemLabel="One" itemValue="1"/>
+        </p:selectOneMenu>
+        <p:selectOneMenu id="menuBoth" panelStyleClass="old-panel" panelClass="new-panel">
+            <f:selectItem itemLabel="One" itemValue="1"/>
+        </p:selectOneMenu>
+
+        <!-- with own handler -->
+        <p:autoComplete id="autoComplete" inputStyleClass="my-input" panelStyleClass="my-panel"/>
+
+        <p:commandButton id="update" value="Update" update="@form"/>
+    </h:form>
+</h:body>
+
+</html>

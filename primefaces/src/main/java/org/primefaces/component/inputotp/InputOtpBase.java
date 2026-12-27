@@ -98,8 +98,8 @@ public abstract class InputOtpBase extends PrimeUIInput implements PrimeClientCo
     @Property(description = "Inline style of the inputs.")
     public abstract String getInputStyle();
 
-    @Property(description = "Style class of the inputs, e.g. p-inputtext-sm or p-inputtext-lg.")
-    public abstract String getInputStyleClass();
+    @Property(description = "Style class of the inputs, e.g. p-inputtext-sm or p-inputtext-lg.", relocatedFrom = "inputStyleClass")
+    public abstract String getInputClass();
 
     @Property(description = "Client side callback to execute when the value changes, the new value is passed as argument.")
     public abstract String getOnchange();

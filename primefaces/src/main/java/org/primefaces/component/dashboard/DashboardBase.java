@@ -63,7 +63,7 @@ public abstract class DashboardBase extends UIPanel implements PrimeClientCompon
     @Property(description = "Inline style of the dashboard container.")
     public abstract String getStyle();
 
-    @Property(description = "Style class of the dashboard container.")
+    @Property(description = "Style class of the dashboard container.", alias = "class")
     public abstract String getStyleClass();
 
     @Property(description = "In responsive mode, PrimeFlex can be used to dynamically size columns and responsiveness.", defaultValue = "false")

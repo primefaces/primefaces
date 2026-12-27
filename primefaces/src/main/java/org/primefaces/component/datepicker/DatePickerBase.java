@@ -134,8 +134,8 @@ public abstract class DatePickerBase extends UICalendar implements PrimeClientCo
     @Property(description = "When enabled, shows button bar with today/clear buttons.", defaultValue = "false")
     public abstract boolean isShowButtonBar();
 
-    @Property(description = "CSS class for the calendar panel.")
-    public abstract String getPanelStyleClass();
+    @Property(description = "CSS class for the calendar panel.", relocatedFrom = "panelStyleClass")
+    public abstract String getPanelClass();
 
     @Property(description = "Inline style for the calendar panel.")
     public abstract String getPanelStyle();

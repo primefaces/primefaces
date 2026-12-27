@@ -98,7 +98,7 @@ public void onCountrySelect(SelectEvent<String> event) {
 ## Styling
 The component is one input field: it has the border, background and focus ring of `p:inputText` (`--p-inputtext-*`
 tokens), the country selector and the input are parts of it. The focus ring is shown while the selector or the input
-has the focus and while the panel is open. `inputStyleClass="p-inputtext-sm"` / `p-inputtext-lg` changes the size,
+has the focus and while the panel is open. `inputClass="p-inputtext-sm"` / `p-inputtext-lg` changes the size,
 `p-input-filled` (on the component or a parent) the filled variant. The panel is styled like the panel of
 `p:selectOneMenu` (`--p-select-*` tokens).
 
@@ -146,7 +146,7 @@ Component: _PrimeFaces.component.InputPhone_
 `pe:inputPhone` (intl-tel-input) becomes `p:inputPhone`, most attributes keep their name: `initialCountry` (also
 `auto` with `geoIpLookup`), `onlyCountries`, `excludeCountries`, `preferredCountries`, `localizedCountries`,
 `nationalMode`, `allowDropdown`, `separateDialCode`, `autoHideDialCode`, `autoPlaceholder`, `formatOnDisplay`,
-`formatAsYouType`, `fixDropdownWidth`, `inputStyle`, `inputStyleClass` and the `countrySelect` event (with the ISO code
+`formatAsYouType`, `fixDropdownWidth`, `inputStyle`, `inputClass` and the `countrySelect` event (with the ISO code
 as `SelectEvent<String>`). Differences:
 - The value is the number in the E.164 format, the component is `PrimeFaces.component.InputPhone`.
 - There are no flags, the selector shows the country code (and the calling code).

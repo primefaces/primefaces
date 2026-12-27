@@ -82,7 +82,7 @@ public class StepsRenderer extends BaseMenuRenderer<Steps> {
 
         String containerStyle = item.getContainerStyle();
         StyleClassBuilder containerStyleClass = getStyleClassBuilder(context)
-                .add(item.getContainerStyleClass());
+                .add(item.getContainerClass());
 
         if (component.isReadonly() || item.isDisabled()) {
             containerStyleClass.add(index == activeIndex, Steps.ACTIVE_ITEM_CLASS, Steps.INACTIVE_ITEM_CLASS);

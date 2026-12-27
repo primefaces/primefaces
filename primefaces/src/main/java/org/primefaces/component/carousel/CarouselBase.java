@@ -92,14 +92,14 @@ public abstract class CarouselBase extends UITabPanel implements PrimeClientComp
     @Property(defaultValue = "300px", description = "Height of the viewport in vertical layout.")
     public abstract String getVerticalViewPortHeight();
 
-    @Property(description = "Style class of the carousel content.")
-    public abstract String getContentStyleClass();
+    @Property(description = "Style class of the carousel content.", relocatedFrom = "contentStyleClass")
+    public abstract String getContentClass();
 
-    @Property(description = "Style class of the carousel container.")
-    public abstract String getContainerStyleClass();
+    @Property(description = "Style class of the carousel container.", relocatedFrom = "containerStyleClass")
+    public abstract String getContainerClass();
 
-    @Property(description = "Style class of the carousel indicators content.")
-    public abstract String getIndicatorsContentStyleClass();
+    @Property(description = "Style class of the carousel indicators content.", relocatedFrom = "indicatorsContentStyleClass")
+    public abstract String getIndicatorsContentClass();
 
     @Property(description = "Text content of the header.")
     public abstract String getHeaderText();

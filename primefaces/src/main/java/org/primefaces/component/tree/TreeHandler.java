@@ -23,17 +23,17 @@
  */
 package org.primefaces.component.tree;
 
+import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.facelets.MethodRule;
 import org.primefaces.model.TreeNode;
 
 import java.util.Locale;
 
 import jakarta.faces.view.facelets.ComponentConfig;
-import jakarta.faces.view.facelets.ComponentHandler;
 import jakarta.faces.view.facelets.MetaRule;
 import jakarta.faces.view.facelets.MetaRuleset;
 
-public class TreeHandler extends ComponentHandler {
+public class TreeHandler extends PrimeComponentHandler {
 
     private static final MetaRule DROP_LISTENER = new MethodRule(Tree.PropertyKeys.onDrop.name(),
             Boolean.class,

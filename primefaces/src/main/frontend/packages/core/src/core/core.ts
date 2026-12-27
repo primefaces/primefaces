@@ -2803,6 +2803,11 @@ declare global {
             /**
              * One or more CSS classes for the iframe within the dialog.
              */
+            iframeClass: string;
+
+            /**
+             * @deprecated use `iframeClass`
+             */
             iframeStyleClass: string;
 
             /**

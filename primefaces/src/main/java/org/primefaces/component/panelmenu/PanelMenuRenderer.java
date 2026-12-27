@@ -145,7 +145,7 @@ public class PanelMenuRenderer extends BaseMenuRenderer<PanelMenu> {
                 if (element.isRendered()) {
                     if (element instanceof MenuItem menuItem) {
                         String containerStyle = menuItem.getContainerStyle();
-                        String containerStyleClass = menuItem.getContainerStyleClass();
+                        String containerStyleClass = menuItem.getContainerClass();
                         containerStyleClass = (containerStyleClass == null) ? Menu.MENUITEM_CLASS : Menu.MENUITEM_CLASS + " " + containerStyleClass;
 
                         writer.startElement("li", null);

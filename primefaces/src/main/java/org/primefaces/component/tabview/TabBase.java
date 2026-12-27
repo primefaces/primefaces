@@ -59,8 +59,8 @@ public abstract class TabBase extends UIPanel {
     @Property(description = "Inline style of the tab title.")
     public abstract String getTitleStyle();
 
-    @Property(description = "Style class of the tab title.")
-    public abstract String getTitleStyleClass();
+    @Property(description = "Style class of the tab title.", relocatedFrom = "titleStyleClass")
+    public abstract String getTitleClass();
 
     @Property(defaultValue = "false", description = "When true, tab cannot be activated.")
     public abstract boolean isDisabled();

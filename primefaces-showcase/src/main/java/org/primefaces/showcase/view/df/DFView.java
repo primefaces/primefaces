@@ -69,7 +69,7 @@ public class DFView {
                 .resizeObserverCenter(true)
                 .resizable(false)
                 .styleClass("max-w-screen")
-                .iframeStyleClass("max-w-screen")
+                .iframeClass("max-w-screen")
                 .build();
 
         PrimeFaces.current().dialog().openDynamic("viewResponsive", options, null);

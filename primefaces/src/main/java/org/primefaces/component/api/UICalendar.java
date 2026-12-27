@@ -96,8 +96,8 @@ public abstract class UICalendar extends AbstractPrimeHtmlInputText implements I
     @Property(description = "Inline style for the input element.")
     public abstract String getInputStyle();
 
-    @Property(description = "CSS class for the input element.")
-    public abstract String getInputStyleClass();
+    @Property(description = "CSS class for the input element.", relocatedFrom = "inputStyleClass")
+    public abstract String getInputClass();
 
     @Property(description = "Default hour value.", defaultValue = "0")
     public abstract int getDefaultHour();

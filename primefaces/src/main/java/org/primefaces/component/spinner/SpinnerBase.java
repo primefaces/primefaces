@@ -85,11 +85,11 @@ public abstract class SpinnerBase extends AbstractPrimeHtmlInputText implements 
     @Property(description = "Layout of the spinner buttons.", defaultValue = "stacked")
     public abstract String getButtons();
 
-    @Property(description = "CSS class for the up/increment button.")
-    public abstract String getUpButtonStyleClass();
+    @Property(description = "CSS class for the up/increment button.", relocatedFrom = "upButtonStyleClass")
+    public abstract String getUpButtonClass();
 
-    @Property(description = "CSS class for the down/decrement button.")
-    public abstract String getDownButtonStyleClass();
+    @Property(description = "CSS class for the down/decrement button.", relocatedFrom = "downButtonStyleClass")
+    public abstract String getDownButtonClass();
 
     @Property(description = "When enabled, mouse wheel modifies the value.", defaultValue = "true")
     public abstract boolean isModifyValueOnWheel();

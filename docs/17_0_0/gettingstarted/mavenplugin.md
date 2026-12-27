@@ -67,17 +67,19 @@ beans, their types, tag libraries and composite components from the project and 
 | Rule | Example | Severity |
 | --- | --- | --- |
 | Unknown tag | `p:buton` | error |
-| Unknown attribute | `class` of `p:skeleton` | error |
+| Unknown attribute | `p:button styleClas="a"` | error |
 | Missing required attribute | `p:defaultCommand` without `target` | error |
 | Invalid value | `p:button size="lage"` | error |
 | Unknown class | `p:importEnum type="com.example.Colour"` | error |
 | Invalid XML | a tag which is not closed, or `&nbsp;` with `<!DOCTYPE html>` | error |
 | Unknown facet or event | `<p:ajax event="rowSelct" />` | warning |
 | Deprecated attribute or facet | `widgetVar` | warning |
+| Relocated attribute, also in `f:attribute` | `panelStyleClass` instead of `panelClass` | warning |
+| Attribute set with both names | `class` and `styleClass` | warning |
 
 * The tags of PrimeFaces are read from the PrimeFaces version of the project, which must be 17 or newer.
 * The tags of Jakarta Faces (`f`, `h`, `ui`, `cc`) and Jakarta Tags (`c`) are part of the plugin, based on Jakarta Faces 5.0. If a project uses an older version and a tag which was removed since then, add it to `ignore`.
-* `class` instead of `styleClass` is only allowed for the tags of Jakarta Faces. For PrimeFaces it is reported, as it is not an attribute of the components.
+* `class` is allowed instead of `styleClass`, for the tags of Jakarta Faces and PrimeFaces.
 * Attributes of other namespaces (e.g. passthrough attributes) and other tag libraries are ignored. A tag library built with the PrimeFaces CDK, e.g. PrimeFaces Extensions, is checked too, as its jar contains a `META-INF/*.taglib.json`.
 * Values are only checked if they do not contain an EL expression.
 * The whole page is checked, including content outside of `ui:composition`, which is ignored at runtime.

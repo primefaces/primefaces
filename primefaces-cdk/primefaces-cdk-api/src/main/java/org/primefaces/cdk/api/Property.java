@@ -134,6 +134,26 @@ public @interface Property {
      */
     String[] allowedValues() default {};
 
+    /**
+     * An additional, equally valid name of the attribute in a page, e.g. {@code class} for {@code styleClass}.
+     *
+     * <p>Getter, setter and state use the name of the property, the taglib contains both names. If both are set, the property
+     * wins, except for {@code class}, which is mapped by the Faces implementation.
+     * Only supported for components, their handler must extend
+     * {@link org.primefaces.cdk.api.component.PrimeComponentHandler}, otherwise the build warns. Can't be combined with {@link #required()}.</p>
+     *
+     * @return the alias, empty if there is none
+     */
+    String alias() default "";
+
+    /**
+     * The old name of the attribute, e.g. {@code panelStyleClass} for {@code panelClass}. It still works in a page, but is
+     * deprecated in the taglib. If both are set, the property wins. The restrictions of {@link #alias()} apply.
+     *
+     * @return the old name, empty if there is none
+     */
+    String relocatedFrom() default "";
+
 
     public static final class Literal extends AnnotationLiteral<Property> implements Property {
 
@@ -146,6 +166,8 @@ public @interface Property {
         private final boolean internal;
         private final boolean deprecated;
         private final String[] allowedValues;
+        private final String alias;
+        private final String relocatedFrom;
 
         private Literal(String description, boolean required, String defaultValue, String implicitDefaultValue, boolean skipAccessors,
                                Class<?> type, boolean internal, boolean deprecated, String[] allowedValues) {
@@ -158,12 +180,26 @@ public @interface Property {
             this.internal = internal;
             this.deprecated = deprecated;
             this.allowedValues = allowedValues.clone();
+            this.alias = "";
+            this.relocatedFrom = "";
+        }
+
+        private Literal(Property property, String alias, String relocatedFrom) {
+            this.description = property.description();
+            this.required = property.required();
+            this.defaultValue = property.defaultValue();
+            this.implicitDefaultValue = property.implicitDefaultValue();
+            this.skipAccessors = property.skipAccessors();
+            this.type = property.type();
+            this.internal = property.internal();
+            this.deprecated = property.deprecated();
+            this.allowedValues = property.allowedValues().clone();
+            this.alias = alias;
+            this.relocatedFrom = relocatedFrom;
         }
 
         public static Literal of(Property property) {
-            return new Literal(property.description(), property.required(), property.defaultValue(),
-                    property.implicitDefaultValue(), property.skipAccessors(), property.type(), property.internal(),
-                    property.deprecated(), property.allowedValues());
+            return new Literal(property, property.alias(), property.relocatedFrom());
         }
 
         public static Literal of(String description, boolean required, String defaultValue, String implicitDefaultValue, boolean skipAccessors,
@@ -179,7 +215,15 @@ public @interface Property {
         public static Literal of(PrimePropertyKeys key) {
             return new Literal(key.getDescription(), key.isRequired(), key.getDefaultValue(),
                     key.getImplicitDefaultValue(), false, key.getType(), key.isHidden(),
-                    key.isDeprecated(), key.getAllowedValues());
+                    key.isDeprecated(), key.getAllowedValues())
+                    .withNames(key.getAlias(), key.getRelocatedFrom());
+        }
+
+        /**
+         * Copies this literal with the additional names of the attribute.
+         */
+        public Literal withNames(String alias, String relocatedFrom) {
+            return new Literal(this, alias, relocatedFrom);
         }
 
         @Override
@@ -228,6 +272,16 @@ public @interface Property {
         }
 
         @Override
+        public String alias() {
+            return alias;
+        }
+
+        @Override
+        public String relocatedFrom() {
+            return relocatedFrom;
+        }
+
+        @Override
         public Class<? extends Annotation> annotationType() {
             return Property.class;
         }
@@ -244,6 +298,8 @@ public @interface Property {
                     ", hide=" + internal +
                     ", deprecated=" + deprecated +
                     ", allowedValues=" + String.join(",", allowedValues) +
+                    ", alias='" + alias + '\'' +
+                    ", relocatedFrom='" + relocatedFrom + '\'' +
                     '}';
         }
     }

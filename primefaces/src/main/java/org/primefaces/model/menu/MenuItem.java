@@ -111,7 +111,7 @@ public interface MenuItem extends MenuElement, Confirmable {
 
     String getContainerStyle();
 
-    String getContainerStyleClass();
+    String getContainerClass();
 
     boolean isEscape();
 

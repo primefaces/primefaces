@@ -62,8 +62,8 @@ public abstract class FileUploadBase extends PrimeUIInput implements AjaxAware, 
     @Property(defaultValue = "false", description = "When enabled, upload starts automatically after selection.")
     public abstract boolean isAuto();
 
-    @Property(description = "Style class of the cancel button.")
-    public abstract String getCancelButtonStyleClass();
+    @Property(description = "Style class of the cancel button.", relocatedFrom = "cancelButtonStyleClass")
+    public abstract String getCancelButtonClass();
 
     @Property(description = "Title attribute of the cancel button.")
     public abstract String getCancelButtonTitle();
@@ -71,8 +71,8 @@ public abstract class FileUploadBase extends PrimeUIInput implements AjaxAware, 
     @Property(defaultValue = "Cancel", description = "Label of the cancel button.")
     public abstract String getCancelLabel();
 
-    @Property(description = "Style class of the choose button.")
-    public abstract String getChooseButtonStyleClass();
+    @Property(description = "Style class of the choose button.", relocatedFrom = "chooseButtonStyleClass")
+    public abstract String getChooseButtonClass();
 
     @Property(description = "Title attribute of the choose button.")
     public abstract String getChooseButtonTitle();
@@ -137,8 +137,8 @@ public abstract class FileUploadBase extends PrimeUIInput implements AjaxAware, 
     @Property(description = "Title attribute of the file input.")
     public abstract String getTitle();
 
-    @Property(description = "Style class of the upload button.")
-    public abstract String getUploadButtonStyleClass();
+    @Property(description = "Style class of the upload button.", relocatedFrom = "uploadButtonStyleClass")
+    public abstract String getUploadButtonClass();
 
     @Property(description = "Title attribute of the upload button.")
     public abstract String getUploadButtonTitle();

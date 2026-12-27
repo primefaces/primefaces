@@ -267,7 +267,7 @@ public class DiagramRenderer extends CoreRenderer<Diagram> {
         String type = endPoint.getType();
         StringBuilder sb = SharedStringBuilder.get(SB_DIAGRAM);
         String styleClass = endPoint.getStyleClass();
-        String hoverStyleClass = endPoint.getHoverStyleClass();
+        String hoverClass = endPoint.getHoverClass();
         String style = endPoint.getStyle();
         String hoverStyle = endPoint.getHoverStyle();
         int maxConnections = endPoint.getMaxConnections();
@@ -295,8 +295,8 @@ public class DiagramRenderer extends CoreRenderer<Diagram> {
         if (styleClass != null) {
             wb.append(",cssClass:'").append(styleClass).append("'");
         }
-        if (hoverStyleClass != null) {
-            wb.append(",hoverClass:'").append(hoverStyleClass).append("'");
+        if (hoverClass != null) {
+            wb.append(",hoverClass:'").append(hoverClass).append("'");
         }
         if (scope != null) {
             wb.append(",scope:'").append(scope).append("'");

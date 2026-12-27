@@ -37,6 +37,8 @@ public class TagAttribute {
     private String defaultValue;
     private boolean deprecated;
     private List<String> allowedValues = List.of();
+    private String aliasOf;
+    private String relocatedTo;
 
     public String getName() {
         return name;
@@ -101,5 +103,27 @@ public class TagAttribute {
 
     public void setAllowedValues(List<String> allowedValues) {
         this.allowedValues = allowedValues;
+    }
+
+    /**
+     * The name of the attribute this one is an alias of, or {@code null}. Only part of the JSON.
+     */
+    public String getAliasOf() {
+        return aliasOf;
+    }
+
+    public void setAliasOf(String aliasOf) {
+        this.aliasOf = aliasOf;
+    }
+
+    /**
+     * The new name of the attribute if this one is an old name, or {@code null}. Only part of the JSON.
+     */
+    public String getRelocatedTo() {
+        return relocatedTo;
+    }
+
+    public void setRelocatedTo(String relocatedTo) {
+        this.relocatedTo = relocatedTo;
     }
 }

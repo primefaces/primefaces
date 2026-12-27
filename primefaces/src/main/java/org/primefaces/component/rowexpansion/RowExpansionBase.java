@@ -42,6 +42,6 @@ public abstract class RowExpansionBase extends UIColumn {
         return COMPONENT_FAMILY;
     }
 
-    @Property(description = "Style class of the component.")
+    @Property(description = "Style class of the component.", alias = "class")
     public abstract String getStyleClass();
 }

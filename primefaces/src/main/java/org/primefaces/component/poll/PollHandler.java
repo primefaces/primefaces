@@ -23,14 +23,14 @@
  */
 package org.primefaces.component.poll;
 
+import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.facelets.MethodRule;
 
 import jakarta.faces.view.facelets.ComponentConfig;
-import jakarta.faces.view.facelets.ComponentHandler;
 import jakarta.faces.view.facelets.MetaRule;
 import jakarta.faces.view.facelets.MetaRuleset;
 
-public class PollHandler extends ComponentHandler {
+public class PollHandler extends PrimeComponentHandler {
 
     private static final MetaRule LISTENER = new MethodRule(Poll.PropertyKeys.listener.name(),
             null,

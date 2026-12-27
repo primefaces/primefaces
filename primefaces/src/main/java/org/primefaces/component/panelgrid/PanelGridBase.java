@@ -64,8 +64,8 @@ public abstract class PanelGridBase extends UIPanel implements StyleAware {
     @Property(description = "Inline style of the content area.")
     public abstract String getContentStyle();
 
-    @Property(description = "Style class of the content area.")
-    public abstract String getContentStyleClass();
+    @Property(description = "Style class of the content area.", relocatedFrom = "contentStyleClass")
+    public abstract String getContentClass();
 
     @Property(description = "Comma separated list of CSS classes to apply to columns.")
     public abstract String getColumnClasses();

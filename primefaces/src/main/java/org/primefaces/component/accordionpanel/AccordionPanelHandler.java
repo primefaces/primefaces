@@ -23,15 +23,15 @@
  */
 package org.primefaces.component.accordionpanel;
 
+import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.event.TabEvent;
 import org.primefaces.facelets.MethodRule;
 
 import jakarta.faces.view.facelets.ComponentConfig;
-import jakarta.faces.view.facelets.ComponentHandler;
 import jakarta.faces.view.facelets.MetaRule;
 import jakarta.faces.view.facelets.MetaRuleset;
 
-public class AccordionPanelHandler extends ComponentHandler {
+public class AccordionPanelHandler extends PrimeComponentHandler {
 
     private static final MetaRule TABCHANGE_CONTROLLER = new MethodRule(AccordionPanel.PropertyKeys.tabController.name(),
             Boolean.class,

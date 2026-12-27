@@ -174,12 +174,12 @@ public class FileUploadRenderer extends CoreRenderer<FileUpload> {
         if (!component.isAuto()) {
             StyleClassBuilder uploadCssClassBuilder = getStyleClassBuilder(context)
                     .add(FileUpload.UPLOAD_BUTTON_CLASS)
-                    .add(component.getUploadButtonStyleClass());
+                    .add(component.getUploadButtonClass());
             encodeButton(context, component.getUploadLabel(), uploadCssClassBuilder, FileUpload.UPLOAD_ICON_CLASS, component.getUploadButtonTitle());
 
             StyleClassBuilder cancelCssClassBuilder = getStyleClassBuilder(context)
                     .add(FileUpload.CANCEL_BUTTON_CLASS)
-                    .add(component.getCancelButtonStyleClass());
+                    .add(component.getCancelButtonClass());
             encodeButton(context, component.getCancelLabel(), cancelCssClassBuilder, FileUpload.CANCEL_ICON_CLASS, component.getCancelButtonTitle());
         }
 
@@ -236,7 +236,7 @@ public class FileUploadRenderer extends CoreRenderer<FileUpload> {
 
             String buttonClass = getStyleClassBuilder(context)
                     .add(HTML.BUTTON_TEXT_ICON_LEFT_BUTTON_CLASS)
-                    .add(component.getChooseButtonStyleClass())
+                    .add(component.getChooseButtonClass())
                     .add(component.isDisabled(), "p-state-disabled")
                     .build();
 
@@ -297,7 +297,7 @@ public class FileUploadRenderer extends CoreRenderer<FileUpload> {
                 .add(HTML.BUTTON_TEXT_ICON_LEFT_BUTTON_CLASS)
                 .add(FileUpload.CHOOSE_BUTTON_CLASS)
                 .add(isValueBlank(label), FileUpload.BUTTON_ICON_ONLY)
-                .add(component.getChooseButtonStyleClass())
+                .add(component.getChooseButtonClass())
                 .add(disabled, "p-state-disabled")
                 .build();
 

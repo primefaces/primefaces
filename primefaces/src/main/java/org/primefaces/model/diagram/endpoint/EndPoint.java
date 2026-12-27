@@ -39,7 +39,7 @@ public abstract class EndPoint implements Serializable {
     private EndPointAnchor anchor;
     private int maxConnections = 1;
     private String styleClass;
-    private String hoverStyleClass;
+    private String hoverClass;
     private String style;
     private String hoverStyle;
     private boolean source;
@@ -92,12 +92,28 @@ public abstract class EndPoint implements Serializable {
         this.styleClass = styleClass;
     }
 
-    public String getHoverStyleClass() {
-        return hoverStyleClass;
+    public String getHoverClass() {
+        return hoverClass;
     }
 
+    public void setHoverClass(String hoverClass) {
+        this.hoverClass = hoverClass;
+    }
+
+    /**
+     * @deprecated use {@link #getHoverClass()}
+     */
+    @Deprecated(since = "17.0.0", forRemoval = true)
+    public String getHoverStyleClass() {
+        return getHoverClass();
+    }
+
+    /**
+     * @deprecated use {@link #setHoverClass(String)}
+     */
+    @Deprecated(since = "17.0.0", forRemoval = true)
     public void setHoverStyleClass(String hoverStyleClass) {
-        this.hoverStyleClass = hoverStyleClass;
+        setHoverClass(hoverStyleClass);
     }
 
     public boolean isSource() {

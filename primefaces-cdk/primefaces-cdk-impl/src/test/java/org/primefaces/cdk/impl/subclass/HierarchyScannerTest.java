@@ -196,6 +196,40 @@ class HierarchyScannerTest {
         Assertions.assertTrue(widgetVar.getAnnotation().internal(), "child internal=true must win");
     }
 
+    /** Child re-declares a property without {@code alias} and {@code relocatedFrom} - they are inherited. */
+    @Test
+    void child_inheritsAliasAndRelocatedFrom() {
+        JavaFileObject parent = JavaFileObjects.forSourceString(
+                "com.example.ParentBase",
+                """
+                package com.example;
+                import org.primefaces.cdk.api.Property;
+                public abstract class ParentBase {
+                    @Property(description = "Style class", alias = "class")
+                    public abstract String getStyleClass();
+                    @Property(description = "Panel class", relocatedFrom = "panelStyleClass")
+                    public abstract String getPanelClass();
+                }
+                """);
+        JavaFileObject child = JavaFileObjects.forSourceString(
+                "com.example.ChildBase",
+                """
+                package com.example;
+                import org.primefaces.cdk.api.Property;
+                public abstract class ChildBase extends ParentBase {
+                    @Property(description = "Style class of the child")
+                    public abstract String getStyleClass();
+                    @Property(description = "Panel class of the child")
+                    public abstract String getPanelClass();
+                }
+                """);
+
+        HierarchyScannerResult result = compile("com.example.ChildBase", parent, child);
+
+        Assertions.assertEquals("class", findPropertyByName(result, "styleClass").getAnnotation().alias());
+        Assertions.assertEquals("panelStyleClass", findPropertyByName(result, "panelClass").getAnnotation().relocatedFrom());
+    }
+
     /** Child re-declares a property without {@code deprecated} and {@code allowedValues} - both are inherited. */
     @Test
     void child_inheritsDeprecatedAndAllowedValues() {

@@ -23,17 +23,17 @@
  */
 package org.primefaces.component.photocam;
 
+import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.event.CaptureEvent;
 import org.primefaces.facelets.MethodRule;
 
 import java.util.List;
 
 import jakarta.faces.view.facelets.ComponentConfig;
-import jakarta.faces.view.facelets.ComponentHandler;
 import jakarta.faces.view.facelets.MetaRule;
 import jakarta.faces.view.facelets.MetaRuleset;
 
-public class PhotoCamHandler extends ComponentHandler {
+public class PhotoCamHandler extends PrimeComponentHandler {
 
     private static final MetaRule LISTENER = new MethodRule(PhotoCam.PropertyKeys.listener.name(),
             List.class,

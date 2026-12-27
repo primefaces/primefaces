@@ -33,7 +33,10 @@ import org.primefaces.cdk.api.FacesValidatorInfo;
 import org.primefaces.cdk.api.Function;
 import org.primefaces.cdk.api.PrimePropertyKeys;
 import org.primefaces.cdk.api.Property;
+import org.primefaces.cdk.api.component.PrimeComponent;
+import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.cdk.api.converter.PrimeConverterHandler;
+import org.primefaces.cdk.api.utils.ReflectionUtils;
 import org.primefaces.cdk.api.validator.PrimeValidatorHandler;
 import org.primefaces.cdk.impl.CdkUtils;
 import org.primefaces.cdk.impl.container.BehaviorInfo;
@@ -52,6 +55,7 @@ import java.util.Map;
 import java.util.TreeMap;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.stream.Stream;
 
 import jakarta.faces.component.FacesComponent;
 import jakarta.faces.component.behavior.FacesBehavior;
@@ -294,7 +298,23 @@ public final class TaglibUtils {
 
     private static Class<? extends ComponentHandler> getComponentHandlerClass(Class<?> componentClass) {
         FacesComponentHandler annotation = componentClass.getAnnotation(FacesComponentHandler.class);
-        return annotation == null ? null : annotation.value();
+        if (annotation != null) {
+            return annotation.value();
+        }
+        return PrimeComponent.class.isAssignableFrom(componentClass) ? PrimeComponentHandler.class : null;
+    }
+
+    /**
+     * Whether the component has an alias or a relocated attribute, but its handler does not extend {@link PrimeComponentHandler}.
+     * {@code class} always works, it is mapped by Faces.
+     */
+    static boolean isPrimeComponentHandlerMissing(ComponentInfo info) {
+        if (info.getHandlerClass() != null && PrimeComponentHandler.class.isAssignableFrom(info.getHandlerClass())) {
+            return false;
+        }
+        return info.getProperties().values().stream()
+                .flatMap(property -> Stream.of(property.alias(), property.relocatedFrom()))
+                .anyMatch(name -> !name.isEmpty() && !"class".equals(name));
     }
 
     private static Map<String, Property> findAllProperties(Class<?> clazz, TagType tagType) throws ClassNotFoundException {
@@ -302,17 +322,9 @@ public final class TaglibUtils {
 
         if (tagType == TagType.COMPONENT || tagType == TagType.BEHAVIOR || tagType == TagType.VALIDATOR || tagType == TagType.CONVERTER) {
             // Superclass = BaseImpl, which can extend other components
-            for (Class<?> superclass = clazz.getSuperclass(); superclass != null; superclass = superclass.getSuperclass()) {
-                for (Class<?> inner : superclass.getDeclaredClasses()) {
-                    // the enums of Faces itself only contain internal state
-                    if (inner.isEnum() && inner.getSimpleName().equals("PropertyKeys") && PrimePropertyKeys.class.isAssignableFrom(inner)) {
-                        for (Object enumConstant : inner.getEnumConstants()) {
-                            PrimePropertyKeys keys = (PrimePropertyKeys) enumConstant;
-                            if (!CdkUtils.shouldIgnoreProperty(clazz, keys.getName())) {
-                                properties.putIfAbsent(keys.getName(), Property.Literal.of(keys));
-                            }
-                        }
-                    }
+            for (PrimePropertyKeys key : ReflectionUtils.getPropertyKeys(clazz.getSuperclass())) {
+                if (!CdkUtils.shouldIgnoreProperty(clazz, key.getName())) {
+                    properties.putIfAbsent(key.getName(), Property.Literal.of(key));
                 }
             }
         }

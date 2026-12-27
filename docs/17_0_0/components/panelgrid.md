@@ -133,7 +133,7 @@ PanelGrid offers an additional responsive layout using `layout="tailwind"` for T
 
 ### Basic Usage
 ```xml
-<p:panelGrid columns="2" layout="tailwind" contentStyleClass="gap-4">
+<p:panelGrid columns="2" layout="tailwind" contentClass="gap-4">
     <h:outputLabel for="firstname" value="Firstname:" />
     <p:inputText id="firstname" value="#{bean.firstname}" />
     <h:outputLabel for="surname" value="Surname:" />
@@ -153,7 +153,7 @@ By default, the Tailwind grid takes full width. Use the `styleClass` attribute t
 ```xml
 <p:panelGrid columns="2" layout="tailwind" 
              styleClass="max-w-2xl"
-             contentStyleClass="gap-4">
+             contentClass="gap-4">
     <!-- content -->
 </p:panelGrid>
 ```
@@ -165,25 +165,25 @@ Common width classes:
 - `styleClass="max-w-4xl mx-auto"` - Centered with max width
 
 ### Controlling Spacing
-Use `contentStyleClass` to control the gap between cells:
+Use `contentClass` to control the gap between cells:
 ```xml
-<p:panelGrid columns="2" layout="tailwind" contentStyleClass="gap-6">
+<p:panelGrid columns="2" layout="tailwind" contentClass="gap-6">
     <!-- content -->
 </p:panelGrid>
 ```
 
 Common gap values:
-- `contentStyleClass="gap-2"` - Small gap (8px)
-- `contentStyleClass="gap-4"` - Medium gap (16px)
-- `contentStyleClass="gap-6"` - Large gap (24px)
-- `contentStyleClass="gap-0"` - No gap
+- `contentClass="gap-2"` - Small gap (8px)
+- `contentClass="gap-4"` - Medium gap (16px)
+- `contentClass="gap-6"` - Large gap (24px)
+- `contentClass="gap-0"` - No gap
 
 ### Column Classes
 The `columnClasses` attribute works with Tailwind layout to apply different styles to alternating columns:
 ```xml
 <p:panelGrid columns="2" layout="tailwind" 
              columnClasses="font-semibold, bg-gray-50"
-             contentStyleClass="gap-4">
+             contentClass="gap-4">
     <!-- First column gets: font-semibold -->
     <!-- Second column gets: bg-gray-50 -->
 </p:panelGrid>
@@ -192,7 +192,7 @@ The `columnClasses` attribute works with Tailwind layout to apply different styl
 ### Colspan and Column Styling
 The Tailwind layout supports `<p:column>` components with `colspan`, `id`, `style`, and `styleClass`:
 ```xml
-<p:panelGrid columns="4" layout="tailwind" contentStyleClass="gap-4">
+<p:panelGrid columns="4" layout="tailwind" contentClass="gap-4">
     <p:column colspan="2" styleClass="bg-blue-100 p-4">
         <h:outputText value="This spans 2 columns" />
     </p:column>
@@ -207,10 +207,10 @@ The Tailwind layout supports `<p:column>` components with `colspan`, `id`, `styl
 ```
 
 ### Aligning Labels
-To vertically center labels with input fields, add `items-center` to the `contentStyleClass`:
+To vertically center labels with input fields, add `items-center` to the `contentClass`:
 ```xml
 <p:panelGrid columns="2" layout="tailwind" 
-             contentStyleClass="gap-4 items-center">
+             contentClass="gap-4 items-center">
     <h:outputLabel for="firstname" value="Firstname:" />
     <p:inputText id="firstname" value="#{bean.firstname}" />
 </p:panelGrid>

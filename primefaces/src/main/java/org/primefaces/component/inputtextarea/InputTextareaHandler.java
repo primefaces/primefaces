@@ -23,16 +23,16 @@
  */
 package org.primefaces.component.inputtextarea;
 
+import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.facelets.MethodRule;
 
 import java.util.List;
 
 import jakarta.faces.view.facelets.ComponentConfig;
-import jakarta.faces.view.facelets.ComponentHandler;
 import jakarta.faces.view.facelets.MetaRule;
 import jakarta.faces.view.facelets.MetaRuleset;
 
-public class InputTextareaHandler extends ComponentHandler {
+public class InputTextareaHandler extends PrimeComponentHandler {
 
     private static final MetaRule COMPLETE_METHOD = new MethodRule(InputTextarea.PropertyKeys.completeMethod.name(),
             List.class,

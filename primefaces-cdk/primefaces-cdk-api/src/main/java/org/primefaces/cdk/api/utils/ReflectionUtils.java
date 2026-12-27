@@ -23,7 +23,11 @@
  */
 package org.primefaces.cdk.api.utils;
 
+import org.primefaces.cdk.api.PrimePropertyKeys;
+
 import java.lang.reflect.Method;
+import java.util.ArrayList;
+import java.util.List;
 
 public final class ReflectionUtils {
 
@@ -76,5 +80,22 @@ public final class ReflectionUtils {
         return cl;
     }
 
+    /**
+     * Finds the generated property keys of a class and its superclasses, the keys of the subclass come first.
+     */
+    public static List<PrimePropertyKeys> getPropertyKeys(Class<?> clazz) {
+        List<PrimePropertyKeys> keys = new ArrayList<>();
+        for (Class<?> current = clazz; current != null; current = current.getSuperclass()) {
+            for (Class<?> inner : current.getDeclaredClasses()) {
+                // the enums of Faces itself only contain internal state
+                if (inner.isEnum() && "PropertyKeys".equals(inner.getSimpleName()) && PrimePropertyKeys.class.isAssignableFrom(inner)) {
+                    for (Object constant : inner.getEnumConstants()) {
+                        keys.add((PrimePropertyKeys) constant);
+                    }
+                }
+            }
+        }
+        return keys;
+    }
 
 }

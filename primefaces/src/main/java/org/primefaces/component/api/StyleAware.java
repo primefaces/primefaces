@@ -36,7 +36,7 @@ public interface StyleAware {
     @Property(description = "Inline style of the component.")
     String getStyle();
 
-    @Property(description = "Style class of the component.")
+    @Property(description = "Style class of the component.", alias = "class")
     String getStyleClass();
 
 }

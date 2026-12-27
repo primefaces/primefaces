@@ -21,7 +21,15 @@
             <p:tabView>
                 <p:tab title="Properties">
                     <p:dataTable value="#{cc.attrs.value.properties}" var="prop" stripedRows="true">
-                        <p:column headerText="Name" style="width:200px;" field="name" filterMatchMode="contains" />
+                        <p:column headerText="Name" style="width:200px;" sortBy="#{prop.name}" filterBy="#{prop.name} #{prop.alias} #{prop.relocatedFrom}" filterMatchMode="contains">
+                            #{prop.name}
+                            <ui:fragment rendered="#{not empty prop.alias}">
+                                <br /><small>Alias: #{prop.alias}</small>
+                            </ui:fragment>
+                            <ui:fragment rendered="#{not empty prop.relocatedFrom}">
+                                <br /><small>Relocated from: #{prop.relocatedFrom}</small>
+                            </ui:fragment>
+                        </p:column>
                         <p:column headerText="Type" style="width:150px;" field="type.name" filterMatchMode="contains">
                             <span title="#{prop.type.name}">#{prop.type.simpleName}</span>
                         </p:column>

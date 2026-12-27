@@ -131,7 +131,7 @@ public class DialogRenderer extends CoreRenderer<Dialog> {
             writer.writeAttribute("style", style, null);
         }
 
-        String boxStyleClass = getStyleClassBuilder(context).add(Dialog.BOX_CLASS).add(component.getBoxStyleClass()).build();
+        String boxStyleClass = getStyleClassBuilder(context).add(Dialog.BOX_CLASS).add(component.getBoxClass()).build();
         String boxStyle = component.getBoxStyle();
 
         writer.startElement("div", null);
@@ -227,7 +227,7 @@ public class DialogRenderer extends CoreRenderer<Dialog> {
 
     protected void encodeContent(FacesContext context, Dialog component) throws IOException {
         ResponseWriter writer = context.getResponseWriter();
-        String contentStyleClass = getStyleClassBuilder(context).add(Dialog.CONTENT_CLASS).add(component.getContentStyleClass()).build();
+        String contentStyleClass = getStyleClassBuilder(context).add(Dialog.CONTENT_CLASS).add(component.getContentClass()).build();
         String contentStyle = component.getContentStyle();
 
         writer.startElement("div", null);

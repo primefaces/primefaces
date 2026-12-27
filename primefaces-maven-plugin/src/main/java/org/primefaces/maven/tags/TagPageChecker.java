@@ -129,7 +129,14 @@ class TagPageChecker extends PageChecker<TagPageChecker.TagElement> {
             return;
         }
         if (attribute.isDeprecated()) {
-            add(Severity.DEPRECATION, line, key, "Deprecated attribute \"" + name + "\" of " + element.getName());
+            add(Severity.DEPRECATION, line, key, attribute.getRelocatedTo() == null
+                    ? "Deprecated attribute \"" + name + "\" of " + element.getName()
+                    : "Attribute \"" + name + "\" of " + element.getName() + " has been relocated to \"" + attribute.getRelocatedTo() + "\"");
+        }
+        String property = attribute.getRelocatedTo() == null ? attribute.getAliasOf() : attribute.getRelocatedTo();
+        if (property != null && element.getAttributes().getIndex("", property) >= 0) {
+            add(Severity.WARNING, line, key, element.getName() + ": \"" + name + "\" and \"" + property
+                    + "\" are the same attribute, only set \"" + (attribute.getRelocatedTo() == null ? name : property) + "\"");
         }
         if (value.isEmpty() || !isLiteral(value)) {
             return;
@@ -153,6 +160,7 @@ class TagPageChecker extends PageChecker<TagPageChecker.TagElement> {
             case "f:attribute" -> {
                 if (literalName) {
                     component.attributeNames.add(name);
+                    checkRelocated(element, component, name);
                 }
                 else {
                     component.hasUnknownAttributes = true;
@@ -174,6 +182,17 @@ class TagPageChecker extends PageChecker<TagPageChecker.TagElement> {
             default -> {
                 // nothing to do
             }
+        }
+    }
+
+    /**
+     * {@code f:attribute} bypasses the tag of the component, which maps the old names.
+     */
+    private void checkRelocated(TagElement element, TagElement component, String name) {
+        TagAttribute attribute = Names.find(component.getTag().getAttributes(), TagAttribute::getName, name);
+        if (attribute != null && attribute.getRelocatedTo() != null) {
+            add(Severity.WARNING, element.getLine(), component.getName() + "." + name, component.getName() + ": \"" + name
+                    + "\" is ignored in f:attribute, it has been relocated to \"" + attribute.getRelocatedTo() + "\"");
         }
     }
 

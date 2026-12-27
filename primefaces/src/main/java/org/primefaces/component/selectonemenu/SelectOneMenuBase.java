@@ -82,8 +82,8 @@ public abstract class SelectOneMenuBase extends HtmlSelectOneMenu implements Pri
     @Property(description = "Inline style of the dropdown panel container element.")
     public abstract String getPanelStyle();
 
-    @Property(description = "Style class of the dropdown panel container element.")
-    public abstract String getPanelStyleClass();
+    @Property(description = "Style class of the dropdown panel container element.", relocatedFrom = "panelStyleClass")
+    public abstract String getPanelClass();
 
     @Property(description = "Name of the iterator variable that references each element in the data set.")
     public abstract String getVar();

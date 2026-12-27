@@ -73,7 +73,7 @@ public class StackRenderer extends BaseMenuRenderer<Stack> {
             for (MenuElement element : elements) {
                 if (element.isRendered() && element instanceof MenuItem menuItem) {
                     String containerStyle = menuItem.getContainerStyle();
-                    String containerStyleClass = menuItem.getContainerStyleClass();
+                    String containerStyleClass = menuItem.getContainerClass();
 
                     writer.startElement("li", null);
                     if (containerStyle != null) {

@@ -254,12 +254,12 @@ The renderer writes `grid-cols-*` / `col-span-*` in Java, so they are in no Face
 
 Each cell must be one component, e.g. `p:column`: Facelets merges consecutive plain HTML into a single child, which
 becomes a single cell. Remove the panel look with `styleClass="p-panelgrid-blank"`, the padding of the grid and its
-cells with `contentStyleClass="p-0 *:p-0"`.
+cells with `contentClass="p-0 *:p-0"`.
 
 ### Utilities on components
 
 `styleClass` goes to the root element of a component. For components that wrap an input (`p:inputNumber`,
-`p:datePicker`, ...), `w-full` sizes the wrapper; use `inputStyleClass` for the input itself. Size `p:dialog` with
+`p:datePicker`, ...), `w-full` sizes the wrapper; use `inputClass` for the input itself. Size `p:dialog` with
 its `width` attribute: the component positions the dialog itself, size utilities on it fight with that.
 
 ### Comments in Facelets

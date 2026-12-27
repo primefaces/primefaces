@@ -279,7 +279,7 @@ public class SplitButtonRenderer extends MenuItemAwareRenderer<SplitButton> {
 
     protected void encodeMenu(FacesContext context, SplitButton component, String menuId) throws IOException {
         ResponseWriter writer = context.getResponseWriter();
-        String menuStyleClass = component.getMenuStyleClass();
+        String menuStyleClass = component.getMenuClass();
         menuStyleClass = (menuStyleClass == null) ? SplitButton.SPLITBUTTON_CONTAINER_CLASS : SplitButton.SPLITBUTTON_CONTAINER_CLASS + " " + menuStyleClass;
 
         writer.startElement("div", null);
@@ -316,7 +316,7 @@ public class SplitButtonRenderer extends MenuItemAwareRenderer<SplitButton> {
             if (element instanceof MenuItem menuItem) {
                 if (menuItem.isRendered()) {
                     String containerStyle = menuItem.getContainerStyle();
-                    String containerStyleClass = menuItem.getContainerStyleClass();
+                    String containerStyleClass = menuItem.getContainerClass();
                     containerStyleClass = (containerStyleClass == null) ? Menu.MENUITEM_CLASS : Menu.MENUITEM_CLASS + " " + containerStyleClass;
 
                     if (isSubmenu) {

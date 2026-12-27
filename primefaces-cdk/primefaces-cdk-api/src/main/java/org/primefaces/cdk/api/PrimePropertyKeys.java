@@ -117,6 +117,24 @@ public interface PrimePropertyKeys {
         return false;
     }
 
+    /**
+     * An additional name of the attribute in a page, see {@link Property#alias()}.
+     *
+     * @return the alias, empty if there is none
+     */
+    default String getAlias() {
+        return "";
+    }
+
+    /**
+     * The old name of the attribute, see {@link Property#relocatedFrom()}.
+     *
+     * @return the old name, empty if there is none
+     */
+    default String getRelocatedFrom() {
+        return "";
+    }
+
     default String[] getAllowedValues() {
         return new String[0];
     }

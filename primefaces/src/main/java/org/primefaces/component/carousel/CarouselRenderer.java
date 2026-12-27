@@ -118,11 +118,11 @@ public class CarouselRenderer extends CoreRenderer<Carousel> {
 
         String contentStyleClass = getStyleClassBuilder(context)
                 .add(Carousel.CONTENT_CLASS)
-                .add(component.getContentStyleClass())
+                .add(component.getContentClass())
                 .build();
         String containerStyleClass = getStyleClassBuilder(context)
                 .add(Carousel.CONTAINER_CLASS)
-                .add(component.getContainerStyleClass())
+                .add(component.getContainerClass())
                 .build();
         String itemContentHeight = isVertical ? component.getVerticalViewPortHeight() : "auto";
 
@@ -222,7 +222,7 @@ public class CarouselRenderer extends CoreRenderer<Carousel> {
         ResponseWriter writer = context.getResponseWriter();
         String indicatorsContentStyleClass = getStyleClassBuilder(context)
                 .add(Carousel.INDICATORS_CONTENT_CLASS)
-                .add(component.getIndicatorsContentStyleClass())
+                .add(component.getIndicatorsContentClass())
                 .build();
 
         writer.startElement("ul", null);

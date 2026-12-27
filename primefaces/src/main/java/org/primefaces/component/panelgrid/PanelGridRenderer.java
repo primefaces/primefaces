@@ -104,7 +104,7 @@ public class PanelGridRenderer extends CoreRenderer<PanelGrid> {
         String gridClass = getTailwindGridClass(columns);
 
         // Check if custom gap is specified in contentStyleClass
-        String contentStyleClass = component.getContentStyleClass();
+        String contentStyleClass = component.getContentClass();
         boolean hasCustomGap = contentStyleClass != null && contentStyleClass.contains("gap-");
 
         String contentClass = getStyleClassBuilder(context)
@@ -416,7 +416,7 @@ public class PanelGridRenderer extends CoreRenderer<PanelGrid> {
         String contentClass = getStyleClassBuilder(context)
                 .add(PanelGrid.CONTENT_CLASS)
                 .add(GridLayoutUtils.getResponsiveClass(false))
-                .add(component.getContentStyleClass())
+                .add(component.getContentClass())
                 .build();
 
         writer.startElement("div", component);
@@ -490,7 +490,7 @@ public class PanelGridRenderer extends CoreRenderer<PanelGrid> {
         String contentClass = getStyleClassBuilder(context)
                 .add(PanelGrid.CONTENT_CLASS)
                 .add(GridLayoutUtils.getFlexGridClass(true))
-                .add(component.getContentStyleClass())
+                .add(component.getContentClass())
                 .build();
 
         writer.startElement("div", component);

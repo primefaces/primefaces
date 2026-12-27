@@ -58,8 +58,8 @@ public abstract class ColumnBase extends UIColumn implements org.primefaces.comp
     @Property(description = "Inline style of the filter element.")
     public abstract String getFilterStyle();
 
-    @Property(description = "Style class of the filter element.")
-    public abstract String getFilterStyleClass();
+    @Property(description = "Style class of the filter element.", relocatedFrom = "filterStyleClass")
+    public abstract String getFilterClass();
 
     @Property(description = "Match mode for filtering.",
             implicitDefaultValue = "startsWith")

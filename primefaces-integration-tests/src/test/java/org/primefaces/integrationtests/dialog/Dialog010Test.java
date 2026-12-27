@@ -31,6 +31,7 @@ import org.primefaces.selenium.component.CommandButton;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
 import org.openqa.selenium.support.FindBy;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -85,6 +86,19 @@ class Dialog010Test extends AbstractPrimePageTest {
         assertNoJavascriptErrors();
     }
 
+    @Test
+    @Order(4)
+    @DisplayName("Dialog Framework: iframeClass and its old name iframeStyleClass")
+    void iframeClass(Page page) {
+        page.open.click();
+        PrimeSelenium.waitGui().until(d -> !d.findElements(By.cssSelector("iframe.my-iframe")).isEmpty());
+
+        PrimeSelenium.goTo(page);
+        page.openOldKey.click();
+        PrimeSelenium.waitGui().until(d -> !d.findElements(By.cssSelector("iframe.my-iframe")).isEmpty());
+        assertNoJavascriptErrors();
+    }
+
     public static class Page extends AbstractPrimePage {
         @FindBy(id = "form:open")
         CommandButton open;
@@ -94,6 +108,9 @@ class Dialog010Test extends AbstractPrimePageTest {
 
         @FindBy(id = "form:openNoInput")
         CommandButton openNoInput;
+
+        @FindBy(id = "form:openOldKey")
+        CommandButton openOldKey;
 
         @Override
         public String getLocation() {

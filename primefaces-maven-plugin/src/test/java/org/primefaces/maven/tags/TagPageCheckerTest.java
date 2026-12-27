@@ -72,6 +72,8 @@ class TagPageCheckerTest {
     @CsvSource(delimiter = '|', quoteCharacter = '`', textBlock = """
             <p:dataTable><f:facet name="heder"/></p:dataTable>                  | p:dataTable: unknown facet "heder", did you mean "header"?
             <p:button><f:facet name="confirmMessage"/></p:button>               | p:button: unknown facet "confirmMessage"
+            <h:inputText class="a" styleClass="b"/> | h:inputText: "class" and "styleClass" are the same attribute, only set "class"
+            <p:splitButton class="a" styleClass="b"/> | p:splitButton: "class" and "styleClass" are the same attribute, only set "class"
             <p:dataTable><p:ajax event="rowSelct"/></p:dataTable>               | p:dataTable: unknown event "rowSelct" in p:ajax, did you mean "rowSelect"?
             <h:inputText><f:ajax event="action"/></h:inputText>                 | h:inputText: unknown event "action" in f:ajax
             <p:dataTable><c:if test="#{a}"><p:ajax event="x"/></c:if></p:dataTable>  | p:dataTable: unknown event "x" in p:ajax
@@ -83,6 +85,7 @@ class TagPageCheckerTest {
     @ParameterizedTest
     @CsvSource(delimiter = '|', quoteCharacter = '`', textBlock = """
             <p:button widgetVar="a"/>                                           | Deprecated attribute "widgetVar" of p:button
+            <p:splitButton menuStyleClass="a"/> | Attribute "menuStyleClass" of p:splitButton has been relocated to "menuClass"
             <p:oldPanel/>                                                       | Deprecated tag "p:oldPanel"
             <p:outputPanel><f:facet name="loading"/></p:outputPanel>            | Deprecated facet "loading" of p:outputPanel
             """)
@@ -93,6 +96,7 @@ class TagPageCheckerTest {
     @ParameterizedTest
     @ValueSource(strings = {
         "<p:button styleClass='a' size='small' pt:data-x='1'/>",
+        "<p:splitButton class='a' menuClass='b'/>",
         "<p:button size='#{a.size}'/>",
         "<p:button size=''/>",
         "<p:defaultCommand target='a'/>",
@@ -123,6 +127,19 @@ class TagPageCheckerTest {
     })
     void valid(String page) throws IOException {
         assertEquals(List.of(), check(page));
+    }
+
+    @Test
+    void relocatedInAttributeTag() throws IOException {
+        assertFinding(Severity.WARNING, "p:splitButton: \"menuStyleClass\" is ignored in f:attribute, it has been relocated to \"menuClass\"",
+                "<p:splitButton><f:attribute name='menuStyleClass' value='a'/></p:splitButton>");
+    }
+
+    @Test
+    void relocatedAndNewName() throws IOException {
+        List<String> messages = check("<p:splitButton menuStyleClass='a' menuClass='b'/>").stream().map(Finding::message).toList();
+        assertEquals(List.of("Attribute \"menuStyleClass\" of p:splitButton has been relocated to \"menuClass\"",
+                "p:splitButton: \"menuStyleClass\" and \"menuClass\" are the same attribute, only set \"menuClass\""), messages);
     }
 
     @Test

@@ -217,7 +217,7 @@ These are styling hooks; themes do not add a new visual treatment for them by
 default. Existing `p-state-highlight` styling remains in use, so existing
 themes and selectors need no migration. To distinguish completed steps, opt in
 with CSS such as the example above. An explicit `p-state-highlight` in a tab's
-`titleStyleClass` is retained during navigation and refresh.
+`titleClass` is retained during navigation and refresh.
 
 The initial state classes are rendered on the server. JavaScript updates the
 component-managed classes after successful navigation; validation failures leave

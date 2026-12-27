@@ -82,8 +82,8 @@ public abstract class SplitButtonBase extends HtmlCommandButton implements AjaxS
     @Property(defaultValue = "@(body)", description = "Appends the overlay to the element defined by search expression.")
     public abstract String getAppendTo();
 
-    @Property(description = "Style class of the overlay menu element.")
-    public abstract String getMenuStyleClass();
+    @Property(description = "Style class of the overlay menu element.", relocatedFrom = "menuStyleClass")
+    public abstract String getMenuClass();
 
     @Property(description = "A menu model instance to create the items of splitButton programmatically.")
     public abstract MenuModel getModel();

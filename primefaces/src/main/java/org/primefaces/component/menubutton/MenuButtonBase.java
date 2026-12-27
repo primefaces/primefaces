@@ -65,8 +65,8 @@ public abstract class MenuButtonBase extends AbstractMenu implements PrimeClient
     @Property(defaultValue = "@(body)", description = "Appends the overlay to the element defined by search expression.")
     public abstract String getAppendTo();
 
-    @Property(description = "Style class of the overlay menu element.")
-    public abstract String getMenuStyleClass();
+    @Property(description = "Style class of the overlay menu element.", relocatedFrom = "menuStyleClass")
+    public abstract String getMenuClass();
 
     @Property(description = "Advisory tooltip information.")
     public abstract String getTitle();
@@ -91,8 +91,8 @@ public abstract class MenuButtonBase extends AbstractMenu implements PrimeClient
     @Property(description = "Style of the button")
     public abstract String getButtonStyle();
 
-    @Property(description = "Style class of the button")
-    public abstract String getButtonStyleClass();
+    @Property(description = "Style class of the button.", relocatedFrom = "buttonStyleClass")
+    public abstract String getButtonClass();
 
     @Property(defaultValue = "true", description = "If true, the button will be disabled during Ajax requests triggered by its menu items.")
     public abstract boolean isDisableOnAjax();

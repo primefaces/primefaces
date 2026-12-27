@@ -284,7 +284,7 @@ public class DataViewRenderer extends DataRenderer<DataView> {
             String columnClass = getStyleClassBuilder(context)
                     .add(DataView.GRID_LAYOUT_COLUMN_CLASS)
                     .add(GridLayoutUtils.getColumnClass(flex, columns))
-                    .add(component.getGridRowStyleClass())
+                    .add(component.getGridRowClass())
                     .build();
 
             String columnInlineStyle = component.getGridRowStyle();
@@ -366,7 +366,7 @@ public class DataViewRenderer extends DataRenderer<DataView> {
     }
 
     protected String itemClass(FacesContext context, DataView component, String baseClass) {
-        return getStyleClassBuilder(context).add(baseClass, component.getItemStyleClass()).build();
+        return getStyleClassBuilder(context).add(baseClass, component.getItemClass()).build();
     }
 
     protected void encodeScript(FacesContext context, DataView component) throws IOException {

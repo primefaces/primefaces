@@ -250,9 +250,9 @@ Component: _PrimeFaces.component.Carousel_
 | stopAutoplay() | - | void | Disables autoplay and stops the slideshow.
 
 ## Skinning
-Carousel resides in a container element which _style_ and _styleClass_ options apply. _contentStyleClass_ attribute 
-apply style classes to the main content container, _containerStyleClass_ attribute apply style classes to the container 
-of the viewport and _indicatorsContentStyleClass_ attribute apply style classes to the container of the indicators. 
+Carousel resides in a container element which _style_ and _styleClass_ options apply. _contentClass_ attribute 
+apply style classes to the main content container, _containerClass_ attribute apply style classes to the container 
+of the viewport and _indicatorsContentClass_ attribute apply style classes to the container of the indicators. 
 Following is the list of structural style classes;
 
 | Class | Applies | 

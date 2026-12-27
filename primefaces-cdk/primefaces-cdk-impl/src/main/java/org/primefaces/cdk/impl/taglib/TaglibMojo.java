@@ -25,6 +25,7 @@ package org.primefaces.cdk.impl.taglib;
 
 import org.primefaces.cdk.api.FacesTagHandler;
 import org.primefaces.cdk.api.Function;
+import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.cdk.impl.container.BehaviorInfo;
 import org.primefaces.cdk.impl.container.ComponentInfo;
 import org.primefaces.cdk.impl.container.ConverterInfo;
@@ -281,6 +282,12 @@ public class TaglibMojo extends AbstractMojo {
             getLog().info("Processing component: " + componentClass.getName()
                     + ", type: " + componentInfo.getComponentType()
                     + ", tag: " + componentInfo.getTagName());
+
+            if (TaglibUtils.isPrimeComponentHandlerMissing(componentInfo)) {
+                Class<?> handlerClass = componentInfo.getHandlerClass();
+                getLog().warn("The handler of " + componentClass.getName() + (handlerClass == null ? "" : " (" + handlerClass.getName() + ")")
+                        + " must extend " + PrimeComponentHandler.class.getName() + " to support alias and relocation of attributes");
+            }
 
             return componentInfo;
         }

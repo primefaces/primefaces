@@ -48,7 +48,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class FacesTaglibTest {
 
     private static final List<String> TAG_SECTIONS = List.of("components", "behaviors", "converters", "validators", "tagHandlers");
-    private static final Set<String> ATTRIBUTE_KEYS = Set.of("type", "required", "deprecated", "allowedValues");
+    private static final Set<String> ATTRIBUTE_KEYS = Set.of("aliasOf", "type", "required", "deprecated", "allowedValues");
 
     @ParameterizedTest
     @ValueSource(strings = {"jakarta.faces.core", "jakarta.faces.html", "jakarta.faces.facelets", "jakarta.faces.composite",
@@ -110,6 +110,7 @@ class FacesTaglibTest {
             JSONObject attribute = attributes.getJSONObject(name);
             assertFalse(attribute.getString("type").isEmpty(), tagName + "." + name);
             assertTrue(ATTRIBUTE_KEYS.containsAll(attribute.keySet()), tagName + "." + name + ": " + attribute.keySet());
+            assertTrue(!attribute.has("aliasOf") || attributes.has(attribute.getString("aliasOf")), tagName + "." + name);
 
             JSONArray allowedValues = attribute.optJSONArray("allowedValues");
             if (allowedValues != null) {

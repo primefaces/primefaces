@@ -103,7 +103,7 @@ public class ChipsRenderer extends InputRenderer<Chips> {
         styleClass = styleClass == null ? Chips.STYLE_CLASS : Chips.STYLE_CLASS + " " + styleClass;
 
         String inputStyle = component.getInputStyle();
-        String listClass = createStyleClass(component, Chips.PropertyKeys.inputStyleClass.name(), Chips.CONTAINER_CLASS);
+        String listClass = createStyleClass(component, Chips.PropertyKeys.inputClass.name(), Chips.CONTAINER_CLASS);
 
         Collection values;
         if (component.isValid()) {

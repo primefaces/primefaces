@@ -118,6 +118,8 @@ public final class TaglibJsonWriter {
             put(json, "default", attribute.getDefaultValue());
             put(json, "deprecated", attribute.isDeprecated());
             put(json, "allowedValues", attribute.getAllowedValues());
+            put(json, "aliasOf", attribute.getAliasOf());
+            put(json, "relocatedTo", attribute.getRelocatedTo());
             result.put(attribute.getName(), json);
         }
         return result;

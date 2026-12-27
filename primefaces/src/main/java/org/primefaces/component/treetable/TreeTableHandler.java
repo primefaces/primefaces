@@ -23,16 +23,16 @@
  */
 package org.primefaces.component.treetable;
 
+import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.facelets.MethodRule;
 
 import java.util.Locale;
 
 import jakarta.faces.view.facelets.ComponentConfig;
-import jakarta.faces.view.facelets.ComponentHandler;
 import jakarta.faces.view.facelets.MetaRule;
 import jakarta.faces.view.facelets.MetaRuleset;
 
-public class TreeTableHandler extends ComponentHandler {
+public class TreeTableHandler extends PrimeComponentHandler {
 
     private static final MetaRule GLOBAL_FILTER_FUNCTION = new MethodRule(TreeTable.PropertyKeys.globalFilterFunction.name(),
             Boolean.class,

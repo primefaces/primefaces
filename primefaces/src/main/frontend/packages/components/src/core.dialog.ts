@@ -151,9 +151,10 @@ export class DialogHandler {
             titlebar.append('<a class="p-dialog-titlebar-icon p-dialog-titlebar-maximize" href="#" role="button"><span class="p-icon p-icon-maximize p-dialog-maximize-icon"></span></a>');
         }
 
-        var iframeStyleClass = cfg.options.iframeStyleClass || '';
+        // iframeStyleClass is the old name
+        const iframeClass = cfg.options.iframeClass || cfg.options.iframeStyleClass || '';
         box.append('<div class="p-dialog-content p-component-content p-df-content" style="height: auto;">' +
-            '<iframe class="' + iframeStyleClass + '" style="border:0 none" frameborder="0"></iframe>' +
+            '<iframe class="' + iframeClass + '" style="border:0 none" frameborder="0"></iframe>' +
             '</div>');
 
         dialogDOM.appendTo(rootWindow.document.body);

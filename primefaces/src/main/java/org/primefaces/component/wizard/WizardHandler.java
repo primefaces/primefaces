@@ -23,15 +23,15 @@
  */
 package org.primefaces.component.wizard;
 
+import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.event.FlowEvent;
 import org.primefaces.facelets.MethodRule;
 
 import jakarta.faces.view.facelets.ComponentConfig;
-import jakarta.faces.view.facelets.ComponentHandler;
 import jakarta.faces.view.facelets.MetaRule;
 import jakarta.faces.view.facelets.MetaRuleset;
 
-public class WizardHandler extends ComponentHandler {
+public class WizardHandler extends PrimeComponentHandler {
 
     private static final MetaRule FLOW_LISTENER = new MethodRule(Wizard.PropertyKeys.flowListener.name(),
             String.class,

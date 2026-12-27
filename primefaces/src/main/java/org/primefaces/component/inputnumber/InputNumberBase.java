@@ -96,8 +96,8 @@ public abstract class InputNumberBase extends AbstractPrimeHtmlInputText impleme
     @Property(description = "Inline style of the input element.")
     public abstract String getInputStyle();
 
-    @Property(description = "Style class of the input element.")
-    public abstract String getInputStyleClass();
+    @Property(description = "Style class of the input element.", relocatedFrom = "inputStyleClass")
+    public abstract String getInputClass();
 
     @Property(description = "Allow padding the decimal places with zeros. If set to 'true' it will always pad the decimal places with zeros,"
             + " and never if set to 'false'. If set to 'floats', padding is only done when there are some decimals (up to the number of decimal"

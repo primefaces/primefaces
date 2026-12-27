@@ -60,8 +60,8 @@ public abstract class ChipsBase extends AbstractPrimeHtmlInputText implements Pr
     @Property(description = "Inline style for the input element.")
     public abstract String getInputStyle();
 
-    @Property(description = "CSS class for the input element.")
-    public abstract String getInputStyleClass();
+    @Property(description = "CSS class for the input element.", relocatedFrom = "inputStyleClass")
+    public abstract String getInputClass();
 
     @Property(description = "When enabled, adds a chip when input loses focus.", defaultValue = "false")
     public abstract boolean isAddOnBlur();

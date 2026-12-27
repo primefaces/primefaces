@@ -65,6 +65,13 @@ public final class CdkUtils {
         }
     }
 
+    public static String getWellKnownAlias(String name) {
+        switch (name) {
+            case "styleClass": return "class";
+            default:           return "";
+        }
+    }
+
     public static String getWellKnownDescription(String name) {
         switch (name) {
             case "id":              return "Unique identifier of the component in a namingContainer.";

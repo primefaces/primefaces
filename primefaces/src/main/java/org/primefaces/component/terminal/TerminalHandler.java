@@ -23,13 +23,13 @@
  */
 package org.primefaces.component.terminal;
 
+import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.facelets.MethodRule;
 
 import jakarta.faces.view.facelets.ComponentConfig;
-import jakarta.faces.view.facelets.ComponentHandler;
 import jakarta.faces.view.facelets.MetaRuleset;
 
-public class TerminalHandler extends ComponentHandler {
+public class TerminalHandler extends PrimeComponentHandler {
 
     private static final MethodRule COMMAND_HANDLER = new MethodRule(Terminal.PropertyKeys.commandHandler.name(),
             String.class,

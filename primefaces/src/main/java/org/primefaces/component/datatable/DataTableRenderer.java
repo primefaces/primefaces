@@ -398,8 +398,8 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
         if (LangUtils.isNotBlank(tableStyle)) {
             writer.writeAttribute("style", tableStyle, null);
         }
-        if (LangUtils.isNotBlank(table.getTableStyleClass())) {
-            writer.writeAttribute("class", table.getTableStyleClass(), null);
+        if (LangUtils.isNotBlank(table.getTableClass())) {
+            writer.writeAttribute("class", table.getTableClass(), null);
         }
 
         String summary = table.getSummary();
@@ -420,7 +420,7 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
 
     protected void encodeScrollableTable(FacesContext context, DataTable table) throws IOException {
         String tableStyle = table.getTableStyle();
-        String tableStyleClass = table.getTableStyleClass();
+        String tableStyleClass = table.getTableClass();
         int frozenColumns = table.getFrozenColumns();
         boolean hasFrozenColumns = (frozenColumns != 0);
         ResponseWriter writer = context.getResponseWriter();
@@ -926,7 +926,7 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
         String separator = String.valueOf(UINamingContainer.getSeparatorChar(context));
         boolean disableTabbing = component.getScrollWidth() != null;
         String filterId = column.getContainerClientId(context) + separator + "filter";
-        String filterStyleClass = column.getFilterStyleClass();
+        String filterStyleClass = column.getFilterClass();
 
         FilterMeta filterMeta = component.getFilterByAsMap().get(column.getColumnKey());
         if (filterMeta != null && filterMeta.getFilterType() != null) {
@@ -977,8 +977,8 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
     protected void encodeFilterValueToInput(FacesContext context, UIColumn column, ResponseWriter writer, boolean disableTabbing,
             String filterId, boolean hidden, Object filterValue) throws IOException {
         String styleClass = DataTable.COLUMN_INPUT_FILTER_CLASS + " " + DataTable.FILTER_VALUE_TO_CLASS + (hidden ? " p-hidden" : "");
-        if (column.getFilterStyleClass() != null) {
-            styleClass += " " + column.getFilterStyleClass();
+        if (column.getFilterClass() != null) {
+            styleClass += " " + column.getFilterClass();
         }
 
         writer.startElement("input", null);
@@ -1497,7 +1497,7 @@ public class DataTableRenderer extends DataRenderer<DataTable> {
                 .add(allowSelection, DataTable.SELECTABLE_ROW_CLASS)
                 .add(selected, "p-state-highlight")
                 .add(table.isEditingRow(),  DataTable.EDITING_ROW_CLASS)
-                .add(table.getRowStyleClass())
+                .add(table.getRowClass())
                 .add(expanded, DataTable.EXPANDED_ROW_CLASS)
                 .build();
 

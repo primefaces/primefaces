@@ -55,7 +55,7 @@ public abstract class UITreeNodeBase extends UIColumn {
     @Property(defaultValue = "default", description = "Type of the tree node.")
     public abstract String getType();
 
-    @Property(description = "Style class of the component.")
+    @Property(description = "Style class of the component.", alias = "class")
     public abstract String getStyleClass();
 
     @Property(description = "Icon of the tree node as a css class.")

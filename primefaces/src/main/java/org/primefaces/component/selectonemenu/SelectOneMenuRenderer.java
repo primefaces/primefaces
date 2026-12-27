@@ -353,7 +353,7 @@ public class SelectOneMenuRenderer extends SelectOneRenderer<SelectOneMenu> {
     protected void encodePanel(FacesContext context, SelectOneMenu component, List<SelectItem> selectItems) throws IOException {
         ResponseWriter writer = context.getResponseWriter();
         String panelStyle = component.getPanelStyle();
-        String panelStyleClass = component.getPanelStyleClass();
+        String panelStyleClass = component.getPanelClass();
         panelStyleClass = panelStyleClass == null ? SelectOneMenu.PANEL_CLASS : SelectOneMenu.PANEL_CLASS + " " + panelStyleClass;
 
         if (ComponentUtils.isRTL(context, component)) {
