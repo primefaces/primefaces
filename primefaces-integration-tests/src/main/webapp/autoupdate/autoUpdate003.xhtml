@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:p="primefaces">
+
+<!-- GitHub #13501 AutoUpdate inside of iterating components -->
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+
+        <h:form id="form">
+            <p:commandButton id="btnGlobal" value="Update global" actionListener="#{autoUpdate003.setText('global')}"/>
+            <p:commandButton id="btnRow" value="Update rows" update="@obs(row)" actionListener="#{autoUpdate003.setText('row')}"/>
+            <p:commandButton id="btnDisabled" value="Update enabled rows" update="@obs(disabled)" actionListener="#{autoUpdate003.setText('disabled')}"/>
+            <p:commandButton id="btnNested" value="Update nested rows" update="@obs(nested)" actionListener="#{autoUpdate003.setText('nested')}"/>
+            <p:commandButton id="btnTable" value="Update table cells" update="@obs(table)" actionListener="#{autoUpdate003.setText('table')}"/>
+            <p:commandButton id="btnWrapper" value="Update wrapper" update="@obs(wrapper)" actionListener="#{autoUpdate003.setText('wrapper')}"/>
+
+            <p:outputPanel id="wrapper">
+                <p:autoUpdate on="wrapper"/>
+
+                <span id="static">#{autoUpdate003.text}</span>
+
+                <ui:repeat id="repeat" value="#{autoUpdate003.items}" var="item">
+                    <p:outputPanel id="global">
+                        <p:autoUpdate/>
+                        #{item}-#{autoUpdate003.text}
+                    </p:outputPanel>
+                    <p:outputPanel id="row">
+                        <p:autoUpdate on="row"/>
+                        #{item}-#{autoUpdate003.text}
+                    </p:outputPanel>
+                    <p:outputPanel id="disabled">
+                        <p:autoUpdate on="disabled" disabled="#{item eq 'b'}"/>
+                        #{item}-#{autoUpdate003.text}
+                    </p:outputPanel>
+                    <ui:repeat id="inner" value="#{autoUpdate003.items}" var="innerItem">
+                        <p:outputPanel id="nested">
+                            <p:autoUpdate on="nested"/>
+                            #{item}#{innerItem}-#{autoUpdate003.text}
+                        </p:outputPanel>
+                    </ui:repeat>
+                </ui:repeat>
+
+                <p:dataTable id="table" value="#{autoUpdate003.items}" var="item">
+                    <p:column headerText="Item">
+                        <p:outputPanel id="cell">
+                            <p:autoUpdate on="table"/>
+                            #{item}-#{autoUpdate003.text}
+                        </p:outputPanel>
+                    </p:column>
+                </p:dataTable>
+            </p:outputPanel>
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>
