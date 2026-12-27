@@ -79,6 +79,11 @@
     --_submenu-padding: var(--p-slidemenu-list-padding);
     --_submenu-shadow: var(--p-slidemenu-shadow);
 
+    &.p-menu-dynamic {
+        --_bg: var(--p-menu-overlay-background);
+        --_submenu-background: var(--p-menu-overlay-background);
+    }
+
     .p-slidemenu-backward {
         padding: 0;
         color: var(--_submenu-label-color);

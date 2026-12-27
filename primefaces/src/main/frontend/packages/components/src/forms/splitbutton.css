@@ -76,7 +76,6 @@
         /* inline padding fixed to one token so the search icon position can be derived from it */
         padding-inline: var(--p-form-field-padding-x);
         border-bottom: 0 none;
-        background: var(--p-menu-background);
         color: var(--p-menu-color);
 
         .p-splitbuttonmenu-filter.p-inputfield {
@@ -100,6 +99,10 @@
 
     .p-splitbuttonmenu-list-wrapper {
         overflow: auto;
+    }
+
+    .p-menu-list .p-submenu-child {
+        padding-inline-start: var(--_submenu-indent);
     }
 
     .p-divider-horizontal {

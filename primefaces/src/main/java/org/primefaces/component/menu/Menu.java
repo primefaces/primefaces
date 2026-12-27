@@ -45,4 +45,5 @@ public class Menu extends MenuBaseImpl {
     public static final String SUBMENU_HEADER_TOGGLE_ICON_CLASS = "p-icon p-menu-toggle-icon";
     public static final String TOGGLEABLE_MENU_CLASS = "p-menu-toggleable";
     public static final String SUBMENU_CHILD_CLASS = "p-submenu-child";
+    public static final String LEVEL_ATTRIBUTE = "data-level";
 }

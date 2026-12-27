@@ -160,6 +160,22 @@ content.
 <p:menu toggleable="true">
 ```
 
+Submenus can be nested, collapsing a submenu also hides its nested submenus. They keep their own state and are restored
+when the parent is expanded again.
+
+```xhtml
+<p:menu toggleable="true">
+    <p:submenu label="Vehicles">
+        <p:submenu label="Trucks">
+            <p:menuitem value="Volvo" />
+        </p:submenu>
+        <p:submenu label="Cars">
+            <p:menuitem value="Mercedes" />
+        </p:submenu>
+    </p:submenu>
+</p:menu>
+```
+
 ## Accessibility
 
 When the menu contains more than a few items and the menu is shown in an overlay, the height of the overlay may grow taller than the available height of the browser's viewport. Even when the height is smaller, part of the overlay may still end up outside the viewport, as by default the overlay is rendered at the current position of the menu button. 

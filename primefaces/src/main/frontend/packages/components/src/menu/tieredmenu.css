@@ -33,9 +33,13 @@
     --_submenu-icon-size: var(--p-tieredmenu-submenu-icon-size);
     --_submenu-icon-active-color: var(--p-tieredmenu-submenu-icon-active-color);
     --_separator-border-color: var(--p-tieredmenu-separator-border-color);
-    --_submenu-background: var(--p-tieredmenu-background);
+    --_submenu-background: var(--p-tieredmenu-overlay-background);
     --_submenu-border-color: var(--p-tieredmenu-border-color);
     --_submenu-border-radius: var(--p-tieredmenu-border-radius);
     --_submenu-padding: var(--p-tieredmenu-list-padding);
     --_submenu-shadow: var(--p-tieredmenu-shadow);
+
+    &.p-menu-dynamic {
+        --_bg: var(--p-tieredmenu-overlay-background);
+    }
 }

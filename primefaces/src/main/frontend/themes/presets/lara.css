@@ -415,6 +415,7 @@
         --p-overlay-modal-border-color: light-dark(var(--p-surface-200), var(--p-surface-700));
         --p-overlay-modal-color: var(--p-text-color);
         --p-overlay-navigation-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+        --p-overlay-navigation-background: var(--p-content-background);
         --p-surface-0: #ffffff;
         --p-surface-50: var(--p-slate-50);
         --p-surface-100: var(--p-slate-100);
@@ -1170,7 +1171,7 @@
 
     /* contextmenu */
     :root, [data-p-scope] {
-        --p-contextmenu-background: var(--p-content-background);
+        --p-contextmenu-background: var(--p-overlay-navigation-background);
         --p-contextmenu-border-color: var(--p-content-border-color);
         --p-contextmenu-color: var(--p-content-color);
         --p-contextmenu-border-radius: var(--p-content-border-radius);
@@ -2168,7 +2169,7 @@
         --p-megamenu-item-label-font-weight: var(--p-navigation-item-label-font-weight);
         --p-megamenu-item-label-font-size: var(--p-navigation-item-label-font-size);
         --p-megamenu-overlay-padding: 0;
-        --p-megamenu-overlay-background: var(--p-content-background);
+        --p-megamenu-overlay-background: var(--p-overlay-navigation-background);
         --p-megamenu-overlay-border-color: var(--p-content-border-color);
         --p-megamenu-overlay-border-radius: var(--p-content-border-radius);
         --p-megamenu-overlay-color: var(--p-content-color);
@@ -2191,6 +2192,7 @@
     /* menu */
     :root, [data-p-scope] {
         --p-menu-background: var(--p-content-background);
+        --p-menu-overlay-background: var(--p-overlay-navigation-background);
         --p-menu-border-color: var(--p-content-border-color);
         --p-menu-color: var(--p-content-color);
         --p-menu-border-radius: var(--p-content-border-radius);
@@ -2250,7 +2252,7 @@
         --p-menubar-item-label-font-size: var(--p-navigation-item-label-font-size);
         --p-menubar-submenu-padding: var(--p-navigation-list-padding);
         --p-menubar-submenu-gap: var(--p-navigation-list-gap);
-        --p-menubar-submenu-background: var(--p-content-background);
+        --p-menubar-submenu-background: var(--p-overlay-navigation-background);
         --p-menubar-submenu-border-color: var(--p-content-border-color);
         --p-menubar-submenu-border-radius: var(--p-content-border-radius);
         --p-menubar-submenu-shadow: var(--p-overlay-navigation-shadow);
@@ -3428,6 +3430,7 @@
     /* tieredmenu */
     :root, [data-p-scope] {
         --p-tieredmenu-background: var(--p-content-background);
+        --p-tieredmenu-overlay-background: var(--p-overlay-navigation-background);
         --p-tieredmenu-border-color: var(--p-content-border-color);
         --p-tieredmenu-color: var(--p-content-color);
         --p-tieredmenu-border-radius: var(--p-content-border-radius);

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+        <h:form id="form">
+            <p:inputText id="input" />
+
+            <p:menu id="menu" toggleable="true">
+                <p:submenu id="vehicles" label="Vehicles" expanded="true">
+                    <p:submenu id="trucks" label="Trucks" expanded="true">
+                        <p:menuitem id="volvo" value="Volvo" url="#volvo" />
+                    </p:submenu>
+                    <p:divider styleClass="nested-divider" />
+                    <p:submenu id="cars" label="Cars" expanded="true">
+                        <p:submenu id="coupe" label="Coupe" expanded="true">
+                            <p:menuitem id="mercedes" value="Mercedes" url="#mercedes" />
+                        </p:submenu>
+                        <p:submenu id="sedan" label="Sedan" expanded="false">
+                            <p:menuitem id="man" value="Man" url="#man" />
+                        </p:submenu>
+                        <p:menuitem id="other" value="Other" url="#other" />
+                    </p:submenu>
+                </p:submenu>
+                <p:menuitem id="root" value="Root" url="#root" />
+            </p:menu>
+
+            <p:menu id="collapsed" toggleable="true">
+                <p:submenu id="outer" label="Outer" expanded="false">
+                    <p:submenu id="inner" label="Inner" expanded="true">
+                        <p:menuitem id="leaf" value="Leaf" url="#leaf" />
+                    </p:submenu>
+                </p:submenu>
+            </p:menu>
+
+            <p:menu id="single" toggleable="true">
+                <p:submenu label="Toggleable" expanded="true">
+                    <p:menuitem value="InToggleable" url="#single" />
+                </p:submenu>
+            </p:menu>
+
+            <p:menu id="plain">
+                <p:submenu label="Text">
+                    <p:menuitem value="InText" url="#plain" />
+                </p:submenu>
+            </p:menu>
+
+            <p:menu id="icon">
+                <p:submenu label="Icon" icon="pi pi-home">
+                    <p:menuitem value="InIcon" url="#icon" />
+                </p:submenu>
+            </p:menu>
+        </h:form>
+    </h:body>
+</f:view>
+
+</html>

@@ -59,8 +59,9 @@ export class PlainMenu<Cfg extends PlainMenuCfg = PlainMenuCfg> extends Menu<Cfg
         this.menuitemLinks = this.jq.find('.p-menuitem-link:not(.p-state-disabled)');
         this.headers = this.jq.find('> .p-menu-list > .p-component-header');
 
-        this.bindEvents();
+        // restore the collapsed submenus first, the initial tab stop must be a visible item
         this.bindToggleable();
+        this.bindEvents();
         this.bindOverlay();
     }
 
@@ -141,7 +142,7 @@ export class PlainMenu<Cfg extends PlainMenuCfg = PlainMenuCfg> extends Menu<Cfg
                 },
                 "focusin.menu": (e: JQuery.FocusEventBase) => {
                     if (e.relatedTarget instanceof Element && !this.jq.has(e.relatedTarget).length) {
-                        this.focus(this.menuitemLinks.filter(':not([disabled])').first(), e);
+                        this.focus(this.menuitemLinks.filter(':visible:not([disabled])').first(), e);
                     }
                 }
             });
@@ -228,7 +229,7 @@ export class PlainMenu<Cfg extends PlainMenuCfg = PlainMenuCfg> extends Menu<Cfg
      * @param firstOrLast The first or last item to navigate to ('first' or 'last').
      */
     private navigateMenu(event: JQuery.TriggeredEvent, currentLink: JQuery, direction: NavigationDirection, firstOrLast: string): void {
-        const targetItem = currentLink.parent()[`${direction}All`]('.p-menuitem:not(:has(.p-state-disabled)):' + firstOrLast);
+        const targetItem = currentLink.parent()[`${direction}All`]('.p-menuitem:visible:not(:has(.p-state-disabled)):' + firstOrLast);
         if (targetItem.length) {
             this.unfocus(currentLink, event);
             this.focus(targetItem.children('.p-menuitem-link'), event);
@@ -250,11 +251,8 @@ export class PlainMenu<Cfg extends PlainMenuCfg = PlainMenuCfg> extends Menu<Cfg
      * be saved (in an HTML5 Local Store), `false` otherwise. 
      */
     collapseSubmenu(header: JQuery, stateful?: boolean): void {
-        const items = header.nextUntil('li.p-component-header');
-
         header.attr('aria-expanded', "false");
-
-        items.filter('.p-submenu-child').hide();
+        this.updateVisibility();
 
         if (stateful) {
             this.collapsedIds.push(header.attr('id') ?? "");
@@ -269,11 +267,8 @@ export class PlainMenu<Cfg extends PlainMenuCfg = PlainMenuCfg> extends Menu<Cfg
      * be saved (in an HTML5 Local Store), `false` otherwise. 
      */
     expandSubmenu(header: JQuery, stateful?: boolean): void {
-        var items = header.nextUntil('li.p-component-header');
-
         header.attr('aria-expanded', "true");
-
-        items.filter('.p-submenu-child').show();
+        this.updateVisibility();
 
         if (stateful) {
             var id = header.attr('id');
@@ -281,6 +276,32 @@ export class PlainMenu<Cfg extends PlainMenuCfg = PlainMenuCfg> extends Menu<Cfg
                 return (value !== id);
             });
             this.saveState();
+        }
+    }
+
+    /**
+     * Shows or hides the elements of all submenus. The list is flat, `data-level` is the nesting depth: an element is
+     * hidden when any of its parent submenus is collapsed.
+     */
+    private updateVisibility(): void {
+        let collapsedLevel = Infinity;
+
+        this.jq.find('> .p-menu-list > li').each((_, el) => {
+            const level = Number(el.dataset.level ?? 0);
+            const visible = level <= collapsedLevel;
+
+            // root elements are never hidden by a submenu
+            if (level > 0) {
+                $(el).toggle(visible);
+            }
+            if (visible) {
+                collapsedLevel = el.getAttribute('aria-expanded') === 'false' ? level : Infinity;
+            }
+        });
+
+        // keep the menu reachable by keyboard when the item with the tab stop was hidden
+        if (!this.menuitemLinks.filter(':visible:not([tabindex="-1"])').length) {
+            this.resetFocusState();
         }
     }
 

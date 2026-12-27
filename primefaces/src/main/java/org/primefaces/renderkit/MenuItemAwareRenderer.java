@@ -30,6 +30,7 @@ import org.primefaces.component.api.DialogReturnAware;
 import org.primefaces.component.api.MenuItemAware;
 import org.primefaces.component.api.UIOutcomeTarget;
 import org.primefaces.component.divider.Divider;
+import org.primefaces.component.menu.Menu;
 import org.primefaces.component.menuitem.UIMenuItem;
 import org.primefaces.event.MenuActionEvent;
 import org.primefaces.model.menu.BaseMenuModel;
@@ -180,12 +181,19 @@ public class MenuItemAwareRenderer<T extends UIComponent> extends OutcomeTargetR
     }
 
     protected void encodeSeparator(FacesContext context, Separator separator) throws IOException {
+        encodeSeparator(context, separator, 0, true);
+    }
+
+    protected void encodeSeparator(FacesContext context, Separator separator, int level, boolean visible) throws IOException {
         if (!separator.isRendered()) {
             return;
         }
 
         ResponseWriter writer = context.getResponseWriter();
-        String style = separator.getStyle();
+        String style = getStyleBuilder(context)
+                .add(separator.getStyle())
+                .add(!visible, "display", "none")
+                .build();
         String styleClass;
 
         if (separator instanceof Divider divider) {
@@ -223,7 +231,10 @@ public class MenuItemAwareRenderer<T extends UIComponent> extends OutcomeTargetR
         writer.startElement("li", null);
         writer.writeAttribute(HTML.ARIA_ROLE, HTML.ARIA_ROLE_SEPARATOR, null);
         writer.writeAttribute("class", styleClass, null);
-        if (style != null) {
+        if (level > 0) {
+            writer.writeAttribute(Menu.LEVEL_ATTRIBUTE, level, null);
+        }
+        if (LangUtils.isNotBlank(style)) {
             writer.writeAttribute("style", style, null);
         }
 

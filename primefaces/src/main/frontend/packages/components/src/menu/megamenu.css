@@ -106,6 +106,10 @@
         color: var(--p-megamenu-overlay-color);
     }
 
+    .p-menu-child .p-component-header ~ .p-menuitem {
+        padding-inline-start: var(--_submenu-indent);
+    }
+
     .p-menu-list > table > tbody > tr > td {
         padding: var(--p-megamenu-overlay-gap);
     }

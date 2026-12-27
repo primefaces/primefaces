@@ -412,6 +412,7 @@
         --p-overlay-modal-border-color: light-dark(var(--p-surface-200), var(--p-surface-700));
         --p-overlay-modal-color: var(--p-text-color);
         --p-overlay-navigation-shadow: inset 0 1px 0 light-dark(#ffffff, rgb(255 255 255 / 0.06)), 0 12px 32px -8px rgb(0 0 0 / 0.28), 0 4px 8px -4px rgb(0 0 0 / 0.16);
+        --p-overlay-navigation-background: var(--p-content-background);
         --p-surface-0: #ffffff;
         --p-surface-50: light-dark(#fafafa, #f4f3f5);
         --p-surface-100: light-dark(#f4f4f5, #e4e3e6);
@@ -1167,7 +1168,7 @@
 
     /* contextmenu */
     :root, [data-p-scope] {
-        --p-contextmenu-background: var(--p-content-background);
+        --p-contextmenu-background: var(--p-overlay-navigation-background);
         --p-contextmenu-border-color: var(--p-content-border-color);
         --p-contextmenu-color: var(--p-content-color);
         --p-contextmenu-border-radius: var(--p-content-border-radius);
@@ -2165,7 +2166,7 @@
         --p-megamenu-item-label-font-weight: var(--p-navigation-item-label-font-weight);
         --p-megamenu-item-label-font-size: var(--p-navigation-item-label-font-size);
         --p-megamenu-overlay-padding: 0;
-        --p-megamenu-overlay-background: var(--p-content-background);
+        --p-megamenu-overlay-background: var(--p-overlay-navigation-background);
         --p-megamenu-overlay-border-color: var(--p-content-border-color);
         --p-megamenu-overlay-border-radius: var(--p-content-border-radius);
         --p-megamenu-overlay-color: var(--p-content-color);
@@ -2188,6 +2189,7 @@
     /* menu */
     :root, [data-p-scope] {
         --p-menu-background: var(--p-content-background);
+        --p-menu-overlay-background: var(--p-overlay-navigation-background);
         --p-menu-border-color: var(--p-content-border-color);
         --p-menu-color: var(--p-content-color);
         --p-menu-border-radius: var(--p-content-border-radius);
@@ -2247,7 +2249,7 @@
         --p-menubar-item-label-font-size: var(--p-navigation-item-label-font-size);
         --p-menubar-submenu-padding: var(--p-navigation-list-padding);
         --p-menubar-submenu-gap: var(--p-navigation-list-gap);
-        --p-menubar-submenu-background: var(--p-content-background);
+        --p-menubar-submenu-background: var(--p-overlay-navigation-background);
         --p-menubar-submenu-border-color: var(--p-content-border-color);
         --p-menubar-submenu-border-radius: var(--p-content-border-radius);
         --p-menubar-submenu-shadow: var(--p-overlay-navigation-shadow);
@@ -3425,6 +3427,7 @@
     /* tieredmenu */
     :root, [data-p-scope] {
         --p-tieredmenu-background: var(--p-content-background);
+        --p-tieredmenu-overlay-background: var(--p-overlay-navigation-background);
         --p-tieredmenu-border-color: var(--p-content-border-color);
         --p-tieredmenu-color: var(--p-content-color);
         --p-tieredmenu-border-radius: var(--p-content-border-radius);

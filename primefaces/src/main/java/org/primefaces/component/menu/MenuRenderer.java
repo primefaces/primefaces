@@ -102,14 +102,14 @@ public class MenuRenderer extends BaseMenuRenderer<Menu> {
             writer.writeAttribute("tabindex", "-1", "tabindex");
             writer.startElement("ul", null);
             writer.writeAttribute("class", Menu.LIST_CLASS, null);
-            encodeElements(context, component, component.getElements(), false, true);
+            encodeElements(context, component, component.getElements(), 0, true);
             writer.endElement("ul");
         }
 
         writer.endElement("div");
     }
 
-    protected void encodeElements(FacesContext context, Menu component, List<MenuElement> elements, boolean isSubmenu, boolean visible)
+    protected void encodeElements(FacesContext context, Menu component, List<MenuElement> elements, int level, boolean visible)
             throws IOException {
         ResponseWriter writer = context.getResponseWriter();
         boolean toggleable = component.isToggleable();
@@ -128,13 +128,16 @@ public class MenuRenderer extends BaseMenuRenderer<Menu> {
                             .add(menuItem.getContainerClass())
                             .build();
 
-                    if (toggleable && isSubmenu) {
+                    if (toggleable && level > 0) {
                         containerStyleClass = containerStyleClass + " " + Menu.SUBMENU_CHILD_CLASS;
                     }
 
                     writer.startElement("li", null);
                     writer.writeAttribute("class", containerStyleClass, null);
                     writer.writeAttribute(HTML.ARIA_ROLE, HTML.ARIA_ROLE_MENUITEM, null);
+                    if (level > 0) {
+                        writer.writeAttribute(Menu.LEVEL_ATTRIBUTE, level, null);
+                    }
                     if (LangUtils.isNotBlank(containerStyle)) {
                         writer.writeAttribute("style", containerStyle, null);
                     }
@@ -142,20 +145,23 @@ public class MenuRenderer extends BaseMenuRenderer<Menu> {
                     writer.endElement("li");
                 }
                 else if (element instanceof Submenu submenu) {
-                    encodeSubmenu(context, component, submenu);
+                    encodeSubmenu(context, component, submenu, level, visible);
                 }
                 else if (element instanceof Separator separator) {
-                    encodeSeparator(context, separator);
+                    encodeSeparator(context, separator, level, visible);
                 }
             }
         }
     }
 
-    protected void encodeSubmenu(FacesContext context, Menu component, Submenu submenu) throws IOException {
+    protected void encodeSubmenu(FacesContext context, Menu component, Submenu submenu, int level, boolean visible) throws IOException {
         ResponseWriter writer = context.getResponseWriter();
         String label = submenu.getLabel();
         String icon = submenu.getIcon();
-        String style = submenu.getStyle();
+        String style = getStyleBuilder(context)
+                .add(submenu.getStyle())
+                .add(!visible, "display", "none")
+                .build();
         String styleClass = submenu.getStyleClass();
         styleClass = styleClass == null ? Menu.SUBMENU_TITLE_CLASS : Menu.SUBMENU_TITLE_CLASS + " " + styleClass;
         boolean toggleable = component.isToggleable();
@@ -168,7 +174,10 @@ public class MenuRenderer extends BaseMenuRenderer<Menu> {
             writer.writeAttribute(HTML.ARIA_EXPANDED, String.valueOf(expanded), null);
         }
         writer.writeAttribute("class", styleClass, null);
-        if (style != null) {
+        if (level > 0) {
+            writer.writeAttribute(Menu.LEVEL_ATTRIBUTE, level, null);
+        }
+        if (LangUtils.isNotBlank(style)) {
             writer.writeAttribute("style", style, null);
         }
 
@@ -190,7 +199,7 @@ public class MenuRenderer extends BaseMenuRenderer<Menu> {
 
         writer.endElement("li");
 
-        encodeElements(context, component, submenu.getElements(), true, expanded);
+        encodeElements(context, component, submenu.getElements(), level + 1, visible && expanded);
     }
 
     protected void encodeIcon(FacesContext context, String label, String styleClass) throws IOException {

@@ -1,9 +1,30 @@
 /*
  * Menu: p:menu
  *
- * The common .p-menu markup is styled by menu/menu.base.css, this file only has the toggleable p:menu
- * (.p-menu-toggleable): li.p-component-header[aria-expanded] > h3 > [.p-menu-toggle-icon] [.p-menuitem-icon] label.
+ * The common .p-menu markup is styled by menu/menu.base.css, this file only has the nested submenus and the toggleable
+ * p:menu (.p-menu-toggleable): li.p-component-header[aria-expanded] > h3 > [.p-menu-toggle-icon] [.p-menuitem-icon] label.
  */
+
+/*
+ * Nested submenus: the list is flat, data-level is the nesting depth (not rendered for root elements).
+ * Nested headers and all items are indented below the header of their submenu.
+ */
+.p-menu .p-menu-list {
+    > [data-level="1"] { --_level: 1; }
+    > [data-level="2"] { --_level: 2; }
+    > [data-level="3"] { --_level: 3; }
+    > [data-level="4"] { --_level: 4; }
+    > [data-level="5"] { --_level: 5; }
+
+    > .p-component-header[data-level] h3 {
+        padding-inline-start: calc(var(--_level, 5) * var(--_submenu-indent));
+    }
+
+    > .p-menuitem[data-level] {
+        padding-inline-start: calc(var(--_level, 5) * var(--_submenu-indent));
+    }
+}
+
 .p-menu.p-menu-toggleable {
     li.p-component-header {
         position: relative;

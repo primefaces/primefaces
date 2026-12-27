@@ -10,7 +10,7 @@
     </ui:define>
 
     <ui:define name="description">
-        Menu is a navigation component with one level of submenus. The examples show an inline menu, a menu with
+        Menu is a navigation component with submenus, which can be nested. The examples show an inline menu, a menu with
         <b>overlay="true"</b> that is displayed relative to its <b>trigger</b>, a menu that is created
         programmatically and bound with <b>model</b>, and <b>toggleable="true"</b>, which makes the headers of the
         submenus clickable to expand and collapse them.
@@ -80,6 +80,29 @@
                         <p:menuitem value="Website" url="http://www.primefaces.org" icon="pi pi-external-link"/>
                         <p:menuitem value="Internal" outcome="/menu/menubar" icon="pi pi-upload"/>
                         <p:menuitem value="Update (right click open in new tab)" action="#{menuView.update}" update="messages" url="http://www.primefaces.org" icon="pi pi-thumbs-up"/>
+                    </p:submenu>
+                </p:menu>
+            </div>
+
+            <div class="card">
+                <h5>Nested</h5>
+                <p:menu toggleable="true">
+                    <p:submenu label="Vehicles" expanded="true">
+                        <p:submenu label="Trucks">
+                            <p:menuitem value="MAN" icon="pi pi-truck"/>
+                            <p:menuitem value="Volvo" icon="pi pi-truck"/>
+                        </p:submenu>
+                        <p:submenu label="Cars" expanded="true">
+                            <p:submenu label="Coupe" expanded="true">
+                                <p:menuitem value="Audi" icon="pi pi-car"/>
+                                <p:menuitem value="Mercedes" icon="pi pi-car"/>
+                            </p:submenu>
+                            <p:submenu label="Sedan">
+                                <p:menuitem value="BMW" icon="pi pi-car"/>
+                                <p:menuitem value="Volvo" icon="pi pi-car"/>
+                            </p:submenu>
+                            <p:menuitem value="Other" icon="pi pi-car"/>
+                        </p:submenu>
                     </p:submenu>
                 </p:menu>
             </div>

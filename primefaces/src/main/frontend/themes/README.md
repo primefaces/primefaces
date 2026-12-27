@@ -237,7 +237,7 @@ The build (`yarn run build:bundle`, run by Maven through `frontend-maven-plugin`
   - No backdrop filter on content containers: it makes the element the containing block of its absolutely / fixed
     positioned descendants (overlays inside it would be positioned wrong). Not on the menubar either: an element with a
     backdrop filter is the backdrop root of its descendants, its submenus would only blur what lies inside the bar.
-    Nested overlays have the same limit, so the overlay backgrounds stay mostly opaque (86% light, 80% dark).
+    Nested overlays have the same limit, so the overlay backgrounds stay more opaque than Apple's glass (65%).
   - Apple system colors: the accessible variants in light mode (white text >= 4.5:1: blue #0071e3, green #1f7a35,
     orange #c93400, red #d70015, purple #8944ab, teal #0071a4), the bright ones for text in dark mode; Apple label /
     separator grays, system font stack.
@@ -495,6 +495,9 @@ same the JavaScript uses.
   application) and for the user preferences (reduced motion, print). An `!important` in a cascade layer beats unlayered
   application CSS even with `!important`, so these can not be overridden; hiding uses the behaviors layer
   (`base/hidden.css`) instead.
+- Overlay backgrounds: `--p-overlay-select-background`, `--p-overlay-popover-background`, `--p-overlay-modal-background`
+  and `--p-overlay-navigation-background` (overlay menus and submenus, not a PrimeUIX token). Glass sets the opacity of all
+  of them in `--p-overlay-select-background`. Static menus use the content background.
 - Glass: nested overlays (submenus) only blur what lies inside their parent overlay (backdrop root), the overlay
   backgrounds stay mostly opaque for that.
 - ColorPicker / Captcha read light or dark (`PrimeFaces.env.getThemeContrast(element)`) once when they are created; a

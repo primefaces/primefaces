@@ -44,8 +44,10 @@
     --_submenu-label-font-size: var(--p-menu-submenu-label-font-size);
     --_submenu-label-font-weight: var(--p-menu-submenu-label-font-weight);
     --_submenu-label-padding: var(--p-menu-submenu-label-padding);
+    /* items below a submenu header (p:menu, p:megaMenu, p:splitButton) */
+    --_submenu-indent: 0.75rem;
     /* overlay submenus (.p-menu-child) */
-    --_submenu-background: var(--p-menu-background);
+    --_submenu-background: var(--p-menu-overlay-background);
     --_submenu-border-color: var(--p-menu-border-color);
     --_submenu-border-radius: var(--p-menu-border-radius);
     --_submenu-padding: var(--p-menu-list-padding);
@@ -73,6 +75,7 @@
 
     /* overlay menus */
     &.p-menu-dynamic {
+        --_bg: var(--p-menu-overlay-background);
         position: absolute;
         display: none;
         z-index: 100000;
