@@ -42,7 +42,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * GitHub #11307: attribute <code>firstItemAsDefault</code> with <code>p:confirm</code>.
+ * GitHub #11307: the first menu item as default command with <code>p:confirm</code>.
  */
 class SplitButton003Test extends AbstractPrimePageTest {
 

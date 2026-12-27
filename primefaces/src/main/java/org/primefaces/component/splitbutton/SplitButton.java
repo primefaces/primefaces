@@ -155,6 +155,26 @@ public class SplitButton extends SplitButtonBaseImpl {
         return (elements == null) ? 0 : elements.size();
     }
 
+    /**
+     * Whether the button has its own value, icon or command. If not, the first menu item is used as default command.
+     * Only checks if the attributes are set and not the current value, so it does not change at runtime.
+     *
+     * @return true if the button has its own value, icon or command or a custom overlay
+     */
+    public boolean hasOwnCommand() {
+        return isAttributeSet("value", getValue())
+                || isAttributeSet("icon", getIcon())
+                || isAttributeSet("onclick", getOnclick())
+                || getActionExpression() != null
+                || getActionListeners().length > 0
+                || getClientBehaviors().containsKey("click")
+                || getCustomOverlay() != null;
+    }
+
+    private boolean isAttributeSet(String name, Object value) {
+        return value != null || getValueExpression(name) != null;
+    }
+
     public OverlayPanel getCustomOverlay() {
         return getChildren().stream()
                     .filter(OverlayPanel.class::isInstance)

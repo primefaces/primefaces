@@ -31,6 +31,7 @@ import java.io.Serial;
 import java.io.Serializable;
 
 import jakarta.annotation.PostConstruct;
+import jakarta.faces.event.ActionListener;
 import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Named;
 
@@ -44,6 +45,7 @@ public class SplitButton002 implements Serializable {
     @Serial private static final long serialVersionUID = 1L;
 
     private String invoked = "none";
+    private String nullValue;
     private MenuModel model;
 
     @PostConstruct
@@ -52,6 +54,10 @@ public class SplitButton002 implements Serializable {
         model.getElements().add(createItem("modelHidden", false));
         model.getElements().add(createItem("modelFirst", true));
         model.getElements().add(createItem("modelSecond", true));
+    }
+
+    public ActionListener getListener() {
+        return event -> invoked = "own";
     }
 
     public void invoke(String id) {

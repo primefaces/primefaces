@@ -26,6 +26,7 @@ package org.primefaces.integrationtests.splitbutton;
 import org.primefaces.selenium.AbstractPrimePage;
 import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeSelenium;
+import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.SplitButton;
 
 import java.util.List;
@@ -45,7 +46,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * GitHub #11307: attribute <code>firstItemAsDefault</code>.
+ * GitHub #11307: the first menu item is the default command of a SplitButton without own command.
  */
 class SplitButton002Test extends AbstractPrimePageTest {
 
@@ -216,17 +217,20 @@ class SplitButton002Test extends AbstractPrimePageTest {
 
     @Test
     @Order(10)
-    @DisplayName("SplitButton: #11307 own command is used when there is no item")
+    @DisplayName("SplitButton: #11307 no button when there is no item, can be updated when there is one")
     void empty(Page page) {
         // Arrange
-        assertEquals("Own", page.empty.getButton().getText());
+        assertTrue(PrimeSelenium.isElementPresent(By.id("form:empty")));
+        assertFalse(PrimeSelenium.isElementPresent(By.id("form:empty_button")));
         assertNull(page.empty.getMenuButton());
+        assertNoJavascriptErrors();
 
         // Act
+        page.show.click();
         clickButton(page.empty);
 
         // Assert
-        assertEquals("own", page.invoked.getText());
+        assertEquals("nowRendered", page.invoked.getText());
         assertNoJavascriptErrors();
     }
 
@@ -245,18 +249,6 @@ class SplitButton002Test extends AbstractPrimePageTest {
 
     @Test
     @Order(12)
-    @DisplayName("SplitButton: #11307 own command is not executed when the onclick of the item skips the command")
-    void nativeSubmit(Page page) {
-        // Act
-        PrimeSelenium.guardHttp(page.nativeSubmit.getButton()).click();
-
-        // Assert
-        assertEquals("none", page.invoked.getText());
-        assertNoJavascriptErrors();
-    }
-
-    @Test
-    @Order(13)
     @DisplayName("SplitButton: #11307 menu does not start with a separator")
     void separator(Page page) {
         // Act
@@ -317,8 +309,8 @@ class SplitButton002Test extends AbstractPrimePageTest {
         @FindBy(id = "form:separator")
         SplitButton separator;
 
-        @FindBy(id = "form:nativeSubmit")
-        SplitButton nativeSubmit;
+        @FindBy(id = "form:show")
+        CommandButton show;
 
         @FindBy(id = "form:empty")
         SplitButton empty;

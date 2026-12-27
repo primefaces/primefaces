@@ -14,28 +14,28 @@
         <h:form id="form">
             <h:outputText id="invoked" value="#{splitButton002.invoked}"/>
 
-            <p:splitButton id="dialogAjax" firstItemAsDefault="true">
+            <p:splitButton id="dialogAjax">
                 <p:menuitem value="First" action="#{splitButton002.invoke('dialogAjax')}" update="invoked">
                     <p:confirm message="Sure?"/>
                 </p:menuitem>
                 <p:menuitem value="Second"/>
             </p:splitButton>
 
-            <p:splitButton id="dialogNonAjax" firstItemAsDefault="true">
+            <p:splitButton id="dialogNonAjax">
                 <p:menuitem value="First" action="#{splitButton002.invoke('dialogNonAjax')}" ajax="false">
                     <p:confirm message="Sure?"/>
                 </p:menuitem>
                 <p:menuitem value="Second"/>
             </p:splitButton>
 
-            <p:splitButton id="popupAjax" firstItemAsDefault="true">
+            <p:splitButton id="popupAjax">
                 <p:menuitem value="First" action="#{splitButton002.invoke('popupAjax')}" update="invoked">
                     <p:confirm type="popup" message="Sure?"/>
                 </p:menuitem>
                 <p:menuitem value="Second"/>
             </p:splitButton>
 
-            <p:splitButton id="popupNonAjax" firstItemAsDefault="true">
+            <p:splitButton id="popupNonAjax">
                 <p:menuitem value="First" action="#{splitButton002.invoke('popupNonAjax')}" ajax="false">
                     <p:confirm type="popup" message="Sure?"/>
                 </p:menuitem>

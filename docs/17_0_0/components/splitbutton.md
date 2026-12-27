@@ -18,24 +18,29 @@ requests as well as regular navigation to an external url.
 ```
 
 ## First Item as Default
-By default the button has its own command. Set `firstItemAsDefault="true"` to use the first menu item instead, e.g. when
-the available commands depend on the state of the page. The first rendered item provides the value, icon, title, disabled
-state and command of the button and is not shown in the menu.
+If the SplitButton has no own value, icon or command, the first menu item is used as default, e.g. when the available
+commands depend on the state of the page. The first rendered item provides the value, icon, title, disabled state and
+command of the button and is not shown in the menu.
 
 ```xhtml
-<p:splitButton firstItemAsDefault="true">
+<p:splitButton>
     <p:menuitem value="Publish" action="#{buttonBean.publish}" update="messages" rendered="#{buttonBean.publishable}"/>
     <p:menuitem value="Save" action="#{buttonBean.save}" update="messages" icon="pi pi-save"/>
     <p:menuitem value="Delete" action="#{buttonBean.delete}" update="messages" icon="pi pi-times"/>
 </p:splitButton>
 ```
 
-* The command related attributes of the SplitButton itself, like `value`, `icon`, `action`, `update` and `onclick`, are ignored.
-They are only used when there is no menu item.
+* This only applies if none of `value`, `icon`, `action`, `actionListener` and `onclick` is set, and there is no action
+listener, `click` behavior (e.g. `p:ajax`) or `p:overlayPanel` inside the SplitButton. An attribute with an expression
+counts as set, even if its current value is `null`.
+* `title`, `ajax`, `update`, `process` and the other AJAX attributes of the SplitButton are ignored, the ones of the item are used.
 * If the first item is disabled, the button is disabled, the other items are still available in the menu.
-* The dropdown button is not rendered when there is only one item.
+* The dropdown button is not rendered when there is only one item. If there is no item, only the empty container is
+rendered, so the SplitButton can still be updated.
 * Items in a `p:submenu` and items of a `model` are supported, items with custom content are never used as default.
 * `p:confirm` and the dialog framework events of the item work as usual.
+* If the item is a link (`url` or `outcome`), its `onclick` runs before the navigation. As with `p:button`, a `return` in it,
+e.g. `onclick="return confirm('Leave?')"`, always prevents the navigation, use `if (!confirm('Leave?')) return false;` instead.
 
 ## Client Side API
 Component: `PrimeFaces.component.SplitButton`

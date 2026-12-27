@@ -123,13 +123,16 @@ public class SplitButtonRenderer extends MenuItemAwareRenderer<SplitButton> {
 
         MenuItem defaultItem = findDefaultItem(component);
         boolean hasElements;
-        if (defaultItem != null) {
-            encodeDefaultItem(context, component, defaultItem, buttonId);
-            hasElements = hasOtherMenuItem(component.getElements(), defaultItem);
-        }
-        else {
+        if (component.hasOwnCommand()) {
             encodeDefaultButton(context, component, buttonId);
             hasElements = component.getElementsCount() > 0;
+        }
+        else {
+            // without any item only the container is rendered, so it can still be updated
+            if (defaultItem != null) {
+                encodeDefaultItem(context, component, defaultItem, buttonId);
+            }
+            hasElements = hasOtherMenuItem(component.getElements(), defaultItem);
         }
 
         OverlayPanel customOverlay = component.getCustomOverlay();
@@ -198,7 +201,7 @@ public class SplitButtonRenderer extends MenuItemAwareRenderer<SplitButton> {
     }
 
     /**
-     * Encodes the default button with the value and command of a menu item, see <code>firstItemAsDefault</code>.
+     * Encodes the default button with the value and command of a menu item, see {@link SplitButton#hasOwnCommand()}.
      */
     protected void encodeDefaultItem(FacesContext context, SplitButton component, MenuItem menuitem, String id) throws IOException {
         ResponseWriter writer = context.getResponseWriter();
@@ -222,7 +225,7 @@ public class SplitButtonRenderer extends MenuItemAwareRenderer<SplitButton> {
 
         writer.startElement("button", component);
         writer.writeAttribute("id", id, "id");
-        // no "name": a native submit, e.g. if the onclick of the item returns early, must not execute the command of the SplitButton
+        writer.writeAttribute("name", id, "name");
         writer.writeAttribute("type", isSubmit ? "submit" : "button", null);
         writer.writeAttribute("class", component.resolveStyleClass(menuitem.getValue(), menuitem.getIcon(), disabled), "styleClass");
         if (menuitem.getTitle() != null) {
@@ -279,10 +282,10 @@ public class SplitButtonRenderer extends MenuItemAwareRenderer<SplitButton> {
      * Finds the menu item which is used as default command.
      *
      * @param component the SplitButton
-     * @return the menu item or <code>null</code> if the SplitButton uses its own command
+     * @return the menu item or <code>null</code> if the SplitButton has its own command or there is no item
      */
     protected MenuItem findDefaultItem(SplitButton component) {
-        return component.isFirstItemAsDefault() ? findFirstMenuItem(component.getElements()) : null;
+        return component.hasOwnCommand() ? null : findFirstMenuItem(component.getElements());
     }
 
     private MenuItem findFirstMenuItem(List<MenuElement> elements) {

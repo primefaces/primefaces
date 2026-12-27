@@ -22812,11 +22812,6 @@
           "description": "Watermark displayed in the filter input field before the user enters a value in an browser.",
           "type": "String"
         },
-        "firstItemAsDefault": {
-          "description": "If true, the first rendered menu item is used as the default command and is not shown in the menu. It provides the value, icon, title, disabled state and command of the button.",
-          "type": "boolean",
-          "default": "false"
-        },
         "form": {
           "description": "Form to serialize for an ajax request.",
           "type": "String",

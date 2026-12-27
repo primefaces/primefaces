@@ -37,7 +37,7 @@ Look into [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../
 * Tag
     * Added `outlined` property to display the tag with an outlined style.
 * SplitButton
-    * Added `firstItemAsDefault` property to use the first menu item as the default command, see [SplitButton](/components/splitbutton.md?id=first-item-as-default).
+    * The first menu item is used as the default command if the SplitButton has no own value, icon or command, see [SplitButton](/components/splitbutton.md?id=first-item-as-default).
 * TreeTable
     * Added `stripedRows` property to display striped rows, like DataTable.
 * DataTable, TreeTable, DataView
