@@ -1,3 +1,4 @@
+@use 'sass:list';
 @use 'sass:math';
 
 body {
@@ -50,6 +51,28 @@ body {
           z-index: 1;
         }
       }
+    }
+
+    // flat buttons have no frame of their own, but the neighbours leave the shared border to them
+    > .ui-button.ui-button-flat {
+      border: $inputBorder;
+
+      &.ui-state-hover,
+      &.ui-state-active,
+      &.ui-state-down,
+      &:enabled:hover,
+      &:enabled:active {
+        border-color: list.nth($inputBorder, 3);
+      }
+    }
+
+    // two framed neighbours share one border
+    > .ui-inputgroup-addon + .ui-button.ui-button-flat,
+    > .ui-inputgroup-addon-checkbox + .ui-button.ui-button-flat,
+    > .ui-button-flat + .ui-button.ui-button-flat,
+    > .ui-button-flat + .ui-inputgroup-addon,
+    > .ui-button-flat + .ui-inputgroup-addon-checkbox {
+      border-left: 0 none;
     }
 
     .ui-inputgroup-addon-checkbox {
