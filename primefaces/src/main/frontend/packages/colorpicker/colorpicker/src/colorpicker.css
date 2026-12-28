@@ -65,6 +65,12 @@
     }
 }
 
+/* the colors to pick and the selected one, also in forced colors */
+.clr-field button,
+.clr-picker :is(.clr-gradient, .clr-hue, .clr-alpha, .clr-marker, .clr-preview, .clr-swatches button) {
+    forced-color-adjust: none;
+}
+
 /* picker overlay (popup) and inline picker */
 .clr-picker {
     width: 240px;

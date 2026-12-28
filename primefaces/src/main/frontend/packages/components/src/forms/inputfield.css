@@ -256,7 +256,8 @@ textarea.p-inputfield:where(:not(.p-inputtextarea-resizable)) {
         color: var(--p-floatlabel-color);
         font-size: var(--p-floatlabel-font-size);
         font-weight: var(--p-floatlabel-font-weight);
-        transition-property: all;
+        transition-property: top, translate, min-height, margin-top, padding, color, background, border-radius, font-size,
+            font-weight;
         transition-timing-function: var(--p-transition-easing);
         transition-duration: var(--p-floatlabel-transition-duration);
     }

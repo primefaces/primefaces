@@ -34,7 +34,7 @@ export class ScrollTop<Cfg extends ScrollTopCfg = ScrollTopCfg> extends PrimeFac
         this.jq.on('click.scrollTop', (e) => {
             this.scrollElement.get(0)?.scroll({
                 top: 0,
-                behavior: this.cfg.behavior
+                behavior: PrimeFaces.animationEnabled ? this.cfg.behavior : 'auto'
             });
 
             e.preventDefault();

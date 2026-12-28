@@ -136,7 +136,7 @@ export class AccordionPanel<Cfg extends AccordionPanelCfg = AccordionPanelCfg> e
                         // 300 ms delay is so the content actually exists that we are trying to scroll to
                         PrimeFaces.queueTask(() => {
                             header.next()[0]?.scrollIntoView({
-                                behavior: 'smooth',
+                                behavior: PrimeFaces.animationEnabled ? 'smooth' : 'auto',
                                 block: this.cfg.scrollIntoView,
                                 inline: 'center'
                             });

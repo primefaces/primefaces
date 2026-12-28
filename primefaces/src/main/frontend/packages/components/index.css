@@ -109,6 +109,7 @@
 @import url("./src/wizard/wizard.css") layer(primefaces.components);
 
 /* behaviors */
+@import url("./src/base/forcedcolors.css") layer(primefaces.behaviors);
 @import url("./src/base/hidden.css") layer(primefaces.behaviors);
 @import url("./src/base/press.css") layer(primefaces.behaviors);
 @import url("./src/dragdrop/dragdrop.css") layer(primefaces.behaviors);

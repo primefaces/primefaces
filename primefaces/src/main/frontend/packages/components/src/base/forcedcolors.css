@@ -1,0 +1,203 @@
+/*
+ * Forced colors (Windows contrast themes): the browser replaces all backgrounds and drops shadows, so everything a
+ * component shows only with a background (selection, keyboard focus of an item, slider, switch handle, ...) would be
+ * invisible. It is drawn with the system colors here.
+ * In the behaviors layer, so it wins over the state rules of the components regardless of their specificity.
+ */
+@media (forced-colors: active) {
+    /* the frame is an outline: a border would take space; before the focus, which wins */
+    .p-progressbar,
+    .p-password-meter,
+    .p-tooltip-text,
+    .p-badge,
+    .p-sortable-column-badge,
+    .p-tag,
+    .p-chip,
+    .p-avatar,
+    .p-skeleton {
+        outline: 1px solid CanvasText;
+        outline-offset: -1px;
+    }
+
+    /* focus: also the presets and items that only show it with a shadow (Lara) or a background */
+    :focus-visible,
+    .p-state-focus,
+    .p-listbox-outline,
+    .p-picklist-outline,
+    .p-menuitem-outline,
+    .p-treenode-outline,
+    .p-toggleswitch-focus .p-toggleswitch-slider {
+        outline: 2px solid;
+        outline-offset: -2px;
+    }
+
+    /* filled with a system color: the ring has a gap to the edge, else it could not be told from the element */
+    .p-slider-handle,
+    .p-toggleswitch-focus .p-toggleswitch-slider,
+    .p-splitter-gutter-handle,
+    .p-carousel-indicator button,
+    .p-galleria-indicator button {
+        outline-color: CanvasText;
+        outline-offset: 2px;
+    }
+
+    /* icons are masked backgrounds that keep their color (forced-color-adjust: none in the components): not the one of the
+       theme, it can be dark on dark */
+    .p-icon::before,
+    .p-breadcrumb li::before,
+    .p-multiselectlistbox-item::after,
+    .p-commandlink::after,
+    .p-blockui::before {
+        color: CanvasText;
+    }
+
+    .p-state-active > .p-radiobutton-icon {
+        background: CanvasText;
+    }
+
+    /* selected; the icon of the other controls with p-state-active shows their state (expanded, checked) */
+    .p-state-highlight:not(.p-growl-item-container, .p-password-panel, .p-autocomplete-itemtip, .p-carousel-indicator,
+        .p-galleria-indicator),
+    .p-state-active:not(.p-accordion-header, .p-panelmenu-header, .p-sortable-column, .p-checkbox-box, .p-radiobutton-box,
+        .p-selectcheckboxmenu-label-container) {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+        outline-offset: -4px;
+        box-shadow: none;
+
+        /* the inner background of the toggle buttons */
+        &.p-button::before {
+            background: none;
+            box-shadow: none;
+        }
+
+        :where(*),
+        :where(.p-icon)::before,
+        &.p-icon::before {
+            color: inherit;
+        }
+
+        /* controls inside of a selected row or item look like everywhere else */
+        :where(.p-button, .p-inputfield, .p-checkbox-box, .p-radiobutton-box) {
+            forced-color-adjust: auto;
+        }
+
+        :where(.p-button, .p-inputfield, .p-checkbox-box) :where(.p-icon)::before {
+            color: CanvasText;
+        }
+
+        .p-steps-number {
+            background: HighlightText;
+            color: Highlight;
+        }
+    }
+
+    .p-slider,
+    .p-slider-range,
+    .p-slider-handle,
+    .p-slider-handle::before,
+    .p-progressbar,
+    .p-password-meter,
+    .p-toggleswitch-slider,
+    .p-toggleswitch-handler,
+    .p-splitter-gutter-handle,
+    .p-scrollpanel-bar,
+    .p-carousel-indicator button,
+    .p-galleria-indicator button {
+        forced-color-adjust: none;
+        box-shadow: none;
+    }
+
+    .p-slider {
+        background: GrayText;
+    }
+
+    .p-slider-handle,
+    .p-slider-handle::before,
+    .p-splitter-gutter-handle,
+    .p-scrollpanel-bar,
+    .p-chronoline-event-connector,
+    .p-carousel-indicator button,
+    .p-galleria-indicator button {
+        background: ButtonText;
+    }
+
+    .p-slider-range,
+    .p-progressbar .p-progressbar-value,
+    .p-carousel-indicator.p-state-highlight button,
+    .p-galleria-indicator.p-state-highlight button {
+        background: Highlight;
+    }
+
+    /* gradients are removed too */
+    .p-resizable-se {
+        --p-resizable-handle-color: CanvasText;
+        --p-resizable-handle-hover-color: Highlight;
+
+        forced-color-adjust: none;
+    }
+
+    /* the connectors of the horizontal tree and the skeleton rows of the virtual scroll; the property is inherited, their
+       content keeps the forced colors */
+    .p-tree-horizontal .p-treenode,
+    .p-treenode-connector-line,
+    .p-datatable-virtualscroll-wrapper {
+        --p-tree-connector-color: CanvasText;
+        --p-skeleton-background: GrayText;
+
+        forced-color-adjust: none;
+    }
+
+    .p-tree-horizontal :where(.p-treenode)::before,
+    :where(.p-tree-horizontal .p-treenode, .p-datatable-virtualscroll-wrapper) > :where(*) {
+        forced-color-adjust: auto;
+    }
+
+    /* the loading bars */
+    .p-state-loading::before,
+    .p-state-loading::after,
+    .p-ajaxstatus-bar::before,
+    .p-ajaxstatus-bar > ::before {
+        --p-ajaxstatus-bar-value-background: Highlight;
+        --p-tabs-active-bar-background: Highlight;
+
+        forced-color-adjust: none;
+    }
+
+    .p-password-meter {
+        background-color: Canvas;
+    }
+
+    .p-progressbar {
+        background: Canvas;
+
+        .p-progressbar-label {
+            color: HighlightText;
+        }
+    }
+
+    .p-toggleswitch-slider {
+        background: ButtonFace;
+        border-color: ButtonText;
+
+        .p-toggleswitch-handler {
+            background: ButtonText;
+            color: ButtonFace;
+        }
+
+        .p-icon::before {
+            color: inherit;
+        }
+    }
+
+    .p-toggleswitch-checked .p-toggleswitch-slider {
+        background: Highlight;
+        border-color: Highlight;
+
+        .p-toggleswitch-handler {
+            background: HighlightText;
+            color: Highlight;
+        }
+    }
+}

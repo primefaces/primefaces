@@ -71,6 +71,13 @@
         width: 40%;
         background: var(--p-ajaxstatus-bar-value-background);
         animation: p-ajaxstatus-bar-anim var(--p-ajaxstatus-bar-animation-duration) linear infinite;
+
+        /* reduced motion: a static bar, it would stop outside of the track (one iteration, see base/document.css) */
+        @media (prefers-reduced-motion: reduce) {
+            inset-inline-start: 0;
+            width: 100%;
+            animation: none;
+        }
     }
 
     /* the content of the start facet when the class is on p:ajaxStatus */

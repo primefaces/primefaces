@@ -20,6 +20,8 @@ div.jx-slider {
     overflow: hidden;
     cursor: pointer;
     color: var(--p-imagecompare-handle-color);
+    /* the handle lies on the images and is drawn with backgrounds */
+    forced-color-adjust: none;
 }
 
 div.jx-handle {
@@ -102,7 +104,8 @@ div.jx-arrow {
     bottom: 0;
     width: 0;
     height: 0;
-    transition: all var(--p-imagecompare-handle-transition-duration) var(--p-transition-easing);
+    transition: left var(--p-imagecompare-handle-transition-duration) var(--p-transition-easing),
+        right var(--p-imagecompare-handle-transition-duration) var(--p-transition-easing);
 
     .vertical & {
         position: absolute;
@@ -111,7 +114,8 @@ div.jx-arrow {
         right: 0;
         width: 0;
         height: 0;
-        transition: all var(--p-imagecompare-handle-transition-duration) var(--p-transition-easing);
+        transition: top var(--p-imagecompare-handle-transition-duration) var(--p-transition-easing),
+            bottom var(--p-imagecompare-handle-transition-duration) var(--p-transition-easing);
     }
 
     &.jx-left {

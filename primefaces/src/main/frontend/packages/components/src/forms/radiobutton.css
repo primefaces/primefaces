@@ -99,7 +99,7 @@
             background: transparent;
             /* the dot is a background: keep it in forced colors (the checkmark of the checkbox is a mask, see base/common.css) */
             forced-color-adjust: none;
-            transition-duration: var(--p-radiobutton-transition-duration);
+            transition: background var(--p-radiobutton-transition-duration);
         }
     }
 }
