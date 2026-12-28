@@ -5,6 +5,19 @@
  */
 
 /*
+ * Reduced motion: base/document.css gives every element a transition duration. The initial transition-property is "all",
+ * so each change would start a transition, e.g. a dragged dialog lags behind the pointer. In the vendor layer (lowest
+ * that styles elements), so every declared transition still wins.
+ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        transition-property: none;
+    }
+}
+
+/*
  * Swipe (PrimeFaces.interactions.swipe): the browser only pans in the directions without a swipe callback. Set on the
  * descendants too, since touch-action stops at the nearest scroll container (e.g. the DataTable wrapper).
  */
