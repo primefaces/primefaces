@@ -15,6 +15,21 @@ const unloadEvent = ("onpagehide" in window) ? "pagehide" : "unload";
 let pageUnloading = false;
 
 /**
+ * Set when the page was really left ({@code pagehide}), not only when the browser announced that it might be left.
+ */
+let pageHidden = false;
+
+/**
+ * Must be called when a new AJAX request is sent. {@code beforeunload} is also fired when the page is not left afterwards, e.g. for a
+ * file download or when the user cancels the navigation. If the page is still alive, errors of the new request must be handled.
+ */
+function resetPageUnloading(): void {
+    if (!pageHidden) {
+        pageUnloading = false;
+    }
+}
+
+/**
  * Retrieves the text content of a node.
  * @param node Node from which to get its text.
  * @returns The text content of the node. 
@@ -933,6 +948,8 @@ export class AjaxRequest {
             xhrOptions['timeout'] = cfg.timeout;
         }
 
+        resetPageUnloading();
+
         const jqXhr = $.ajax(xhrOptions)
             .fail(function(this: PrimeType.ajax.PrimeFacesSettings, xhr, status, errorThrown) {
                 if (cfg.promise) {
@@ -1843,6 +1860,7 @@ export function globalAjaxSetup(): void {
         if (event.persisted) {
             // The page is loaded from the bfcache, restore AJAX handling
             pageUnloading = false;
+            pageHidden = false;
         }
     });
 
@@ -1850,6 +1868,7 @@ export function globalAjaxSetup(): void {
     // Abort all queued AJAX requests when the page is really going away to avoid side effects or ghost requests.
     $(window).on(unloadEvent, () => {
         pageUnloading = true;
+        pageHidden = true;
         ajax.Queue.abortAll();
     });
 
