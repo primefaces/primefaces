@@ -20,6 +20,7 @@
                 </script>
             </ui:fragment>
             <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+            <meta name="description" content="Build complete business UIs in Java: PrimeFaces is the open source UI suite for Jakarta Faces with 150+ components for Jakarta EE, Quarkus and Spring Boot."/>
             <meta name="mobile-web-app-capable" content="yes"/>
             <link href="#{resource['showcase:images/favicon-32x32.png']}" rel="icon" type="image/png" sizes="32x32"/>
             <link href="#{resource['showcase:images/favicon-16x16.png']}" rel="icon" type="image/png" sizes="16x16"/>
@@ -45,21 +46,6 @@
     <h:body>
         <f:view locale="#{app.locale.locale}">
         <div class="layout-wrapper">
-            <ui:fragment rendered="false">
-                <div class="layout-news">
-                    <div class="layout-news-container">
-                        <h:graphicImage name="showcase/images/news/topbar-newyear-logo.svg" alt="News" styleClass="layout-news-logo ml-2" />
-                        <h3 class="layout-news-header px-2"><span>UP TO 50% DISCOUNT AT PRIMESTORE</span></h3>
-                        <a href="https://www.primefaces.org/store" target="_blank" rel="noopener noreferrer" class="layout-news-button">
-                            VISIT STORE
-                        </a>
-                        <a tabindex="0" class="layout-news-close">
-                            <i class="pi pi-times"></i>
-                        </a>
-                    </div>
-                </div>
-            </ui:fragment>
-            
             <ui:include src="./topbar.xhtml"></ui:include>
             <!-- theme configurator of PrimeFaces: palette button at the right edge + overlay -->
             <h:form prependId="false">

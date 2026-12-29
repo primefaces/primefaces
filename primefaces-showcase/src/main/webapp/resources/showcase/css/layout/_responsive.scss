@@ -5,32 +5,6 @@
         --layout-page-padding-x: 1.5rem;
     }
 
-    .layout-wrapper.layout-news-active {
-        .layout-content {
-            padding-top: 180px;
-        }
-
-        .layout-sidebar {
-            top: 0;
-            height: 100%;
-        }
-
-        .layout-news-button {
-            opacity: 0;
-            position: absolute;
-            z-index: 1;
-            width: 100%;
-            height: 100%;
-            margin: 0;
-            top: 0;
-            left: 0;
-        }
-        
-        .layout-news-logo {
-            display: none;
-        }
-    }
-
     .layout-topbar {
         height: var(--layout-topbar-height);
         justify-content: space-between;

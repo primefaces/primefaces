@@ -471,7 +471,7 @@
     }
 }
 
-/* ── Quick Start: compared to an Angular SPA ───────────────────────────── */
+/* ── Quick Start: compared to an Angular and a Vue SPA ───────────────────────────── */
 .landing-compare {
     width: 100%;
     border-collapse: collapse;
@@ -671,148 +671,6 @@
         font-size: calc(var(--layout-text-rem) * .8125);
         color: #d4d4d8;
         user-select: all;
-    }
-}
-
-/* ── Templates ─────────────────────────────────────────────────────────── */
-.landing-templates {
-    background-color: transparent;
-    text-align: center;
-
-    .landing-section-title,
-    .landing-section-subtitle {
-        text-align: center;
-    }
-}
-
-.landing-templates-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.25rem;
-    margin-top: 3rem;
-}
-
-.landing-template-card {
-    position: relative;
-    border-radius: var(--landing-radius);
-    overflow: hidden;
-    display: block;
-    text-decoration: none !important;
-    border: 1px solid var(--surface-d);
-    box-shadow: 0 2px 8px rgba(0,0,0,.06);
-    transition: box-shadow .2s, transform .2s;
-
-    img {
-        width: 100%;
-        height: 160px;
-        object-fit: cover;
-        display: block;
-        transition: transform .3s;
-    }
-
-    &:hover {
-        box-shadow: 0 10px 30px rgba(0,0,0,.15);
-        transform: translateY(-3px);
-
-        img { transform: scale(1.04); }
-
-        .landing-template-overlay {
-            opacity: 1;
-        }
-    }
-}
-
-.landing-template-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,.65) 0%, transparent 60%);
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding: .75rem 1rem;
-    opacity: 0;
-    transition: opacity .2s;
-    color: #fff;
-    font-weight: 600;
-    font-size: calc(var(--layout-text-rem) * .9);
-    text-decoration: none !important;
-
-    i { font-size: calc(var(--layout-text-rem) * .85); }
-}
-
-.landing-templates-cta {
-    margin-top: 2.5rem;
-    display: flex;
-    justify-content: center;
-}
-
-/* ── PRO Support ───────────────────────────────────────────────────────── */
-.landing-pro {
-    background-color: transparent;
-}
-
-.landing-pro-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-}
-
-.landing-pro-text {
-    .landing-section-title {
-        text-align: left;
-    }
-
-    p {
-        color: var(--text-color-secondary);
-        line-height: 1.6;
-        margin-bottom: 1.5rem;
-    }
-}
-
-.landing-pro-card {
-    background: var(--surface-a);
-    border: 1px solid var(--surface-d);
-    border-radius: var(--landing-radius);
-    padding: 2rem;
-    box-shadow: 0 4px 24px rgba(0,0,0,.08);
-}
-
-.landing-pro-card-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    margin-bottom: 1.5rem;
-
-    h3 {
-        margin: .75rem 0 0;
-        font-size: calc(var(--layout-text-rem) * 1.25);
-        color: var(--text-color);
-    }
-}
-
-.landing-pro-features {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1.5rem;
-
-    li {
-        display: flex;
-        align-items: center;
-        gap: .6rem;
-        padding: .5rem 0;
-        border-bottom: 1px solid var(--surface-d);
-        font-size: calc(var(--layout-text-rem) * .9);
-        color: var(--text-color);
-
-        &:last-child { border-bottom: none; }
-
-        i {
-            color: var(--primary-color);
-            font-size: calc(var(--layout-text-rem) * .85);
-            flex-shrink: 0;
-        }
     }
 }
 
@@ -1054,7 +912,6 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 @media screen and (max-width: 1024px) {
-    .landing-templates-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media screen and (max-width: 1100px) {
@@ -1076,15 +933,6 @@
 
     .landing-hero-deck-outer { display: none; }
 
-    .landing-pro-grid {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
-    }
-
-    .landing-templates-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .landing-bento-grid {
         grid-template-columns: 1fr;
     }
@@ -1103,10 +951,6 @@
         .landing-btn {
             justify-content: center;
         }
-    }
-
-    .landing-templates-grid {
-        grid-template-columns: 1fr;
     }
 
 }

@@ -4,7 +4,7 @@ The themes of PrimeFaces are based on **design tokens**: every color, radius, sp
 duration is a CSS variable (`--p-primary-color`, `--p-form-field-background`, `--p-button-border-radius`, ...).
 The look of an application is customized with plain CSS: no SASS, no build step, no theme to fork.
 
-Six themes are built in:
+Built-in themes:
 
 - **Aura**
 - **Lara**
@@ -455,17 +455,17 @@ location.reload();
 
 The theme respects the preferences of the user without configuration:
 
-- **Reduced motion** (`prefers-reduced-motion`): transitions and CSS animations are reduced to a minimum.
+- **Reduced motion** (`prefers-reduced-motion`): transitions and CSS animations are reduced to a minimum, JavaScript
+  animations (e.g. showing or collapsing panels) are off.
 - **Reduced transparency** (`prefers-reduced-transparency`): no blur behind floating layers (the backdrop filters of Glass
   and the blur of growl are off).
 - **Print**: light colors, no shadows, scrollable tables print all rows, overlays, growl and paginators are hidden.
-- **High contrast mode** (Windows forced colors): icons stay visible, focus rings are outlines and are kept.
+- **Windows contrast themes** (`forced-colors`): selection, keyboard focus, icons, switches, sliders and loading bars are
+  drawn with the system colors, so no state is lost when Windows replaces the backgrounds and shadows.
 - **Target size**: small icon controls (chip remove, password toggle, breadcrumb home, ...) get a 24px hit area
   (WCAG 2.2).
 - Native controls of the application (checkbox, radio, range, progress) use the primary color, the text selection
   the highlight colors.
-
-Some JavaScript driven animations (e.g. showing or collapsing panels) do not respect reduced motion yet.
 
 ## Variants
 

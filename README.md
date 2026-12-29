@@ -9,12 +9,35 @@
 
 [![PrimeFaces Hero](primefaces-showcase/src/main/webapp/resources/showcase/images/primefaces-hero.jpg "PrimeFaces Hero")](https://www.primefaces.org/showcase)
 
-PrimeFaces is one of the most popular UI libraries in Jakarta EE Ecosystem and widely used by software companies, world renowned brands, banks, financial institutions, insurance companies, universities and more.
+**Build complete business UIs in Java.** PrimeFaces is one of the most popular UI libraries in the Jakarta EE ecosystem, used by software companies, world renowned brands, banks, insurance companies, universities and more.
 
-### License
+[Showcase](https://www.primefaces.org/showcase) | [Documentation](https://primefaces.github.io/primefaces/17_0_0/) | [Get started](#maven) | [Versions](#versions) | [Forum](https://github.com/orgs/primefaces/discussions) | [Commercial support](#commercial-support)
 
-PrimeFaces is now fully open source and maintained by the community.
-The project has been handed over by PrimeTek to the open-source community, and ongoing development depends on contributors and sponsors.
+### Why PrimeFaces
+
+* **150+ components:** DataTable, TreeTable, Schedule, FileUpload, Charts and more, with sorting, filtering, inline editing and export built in
+* **Built on an open standard:** [Jakarta Faces](https://jakarta.ee/specifications/faces/) is part of Jakarta EE, specified in the open and with two independent implementations, Mojarra and MyFaces. Works with CDI, Jakarta Validation and Jakarta Persistence, on Jakarta EE servers, Quarkus and Spring Boot
+* **One stack:** one Maven dependency, no npm, no REST layer just for your own UI, no second toolchain to keep patched
+* **Validate once, check twice:** your Bean Validation annotations run in the browser and again on the server
+* **Secure by design:** logic and data stay on the server, with support for a strict nonce-based CSP
+* **Accessible:** keyboard navigation, ARIA and focus management are built in, see [below](#accessibility-ada--wcag)
+* **Here for the long run:** MIT licensed, developed since 2009, a new major version about every six months, and older versions get security fixes for years
+
+New in 17.0:
+
+* **Modern themes:** all of them in light and dark, customizable at runtime with design tokens in plain CSS, no SASS and no build step
+* **Mistakes found at build time:** the Maven plugin checks tags, attributes and EL expressions of your pages
+* **Live reload:** save a page and the browser shows it, without any setup
+* **Ready for AI agents:** all tags and attributes as JSON, plus an `llms.txt` and a sample `AGENTS.md`
+
+More reasons, and when another technology fits better: [Why PrimeFaces](https://www.primefaces.org/showcase/whyprimefaces.xhtml)
+
+### Accessibility (ADA / WCAG)
+
+Keyboard navigation, WAI-ARIA roles and states, focus management and support for reduced motion and Windows contrast
+themes are built into the components, free and open source. This is a solid base for applications that have to meet the
+ADA, Section 508 or the European Accessibility Act. Not every component covers every WCAG criterion yet, reports and pull
+requests are welcome. See the [accessibility guide](https://www.primefaces.org/showcase/accessibility.xhtml).
 
 ### Development model
 
@@ -62,7 +85,7 @@ See the versions table for the planned EOL dates of each version.
 
 ### Community-driven development
 
-* PrimeFaces is now fully driven by the open-source community.
+* PrimeFaces is fully open source and driven by the community, PrimeTek has handed the project over.
 * Development, maintenance, and issue handling are done by volunteers and contributors in their spare time.
 * Active development relies heavily on community involvement and sponsorship.
 
@@ -191,9 +214,13 @@ For other versions, replace `17_0_0` with the version folder, e.g. `18_0_0`.
 	</h:head>
 
 	<h:body>
-
-		<p:spinner />
-
+		<h:form>
+			<!-- sorting, filtering and paging included -->
+			<p:dataTable var="customer" value="#{customerView.customers}" paginator="true" rows="10">
+				<p:column field="name" headerText="Name" />
+				<p:column field="country" headerText="Country" />
+			</p:dataTable>
+		</h:form>
 	</h:body>
 </html>
 
@@ -211,7 +238,7 @@ Visit the [contribution](./CONTRIBUTING.md) page for detailed information.
 
 ### Release Instructions
 ***
-Visit the [Release Checklist](https://github.com/primefaces/primefaces/wiki/Release-Checklist) for how to release an version.
+Visit the [Release Checklist](https://github.com/primefaces/primefaces/wiki/Release-Checklist) for how to release a version.
 
 ### License
 ***

@@ -12,6 +12,9 @@ Look into [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../
     * New [token based theming](/core/theming.md) with the themes Aura, Lara, Nora, Material, Metal and Glass: pure CSS design tokens, light and dark mode, primary color, density and icons customizable with CSS variables. The themes are part of the `primefaces` jar and replace the SASS based themes (`primefaces-themes`).
     * Works together with [Tailwind CSS](/core/tailwind.md) v4: the utilities use the tokens of the theme.
     * [User settings](/core/theming.md?id=user-settings) (`primefaces.THEME_CONFIGURATOR`): color scheme, density, input style and tokens chosen by the user are applied before the first paint, preset and direction come from cookies. The composite component [themeConfigurator](/core/theming.md?id=theme-configurator) (`xmlns:pc="jakarta.faces.composite/primefaces"`) lets the user change them; `#{p:theme()}` and `#{p:dir()}` return the preset and direction of the request.
+* Accessibility
+    * The [preferences of the user](/core/theming.md?id=user-preferences-and-accessibility) are respected without configuration: light or dark mode, reduced motion (also for JavaScript animations), reduced transparency and the contrast themes of Windows, where selection, focus and icons stay visible.
+    * Small icon controls have a hit area of at least 24px (WCAG 2.2).
 * Live reload
     * The page is reloaded in the browser when one of its XHTML, CSS or JavaScript files was changed; stylesheets are replaced without a reload, errors, also of AJAX requests, are shown in an overlay. Enabled by default in the project stage `Development`, can be disabled with the context param `primefaces.LIVE_RELOAD`, see [Live Reload](/core/livereload.md).
 * AI coding agents

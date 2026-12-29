@@ -134,11 +134,18 @@
             </p>
             <p>
                 Many countries made accessibility a legal requirement, and the laws refer to WCAG level AA in practice. The best known are
+                the <a href="https://www.ada.gov/resources/web-guidance/" target="_blank" rel="noopener noreferrer">Americans with
+                Disabilities Act (ADA)</a> and
                 <a href="https://www.section508.gov/manage/laws-and-policies/" target="_blank" rel="noopener noreferrer">Section 508</a>
                 in the US, the <a href="https://digital-strategy.ec.europa.eu/en/policies/web-accessibility" target="_blank"
                 rel="noopener noreferrer">Web Accessibility Directive</a> for the public sector of the European Union, and the
                 <a href="https://eur-lex.europa.eu/eli/dir/2019/882/oj" target="_blank" rel="noopener noreferrer">European
                 Accessibility Act</a>, which applies since June 2025 and also covers private services such as online shops and banking.
+            </p>
+            <p>
+                PrimeFaces is a solid base for all of them, free and open source, but no guarantee: not every component covers every
+                WCAG criterion yet, and the laws apply to the finished application, not to a library. If you find a gap, please
+                <a href="https://github.com/primefaces/primefaces/issues" target="_blank" rel="noopener noreferrer">report it</a>.
             </p>
 
             <h2>Building Blocks</h2>
@@ -251,8 +258,8 @@
                 <li><strong>Localized texts.</strong> Texts that only a screen reader reads, such as the close button of a dialog,
                     come from the <code>aria</code> section of the client side locale and can be translated or changed.</li>
                 <li><strong>User preferences.</strong> With <code>prefers-reduced-motion</code> animations and transitions are off,
-                    with <code>prefers-reduced-transparency</code> there is no blur, and icons and focus rings stay visible in the
-                    high contrast mode of Windows.</li>
+                    with <code>prefers-reduced-transparency</code> there is no blur, and selection, focus, icons and
+                    loading bars stay visible in the contrast themes of Windows.</li>
                 <li><strong>Themes.</strong> Every preset has a visible focus ring, a light and a dark color scheme, and small icon
                     controls get a hit area of at least 24px as asked by WCAG 2.2.</li>
             </ul>

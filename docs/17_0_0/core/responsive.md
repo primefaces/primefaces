@@ -5,8 +5,7 @@ There are three ingridients to make a responsive page with PrimeFaces.
 ## Page Layout
 Page layout typically consists of the menus, header, footer and the content section. A responsive
 page layout should optimize these sections according to the screen size. You may create your own
-layout with CSS, pick one from a responsive css framework or choose PrimeFaces Premium
-Layouts such as Sentinel, Spark, Modena, Rio and more.
+layout with CSS or pick one from a responsive css framework.
 
 ## Grid CSS Framework
 Grid framework is used to define container where you place the content and the components. A

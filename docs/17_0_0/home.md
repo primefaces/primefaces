@@ -44,8 +44,16 @@
 
 <div class="pf-home-features">
   <div class="pf-home-feature">
-    <strong>Rich component set</strong>
-    <span>DataTable, Dialog, AutoComplete, Charts, TextEditor and many more.</span>
+    <strong>150+ components</strong>
+    <span>DataTable, TreeTable, Schedule, FileUpload, Charts and more, with sorting, filtering, inline editing and export built in.</span>
+  </div>
+  <div class="pf-home-feature">
+    <strong>Built on an open standard</strong>
+    <span>Jakarta Faces is part of Jakarta EE. Works with CDI, Jakarta Validation and Jakarta Persistence, on Mojarra or MyFaces.</span>
+  </div>
+  <div class="pf-home-feature">
+    <strong>Validate once, check twice</strong>
+    <span>Bean Validation annotations run in the browser and again on the server, from one set of rules.</span>
   </div>
   <div class="pf-home-feature">
     <strong>Built-in AJAX</strong>
@@ -61,19 +69,27 @@
   </div>
   <div class="pf-home-feature">
     <strong>Responsive &amp; accessible</strong>
-    <span>Keyboard navigation, screen reader support and ARIA built in.</span>
+    <span>Keyboard navigation, screen reader support and ARIA built in: a solid base for ADA, Section 508 and WCAG.</span>
   </div>
   <div class="pf-home-feature">
-    <strong>Design tokens</strong>
-    <span>5 built-in themes, light and dark mode, customizable with plain CSS.</span>
+    <strong>Built-in themes</strong>
+    <span>All themes, each in light and dark mode, in every density and with support for Windows contrast themes.</span>
   </div>
   <div class="pf-home-feature">
-    <strong>Premium themes &amp; layouts</strong>
-    <span>Ready-made application templates on top of the components.</span>
+    <strong>Everything is a design token</strong>
+    <span>Colors, density, icons and motion are CSS variables: no SASS, no build step, no theme to fork.</span>
   </div>
   <div class="pf-home-feature">
-    <strong>Community</strong>
-    <span>A large and active community, developed by application developers for application developers.</span>
+    <strong>Follows the user's system</strong>
+    <span>Light or dark mode, reduced motion and Windows contrast themes work without configuration.</span>
+  </div>
+  <div class="pf-home-feature">
+    <strong>Mistakes found early</strong>
+    <span>The Maven plugin checks your pages at build time, live reload shows every change in the browser.</span>
+  </div>
+  <div class="pf-home-feature">
+    <strong>Free and open source</strong>
+    <span>MIT licensed, with a large and active community: developed by application developers for application developers.</span>
   </div>
 </div>
 

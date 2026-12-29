@@ -1,5 +1,17 @@
 # Accessibility
 
+## ADA, Section 508 and the European Accessibility Act
+
+These laws are met in practice by following [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) level AA. PrimeFaces is
+a solid base for it, free and open source: keyboard navigation, ARIA roles and states, focus management and the
+[preferences of the user](/core/theming.md?id=user-preferences-and-accessibility) (reduced motion, Windows contrast themes, ...)
+are built into the components.
+
+It is no guarantee: not every component covers every criterion yet, and the laws apply to the finished application. Labels,
+page structure, colors and content are up to the page, see the
+[accessibility guide](https://www.primefaces.org/showcase/accessibility.xhtml) with a checklist. Please report gaps on
+[GitHub](https://github.com/primefaces/primefaces/issues).
+
 ## WAI-ARIA
 
 WAI-ARIA (Web Accessibility Initiative – Accessible Rich Internet Applications) is a technical
