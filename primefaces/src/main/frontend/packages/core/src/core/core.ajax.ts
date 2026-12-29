@@ -14,6 +14,21 @@ const unloadEvent = ("onpagehide" in window) ? "pagehide" : "unload";
 export let pageUnloading: boolean = false;
 
 /**
+ * Set when the page was really left ({@code pagehide}), not only when the browser announced that it might be left.
+ */
+let pageHidden = false;
+
+/**
+ * Must be called when a new AJAX request is sent. {@code beforeunload} is also fired when the page is not left afterwards, e.g. for a
+ * file download or when the user cancels the navigation. If the page is still alive, errors of the new request must be handled.
+ */
+export function resetPageUnloading(): void {
+    if (!pageHidden) {
+        pageUnloading = false;
+    }
+}
+
+/**
  * The class with functionality related to sending and receiving AJAX requests that are made by PrimeFaces. Each
  * request receives an XML response, which consists of one or multiple actions that are to be performed. This
  * includes creating new DOM elements, deleting or updating existing elements, or executing some JavaScript.
@@ -161,6 +176,7 @@ export function globalAjaxSetup(): void {
         if (event.persisted) {
             // The page is loaded from the bfcache, restore AJAX handling
             pageUnloading = false;
+            pageHidden = false;
         }
     });
 
@@ -168,6 +184,7 @@ export function globalAjaxSetup(): void {
     // Abort all queued AJAX requests when the page is really going away to avoid side effects or ghost requests.
     $(window).on(unloadEvent, () => {
         pageUnloading = true;
+        pageHidden = true;
         ajax.Queue.abortAll();
     });
 
