@@ -162,17 +162,17 @@ public class SplitButton extends SplitButtonBaseImpl {
      * @return true if the button has its own value, icon or command or a custom overlay
      */
     public boolean hasOwnCommand() {
-        return isAttributeSet("value", getValue())
-                || isAttributeSet("icon", getIcon())
-                || isAttributeSet("onclick", getOnclick())
+        return isAttributeSet(PropertyKeys.value, getValue())
+                || isAttributeSet(PropertyKeys.icon, getIcon())
+                || isAttributeSet(PropertyKeys.onclick, getOnclick())
                 || getActionExpression() != null
                 || getActionListeners().length > 0
                 || getClientBehaviors().containsKey("click")
                 || getCustomOverlay() != null;
     }
 
-    private boolean isAttributeSet(String name, Object value) {
-        return value != null || getValueExpression(name) != null;
+    private boolean isAttributeSet(PropertyKeys key, Object value) {
+        return value != null || getValueExpression(key) != null;
     }
 
     public OverlayPanel getCustomOverlay() {
