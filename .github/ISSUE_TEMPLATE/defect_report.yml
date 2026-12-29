@@ -61,7 +61,6 @@ body:
         - 13.0.x - Security (only security and critical fixes)
         - 12.0.x - Security (only security and critical fixes)
         - 11.0.x - Security (only security and critical fixes)
-        - 10.0.x - Security (only security and critical fixes)
     validations:
       required: true
   - type: input

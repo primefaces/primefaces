@@ -39,7 +39,8 @@
       },
       alias: {
         '/.*/menu.md': '/menu.md',
-        '/.*/navbar.md': '/navbar.md'
+        // shared by all versions: docs/navbar.md
+        '/(.*/)?navbar.md': '/../navbar.md'
       },
       coverpage: {
         '/': 'cover.md'
