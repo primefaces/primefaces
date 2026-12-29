@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+
+        <h:form id="form">
+            <p:splitButton id="value" value="Own">
+                <p:menuitem value="First"/>
+                <p:menuitem value="Second"/>
+            </p:splitButton>
+
+            <p:splitButton id="valueNull" value="#{splitButton002.nullValue}">
+                <p:menuitem value="First"/>
+                <p:menuitem value="Second"/>
+            </p:splitButton>
+
+            <p:splitButton id="icon" icon="pi pi-check">
+                <p:menuitem value="First"/>
+                <p:menuitem value="Second"/>
+            </p:splitButton>
+
+            <p:splitButton id="action" action="#{splitButton002.invoke('own')}">
+                <p:menuitem value="First"/>
+                <p:menuitem value="Second"/>
+            </p:splitButton>
+
+            <p:splitButton id="actionListener" actionListener="#{splitButton002.invoke('own')}">
+                <p:menuitem value="First"/>
+                <p:menuitem value="Second"/>
+            </p:splitButton>
+
+            <p:splitButton id="actionListenerTag">
+                <f:actionListener binding="#{splitButton002.listener}"/>
+                <p:menuitem value="First"/>
+                <p:menuitem value="Second"/>
+            </p:splitButton>
+
+            <p:splitButton id="onclick" onclick="return false;">
+                <p:menuitem value="First"/>
+                <p:menuitem value="Second"/>
+            </p:splitButton>
+
+            <p:splitButton id="behavior">
+                <p:ajax listener="#{splitButton002.invoke('own')}"/>
+                <p:menuitem value="First"/>
+                <p:menuitem value="Second"/>
+            </p:splitButton>
+
+            <p:splitButton id="overlay">
+                <p:overlayPanel>Custom overlay</p:overlayPanel>
+            </p:splitButton>
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+
+        <h:form id="form">
+            <h:outputText id="invoked" value="#{splitButton002.invoked}"/>
+
+            <p:splitButton id="ajax" title="Ignored" tabindex="5" lang="en">
+                <p:menuitem value="Hidden" action="#{splitButton002.invoke('hidden')}" update="invoked" rendered="false"/>
+                <p:menuitem id="ajaxFirst" value="First" title="First title" icon="pi pi-check" action="#{splitButton002.invoke('first')}" update="invoked"/>
+                <p:menuitem value="Second" action="#{splitButton002.invoke('second')}" update="invoked"/>
+            </p:splitButton>
+
+            <p:splitButton id="nonAjax">
+                <p:menuitem value="First" action="#{splitButton002.invoke('nonAjax')}" ajax="false"/>
+                <p:menuitem value="Second" action="#{splitButton002.invoke('second')}" update="invoked"/>
+            </p:splitButton>
+
+            <p:splitButton id="link">
+                <p:menuitem value="Link" url="splitbutton001.xhtml" target="_self"/>
+                <p:menuitem value="Second" action="#{splitButton002.invoke('second')}" update="invoked"/>
+            </p:splitButton>
+
+            <p:splitButton id="model" model="#{splitButton002.model}"/>
+
+            <p:splitButton id="dynamic" dynamic="true">
+                <p:menuitem value="First" action="#{splitButton002.invoke('dynamicFirst')}" update="invoked"/>
+                <p:menuitem value="Second" action="#{splitButton002.invoke('dynamicSecond')}" update="invoked"/>
+            </p:splitButton>
+
+            <p:splitButton id="disabledItem">
+                <p:menuitem value="First" action="#{splitButton002.invoke('disabledFirst')}" update="invoked" disabled="true"/>
+                <p:menuitem value="Second" action="#{splitButton002.invoke('disabledSecond')}" update="invoked"/>
+            </p:splitButton>
+
+            <p:splitButton id="single">
+                <p:menuitem value="Single" action="#{splitButton002.invoke('single')}" update="invoked"/>
+                <p:divider/>
+            </p:splitButton>
+
+            <p:splitButton id="submenu">
+                <p:divider/>
+                <p:submenu label="Group A">
+                    <p:menuitem value="First" action="#{splitButton002.invoke('submenuFirst')}" update="invoked"/>
+                </p:submenu>
+                <p:divider/>
+                <p:submenu label="Group B">
+                    <p:menuitem value="Second" action="#{splitButton002.invoke('submenuSecond')}" update="invoked"/>
+                </p:submenu>
+            </p:splitButton>
+
+            <p:splitButton id="separator">
+                <p:menuitem value="First"/>
+                <p:divider/>
+                <p:menuitem value="Second"/>
+                <p:divider/>
+                <p:menuitem value="Third"/>
+            </p:splitButton>
+
+            <p:splitButton id="empty">
+                <p:menuitem value="Now rendered" action="#{splitButton002.invoke('nowRendered')}" update="invoked"
+                            rendered="#{splitButton002.invoked eq 'show'}"/>
+            </p:splitButton>
+            <p:commandButton id="show" value="Show" action="#{splitButton002.invoke('show')}" update="empty"/>
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>

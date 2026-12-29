@@ -65,8 +65,12 @@ public class SplitButton extends SplitButtonBaseImpl {
     private String confirmationScript;
 
     public String resolveStyleClass() {
-        boolean iconBlank = LangUtils.isBlank(getIcon());
-        boolean valueBlank = getValue() == null;
+        return resolveStyleClass(getValue(), getIcon(), isDisabled());
+    }
+
+    public String resolveStyleClass(Object value, String icon, boolean disabled) {
+        boolean iconBlank = LangUtils.isBlank(icon);
+        boolean valueBlank = value == null;
         boolean modelBlank = getModel() == null;
         String styleClass = "";
 
@@ -93,7 +97,7 @@ public class SplitButton extends SplitButtonBaseImpl {
             styleClass = BUTTON_ICON_ONLY_BUTTON_CLASS;
         }
 
-        if (isDisabled()) {
+        if (disabled) {
             styleClass = styleClass + " p-state-disabled";
         }
 
@@ -149,6 +153,26 @@ public class SplitButton extends SplitButtonBaseImpl {
         List<MenuElement> elements = getElements();
 
         return (elements == null) ? 0 : elements.size();
+    }
+
+    /**
+     * Whether the button has its own value, icon or command. If not, the first menu item is used as default command.
+     * Only checks if the attributes are set and not the current value, so it does not change at runtime.
+     *
+     * @return true if the button has its own value, icon or command or a custom overlay
+     */
+    public boolean hasOwnCommand() {
+        return isAttributeSet(PropertyKeys.value, getValue())
+                || isAttributeSet(PropertyKeys.icon, getIcon())
+                || isAttributeSet(PropertyKeys.onclick, getOnclick())
+                || getActionExpression() != null
+                || getActionListeners().length > 0
+                || getClientBehaviors().containsKey("click")
+                || getCustomOverlay() != null;
+    }
+
+    private boolean isAttributeSet(PropertyKeys key, Object value) {
+        return value != null || getValueExpression(key) != null;
     }
 
     public OverlayPanel getCustomOverlay() {

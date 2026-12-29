@@ -17,6 +17,11 @@ export interface SplitButtonCfg extends PrimeFaces.component.BaseComponentCfg {
     appendTo: string;
 
     /**
+     * Whether the first menu item is used as default command and disabled. Only disables the default button, not the menu.
+     */
+    defaultItemDisabled: boolean;
+
+    /**
      * Whether this input is currently disabled.
      */
     disabled: boolean;
@@ -145,7 +150,7 @@ export class SplitButton<Cfg extends SplitButtonCfg = SplitButtonCfg> extends Pr
         this.menuButton = $(this.jqId + '_menuButton');
         this.menuId = this.jqId + '_menu';
         this.menu = $(this.menuId);
-        this.cfg.disabled = this.button.is(':disabled');
+        this.cfg.disabled = this.cfg.defaultItemDisabled ? !!this.cfg.disabledAttr : this.button.is(':disabled');
         this.cfg.filterInputAutoFocus = (this.cfg.filterInputAutoFocus === undefined) ? true : this.cfg.filterInputAutoFocus;
         this.cfg.dynamic = this.cfg.dynamic || false;
         this.isDynamicLoaded = !this.cfg.dynamic;
@@ -190,7 +195,9 @@ export class SplitButton<Cfg extends SplitButtonCfg = SplitButtonCfg> extends Pr
      */
     override enable(): void {
         this.cfg.disabled = false;
-        PrimeFaces.utils.enableButton(this.button);
+        if (!this.cfg.defaultItemDisabled) {
+            PrimeFaces.utils.enableButton(this.button);
+        }
         PrimeFaces.utils.enableButton(this.menuButton);
     }
 
@@ -269,7 +276,8 @@ export class SplitButton<Cfg extends SplitButtonCfg = SplitButtonCfg> extends Pr
             if (this.id === sourceId) {
                 return true;
             }
-            return this.menuitems.find('[id="' + sourceId + '"]').length > 0;
+            // the default button contains the ID of the menu item if the first item is used as default
+            return this.menuitems.add(this.button).find('[id="' + sourceId + '"]').length > 0;
         });
 
         if(this.cfg.filter) {

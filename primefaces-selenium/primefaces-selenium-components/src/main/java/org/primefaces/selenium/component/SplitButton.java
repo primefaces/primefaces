@@ -89,6 +89,8 @@ public abstract class SplitButton extends AbstractComponent {
                 throw new IllegalStateException("SplitButton " + getId() + " has no menu button");
             }
             menuButton.click();
+            // a dynamic menu does not exist until it is loaded
+            PrimeSelenium.waitGui().until(d -> !d.findElements(By.id(getId() + "_menu")).isEmpty());
             PrimeSelenium.waitGui().until(PrimeExpectedConditions.visibleAndAnimationComplete(getMenu()));
         }
     }

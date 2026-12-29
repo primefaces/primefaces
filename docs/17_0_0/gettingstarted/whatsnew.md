@@ -39,6 +39,8 @@ Look into [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../
     * `p:calendar` (based on the jQuery UI datepicker) was removed, use [DatePicker](/components/datepicker.md) instead, see [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../migrationguide/17_0_0?id=calendar).
 * Tag
     * Added `outlined` property to display the tag with an outlined style.
+* SplitButton
+    * The first menu item is used as the default command if the SplitButton has no own value, icon or command, see [SplitButton](/components/splitbutton.md?id=first-item-as-default).
 * TreeTable
     * Added `stripedRows` property to display striped rows, like DataTable.
 * DataTable, TreeTable, DataView
