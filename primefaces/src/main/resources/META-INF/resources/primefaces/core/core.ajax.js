@@ -1007,6 +1007,8 @@ if (!PrimeFaces.ajax) {
                     xhrOptions['timeout'] = cfg.timeout;
                 }
 
+                resetPageUnloading();
+
                 var jqXhr = $.ajax(xhrOptions)
                     .fail(function(xhr, status, errorThrown) {
                         if (cfg.promise) {
@@ -1701,6 +1703,21 @@ if (!PrimeFaces.ajax) {
     // "abort" or a non-zero HTTP status.
     var pageUnloading = false;
 
+    /**
+     * Set when the page was really left (pagehide), not only when the browser announced that it might be left.
+     */
+    var pageHidden = false;
+
+    /**
+     * Must be called when a new AJAX request is sent. beforeunload is also fired when the page is not left afterwards, e.g. for a
+     * file download or when the user cancels the navigation. If the page is still alive, errors of the new request must be handled.
+     */
+    function resetPageUnloading() {
+        if (!pageHidden) {
+            pageUnloading = false;
+        }
+    }
+
     // Add listeners to detect when the page is unloading or being shown again, in order to properly 
     // manage AJAX request state. Setting `pageUnloading` prevents treating XHR failures from navigation 
     // as application errors. Reset on pageshow if coming from bfcache (event.persisted).
@@ -1712,6 +1729,7 @@ if (!PrimeFaces.ajax) {
         if (event.persisted) {
             // The page is loaded from the bfcache, restore AJAX handling
             pageUnloading = false;
+            pageHidden = false;
         }
     });
 
@@ -1719,6 +1737,7 @@ if (!PrimeFaces.ajax) {
     // Abort all queued AJAX requests when the page is really going away to avoid side effects or ghost requests.
     $(window).on(unloadEvent, function() {
         pageUnloading = true;
+        pageHidden = true;
         PrimeFaces.ajax.Queue.abortAll();
     });
 
