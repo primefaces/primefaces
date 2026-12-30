@@ -131,8 +131,8 @@
     <ui:define name="description">
         SelectOneButton is used to choose a single item from a list using buttons. <b>unselectable</b> defines whether
         the selected button can be unselected again. The examples also show custom buttons that are defined in the
-        <b>custom</b> facet or placed next to the component with <b>layout="custom"</b>, a disabled item and the
-        <b>size</b> attribute.
+        <b>custom</b> facet or placed next to the component with <b>layout="custom"</b>, a disabled item,
+        separated buttons with <b>layout="separated"</b> and the <b>size</b> attribute.
     </ui:define>
 
     <ui:param name="documentationLink" value="/components/selectonebutton"/>
@@ -157,6 +157,13 @@
                 <h5>Unselectable</h5>
                 <p:selectOneButton value="#{selectOneButtonView.option2}" unselectable="true">
                     <p:ajax event="change" listener="#{selectOneButtonView.onChange}" />
+                    <f:selectItem itemLabel="Option1" itemValue="Option1"/>
+                    <f:selectItem itemLabel="Option2" itemValue="Option2"/>
+                    <f:selectItem itemLabel="Option3" itemValue="Option3"/>
+                </p:selectOneButton>
+
+                <h5>Separated</h5>
+                <p:selectOneButton id="separatedButton" layout="separated">
                     <f:selectItem itemLabel="Option1" itemValue="Option1"/>
                     <f:selectItem itemLabel="Option2" itemValue="Option2"/>
                     <f:selectItem itemLabel="Option3" itemValue="Option3"/>

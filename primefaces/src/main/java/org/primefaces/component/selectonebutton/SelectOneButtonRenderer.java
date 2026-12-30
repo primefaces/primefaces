@@ -86,6 +86,9 @@ public class SelectOneButtonRenderer extends SelectOneRenderer<SelectOneButton> 
         String style = component.getStyle();
         String styleClass = createStyleClass(component, SelectOneButton.STYLE_CLASS);
         styleClass = styleClass + " p-buttonset-" + selectItemsSize;
+        if ("separated".equals(component.getLayout())) {
+            styleClass = styleClass + " " + SelectOneButton.SEPARATED_CLASS;
+        }
 
         writer.startElement("div", component);
         writer.writeAttribute("id", clientId, "id");

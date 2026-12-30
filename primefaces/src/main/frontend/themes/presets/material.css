@@ -3027,6 +3027,7 @@
     /* selectbutton */
     :root, [data-p-scope] {
         --p-selectbutton-border-radius: 2rem;
+        --p-selectbutton-gap: 0.5rem;
         --p-selectbutton-invalid-border-color: var(--p-form-field-invalid-border-color);
     }
 
