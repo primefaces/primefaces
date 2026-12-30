@@ -30,6 +30,7 @@ import javax.faces.component.UIComponent;
 import javax.faces.context.FacesContext;
 import javax.faces.context.ResponseWriter;
 
+import org.json.JSONObject;
 import org.primefaces.model.mindmap.MindmapNode;
 import org.primefaces.renderkit.CoreRenderer;
 import org.primefaces.util.WidgetBuilder;
@@ -133,13 +134,13 @@ public class MindmapRenderer extends CoreRenderer {
     protected void encodeNodeConfig(FacesContext context, Mindmap map, MindmapNode node, String nodeKey) throws IOException {
         ResponseWriter writer = context.getResponseWriter();
 
-        writer.write("\"label\":\"" + node.getLabel() + "\"");
+        writer.write("\"label\":" + JSONObject.quote(node.getLabel()));
 
         if (nodeKey != null) {
-            writer.write(",\"key\":\"" + nodeKey + "\"");
+            writer.write(",\"key\":" + JSONObject.quote(nodeKey));
         }
         if (node.getFill() != null) {
-            writer.write(",\"fill\":\"" + node.getFill() + "\"");
+            writer.write(",\"fill\":" + JSONObject.quote(node.getFill()));
         }
         if (node.isSelectable()) {
             writer.write(",\"selectable\":true");
