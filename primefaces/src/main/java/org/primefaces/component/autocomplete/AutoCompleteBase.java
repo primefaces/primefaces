@@ -172,7 +172,7 @@ public abstract class AutoCompleteBase extends AbstractPrimeHtmlInputText implem
     @Property(description = "When enabled, automatically selects highlighted suggestion.", defaultValue = "true")
     public abstract boolean isAutoSelection();
 
-    @Property(description = "When enabled, escapes HTML in suggestions.", defaultValue = "true")
+    @Property(description = "When enabled, escapes HTML in suggestions and group headings.", defaultValue = "true")
     public abstract boolean isEscape();
 
     @Property(description = "Query mode. Options: 'server', 'client', 'hybrid'.", defaultValue = "server",

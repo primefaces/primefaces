@@ -1571,16 +1571,17 @@ export class AutoComplete<Cfg extends AutoCompleteCfg = AutoCompleteCfg> extends
      */
     private getGroupItem(group: string, container: JQuery, tooltip?: string): JQuery {
         let element: JQuery | null = null;
+        const content = this.cfg.escape ? PrimeFaces.escapeHTML(group) : group;
 
         if (container.is('.p-autocomplete-table')) {
             if (!this.colspan) {
                 this.colspan = this.items!.eq(0).children('td').length;
             }
 
-            element = $('<tr class="p-autocomplete-group p-component-header"><td colspan="' + this.colspan + '">' + group + '</td></tr>');
+            element = $('<tr class="p-autocomplete-group p-component-header"><td colspan="' + this.colspan + '">' + content + '</td></tr>');
         }
         else {
-            element = $('<li class="p-autocomplete-group p-autocomplete-list-item p-component-header">' + group + '</li>');
+            element = $('<li class="p-autocomplete-group p-autocomplete-list-item p-component-header">' + content + '</li>');
         }
 
         if (element) {

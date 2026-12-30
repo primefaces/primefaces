@@ -39,7 +39,7 @@ AutoComplete provides live suggestions while an input is being typed.
 | dropdownMode | blank | String | Specifies the behavior dropdown button. Default "blank" mode sends an empty string and "current" mode sends the input value.
 | dropdownTabindex | null | String | Position of the dropdown button in the tabbing order.
 | dynamic | false | Boolean | Defines if dynamic loading is enabled for the element's panel. If the value is "true", the overlay is not rendered on page load to improve performance.
-| escape | true | Boolean | Defines if autocomplete results are escaped or not.
+| escape | true | Boolean | Defines if autocomplete results and group headings (`groupBy`) are escaped or not.
 | emptyMessage | null | String | Text to display when there is no data to display. Default "No records found."
 | forceSelection | false | Boolean | When enabled, autoComplete only accepts input from the selection list.
 | groupByTooltip | null | String | Tooltip to display on group headers.
