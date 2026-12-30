@@ -64,6 +64,10 @@ public class KnobRenderer extends CoreRenderer<Knob> {
 
     @Override
     public void decode(FacesContext context, Knob component) {
+        if (component.isDisabled()) {
+            return;
+        }
+
         decodeBehaviors(context, component);
 
         String submittedValue = context.getExternalContext().getRequestParameterMap().get(component.getClientId(context) + "_hidden");
