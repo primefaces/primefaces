@@ -38,8 +38,12 @@ public class HotkeyRenderer extends CoreRenderer {
 
     @Override
     public void decode(FacesContext facesContext, UIComponent component) {
-        Map<String, String> params = facesContext.getExternalContext().getRequestParameterMap();
         Hotkey hotkey = (Hotkey) component;
+        if (hotkey.isDisabled()) {
+            return;
+        }
+
+        Map<String, String> params = facesContext.getExternalContext().getRequestParameterMap();
 
         if (params.containsKey(hotkey.getClientId(facesContext))) {
             hotkey.queueEvent(new ActionEvent(hotkey));
