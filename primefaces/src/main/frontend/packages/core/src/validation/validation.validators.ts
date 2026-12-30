@@ -162,10 +162,9 @@ class FileValidator implements PrimeFaces.validation.Validator {
             if (allowTypes) {
                 // normally a regex is a object like /(\.|\/)(csv)$/
                 // but as we parse the data-attribute from string to RegEx object, we must remove leading and ending slashes
-                const regexParts = allowTypes.match(/^\/(.*)\/([a-z]*)$/);
-                const transformedAllowTypes = regexParts[1];
-                const flags = regexParts[2];
-                allowTypesRegExp = new RegExp(transformedAllowTypes, flags);
+                const regexParts = allowTypes.match(/^\/(.*)\/[dgimsuvy]*$/);
+                // always ignore the case and the flags, like on the server side
+                allowTypesRegExp = new RegExp(regexParts ? regexParts[1] : allowTypes, 'i');
             }
 
             if (fileLimit && value.length > fileLimit) {
@@ -173,7 +172,7 @@ class FileValidator implements PrimeFaces.validation.Validator {
             }
 
             for (const file of value) {
-                if (allowTypesRegExp && (!allowTypesRegExp.test(file.type) && !allowTypesRegExp.test(file.name)))  {
+                if (allowTypesRegExp && !allowTypesRegExp.test(file.name)) {
                     messages.push(vc.getMessage(this.ALLOW_TYPES_MESSAGE_ID, file.name, utils.formatAllowTypes(allowTypes)));
                 }
 

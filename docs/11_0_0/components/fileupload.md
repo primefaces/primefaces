@@ -22,7 +22,7 @@ powered rich solution with graceful degradation for legacy browsers.
 | --- | --- | --- | --- |
 | id | null | String | Unique identifier of the component.
 | accept | null | String | Filters files in native file browser dialog.
-| allowTypes | null | String | Regular expression for accepted file types, e.g., /(\\.\|\\/)(gif\|jpeg|jpg\|png)$/
+| allowTypes | null | String | Regular expression for accepted file names, e.g., /(\\.\|\\/)(gif\|jpeg|jpg\|png)$/
 | auto | false | Boolean | When set to true, selecting a file starts the upload process implicitly.
 | binding | null | Object | An el expression that maps to a server side UIComponent instance in a backing bean.
 | cancelButtonTitle | null | String | Native title tooltip for cancel button
@@ -440,7 +440,9 @@ File uploads per se introduce some security risks, for best practices you should
 Here are some measures that can be taken into account when using PrimeFaces's `fileUpload` component:
 1. Consider **limiting the size** of uploaded files. As of PrimeFaces 6.2 this will be double-checked at server side as well: `p:fileUpload sizeLimit="1024"`. See https://github.com/primefaces/primefaces/issues/3290.
 2. Consider **restricting file names** of uploaded files. As of PrimeFaces 7.0 this will be double-checked at server side as well: `p:fileUpload allowTypes="/(\.|\/)(gif|jpeg|jpg|png)$/"`. See https://github.com/primefaces/primefaces/issues/2791.
+   Since 11.0.27 only the file name is checked, so the pattern must contain the allowed file extensions and end with `$`.
 3. Consider **enabling content type validation**. This feature has been introduced with PrimeFaces 7.0 and can be used by combining the `accept` and `validateContentType` attributes: `p:fileUpload accept="image/*" validateContentType="true"`.
+   The content is only checked if `accept` is set. It doesn't replace the check of the file extension, so always combine it with `allowTypes`. File extensions in `accept` (e.g. `.png`) are accepted without comparing the content.
    For reliable content type validation we recommend to use [Apache Tika](https://tika.apache.org/) or [mime-types](https://github.com/overview/mime-types), which will be picked up automatically if available in classpath.
    If you wish to use your own [FileTypeDetector](https://docs.oracle.com/javase/8/docs/api/java/nio/file/spi/FileTypeDetector.html) or use one which is not registered as a SPI service, then register it in your webapp in `META-INF/services` directory with filename `java.nio.file.spi.FileTypeDetector`.
    Finally, if you need to execute several FileTypeDetector, you can control order of execution over your SPI file.
@@ -478,6 +480,7 @@ Here are some measures that can be taken into account when using PrimeFaces's `f
         ```
 
    * **Multiple implementations**: If more than one service provider is available in classpath, all of them will be consulted and must give the green light.
+5. **Store uploaded files outside of the web root** and outside of the Faces `resources` directory, and generate the file name on the server instead of using the one sent by the client.
 
 ## Client Side API
 Widget: _PrimeFaces.widget.SimpleFileUpload_

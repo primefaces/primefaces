@@ -403,11 +403,14 @@ File uploads per se introduce some security risks, for best practices you should
 Here are some measures that can be taken into account when using PrimeFaces's `fileUpload` component:
 1. Consider **limiting the size** of uploaded files. This will be double-checked at server side as well: `p:validateFile sizeLimit="1024"`.
 2. Consider **restricting file names** of uploaded files. This will be double-checked at server side as well: `p:validateFile allowTypes="/(\.|\/)(gif|jpeg|jpg|png)$/"`.
-3. Consider **enabling content type validation**. This can be used by combining the `contentType` attributes: `p:validateFile allowTypes="/(\.|\/)(gif|jpeg|jpg|png)$/" contentType="true"`.
+   Since 15.0.24 only the file name is checked, so the pattern must contain the allowed file extensions and end with `$`.
+3. Consider **enabling content type validation**. This can be used by combining the `accept` and `contentType` attributes: `p:fileUpload accept="image/*"` with `p:validateFile allowTypes="/(\.|\/)(gif|jpeg|jpg|png)$/" contentType="true"`.
+   The content is only checked if `accept` is set. It doesn't replace the check of the file extension, so always combine it with `allowTypes`. File extensions in `accept` (e.g. `.png`) are accepted without comparing the content.
+   See [validateFile](/validators/validateFile.md) for how these attributes work together.
    For reliable content type validation we recommend to use [Apache Tika](https://tika.apache.org/) or [mime-types](https://github.com/overview/mime-types), which will be picked up automatically if available in classpath.
    If you wish to use your own [FileTypeDetector](https://docs.oracle.com/javase/8/docs/api/java/nio/file/spi/FileTypeDetector.html) or use one which is not registered as a SPI service, then register it in your webapp in `META-INF/services` directory with filename `java.nio.file.spi.FileTypeDetector`.
    Finally, if you need to execute several FileTypeDetector, you can control order of execution over your SPI file.
-4. Consider **enabling virus scanning**. This feature has been introduced with PrimeFaces 7.0 and can be enabled with `p:fileUpload virusScan="true"`. See https://github.com/primefaces/primefaces/issues/4256.
+4. Consider **enabling virus scanning**. This feature has been introduced with PrimeFaces 7.0 and can be enabled with `p:validateFile virusScan="true"`. See https://github.com/primefaces/primefaces/issues/4256.
    * **Built-in implementation**: You may either make use of PrimeFaces' basic built-in implementation, that just searches for the file's hash at VirusTotal. Therefore you have to configure accordingly the context param `primefaces.virusscan.VIRUSTOTAL_KEY` in `web.xml`; a key can be obtained for free at [VirusTotal](https://www.virustotal.com/#/join-us).
    * **Built-in implementation**: ClamAV Daemon which can send a file over TCP to a running ClamAV service in your network. You have to configure the host/port context params `primefaces.virusscan.CLAMAV_HOST` and `primefaces.virusscan.CLAMAV_PORT` in `web.xml`; More information at [ClamAV API](https://linux.die.net/man/8/clamd).
    * **Custom implementation**: Or if more sophisticated virus scanning is required, you can just drop in your custom service provider implementation that will be picked up automatically once available in classpath. In your custom implementation you may leverage your system's virus scanner by using its appropriate API for example.
@@ -442,6 +445,7 @@ Here are some measures that can be taken into account when using PrimeFaces's `f
         ```
 
    * **Multiple implementations**: If more than one service provider is available in classpath, all of them will be consulted and must give the green light.
+5. **Store uploaded files outside of the web root** and outside of the Faces `resources` directory, and generate the file name on the server instead of using the one sent by the client.
 
 ## Client Side API
 Widget: _PrimeFaces.widget.SimpleFileUpload_
