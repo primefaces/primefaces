@@ -42,6 +42,10 @@ public class HotkeyRenderer extends CoreRenderer<Hotkey> {
 
     @Override
     public void decode(FacesContext facesContext, Hotkey component) {
+        if (component.isDisabled()) {
+            return;
+        }
+
         Map<String, String> params = facesContext.getExternalContext().getRequestParameterMap();
 
         if (params.containsKey(component.getClientId(facesContext))) {
