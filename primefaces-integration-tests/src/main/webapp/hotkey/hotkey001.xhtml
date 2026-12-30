@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+
+        <h:form id="form">
+            <p:hotkey id="hotkey" bind="ctrl+shift+e" action="#{hotkey001.increment}" update="count"/>
+            <p:hotkey id="hotkeyDisabled" bind="ctrl+shift+d" action="#{hotkey001.increment}" update="count" disabled="true"/>
+
+            <h:outputText id="count" value="#{hotkey001.count}"/>
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>
