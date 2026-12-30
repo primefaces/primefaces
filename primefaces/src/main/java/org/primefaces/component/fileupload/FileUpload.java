@@ -80,7 +80,8 @@ public class FileUpload extends FileUploadBase {
     protected void validateValue(FacesContext context, Object newValue) {
         super.validateValue(context, newValue);
 
-        if (isValid() && ComponentUtils.isRequestSource(this, context)) {
+        // always validate, the request source is sent by the client and can't be trusted
+        if (isValid()) {
             try {
                 if (newValue instanceof UploadedFile) {
                     FileUploadUtils.tryValidateFile(context, this, (UploadedFile) newValue);
@@ -92,11 +93,13 @@ public class FileUpload extends FileUploadBase {
                     throw new IllegalArgumentException("Argument of type '" + newValue.getClass().getName() + "' not supported");
                 }
 
-                if (newValue instanceof UploadedFile) {
-                    queueEvent(new FileUploadEvent(this, (UploadedFile) newValue));
-                }
-                else if (newValue instanceof UploadedFiles) {
-                    queueEvent(new FilesUploadEvent(this, (UploadedFiles) newValue));
+                if (ComponentUtils.isRequestSource(this, context)) {
+                    if (newValue instanceof UploadedFile) {
+                        queueEvent(new FileUploadEvent(this, (UploadedFile) newValue));
+                    }
+                    else if (newValue instanceof UploadedFiles) {
+                        queueEvent(new FilesUploadEvent(this, (UploadedFiles) newValue));
+                    }
                 }
             }
             catch (VirusException | ValidatorException e) {

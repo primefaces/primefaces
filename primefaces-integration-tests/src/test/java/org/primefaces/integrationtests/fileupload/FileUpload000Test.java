@@ -31,7 +31,7 @@ import org.primefaces.selenium.AbstractPrimePage;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.DataTable;
 import org.primefaces.selenium.component.FileUpload;
-import org.primefaces.selenium.component.model.datatable.Row;
+import org.primefaces.selenium.component.Messages;
 
 /**
  * Tests basic single file upload.
@@ -103,9 +103,8 @@ public class FileUpload000Test extends AbstractFileUploadTest {
 
         // Assert
         assertNoJavascriptErrors();
-        // this error is raised by backing bean
-        // Primefaces only limits upload size to sizeLimit if mode=simple skinSimple=false
-        assertUploadErrors(page.uploadedFiles, "unexpected file size");
+        // no client side validation if mode=simple skinSimple=false, must be rejected by the server
+        assertRejected(page, "Invalid file size");
         assertConfiguration(fileUpload);
     }
 
@@ -124,23 +123,16 @@ public class FileUpload000Test extends AbstractFileUploadTest {
 
         // Assert
         assertNoJavascriptErrors();
-        // this error is raised by backing bean
-        // Primefaces does not check allowTypes if mode=simple skinSimple=false
-        assertUploadErrors(page.uploadedFiles, "unexpected file type");
+        // no client side validation if mode=simple skinSimple=false, must be rejected by the server
+        assertRejected(page, "Invalid file type");
         assertConfiguration(fileUpload);
     }
 
-    private void assertUploadErrors(DataTable uploadedFiles, String... errors) {
-        Assertions.assertNotNull(uploadedFiles);
-        Assertions.assertNotNull(uploadedFiles.getRows());
-        Assertions.assertEquals(errors.length, uploadedFiles.getRows().size());
-        for (int f = 0; f < errors.length; ++f) {
-            Row row = uploadedFiles.getRows().get(f);
-            // no file with UPLOADER=commons
-            if (row.getCells().size() != 1) {
-                Assertions.assertTrue(row.getCell(2).getText().contains(errors[f]), row.getCell(2).getText()); // matching error message
-            }
-        }
+    private void assertRejected(Page page, String message) {
+        Assertions.assertEquals(1, page.messages.getAllMessages().size());
+        Assertions.assertEquals(message, page.messages.getMessage(0).getSummary());
+        // the action is not called
+        assertUploadedFiles(page.uploadedFiles);
     }
 
     private void assertConfiguration(FileUpload fileUpload) {
@@ -155,6 +147,9 @@ public class FileUpload000Test extends AbstractFileUploadTest {
     }
 
     public static class Page extends AbstractPrimePage {
+        @FindBy(id = "form:msgs")
+        Messages messages;
+
         @FindBy(id = "form:fileupload")
         FileUpload fileupload;
 
