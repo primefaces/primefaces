@@ -1,7 +1,7 @@
 import { csp } from "./core.csp.js";
 import { expressions } from "./core.expressions.js";
 import { core } from "./core.js";
-import { ajax, pageUnloading } from "./core.ajax.js";
+import { ajax, pageUnloading, resetPageUnloading } from "./core.ajax.js";
 
 /**
  * The class containing low-level functionality related to sending AJAX requests.
@@ -404,6 +404,8 @@ export class AjaxRequest {
         if (cfg.timeout) {
             xhrOptions['timeout'] = cfg.timeout;
         }
+
+        resetPageUnloading();
 
         const jqXhr = $.ajax(xhrOptions)
             .fail(function(this: PrimeFaces.ajax.PrimeFacesSettings, xhr, status, errorThrown) {
