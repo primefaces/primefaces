@@ -41,6 +41,8 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mockito;
 import org.primefaces.component.fileupload.FileUpload;
 import org.primefaces.context.PrimeApplicationContext;
@@ -94,22 +96,23 @@ public class FileUploadUtilsTest {
     }
 
     @Test
-    public void isValidType_MimeTypeCheck() {
-        when(fileUpload.getAllowTypes()).thenReturn("/image/g");
-        Assertions.assertTrue(FileUploadUtils.isValidType(appContext, fileUpload, createFile("test.PNG", "image/png", inputStream)));
-        Assertions.assertTrue(FileUploadUtils.isValidType(appContext, fileUpload, createFile("test.jpeg", "image/png", inputStream)));
-        Assertions.assertTrue(FileUploadUtils.isValidType(appContext, fileUpload, createFile("test.bmp", "image/bitmap", inputStream)));
-        Assertions.assertFalse(FileUploadUtils.isValidType(appContext, fileUpload, createFile("adobe.pdf", "application/pdf", inputStream)));
+    public void isValidType_ClientContentTypeIsIgnored() {
+        when(fileUpload.getAllowTypes()).thenReturn("/(\\.|\\/)(gif|jpe?g|png)$/");
+        Assertions.assertTrue(FileUploadUtils.isValidType(appContext, fileUpload, createFile("test.png", "application/octet-stream", inputStream)));
+        Assertions.assertFalse(FileUploadUtils.isValidType(appContext, fileUpload, createFile("test.xhtml", "image/png", inputStream)));
+        Assertions.assertFalse(FileUploadUtils.isValidType(appContext, fileUpload, createFile("test.xhtml", "x.png", inputStream)));
+        Assertions.assertFalse(FileUploadUtils.isValidType(appContext, fileUpload, createFile("test.png#.xhtml", "image/png", inputStream)));
+
+        when(fileUpload.getAllowTypes()).thenReturn("/image/");
+        Assertions.assertFalse(FileUploadUtils.isValidType(appContext, fileUpload, createFile("test.png", "image/png", inputStream)));
     }
 
-    @Test
-    public void isValidType_InvalidRegex() {
-        when(fileUpload.getAllowTypes()).thenReturn("x");
-        // all of these should be true when the regex is not valid
+    @ParameterizedTest
+    @ValueSource(strings = {"\\.(gif|png)$", "/\\.(gif|png)$/", "/\\.(gif|png)$/i", "/\\.(gif|png)$/gi"})
+    public void isValidType_RegexFormats(String allowTypes) {
+        when(fileUpload.getAllowTypes()).thenReturn(allowTypes);
         Assertions.assertTrue(FileUploadUtils.isValidType(appContext, fileUpload, createFile("test.PNG", "image/png", inputStream)));
-        Assertions.assertTrue(FileUploadUtils.isValidType(appContext, fileUpload, createFile("test.jpeg", "image/png", inputStream)));
-        Assertions.assertTrue(FileUploadUtils.isValidType(appContext, fileUpload, createFile("test.bmp", "image/bitmap", inputStream)));
-        Assertions.assertTrue(FileUploadUtils.isValidType(appContext, fileUpload, createFile("adobe.pdf", "application/pdf", inputStream)));
+        Assertions.assertFalse(FileUploadUtils.isValidType(appContext, fileUpload, createFile("test.png.xhtml", "image/png", inputStream)));
     }
 
     @Test
@@ -248,7 +251,7 @@ public class FileUploadUtilsTest {
         String result = FileUploadUtils.convertJavaScriptRegex(jsRegex);
 
         // Assert
-        assertEquals("", result);
+        assertEquals("x", result);
     }
 
     @Test
