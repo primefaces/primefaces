@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+
+        <h:form id="form">
+            <p:knob id="knob" value="#{knob001.value}"/>
+            <p:knob id="knobDisabled" value="#{knob001.disabledValue}" disabled="true"/>
+
+            <h:panelGroup id="values">
+                <h:outputText id="value" value="#{knob001.value}"/>
+                <h:outputText id="disabledValue" value="#{knob001.disabledValue}"/>
+            </h:panelGroup>
+
+            <p:commandButton id="button" value="Submit" update="values"/>
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>
