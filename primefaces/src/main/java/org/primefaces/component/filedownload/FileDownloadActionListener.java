@@ -88,7 +88,10 @@ public class FileDownloadActionListener implements ActionListener, StateHolder {
         String uri = DynamicContentSrcBuilder.buildStreaming(context, currentComponent, value, false);
         String monitorKeyCookieName = ResourceUtils.getMonitorKeyCookieName(context, monitorKey);
         PrimeFaces.current().executeScript(String.format("PrimeFaces.download('%s', '%s', '%s', '%s')",
-                uri, content.getContentType(), EscapeUtils.forJavaScript(content.getName()), monitorKeyCookieName));
+                uri,
+                EscapeUtils.forJavaScript(content.getContentType()),
+                EscapeUtils.forJavaScript(content.getName()),
+                EscapeUtils.forJavaScript(monitorKeyCookieName)));
     }
 
     protected void regularDownload(FacesContext context, StreamedContent content) {
