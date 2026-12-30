@@ -30,7 +30,7 @@ import org.primefaces.cdk.api.validator.PrimeValidator;
 @FacesValidatorBase
 public abstract class FileValidatorBase extends PrimeValidator {
 
-    @Property(description = "Regular expression for accepted file types, e.g., /(\\\\.|\\\\/)(gif|jpeg|jpg|png)$/")
+    @Property(description = "Regular expression for accepted file names, e.g., /(\\\\.|\\\\/)(gif|jpeg|jpg|png)$/")
     public abstract String getAllowTypes();
 
     @Property(description = "Maximum number of files to be uploaded.")

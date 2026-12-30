@@ -25171,7 +25171,7 @@
           "type": "String"
         },
         "allowTypes": {
-          "description": "Regular expression for accepted file types, e.g., /(\\.|\\/)(gif|jpeg|jpg|png)$/",
+          "description": "Regular expression for accepted file names, e.g., /(\\.|\\/)(gif|jpeg|jpg|png)$/",
           "type": "String"
         },
         "contentType": {
