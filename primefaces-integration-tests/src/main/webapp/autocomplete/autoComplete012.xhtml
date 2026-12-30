@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+
+        <h:form id="form">
+            <p:autoComplete id="list" value="#{autoComplete012.value}" completeMethod="#{autoComplete012.completeText}"
+                            var="item" itemLabel="#{item}" itemValue="#{item}" groupBy="#{autoComplete012.group}"/>
+            <p:autoComplete id="table" value="#{autoComplete012.value}" completeMethod="#{autoComplete012.completeText}"
+                            var="item" itemLabel="#{item}" itemValue="#{item}" groupBy="#{autoComplete012.group}">
+                <p:column>#{item}</p:column>
+            </p:autoComplete>
+            <p:autoComplete id="unescaped" value="#{autoComplete012.value}" completeMethod="#{autoComplete012.completeText}"
+                            var="item" itemLabel="#{item}" itemValue="#{item}" groupBy="#{autoComplete012.group}" escape="false"/>
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>

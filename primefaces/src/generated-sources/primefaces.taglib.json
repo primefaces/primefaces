@@ -572,7 +572,7 @@
           "type": "String"
         },
         "escape": {
-          "description": "When enabled, escapes HTML in suggestions.",
+          "description": "When enabled, escapes HTML in suggestions and group headings.",
           "type": "boolean",
           "default": "true"
         },
