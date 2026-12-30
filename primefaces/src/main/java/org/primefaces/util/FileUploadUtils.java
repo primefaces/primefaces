@@ -287,7 +287,7 @@ public class FileUploadUtils {
     }
 
     private static FacesMessage getErrorMessage(String message, String defaultMessage) {
-        return new FacesMessage(FacesMessage.SEVERITY_ERROR, LangUtils.isBlank(message) ? defaultMessage : message, "");
+        return new FacesMessage(FacesMessage.SEVERITY_ERROR, LangUtils.isBlank(message) ? defaultMessage : message, null);
     }
 
     public static void tryValidateFile(FacesContext context, FileUpload fileUpload, UploadedFile uploadedFile) throws ValidatorException {
