@@ -123,10 +123,9 @@ if (window.PrimeFaces) {
                 if (allowtypes) {
                     // normally a regex is a object like /(\.|\/)(csv)$/
                     // but as we parse the data-attribute from string to RegEx object, we must remove leading and ending slashes
-                    var regexParts = allowtypes.match(/^\/(.*)\/([a-z]*)$/);
-                    var transformedAllowtypes = regexParts[1];
-                    var flags = regexParts[2];
-                    allowtypesRegExp = new RegExp(transformedAllowtypes, flags);
+                    var regexParts = allowtypes.match(/^\/(.*)\/[dgimsuvy]*$/);
+                    // always ignore the case and the flags, like on the server side
+                    allowtypesRegExp = new RegExp(regexParts ? regexParts[1] : allowtypes, 'i');
                 }
 
                 if (filelimit && value.length > filelimit) {
@@ -134,7 +133,7 @@ if (window.PrimeFaces) {
                 }
 
                 for (var file of value) {
-                    if (allowtypesRegExp && (!allowtypesRegExp.test(file.type) && !allowtypesRegExp.test(file.name)))  {
+                    if (allowtypesRegExp && !allowtypesRegExp.test(file.name)) {
                         messages.push(vc.getMessage(this.ALLOW_TYPES_MESSAGE_ID, file.name, PrimeFaces.utils.formatAllowTypes(allowtypes)));
                     }
 

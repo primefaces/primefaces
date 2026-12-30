@@ -87,7 +87,8 @@ public class FileUpload extends FileUploadBase {
     protected void validateValue(FacesContext context, Object newValue) {
         super.validateValue(context, newValue);
 
-        if (isValid() && ComponentUtils.isRequestSource(this, context)) {
+        // always validate, the request source is sent by the client and can't be trusted
+        if (isValid()) {
 
             boolean hasFileValidator = Arrays.stream(getValidators()).anyMatch(v -> v instanceof FileValidator);
             if (!hasFileValidator) {
@@ -111,7 +112,7 @@ public class FileUpload extends FileUploadBase {
                 }
             }
 
-            if (isValid()) {
+            if (isValid() && ComponentUtils.isRequestSource(this, context)) {
                 if (newValue instanceof UploadedFile) {
                     int totalFilesCount = 0;
                     if ("advanced".equals(getMode())) {

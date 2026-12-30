@@ -73,6 +73,9 @@ public class FileUploadUtils {
     private static final Pattern INVALID_FILENAME_LINUX = Pattern.compile(".*[/\0:*?\\\"<>|].*");
     private static final Pattern ENCODED_CHARS_PAT = Pattern.compile("(%)([0-9a-fA-F])([0-9a-fA-F])");
 
+    // JavaScript regex with slashes and optional flags - formats like /\.(gif|png)$/i
+    private static final Pattern JS_REGEX_PATTERN = Pattern.compile("^/(.*)/[dgimsuvy]*$");
+
     private FileUploadUtils() {
         // private constructor to prevent instantiation
     }
@@ -230,14 +233,11 @@ public class FileUploadUtils {
             return true;
         }
 
+        // don't check the content type of the uploaded file, it is sent by the client and can't be trusted
         String fileName = EscapeUtils.forJavaScriptAttribute(uploadedFile.getFileName());
-        String contentType = EscapeUtils.forJavaScriptAttribute(uploadedFile.getContentType());
 
         final Pattern allowTypesPattern = Pattern.compile(javaRegex, Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
-        final Matcher fileNameMatcher = allowTypesPattern.matcher(fileName);
-        final Matcher contentTypeMatcher = allowTypesPattern.matcher(contentType);
-        boolean isValid = fileNameMatcher.find() || contentTypeMatcher.find();
-        if (!isValid) {
+        if (!allowTypesPattern.matcher(fileName).find()) {
             if (LOGGER.isLoggable(Level.WARNING)) {
                 LOGGER.warning(String.format("The uploaded filename %s does not match the specified regex %s", fileName, javaRegex));
             }
@@ -254,16 +254,8 @@ public class FileUploadUtils {
      * @return the Java converted version of the regex
      */
     protected static String convertJavaScriptRegex(String jsRegex) {
-        int start = 0;
-        int end = jsRegex.length() - 1;
-        if (jsRegex.charAt(0) == '/') {
-            start = 1;
-        }
-        char endChar = jsRegex.charAt(end);
-        if (endChar == 'i' || endChar == 'g') {
-            end = end - 1;
-        }
-        return LangUtils.substring(jsRegex, start, end);
+        Matcher matcher = JS_REGEX_PATTERN.matcher(jsRegex);
+        return matcher.matches() ? matcher.group(1) : jsRegex;
     }
 
     private static boolean isValidFileContent(PrimeApplicationContext primeAppContext, String allowedContentTypes,
@@ -272,8 +264,8 @@ public class FileUploadUtils {
             return true;
         }
 
-        String prefix = FilenameUtils.removeExtension(fileName);
-        Path tempFile = Files.createTempFile(prefix, Constants.EMPTY_STRING);
+        // don't use the original file name, otherwise the FileTypeDetector could detect the type by parts of it, e.g. "x.png#.xhtml"
+        Path tempFile = Files.createTempFile("pf-upload-", Constants.EMPTY_STRING);
         String contentType;
 
         try (InputStream in = new PushbackInputStream(new BufferedInputStream(stream));
