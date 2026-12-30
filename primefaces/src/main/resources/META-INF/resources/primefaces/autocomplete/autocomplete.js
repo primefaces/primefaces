@@ -1498,16 +1498,17 @@ PrimeFaces.widget.AutoComplete = PrimeFaces.widget.BaseWidget.extend({
      */
     getGroupItem: function(group, container, tooltip) {
         var element = null;
+        var content = this.cfg.escape ? PrimeFaces.escapeHTML(group) : group;
 
         if (container.is('.ui-autocomplete-table')) {
             if (!this.colspan) {
                 this.colspan = this.items.eq(0).children('td').length;
             }
 
-            element = $('<tr class="ui-autocomplete-group ui-widget-header"><td colspan="' + this.colspan + '">' + group + '</td></tr>');
+            element = $('<tr class="ui-autocomplete-group ui-widget-header"><td colspan="' + this.colspan + '">' + content + '</td></tr>');
         }
         else {
-            element = $('<li class="ui-autocomplete-group ui-autocomplete-list-item ui-widget-header">' + group + '</li>');
+            element = $('<li class="ui-autocomplete-group ui-autocomplete-list-item ui-widget-header">' + content + '</li>');
         }
 
         if (element) {
