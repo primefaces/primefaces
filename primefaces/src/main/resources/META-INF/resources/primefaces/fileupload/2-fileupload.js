@@ -745,7 +745,8 @@ PrimeFaces.widget.FileUpload = PrimeFaces.widget.BaseWidget.extend({
      * @return {string | null} `null` if the given file is valid, or an error message otherwise.
      */
     validate: function(file) {
-        if (this.cfg.allowTypes && !(this.cfg.allowTypes.test(file.type) || this.cfg.allowTypes.test(file.name))) {
+        // only check the file name and always ignore the case, like on the server side
+        if (this.cfg.allowTypes && !new RegExp(this.cfg.allowTypes.source, 'i').test(file.name)) {
             return this.cfg.invalidFileMessage;
         }
 

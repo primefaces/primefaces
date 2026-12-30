@@ -61,6 +61,9 @@ public class FileUploadUtils {
 
     private static final Pattern INVALID_FILENAME_PATTERN = Pattern.compile("([\\/:*?\"<>|])");
 
+    // JavaScript regex with slashes and optional flags - formats like /\.(gif|png)$/i
+    private static final Pattern JS_REGEX_PATTERN = Pattern.compile("^/(.*)/[dgimsuvy]*$");
+
     private FileUploadUtils() {
     }
 
@@ -170,14 +173,11 @@ public class FileUploadUtils {
             return true;
         }
 
+        // don't check the content type of the uploaded file, it is sent by the client and can't be trusted
         String fileName = EscapeUtils.forJavaScriptAttribute(uploadedFile.getFileName());
-        String contentType = EscapeUtils.forJavaScriptAttribute(uploadedFile.getContentType());
 
         final Pattern allowTypesPattern = Pattern.compile(javaRegex, Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
-        final Matcher fileNameMatcher = allowTypesPattern.matcher(fileName);
-        final Matcher contentTypeMatcher = allowTypesPattern.matcher(contentType);
-        boolean isValid = fileNameMatcher.find() || contentTypeMatcher.find();
-        if (!isValid) {
+        if (!allowTypesPattern.matcher(fileName).find()) {
             if (LOGGER.isLoggable(Level.WARNING)) {
                 LOGGER.warning(String.format("The uploaded filename %s does not match the specified regex %s", fileName, javaRegex));
             }
@@ -194,16 +194,8 @@ public class FileUploadUtils {
      * @return the Java converted version of the regex
      */
     protected static String convertJavaScriptRegex(String jsRegex) {
-        int start = 0;
-        int end = jsRegex.length() - 1;
-        if (jsRegex.charAt(0) == '/') {
-            start = 1;
-        }
-        char endChar = jsRegex.charAt(end);
-        if (endChar != '/' && endChar == 'i' || endChar == 'g') {
-            end = end - 1;
-        }
-        return LangUtils.substring(jsRegex, start, end);
+        Matcher matcher = JS_REGEX_PATTERN.matcher(jsRegex);
+        return matcher.matches() ? matcher.group(1) : jsRegex;
     }
 
     private static boolean isValidFileContent(PrimeApplicationContext context, FileUpload fileUpload, String fileName, InputStream stream) throws IOException {
@@ -294,16 +286,20 @@ public class FileUploadUtils {
         PrimeApplicationContext.getCurrentInstance(facesContext).getVirusScannerService().performVirusScan(file);
     }
 
+    private static FacesMessage getErrorMessage(String message, String defaultMessage) {
+        return new FacesMessage(FacesMessage.SEVERITY_ERROR, LangUtils.isBlank(message) ? defaultMessage : message, "");
+    }
+
     public static void tryValidateFile(FacesContext context, FileUpload fileUpload, UploadedFile uploadedFile) throws ValidatorException {
         Long sizeLimit = fileUpload.getSizeLimit();
         PrimeApplicationContext appContext = PrimeApplicationContext.getCurrentInstance(context);
 
         if (sizeLimit != null && uploadedFile.getSize() > sizeLimit) {
-            throw new ValidatorException(new FacesMessage(FacesMessage.SEVERITY_ERROR, fileUpload.getInvalidSizeMessage(), ""));
+            throw new ValidatorException(getErrorMessage(fileUpload.getInvalidSizeMessage(), "Invalid file size"));
         }
 
         if (!isValidType(appContext, fileUpload, uploadedFile)) {
-            throw new ValidatorException(new FacesMessage(FacesMessage.SEVERITY_ERROR, fileUpload.getInvalidFileMessage(), ""));
+            throw new ValidatorException(getErrorMessage(fileUpload.getInvalidFileMessage(), "Invalid file type"));
         }
 
         if (fileUpload.isVirusScan()) {
@@ -320,7 +316,7 @@ public class FileUploadUtils {
         }
 
         if (sizeLimit != null && totalPartSize > sizeLimit) {
-            throw new ValidatorException(new FacesMessage(FacesMessage.SEVERITY_ERROR, fileUpload.getInvalidFileMessage(), ""));
+            throw new ValidatorException(getErrorMessage(fileUpload.getInvalidSizeMessage(), "Invalid file size"));
         }
     }
 
