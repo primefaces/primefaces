@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:p="http://primefaces.org/ui">
+
+    <h:head>
+        <title>coreAjax005</title>
+    </h:head>
+
+    <h:body>
+        <h:outputScript>
+            // sessionStorage survives the navigation
+            function coreAjax005Log(name) {
+                sessionStorage.setItem(name, 'true');
+            }
+            // the default error handling opens the error page afterwards, so check here if the page was left before the error
+            function coreAjax005ErrorOnSamePage() {
+                coreAjax005Log(sessionStorage.getItem('coreAjax005PageHide') ? 'coreAjax005ErrorAfterPageHide' : 'coreAjax005Error');
+            }
+            window.addEventListener('beforeunload', function() {
+                coreAjax005Log('coreAjax005BeforeUnload');
+            });
+            window.addEventListener('pagehide', function() {
+                coreAjax005Log('coreAjax005PageHide');
+            });
+        </h:outputScript>
+
+        <h:form id="form">
+            <p:commandButton id="noContent" value="Non-AJAX without navigation" ajax="false"
+                action="#{coreAjax005.noContent}" />
+            <p:commandButton id="serverError" value="AJAX error"
+                action="#{coreAjax005.serverError}"
+                onerror="coreAjax005ErrorOnSamePage();" />
+            <p:commandButton id="slow" value="Slow AJAX"
+                action="#{coreAjax005.slow}"
+                onstart="coreAjax005Log('coreAjax005SlowStart');"
+                onerror="coreAjax005Log('coreAjax005Error');" />
+            <p:commandButton id="navigate" value="Slow navigation" ajax="false"
+                action="#{coreAjax005.navigate}" />
+        </h:form>
+    </h:body>
+</html>
