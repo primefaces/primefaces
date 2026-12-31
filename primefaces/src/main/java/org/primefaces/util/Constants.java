@@ -115,6 +115,8 @@ public class Constants {
         public static final String SOURCE_COMPONENT = "dialog.source.component";
         public static final String SOURCE_REF = "dialog.source.ref";
         public static final String CONVERSATION_PARAM = "pfdlgcid";
+        /** Prefix of the session attribute with the return value, followed by the {@link #CONVERSATION_PARAM} of the request. */
+        public static final String RETURN_VALUE_PREFIX = "primefaces.dialog.returnValue.";
         public static final String INCLUDE_VIEW_PARAMS = "includeViewParams";
 
         private DialogFramework() {

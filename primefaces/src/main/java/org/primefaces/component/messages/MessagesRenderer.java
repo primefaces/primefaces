@@ -115,6 +115,7 @@ public class MessagesRenderer extends UINotificationRenderer<Messages> {
         ComponentScriptBuilder wb = getComponentScriptBuilder(context);
         wb.init("Messages", component)
                 .attr("closable", component.isClosable())
+                .attr("escape", component.isEscape(), true)
                 .finish();
     }
 

@@ -168,6 +168,11 @@ public class TieredMenuRenderer extends BaseMenuRenderer<AbstractMenu> {
         }
     }
 
+    @Override
+    protected boolean isGroupDisabled(MenuElement element) {
+        return element instanceof Submenu submenu && submenu.isDisabled();
+    }
+
     protected void encodeSubmenu(FacesContext context, AbstractMenu menu, Submenu submenu) throws IOException {
         ResponseWriter writer = context.getResponseWriter();
         boolean disabled = submenu.isDisabled();

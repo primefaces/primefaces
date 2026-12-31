@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+        <h:form id="form">
+            <h:outputText id="invoked" value="#{menu005.invoked}" />
+
+            <p:menubar id="menubar">
+                <p:submenu id="menubarEnabledSubmenu" label="menubarEnabled">
+                    <p:menuitem id="menubarEnabled" value="menubarEnabled" action="#{menu005.invoke('menubarEnabled')}" />
+                </p:submenu>
+                <p:submenu id="menubarDisabledSubmenu" label="menubarDisabled" disabled="true">
+                    <p:menuitem id="menubarDisabled" value="menubarDisabled" action="#{menu005.invoke('menubarDisabled')}" />
+                </p:submenu>
+            </p:menubar>
+
+            <p:menubar id="model" model="#{menu005.model}" />
+
+            <p:menu id="menu">
+                <p:submenu id="menuDisabledSubmenu" label="menuDisabled" disabled="true">
+                    <p:menuitem id="menuDisabled" value="menuDisabled" action="#{menu005.invoke('menuDisabled')}" />
+                </p:submenu>
+            </p:menu>
+
+            <p:contextMenu id="contextMenu">
+                <p:menuitem id="contextMenuEnabled" value="contextMenuEnabled" action="#{menu005.invoke('contextMenuEnabled')}" />
+            </p:contextMenu>
+
+            <p:contextMenu id="contextMenuOff" disabled="true">
+                <p:menuitem id="contextMenuDisabled" value="contextMenuDisabled" action="#{menu005.invoke('contextMenuDisabled')}" />
+            </p:contextMenu>
+
+            <p:speedDial id="speedDial">
+                <p:menuitem id="speedDialEnabled" value="speedDialEnabled" action="#{menu005.invoke('speedDialEnabled')}" />
+            </p:speedDial>
+
+            <p:speedDial id="speedDialOff" disabled="true">
+                <p:menuitem id="speedDialDisabled" value="speedDialDisabled" action="#{menu005.invoke('speedDialDisabled')}" />
+            </p:speedDial>
+        </h:form>
+    </h:body>
+</f:view>
+
+</html>

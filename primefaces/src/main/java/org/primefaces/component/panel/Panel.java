@@ -110,6 +110,10 @@ public class Panel extends PanelBaseImpl {
 
     @Override
     public void processDecodes(FacesContext context) {
+        if (!isRendered()) {
+            return;
+        }
+
         if (isAjaxRequestSource(context)) {
             decode(context);
         }

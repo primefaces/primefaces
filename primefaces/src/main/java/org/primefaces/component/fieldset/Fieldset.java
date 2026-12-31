@@ -76,6 +76,10 @@ public class Fieldset extends FieldsetBaseImpl {
 
     @Override
     public void processDecodes(FacesContext context) {
+        if (!isRendered()) {
+            return;
+        }
+
         if (isAjaxRequestSource(context)) {
             decode(context);
         }

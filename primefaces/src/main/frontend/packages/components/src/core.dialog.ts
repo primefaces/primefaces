@@ -162,7 +162,7 @@ export class DialogHandler {
 
         var dialogFrame = dialogDOM.find('iframe'),
             symbol = cfg.url.indexOf('?') === -1 ? '?' : '&',
-            frameURL = cfg.url.indexOf('pfdlgcid') === -1 ? cfg.url + symbol + 'pfdlgcid=' + cfg.pfdlgcid : cfg.url,
+            frameURL = cfg.url.indexOf('pfdlgcid') === -1 ? cfg.url + symbol + 'pfdlgcid=' + encodeURIComponent(cfg.pfdlgcid) : cfg.url,
             frameWidth = cfg.options.contentWidth || 640;
 
         dialogFrame.width(frameWidth);

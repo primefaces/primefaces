@@ -241,6 +241,10 @@ public class TreeTable extends TreeTableBaseImpl {
 
     @Override
     public void processDecodes(FacesContext context) {
+        if (!isRendered()) {
+            return;
+        }
+
         if (isToggleRequest(context)) {
             decode(context);
         }

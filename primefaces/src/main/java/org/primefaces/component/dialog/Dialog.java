@@ -105,6 +105,10 @@ public class Dialog extends DialogBaseImpl {
 
     @Override
     public void processDecodes(FacesContext context) {
+        if (!isRendered()) {
+            return;
+        }
+
         if (isAjaxRequestSource(context)) {
             decode(context);
         }

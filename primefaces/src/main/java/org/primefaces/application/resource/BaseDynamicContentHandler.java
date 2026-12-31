@@ -37,7 +37,7 @@ public abstract class BaseDynamicContentHandler implements DynamicContentHandler
             DateTimeFormatter httpDateFormat = DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm:ss z");
             ZonedDateTime dateTime = ZonedDateTime.now();
             dateTime = dateTime.plusYears(1);
-            externalContext.setResponseHeader("Cache-Control", "max-age=29030400");
+            externalContext.setResponseHeader("Cache-Control", "private, max-age=29030400");
             externalContext.setResponseHeader("Expires", httpDateFormat.format(dateTime));
         }
         else {

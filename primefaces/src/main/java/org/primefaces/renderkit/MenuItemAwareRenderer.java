@@ -406,23 +406,33 @@ public class MenuItemAwareRenderer<T extends UIComponent> extends OutcomeTargetR
     }
 
     /**
-     * Checks if the menu item and all groups it is nested in are rendered.
+     * Checks if the menu item and all groups it is nested in are rendered and not disabled.
      * Faces never decodes components which are not rendered, the same must apply to menu items addressed by the "_menuid" parameter.
      *
      * @param elements the elements to search the menu item in
      * @param menuitem the menu item
-     * @return true if the menu item and all its parents are rendered
+     * @return true if the menu item and all its parents are rendered and not disabled
      */
     private boolean isMenuItemRendered(List<MenuElement> elements, MenuItem menuitem) {
         if (elements == null) {
             return false;
         }
         for (MenuElement element : elements) {
-            if (isElementRendered(element)
+            if (isElementRendered(element) && !isGroupDisabled(element)
                     && (element == menuitem || element instanceof MenuGroup group && isMenuItemRendered(group.getElements(), menuitem))) {
                 return true;
             }
         }
+        return false;
+    }
+
+    /**
+     * Checks if the items of the group are not available because the group is disabled.
+     *
+     * @param element the menu element
+     * @return true if the renderer supports disabled groups and the group is disabled
+     */
+    protected boolean isGroupDisabled(MenuElement element) {
         return false;
     }
 

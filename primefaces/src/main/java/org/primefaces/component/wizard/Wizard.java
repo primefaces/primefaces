@@ -65,6 +65,10 @@ public class Wizard extends WizardBaseImpl {
 
     @Override
     public void processDecodes(FacesContext context) {
+        if (!isRendered()) {
+            return;
+        }
+
         decode(context);
 
         if (!isBackRequest(context) || (isUpdateModelOnPrev() && isBackRequest(context))) {

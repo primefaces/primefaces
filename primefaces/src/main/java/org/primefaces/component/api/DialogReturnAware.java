@@ -67,8 +67,7 @@ public interface DialogReturnAware {
         AjaxBehaviorEvent behaviorEvent = (AjaxBehaviorEvent) event;
         Map<String, Object> session = context.getExternalContext().getSessionMap();
         String dcid = params.get(source.getClientId(context) + "_pfdlgcid");
-        Object selectedValue = session.get(dcid);
-        session.remove(dcid);
+        Object selectedValue = session.remove(Constants.DialogFramework.RETURN_VALUE_PREFIX + dcid);
 
         queueEvent.accept(new SelectEvent<>(source, behaviorEvent.getBehavior(), selectedValue));
     }

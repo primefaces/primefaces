@@ -36,6 +36,7 @@ import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.support.FindBy;
 
@@ -72,6 +73,19 @@ public class Messages002Test extends AbstractPrimePageTest {
         assertEquals(Arrays.asList("Info"), summariesOf(page.messages, Severity.INFO));
     }
 
+    @Test
+    @DisplayName("client-side appendMessage: respects escape")
+    public void testEscape(Page page) {
+        // entities are part of some locales
+        String msg = "{severity:'error', summary:'<b>x</b> &#39;y&#39;', detail:'<b>z</b>'}";
+        PrimeSelenium.executeScript("PF('messages').appendMessage(" + msg + "); PF('messagesNoEscape').appendMessage(" + msg + ");");
+
+        assertEquals("<b>x</b> 'y'", page.messages.findElement(By.className("p-messages-error-summary")).getText());
+        assertEquals(0, page.messages.findElements(By.tagName("b")).size());
+        assertEquals("x 'y'", page.messagesNoEscape.findElement(By.className("p-messages-error-summary")).getText());
+        assertEquals(2, page.messagesNoEscape.findElements(By.tagName("b")).size());
+    }
+
     private static List<String> summariesOf(Messages messages, Severity severity) {
         return messages.getMessagesBySeverity(severity).stream()
                     .map(Msg::getSummary)
@@ -84,6 +98,9 @@ public class Messages002Test extends AbstractPrimePageTest {
 
         @FindBy(id = "form:messagesClosable")
         Messages messagesClosable;
+
+        @FindBy(id = "form:messagesNoEscape")
+        Messages messagesNoEscape;
 
         @Override
         public String getLocation() {

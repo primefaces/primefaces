@@ -319,7 +319,7 @@ public class PrimeFaces {
 
             if (data != null) {
                 Map<String, Object> session = facesContext.getExternalContext().getSessionMap();
-                session.put(pfdlgcid, data);
+                session.put(Constants.DialogFramework.RETURN_VALUE_PREFIX + pfdlgcid, data);
             }
 
             executeScript("PrimeFaces.closeDialog({pfdlgcid:'" + EscapeUtils.forJavaScript(pfdlgcid) + "'});");

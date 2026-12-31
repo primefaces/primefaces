@@ -27,6 +27,7 @@ import org.primefaces.cdk.api.FacesComponentInfo;
 
 import jakarta.faces.application.ResourceDependency;
 import jakarta.faces.component.FacesComponent;
+import jakarta.faces.context.FacesContext;
 
 @FacesComponent(value = SpeedDial.COMPONENT_TYPE, namespace = SpeedDial.COMPONENT_FAMILY)
 @FacesComponentInfo(description = "When pressed, a floating action button can display multiple primary actions that can be performed on a page.")
@@ -47,4 +48,11 @@ public class SpeedDial extends SpeedDialBaseImpl {
     public static final String ITEM_ICON_CLASS = "p-custom-icon p-speeddial-action-icon";
     public static final String SHOW_ICON_CLASS = "p-button-icon-left p-icon p-icon-plus p-speeddial-show-icon p-c";
 
+    @Override
+    public void processDecodes(FacesContext context) {
+        if (!isRendered() || isDisabled()) {
+            return;
+        }
+        super.processDecodes(context);
+    }
 }

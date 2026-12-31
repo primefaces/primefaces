@@ -24,8 +24,11 @@
 package org.primefaces.util;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class HtmlSanitizerTest {
@@ -65,6 +68,19 @@ class HtmlSanitizerTest {
         String value = "<img src=\"data:image/png;base64,COFFEE\" /><b>test</b>";
         String sanitized = HtmlSanitizer.sanitizeHtml(value, true, true, true, true, false);
         assertEquals("<b>test</b>", sanitized);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"a href=\"https://www.primefaces.org\"", "iframe src=\"https://www.primefaces.org\"", "video src=\"https://www.primefaces.org\""})
+    void stylesOnlyIfAllowed(String tag) {
+        String value = "<" + tag + " style=\"color:red;position:fixed\">test</" + tag.split(" ")[0] + ">";
+
+        String sanitized = HtmlSanitizer.sanitizeHtml(value, true, true, true, false, true);
+        assertTrue(sanitized.contains("https://www.primefaces.org"));
+        assertFalse(sanitized.contains("style"));
+
+        sanitized = HtmlSanitizer.sanitizeHtml(value, true, true, true, true, true);
+        assertTrue(sanitized.contains("style=\"color:red\""));
     }
 
 }

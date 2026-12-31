@@ -27,6 +27,7 @@ import org.primefaces.cdk.api.FacesComponentInfo;
 
 import jakarta.faces.application.ResourceDependency;
 import jakarta.faces.component.FacesComponent;
+import jakarta.faces.context.FacesContext;
 
 @FacesComponent(value = ContextMenu.COMPONENT_TYPE, namespace = ContextMenu.COMPONENT_FAMILY)
 @FacesComponentInfo(description = "ContextMenu provides an overlay menu displayed on mouse right-click event.")
@@ -40,4 +41,12 @@ public class ContextMenu extends ContextMenuBaseImpl {
     public static final String COMPONENT_FAMILY = "org.primefaces.component";
 
     public static final String CONTAINER_CLASS = "p-menu p-menu-dynamic p-contextmenu p-component p-component-content";
+
+    @Override
+    public void processDecodes(FacesContext context) {
+        if (!isRendered() || isDisabled()) {
+            return;
+        }
+        super.processDecodes(context);
+    }
 }

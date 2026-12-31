@@ -49,6 +49,10 @@ public class OverlayPanel extends OverlayPanelBaseImpl {
 
     @Override
     public void processDecodes(FacesContext context) {
+        if (!isRendered()) {
+            return;
+        }
+
         if (ComponentUtils.isRequestSource(this, context)) {
             decode(context);
         }

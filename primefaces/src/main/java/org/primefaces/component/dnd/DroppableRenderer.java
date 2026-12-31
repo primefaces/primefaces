@@ -40,6 +40,10 @@ public class DroppableRenderer extends CoreRenderer<Droppable> {
 
     @Override
     public void decode(FacesContext context, Droppable component) {
+        if (component.isDisabled()) {
+            return;
+        }
+
         decodeBehaviors(context, component);
     }
 

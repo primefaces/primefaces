@@ -51,6 +51,10 @@ public class OutputPanel extends OutputPanelBaseImpl {
 
     @Override
     public void processDecodes(FacesContext context) {
+        if (!isRendered()) {
+            return;
+        }
+
         if (shouldSkipChildren(context)) {
             decode(context);
         }

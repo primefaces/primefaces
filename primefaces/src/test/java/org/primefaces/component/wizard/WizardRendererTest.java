@@ -27,12 +27,43 @@ import org.primefaces.component.tabview.Tab;
 import org.primefaces.mock.CollectingResponseWriter;
 import org.primefaces.mock.FacesContextMock;
 
+import java.util.concurrent.atomic.AtomicBoolean;
+
+import jakarta.faces.context.FacesContext;
+
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class WizardRendererTest {
+
+    @Test
+    void notRenderedWizardIsNotDecoded() {
+        FacesContextMock context = new FacesContextMock();
+        try {
+            AtomicBoolean decoded = new AtomicBoolean();
+            Tab tab = new Tab() {
+                @Override
+                public void processDecodes(FacesContext context) {
+                    decoded.set(true);
+                }
+            };
+            tab.setId("first");
+            Wizard wizard = new Wizard();
+            wizard.setStep("first");
+            wizard.setRendered(false);
+            wizard.getChildren().add(tab);
+
+            wizard.processDecodes(context);
+
+            assertFalse(decoded.get());
+        }
+        finally {
+            context.release();
+        }
+    }
 
     @ParameterizedTest
     @CsvSource({"first,true,1,0", "second,true,1,1", "second,false,1,0", "missing,true,0,0", "hidden,true,0,0"})

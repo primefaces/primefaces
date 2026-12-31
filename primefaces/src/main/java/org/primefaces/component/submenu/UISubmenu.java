@@ -24,18 +24,43 @@
 package org.primefaces.component.submenu;
 
 import org.primefaces.cdk.api.FacesComponentInfo;
+import org.primefaces.component.menu.AbstractMenu;
+import org.primefaces.component.tieredmenu.TieredMenuRenderer;
 import org.primefaces.model.menu.MenuElement;
+import org.primefaces.util.ComponentUtils;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 import jakarta.faces.component.FacesComponent;
+import jakarta.faces.component.UIComponent;
+import jakarta.faces.context.FacesContext;
 
 @FacesComponent(value = UISubmenu.COMPONENT_TYPE, namespace = UISubmenu.COMPONENT_FAMILY)
 @FacesComponentInfo(name = "submenu", description = "Submenu is nested in menu components and represents a sub menu items.")
 public class UISubmenu extends UISubmenuBaseImpl {
 
     public static final String COMPONENT_TYPE = "org.primefaces.component.UISubmenu";
+
+    @Override
+    public void processDecodes(FacesContext context) {
+        if (!isRendered() || isDisabled() && isDisabledSupported(context)) {
+            return;
+        }
+        super.processDecodes(context);
+    }
+
+    /**
+     * Only the tiered menus (e.g. Menubar, ContextMenu) disable a submenu, the items are still available in the other menus (e.g. Menu, MegaMenu).
+     */
+    private boolean isDisabledSupported(FacesContext context) {
+        UIComponent parent = getParent();
+        while (parent != null && !(parent instanceof AbstractMenu)) {
+            parent = parent.getParent();
+        }
+        return parent != null
+                && ComponentUtils.getUnwrappedRenderer(context, parent.getFamily(), parent.getRendererType()) instanceof TieredMenuRenderer;
+    }
 
     @Override
     public List<MenuElement> getElements() {

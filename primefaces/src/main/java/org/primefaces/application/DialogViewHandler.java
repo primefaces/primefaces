@@ -24,6 +24,7 @@
 package org.primefaces.application;
 
 import org.primefaces.util.Constants;
+import org.primefaces.util.EscapeUtils;
 
 import java.util.Map;
 
@@ -52,6 +53,7 @@ public class DialogViewHandler extends ViewHandlerWrapper {
             return url;
         }
 
+        pfdlgcid = EscapeUtils.forUriComponent(pfdlgcid);
         if (url.indexOf('?') == -1) {
             return url + "?pfdlgcid=" + pfdlgcid;
         }

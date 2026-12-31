@@ -6,6 +6,8 @@
  */
 export interface MessagesCfg extends PrimeFaces.component.BaseComponentCfg {
     closable: boolean;
+    /** `false` to render the messages as HTML. Defaults to `true`. */
+    escape?: boolean;
 }
 
 /**
@@ -59,10 +61,13 @@ export class Messages<Cfg extends MessagesCfg = MessagesCfg> extends PrimeFaces.
             });
         }
 
+        // the messages of some locales contain entities (e.g. &#39;), so do not escape the ampersand
+        const format = (text: string | undefined) => !text ? '' : this.cfg.escape === false ? text : PrimeFaces.escapeHTML(text, true);
+
         severityContainer.find('ul').append(
             '<li>' +
-                '<span class="p-messages-' + msg.severity + '-summary">' + (msg.summary ? msg.summary : '') + '</span>' +
-                '<span class="p-messages-' + msg.severity + '-detail">' + (msg.detail ? msg.detail : '') + '</span>' +
+                '<span class="p-messages-' + msg.severity + '-summary">' + format(msg.summary) + '</span>' +
+                '<span class="p-messages-' + msg.severity + '-detail">' + format(msg.detail) + '</span>' +
             '</li>');
     }
 

@@ -42,7 +42,7 @@ public class HtmlSanitizer {
     private static final PolicyFactory HTML_MEDIA_SANITIZER = new HtmlPolicyBuilder()
             .allowUrlProtocols("data", "http", "https")
             .allowElements("video", "audio", "source", "iframe", "figure")
-            .allowAttributes("controls", "width", "height", "origin-size", "src", "allowfullscreen", "class", "style", "data-proportion", "data-align",
+            .allowAttributes("controls", "width", "height", "origin-size", "src", "allowfullscreen", "class", "data-proportion", "data-align",
                         "data-percentage", " data-size", "data-file-name", "data-file-size", "data-origin", "data-rotate", "data-index")
             .onElements("video", "audio", "source", "iframe", "figure")
             .toFactory();
@@ -50,7 +50,7 @@ public class HtmlSanitizer {
     private static final PolicyFactory HTML_LINKS_SANITIZER = Sanitizers.LINKS
             .and(new HtmlPolicyBuilder()
             .allowElements("a")
-            .allowAttributes("id", "target", "class", "style")
+            .allowAttributes("id", "target", "class")
             .onElements("a")
             .toFactory());
 

@@ -34,6 +34,7 @@ import java.util.Map;
 import jakarta.faces.context.ExternalContext;
 import jakarta.faces.context.FacesContext;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import uk.org.okapibarcode.backend.Code2Of5;
@@ -45,6 +46,7 @@ import uk.org.okapibarcode.output.SvgRenderer;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -61,23 +63,42 @@ class BarcodeHandlerTest {
         assertNotEquals(render(new Code2Of5(), value), svg);
     }
 
+    @Test
+    void pngIsLimited() throws IOException {
+        ExternalContext externalContext = mock(ExternalContext.class);
+        assertNotEquals(0, handle(externalContext, "qr", "1234", "png", "100").size());
+
+        externalContext = mock(ExternalContext.class);
+        assertEquals(0, handle(externalContext, "qr", "1234", "png", "20000").size());
+        verify(externalContext, never()).setResponseStatus(200);
+    }
+
     private static String handle(String type, String value) throws IOException {
+        ExternalContext externalContext = mock(ExternalContext.class);
+        String svg = handle(externalContext, type, value, "svg", "0").toString(StandardCharsets.UTF_8);
+
+        verify(externalContext).setResponseStatus(200);
+        return svg;
+    }
+
+    private static ByteArrayOutputStream handle(ExternalContext externalContext, String type, String value, String format, String quietZone)
+            throws IOException {
         Map<String, String> params = new HashMap<>();
         params.put(Constants.DYNAMIC_CONTENT_PARAM, "barcode");
         params.put(Constants.DYNAMIC_CONTENT_CACHE_PARAM, "false");
         params.put("gen", type);
-        params.put("fmt", "svg");
+        params.put("fmt", format);
         params.put("hrp", "none");
         params.put("ori", "0");
         params.put("mag", "1");
-        params.put("mh", "0");
-        params.put("mv", "0");
+        params.put("mh", quietZone);
+        params.put("mv", quietZone);
+        params.put("qrec", "L");
 
         Map<String, Object> session = new HashMap<>();
         session.put(Constants.BARCODE_MAPPING, Map.of("barcode", value));
 
         ByteArrayOutputStream out = new ByteArrayOutputStream();
-        ExternalContext externalContext = mock(ExternalContext.class);
         when(externalContext.getRequestParameterMap()).thenReturn(params);
         when(externalContext.getSessionMap()).thenReturn(session);
         when(externalContext.getResponseOutputStream()).thenReturn(out);
@@ -85,9 +106,7 @@ class BarcodeHandlerTest {
         when(context.getExternalContext()).thenReturn(externalContext);
 
         new BarcodeHandler().handle(context);
-
-        verify(externalContext).setResponseStatus(200);
-        return out.toString(StandardCharsets.UTF_8);
+        return out;
     }
 
     private static String render(Symbol symbol, String value) throws IOException {

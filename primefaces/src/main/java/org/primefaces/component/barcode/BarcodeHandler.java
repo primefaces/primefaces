@@ -64,6 +64,9 @@ public class BarcodeHandler extends BaseDynamicContentHandler {
 
     private static final Logger LOGGER = Logger.getLogger(BarcodeHandler.class.getName());
 
+    /** Maximum size of a PNG (e.g. 2000 x 2000), the quiet zone is a request parameter. */
+    private static final int MAX_PIXELS = 4_000_000;
+
     private static final Map<String, Supplier<Symbol>> GENERATORS = Map.ofEntries(
             Map.entry("codabar", Codabar::new),
             Map.entry("code128", Code128::new),
@@ -150,6 +153,9 @@ public class BarcodeHandler extends BaseDynamicContentHandler {
 
                 int width = generator.getWidth();
                 int height = generator.getHeight();
+                if ((long) width * height > MAX_PIXELS) {
+                    throw new IllegalArgumentException("Barcode is too large: " + width + "x" + height);
+                }
 
                 BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_BYTE_GRAY);
                 Graphics2D g2d = image.createGraphics();

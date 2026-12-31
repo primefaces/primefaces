@@ -41,7 +41,7 @@ public class CellEditor extends CellEditorBaseImpl {
 
     @Override
     public void processDecodes(FacesContext context) {
-        if (!isRendered() || isDisabled()) {
+        if (!isRendered() || isDisabled() || !isParentTableEditable(context)) {
             return;
         }
         if (isEditRequest(context)) {
@@ -65,6 +65,17 @@ public class CellEditor extends CellEditorBaseImpl {
 
     public boolean isEditRequest(FacesContext context) {
         return context.getExternalContext().getRequestParameterMap().containsKey(getClientId(context));
+    }
+
+    protected boolean isParentTableEditable(FacesContext context) {
+        UIComponent table = getParentTable(context);
+        if (table instanceof DataTable dataTable) {
+            return dataTable.isEditable();
+        }
+        if (table instanceof TreeTable treeTable) {
+            return treeTable.isEditable();
+        }
+        return true;
     }
 
     public UIComponent getParentTable(FacesContext context) {
