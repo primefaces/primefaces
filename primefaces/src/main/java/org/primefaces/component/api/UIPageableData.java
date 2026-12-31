@@ -204,37 +204,6 @@ public abstract class UIPageableData extends PrimeUIData implements Pageable, To
         return context.getExternalContext().getRequestParameterMap().containsKey(getClientId(context) + "_pagination");
     }
 
-    private boolean isRowsPerPageValid(String rowsParam) {
-
-        if (rowsParam == null) {
-            return true;
-        }
-
-        String rowsPerPageTemplate = getRowsPerPageTemplate();
-
-        if (rowsPerPageTemplate != null) {
-            String[] options = rowsPerPageTemplate.split("[,]+");
-
-            for (String option : options) {
-                String opt = option.trim();
-
-                if (opt.equals(rowsParam) || (opt.startsWith("{ShowAll|") && "*".equals(rowsParam))) {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-        int rows = getRows();
-
-        if (rows > 0) {
-            return Integer.toString(rows).equals(rowsParam);
-        }
-
-        return true;
-    }
-
     public void updatePaginationData(FacesContext context) {
         setRowIndex(-1);
         String clientId = getClientId(context);

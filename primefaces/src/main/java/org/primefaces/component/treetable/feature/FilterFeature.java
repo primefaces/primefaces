@@ -63,7 +63,7 @@ public class FilterFeature implements TreeTableFeature {
         Map<String, String> params = context.getExternalContext().getRequestParameterMap();
         String clientId = table.getClientId(context);
         String rppValue = params.get(clientId + "_rppDD");
-        if (rppValue != null && !"*".equals(rppValue)) {
+        if (rppValue != null && !"*".equals(rppValue) && table.isRowsPerPageValid(rppValue)) {
             table.setRows(Integer.parseInt(rppValue));
         }
 

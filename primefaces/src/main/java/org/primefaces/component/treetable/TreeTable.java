@@ -462,6 +462,11 @@ public class TreeTable extends TreeTableBaseImpl {
 
         String firstParam = params.get(componentClientId + "_first");
         String rowsParam = params.get(componentClientId + "_rows");
+
+        if (!isRowsPerPageValid(rowsParam)) {
+            throw new IllegalArgumentException("Unsupported rows per page value: " + rowsParam);
+        }
+
         int newRowsValue = "*".equals(rowsParam) ? getRowCount() : Integer.parseInt(rowsParam);
 
         setFirst(Integer.parseInt(firstParam));

@@ -98,4 +98,32 @@ public interface Pageable {
     @Property(description = "Template of the rowsPerPage dropdown.")
     String getRowsPerPageTemplate();
 
+    /**
+     * Checks whether the submitted rows per page value is offered by this component, either by its
+     * <code>rowsPerPageTemplate</code> or as its current <code>rows</code>.
+     *
+     * @param rowsPerPage the submitted value, <code>*</code> to show all rows
+     * @return <code>true</code> if the value can be applied
+     */
+    default boolean isRowsPerPageValid(String rowsPerPage) {
+        int rows = getRows();
+        if (rowsPerPage == null || Integer.toString(rows).equals(rowsPerPage)) {
+            return true;
+        }
+
+        String rowsPerPageTemplate = getRowsPerPageTemplate();
+        if (rowsPerPageTemplate == null) {
+            return rows == 0;
+        }
+
+        for (String option : rowsPerPageTemplate.split("[,]+")) {
+            String opt = option.trim();
+            if (opt.equals(rowsPerPage) || (opt.startsWith("{ShowAll|") && "*".equals(rowsPerPage))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
 }
