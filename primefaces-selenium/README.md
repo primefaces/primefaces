@@ -169,6 +169,7 @@ Currently, only the following components are implemented (partially):
 - TagCloud
 - Terminal
 - TextEditor
+- TieredMenu
 - Timeline
 - ToggleSwitch
 - Tooltip
