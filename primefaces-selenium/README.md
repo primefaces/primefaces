@@ -133,6 +133,7 @@ Currently, only the following components are implemented (partially):
 - Spinner
 - TabView
 - TextEditor
+- TieredMenu
 - Timeline
 - ToggleSwitch
 - Tree
