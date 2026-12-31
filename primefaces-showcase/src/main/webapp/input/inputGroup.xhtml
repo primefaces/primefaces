@@ -83,6 +83,38 @@
                         </div>
                     </div>
                 </div>
+
+                <h5>Flat Button Addons</h5>
+                <div class="grid p-fluid">
+                    <div class="col-12 md:col-4">
+                        <div class="p-inputgroup">
+                            <p:inputText placeholder="Keyboard"/>
+                            <p:commandButton icon="pi pi-search" title="Search" styleClass="p-button-warning p-button-flat"/>
+                        </div>
+                    </div>
+
+                    <div class="col-12 md:col-4">
+                        <div class="p-inputgroup">
+                            <p:commandButton icon="pi pi-check" title="Accept" styleClass="p-button-success p-button-flat"/>
+                            <p:inputText placeholder="Vote"/>
+                            <p:commandButton icon="pi pi-times" title="Reject" styleClass="p-button-danger p-button-flat"/>
+                        </div>
+                    </div>
+
+                    <div class="col-12 md:col-4">
+                        <div class="p-inputgroup">
+                            <p:menuButton value="Options" styleClass="p-button-flat">
+                                <p:menuitem value="Exact match" url="#"/>
+                                <p:menuitem value="Contains" url="#"/>
+                            </p:menuButton>
+                            <p:inputText placeholder="Keyword"/>
+                            <p:splitButton value="Search" type="button" styleClass="p-button-flat">
+                                <p:menuitem value="Search in results" url="#"/>
+                                <p:menuitem value="Advanced search" url="#"/>
+                            </p:splitButton>
+                        </div>
+                    </div>
+                </div>
             
                 <h5>Checkbox</h5>
                 <div class="grid p-fluid">
