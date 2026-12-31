@@ -66,8 +66,8 @@ public abstract class SelectOneButtonBase extends UISelectOne implements PrimeCl
     @Property(description = "Label of the button.")
     public abstract String getLabel();
 
-    @Property(description = "Layout of the selectOneButton, valid values are 'custom' or 'default'.",
-            allowedValues = {"default", "custom"})
+    @Property(description = "Layout of the selectOneButton, valid values are 'default', 'separated' (individual buttons with a gap) or 'custom'.",
+            allowedValues = {"default", "separated", "custom"})
     public abstract String getLayout();
 
     @Property(description = "Javascript to execute when the value of the button changes.")

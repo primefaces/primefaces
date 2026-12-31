@@ -41,6 +41,7 @@ public class SelectOneButton extends SelectOneButtonBaseImpl implements Confirma
     public static final String COMPONENT_TYPE = "org.primefaces.component.SelectOneButton";
 
     public static final String STYLE_CLASS = "p-selectonebutton p-buttonset p-component";
+    public static final String SEPARATED_CLASS = "p-selectbutton-separated";
 
     private String confirmationScript;
 

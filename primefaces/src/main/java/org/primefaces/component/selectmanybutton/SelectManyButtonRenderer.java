@@ -86,6 +86,9 @@ public class SelectManyButtonRenderer extends SelectManyRenderer<SelectManyButto
         String style = button.getStyle();
         String styleClass = createStyleClass(button, SelectManyButton.STYLE_CLASS);
         styleClass = styleClass + " p-buttonset-" + selectItemsSize;
+        if ("separated".equals(button.getLayout())) {
+            styleClass = styleClass + " " + SelectManyButton.SEPARATED_CLASS;
+        }
 
         writer.startElement("div", button);
         writer.writeAttribute("id", clientId, "id");

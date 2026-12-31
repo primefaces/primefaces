@@ -65,8 +65,8 @@ public abstract class SelectManyButtonBase extends UISelectMany implements Prime
     @Property(description = "User presentable name.")
     public abstract String getLabel();
 
-    @Property(description = "Layout of the buttons, valid values are custom or default.",
-            allowedValues = {"default", "custom"})
+    @Property(description = "Layout of the buttons, valid values are 'default', 'separated' (individual buttons with a gap) or 'custom'.",
+            allowedValues = {"default", "separated", "custom"})
     public abstract String getLayout();
 
     @Property(description = "Client side callback to execute on state change.")

@@ -39,5 +39,6 @@ public class SelectManyButton extends SelectManyButtonBaseImpl {
     public static final String COMPONENT_TYPE = "org.primefaces.component.SelectManyButton";
 
     public static final String STYLE_CLASS = "p-selectmanybutton p-buttonset p-component";
+    public static final String SEPARATED_CLASS = "p-selectbutton-separated";
 
 }

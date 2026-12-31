@@ -19279,9 +19279,9 @@
           "type": "String"
         },
         "layout": {
-          "description": "Layout of the buttons, valid values are custom or default.",
+          "description": "Layout of the buttons, valid values are 'default', 'separated' (individual buttons with a gap) or 'custom'.",
           "type": "String",
-          "allowedValues": ["default", "custom"]
+          "allowedValues": ["default", "separated", "custom"]
         },
         "onchange": {
           "description": "Client side callback to execute on state change.",
@@ -20008,9 +20008,9 @@
           "type": "String"
         },
         "layout": {
-          "description": "Layout of the selectOneButton, valid values are 'custom' or 'default'.",
+          "description": "Layout of the selectOneButton, valid values are 'default', 'separated' (individual buttons with a gap) or 'custom'.",
           "type": "String",
-          "allowedValues": ["default", "custom"]
+          "allowedValues": ["default", "separated", "custom"]
         },
         "onchange": {
           "description": "Javascript to execute when the value of the button changes.",

@@ -5,6 +5,20 @@ SelectManyButton is a multi select component using button UI.
 ## Getting started with SelectManyButton
 SelectManyButton usage is same as selectManyCheckbox, buttons just replace checkboxes.
 
+## Separated Layout
+With `layout="separated"` the options are displayed as individual buttons with a gap between them instead of one joined
+group. They wrap onto the next line if there is not enough space. The gap is the design token `--p-selectbutton-gap`.
+
+```xhtml
+<p:selectManyButton value="#{buttonView.selectedDevices}" layout="separated">
+    <f:selectItem itemLabel="Mobile" itemValue="Mobile"/>
+    <f:selectItem itemLabel="Desktop" itemValue="Desktop"/>
+</p:selectManyButton>
+```
+
+The separated layout is not intended for use inside of a `p:inputGroup`, which joins its children. The `custom` facet is
+ignored in this layout.
+
 ## Custom Layout
 SelectManyButton provides a flexible layout option so that buttons can be located anywhere on the page with custom styling.
 

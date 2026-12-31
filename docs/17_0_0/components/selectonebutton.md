@@ -33,6 +33,20 @@ Without an attached `p:outputLabel`, the `label` attribute is rendered as `aria-
 Keyboard focus lands on the hidden radio inputs; the component reflects it by adding the `p-state-focus` class to the
 corresponding button container.
 
+## Separated Layout
+With `layout="separated"` the options are displayed as individual buttons with a gap between them instead of one joined
+group. They wrap onto the next line if there is not enough space. The gap is the design token `--p-selectbutton-gap`.
+
+```xhtml
+<p:selectOneButton value="#{buttonView.paymentMethod}" layout="separated">
+    <f:selectItem itemLabel="PayPal" itemValue="PayPal"/>
+    <f:selectItem itemLabel="Cash" itemValue="Cash"/>
+</p:selectOneButton>
+```
+
+The separated layout is not intended for use inside of a `p:inputGroup`, which joins its children. The `custom` facet is
+ignored in this layout.
+
 ## Custom Layout
 SelectOneButton provides a flexible layout option so that buttons can be located anywhere on the page with custom styling.
 
