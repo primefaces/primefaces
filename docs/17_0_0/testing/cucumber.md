@@ -38,7 +38,7 @@ Java 17+ and an installed browser are required.
     <dependency>
         <groupId>org.primefaces</groupId>
         <artifactId>primefaces-selenium-components</artifactId>
-        <version>17.0.0</version>
+        <version>${primefaces.version}</version>
         <scope>test</scope>
     </dependency>
     <dependency>

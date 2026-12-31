@@ -18,14 +18,14 @@ Java 17+ and an installed browser are required.
 <dependency>
     <groupId>org.primefaces</groupId>
     <artifactId>primefaces-selenium-components</artifactId>
-    <version>17.0.0</version>
+    <version>${primefaces.version}</version>
     <scope>test</scope>
 </dependency>
 ```
 
 Selenium and JUnit are included as transitive dependencies.
 
-> The version must match the PrimeFaces version of the application under test. The wrappers rely on the rendered HTML, which changes between
+> `${primefaces.version}` must be the PrimeFaces version of the application under test. The wrappers rely on the rendered HTML, which changes between
 > major versions: e.g. the CSS classes start with `ui-` up to PrimeFaces 16 and with `p-` since 17.
 
 Create the file `src/test/resources/primefaces-selenium/config.properties`:
