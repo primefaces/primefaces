@@ -33,6 +33,17 @@ body {
           border-right-color: transparent;
         }
       }
+
+      > .ui-button.ui-button-flat {
+        &,
+        &.ui-state-hover,
+        &.ui-state-active,
+        &.ui-state-down,
+        &:enabled:hover,
+        &:enabled:active {
+          border-color: transparent transparent $inputGroupBorderColor;
+        }
+      }
     }
 
     .ui-inputgroup-addon:first-child,
