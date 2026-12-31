@@ -47,6 +47,7 @@ import javax.faces.event.ActionListener;
 import org.primefaces.PrimeFaces;
 import org.primefaces.expression.SearchExpressionUtils;
 import org.primefaces.util.ComponentUtils;
+import org.primefaces.util.EscapeUtils;
 import org.primefaces.util.LangUtils;
 import org.primefaces.util.ResourceUtils;
 
@@ -225,11 +226,15 @@ public class DataExporter implements ActionListener, StateHolder {
 
     private void ajaxDownload(String filenameWithExtension, byte[] content, String contentType, FacesContext context) {
         String base64 = Base64.getEncoder().withoutPadding().encodeToString(content);
-        String data = "data:" + contentType + ";base64," + base64;
+        String escapedContentType = EscapeUtils.forJavaScript(contentType);
+        String data = "data:" + escapedContentType + ";base64," + base64;
 
         String monitorKeyCookieName = ResourceUtils.getMonitorKeyCookieName(context, null);
         PrimeFaces.current().executeScript(String.format("PrimeFaces.download('%s', '%s', '%s', '%s')",
-                data, contentType, filenameWithExtension, monitorKeyCookieName));
+                data,
+                escapedContentType,
+                EscapeUtils.forJavaScript(filenameWithExtension),
+                EscapeUtils.forJavaScript(monitorKeyCookieName)));
     }
 
     protected void setResponseHeader(ExternalContext externalContext, String contentDisposition) {
