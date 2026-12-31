@@ -175,6 +175,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "Maximalt antal: {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "Ogiltig filstorlek.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Filen '{0}' får inte vara större än {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Filen är tom.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Filen '{0}' är tom.",
     },
   });
 }

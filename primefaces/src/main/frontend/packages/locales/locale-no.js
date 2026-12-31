@@ -146,6 +146,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Ugyldig filtype: '{0}'. Tillatte typer: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "Ugyldig filstørrelse.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Filen '{0}' må ikke være større enn {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Filen er tom.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Filen '{0}' er tom.",
       //valgfritt for integrasjon av bønnevalidering i validering på klientsiden
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "må være usann",

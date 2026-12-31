@@ -175,6 +175,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "Số lượng tối đa: {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "Kích thước tập tin không hợp lệ.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Tệp &#39;{0}&#39; không được lớn hơn {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Tệp trống.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Tệp '{0}' trống.",
     },
   });
 }

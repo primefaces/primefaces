@@ -153,6 +153,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Файл түрі жарамсыз: '{0}'. Рұқсат етілген түрлер: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "Файл өлшемі жарамсыз.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "'{0}' файлы {1}-ден үлкен болмауы керек.",
+      "primefaces.FileValidator.FILE_EMPTY": "Файл бос.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "'{0}' файлы бос.",
       //optional for bean validation integration in client side validation
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "жалған болуы керек",

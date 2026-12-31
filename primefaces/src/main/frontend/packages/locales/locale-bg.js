@@ -175,6 +175,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "Максимален брой: {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "Невалиден размер на файла.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Файлът „{0}“ не трябва да е по-голям от {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Файлът е празен.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Файлът „{0}“ е празен.",
     },
   });
 }

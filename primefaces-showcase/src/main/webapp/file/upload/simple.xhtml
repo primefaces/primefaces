@@ -71,11 +71,12 @@
         <div class="card">
             <h5>Single &amp; Validation</h5>
 
-            <p>FileUpload integrates p:validateFile for validation. Even Client-Side-Validation is supported.</p>
+            <p>p:validateFile validates the file on the server and, with <b>validateClient="true"</b>, already on the client. Here only PDF files are allowed.
+                See <p:link value="Validation" outcome="/file/upload/validation"/> for all checks.</p>
 
             <h:form id="singleValidation" enctype="multipart/form-data">
                 <p:fileUpload id="upload" value="#{fileUploadView.file}" mode="simple" skinSimple="true">
-                    <p:validateFile allowTypes="/(\.|\/)(pdf)$/" />
+                    <p:validateFile allowExtensions="pdf" />
                 </p:fileUpload>
 
                 <p:commandButton id="submit" value="Submit" action="#{fileUploadView.upload}" styleClass="mt-3 p-button-outlined block"
@@ -101,16 +102,16 @@
         </div>
 
         <div class="card">
-            <h5>Auto &amp; Single &amp; allowTyes validation</h5>
+            <h5>Auto &amp; Single &amp; Validation</h5>
 
-            <p>Use Case to demonstrate the integrity for multiple features.</p>
+            <p>The file is validated before it is uploaded automatically. Here only PDF files up to 100 kB are allowed.</p>
 
             <h:form id="autoSingleValidation">
                 <p:fileUpload id="upload" value="#{fileUploadView.file}"
                               mode="simple" skinSimple="true" auto="true"
                               process="@this" update=":growl"
                               listener="#{fileUploadView.handleFileUpload}">
-                    <p:validateFile allowTypes="/(\.|\/)(pdf)$/" sizeLimit="100" />
+                    <p:validateFile allowExtensions="pdf" sizeLimit="102400" />
                 </p:fileUpload>
             </h:form>
         </div>
@@ -142,7 +143,7 @@
                               skinSimple="true"
                               auto="true"
                               update="@form">
-                    <p:validateFile allowTypes="/(\.|\/)(gif|jpeg|jpg|png)$/" sizeLimit="100000" />
+                    <p:validateFile allowExtensions="gif,jpeg,jpg,png" sizeLimit="100000" />
                 </p:fileUpload>
             </h:form>
         </div>

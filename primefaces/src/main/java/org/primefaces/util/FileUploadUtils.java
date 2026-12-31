@@ -42,7 +42,6 @@ import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
@@ -80,14 +79,6 @@ public class FileUploadUtils {
             Pattern.compile("^(?!^(PRN|AUX|CLOCK\\$|NUL|CON|COM\\d|LPT\\d|\\..*)(\\..+)?$)[^\\x00-\\x1f\\\\?*:\\\";|/<>]+$");
     private static final Pattern INVALID_FILENAME_LINUX = Pattern.compile(".*[/\0:*?\\\"<>|].*");
     private static final Pattern ENCODED_CHARS_PAT = Pattern.compile("(%)([0-9a-fA-F])([0-9a-fA-F])");
-
-    // pattern to format allowedTypes for FileUpload - formats like /.*\.(xls|xlsx|csv|txt)/
-    private static final Pattern ALLOW_TYPES_PATTERN =  Pattern.compile("\\/\\.\\*\\\\.\\(?(.*?)\\)?\\$?\\/");
-    // pattern to format allowedTypes for FileUpload - formats like /(\.|\/)(gif|jpeg|jpg|png)$/
-    private static final Pattern ALLOW_TYPES_PATTERN_2 = Pattern.compile("\\/\\(\\.|\\/\\)\\(?(.*?)\\)?\\$?\\/");
-
-    // JavaScript regex with slashes and optional flags - formats like /\.(gif|png)$/i
-    private static final Pattern JS_REGEX_PATTERN = Pattern.compile("^/(.*)/[dgimsuvy]*$");
 
     private FileUploadUtils() {
         // private constructor to prevent instantiation
@@ -206,21 +197,21 @@ public class FileUploadUtils {
 
     /**
      * Check if an uploaded file meets all specifications regarding its filename and content type.
-     * It evaluates allowTypes as well as accept and uses the installed {@link java.nio.file.spi.FileTypeDetector} implementation.
+     * It uses the installed {@link java.nio.file.spi.FileTypeDetector} implementation.
      * For most reliable content type checking it's recommended to plug in Apache Tika as an implementation.
      *
      * @param context the {@link PrimeApplicationContext}
      * @param uploadedFile the details of the uploaded file
-     * @param allowTypes the Javascript regex
-     * @param accept the accept types
+     * @param fileNamePattern the regular expression for the file name, not checked if blank
+     * @param allowMediaTypes comma-separated list of allowed media types, not checked if blank
      * @return <code>true</code>, if all validations regarding filename and content type passed, <code>false</code> else
      */
     public static boolean isValidType(PrimeApplicationContext context,
-                                      UploadedFile uploadedFile, String allowTypes, String accept) {
+                                      UploadedFile uploadedFile, String fileNamePattern, String allowMediaTypes) {
         String fileName = uploadedFile.getFileName();
         try (InputStream input = uploadedFile.getInputStream()) {
-            boolean validType = isValidFileName(uploadedFile, allowTypes)
-                        && isValidFileContent(context, accept, fileName, input);
+            boolean validType = isValidFileName(uploadedFile, fileNamePattern)
+                        && isValidFileContent(context, allowMediaTypes, fileName, input);
             if (validType) {
                 if (LOGGER.isLoggable(Level.FINE)) {
                     LOGGER.fine(String.format("The uploaded file %s meets the filename and content type specifications", fileName));
@@ -236,39 +227,57 @@ public class FileUploadUtils {
         }
     }
 
-    private static boolean isValidFileName(UploadedFile uploadedFile, String javascriptRegex) {
-        if (LangUtils.isBlank(javascriptRegex)) {
-            return true;
+    /**
+     * Check if the name of an uploaded file ends with one of the allowed file extensions, ignoring the case.
+     *
+     * @param uploadedFile the details of the uploaded file
+     * @param allowExtensions comma-separated list of file extensions, e.g. <code>png,jpg,jpeg</code>
+     * @return <code>true</code>, if the file extension is allowed, <code>false</code> else
+     */
+    public static boolean isValidExtension(UploadedFile uploadedFile, String allowExtensions) {
+        String fileName = uploadedFile.getFileName();
+        boolean valid = fileName != null
+                && parseExtensions(allowExtensions).anyMatch(fileName.toLowerCase(Locale.ROOT)::endsWith);
+        if (!valid && LOGGER.isLoggable(Level.WARNING)) {
+            LOGGER.warning(String.format("The uploaded filename %s does not have one of the extensions %s", fileName, allowExtensions));
         }
+        return valid;
+    }
 
-        String javaRegex = convertJavaScriptRegex(javascriptRegex);
-        if (LangUtils.isBlank(javaRegex)) {
+    /**
+     * Formats the allowExtensions in a more human-friendly format.
+     * @param allowExtensions comma-separated list of file extensions, e.g. <code>png,JPG</code>
+     * @return the lower case file extensions, e.g. <code>.png, .jpg</code>
+     */
+    public static String formatAllowExtensions(String allowExtensions) {
+        return parseExtensions(allowExtensions).collect(Collectors.joining(", "));
+    }
+
+    private static Stream<String> parseExtensions(String allowExtensions) {
+        return Stream.of(allowExtensions.split(","))
+                .map(extension -> extension.trim().toLowerCase(Locale.ROOT))
+                .filter(extension -> !extension.isEmpty() && !".".equals(extension))
+                .map(extension -> extension.startsWith(".") ? extension : "." + extension);
+    }
+
+    private static boolean isValidFileName(UploadedFile uploadedFile, String fileNamePattern) {
+        if (LangUtils.isBlank(fileNamePattern)) {
             return true;
         }
 
         // don't check the content type of the uploaded file, it is sent by the client and can't be trusted
-        String fileName = EscapeUtils.forJavaScriptAttribute(uploadedFile.getFileName());
+        String fileName = uploadedFile.getFileName();
 
-        final Pattern allowTypesPattern = Pattern.compile(javaRegex, Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
-        if (!allowTypesPattern.matcher(fileName).find()) {
+        // UNIX_LINES: otherwise "$" also matches before other line terminators at the end of the name, e.g. U+2028
+        Pattern pattern = Pattern.compile(fileNamePattern, Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.UNIX_LINES);
+        if (fileName == null || !pattern.matcher(fileName).find()) {
             if (LOGGER.isLoggable(Level.WARNING)) {
-                LOGGER.warning(String.format("The uploaded filename %s does not match the specified regex %s", fileName, javaRegex));
+                LOGGER.warning(String.format("The uploaded filename %s does not match the specified regex %s", fileName, fileNamePattern));
             }
             return false;
         }
 
         return true;
-    }
-
-    /**
-     * Converts a JavaScript regular expression like '/(\.|\/)(gif|jpeg|jpg|png)$/i'
-     * to the Java usable format '(\\.|\\/)(gif|jpeg|jpg|png)$'
-     * @param jsRegex the client side JavaScript regex
-     * @return the Java converted version of the regex
-     */
-    protected static String convertJavaScriptRegex(String jsRegex) {
-        Matcher matcher = JS_REGEX_PATTERN.matcher(jsRegex);
-        return matcher.matches() ? matcher.group(1) : jsRegex;
     }
 
     private static boolean isValidFileContent(PrimeApplicationContext primeAppContext, String allowedContentTypes,
@@ -306,23 +315,16 @@ public class FileUploadUtils {
         }
 
         if (contentType == null) {
-            LOGGER.log(Level.WARNING, () -> String.format("Could not determine content type of uploaded file %s", fileName));
+            LOGGER.log(Level.WARNING, () -> String.format("Could not determine the media type of the uploaded file %s, the file is rejected."
+                    + " Add Apache Tika or mime-types to the classpath for a reliable detection.", fileName));
             return false;
         }
 
-        //Comma-separated values: file_extension|audio/*|video/*|image/*|media_type (see https://www.w3schools.com/tags/att_input_accept.asp)
-        final String filenameLC = fileName.toLowerCase();
-        final String contentTypeLC = contentType.toLowerCase();
+        final String contentTypeLC = contentType.toLowerCase(Locale.ROOT);
 
         boolean accepted = Stream.of(allowedContentTypes.split(","))
-                .map(String::trim)
+                .map(allowedContentType -> allowedContentType.trim().toLowerCase(Locale.ROOT))
                 .anyMatch(allowedContentType -> {
-                    // try with extension first
-                    if (allowedContentType.startsWith(".") && filenameLC.endsWith(allowedContentType)) {
-                        LOGGER.log(Level.FINE, () -> String.format("File extension %s of the uploaded file %s is accepted", allowedContentType, fileName));
-                        return true;
-                    }
-                    // or try with IANA media types
                     if (FilenameUtils.wildcardMatch(contentTypeLC, allowedContentType)) {
                         LOGGER.log(Level.FINE,
                                 () -> String.format("Content type %s of the uploaded file %s is accepted by %s", contentTypeLC, fileName, allowedContentType));
@@ -334,7 +336,7 @@ public class FileUploadUtils {
 
         if (!accepted) {
             LOGGER.log(Level.FINE,
-                    () -> String.format("Uploaded file %s with content type %s does not match the accept specification %s",
+                    () -> String.format("Uploaded file %s with content type %s does not match the allowed media types %s",
                             fileName, contentTypeLC, allowedContentTypes));
             return false;
         }
@@ -405,38 +407,6 @@ public class FileUploadUtils {
     }
 
     /**
-     * Formats the allowTypes regex pattern in a more human-friendly format.
-     * @param allowTypes The allowTypes regex pattern to format
-     * @return The allowTypes formatted in a more human-friendly format.
-     */
-    public static String formatAllowTypes(String allowTypes) {
-        // emtpy or null
-        if (LangUtils.isBlank(allowTypes)) {
-            return allowTypes;
-        }
-
-        // not a correct regex pattern
-        if (!allowTypes.startsWith("/")) {
-            return allowTypes;
-        }
-
-        // pattern to format allowedTypes for FileUpload - formats like /.*\.(xls|xlsx|csv|txt)/
-        Matcher matcher1 = ALLOW_TYPES_PATTERN.matcher(allowTypes);
-        if (matcher1.find()) {
-            return "." + matcher1.group(1).replace("|", ", .");
-        }
-
-        // pattern to format allowedTypes for FileUpload - formats like /(\.|\/)(gif|jpeg|jpg|png)$/
-        Matcher matcher2 = ALLOW_TYPES_PATTERN_2.matcher(allowTypes);
-        if (matcher2.find()) {
-            return "." + matcher2.group(1).replace("|", ", .");
-        }
-
-        // rest return unchanged
-        return allowTypes;
-    }
-
-    /**
      * Formats the given data size in a more human-friendly format, e.g., `1.5 MB` etc.
      * @param bytes File size in bytes to format
      * @param locale The locale to use for number formatting
@@ -461,28 +431,6 @@ public class FileUploadUtils {
             DecimalFormat decimalFormat = new DecimalFormat("0.0", DecimalFormatSymbols.getInstance(locale));
             return decimalFormat.format((bytes / Math.pow(1024, i))) + " " + sizes[i];
         }
-    }
-
-    /**
-     * Extracts file extensions from an HTML accept attribute and converts them to a JavaScript-compatible
-     * regular expression pattern. Only processes dot-prefixed extensions (e.g., ".pdf", ".doc") and
-     * ignores MIME types (e.g., "image/*", "text/plain").
-     * @param accept Raw accept attribute from the component (e.g., ".pdf,.doc,image/*")
-     * @return a regex pattern matching the file extensions (e.g., "/.*\.(pdf|doc)$/"), or null if no valid extensions found
-     */
-    public static String extractAllowTypes(String accept) {
-        if (LangUtils.isBlank(accept)) return null;
-        return Arrays.stream(accept.split(","))
-                .map(String::trim)
-                .filter(part -> part.startsWith("."))
-                .map(part -> part.substring(1).trim())
-                .filter(ext -> !ext.isEmpty())
-                .filter(ext -> ext.matches("[a-zA-Z0-9]{1,10}"))
-                .distinct()
-                .collect(Collectors.collectingAndThen(
-                        Collectors.toList(),
-                        list -> list.isEmpty() ? null : "/.*\\.(" + String.join("|", list) + ")$/"
-                ));
     }
 
 }

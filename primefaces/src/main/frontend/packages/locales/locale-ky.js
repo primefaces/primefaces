@@ -175,6 +175,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "Эң көп сан: {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "Файлдын өлчөмү жараксыз.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "&#39;{0}&#39; файлы {1}ден чоң болбошу керек.",
+      "primefaces.FileValidator.FILE_EMPTY": "Файл бош.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "'{0}' файлы бош.",
     },
   });
 }

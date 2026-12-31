@@ -175,6 +175,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "ចំនួនអតិបរមា៖ {0}។",
       "primefaces.FileValidator.SIZE_LIMIT": "ទំហំឯកសារមិនត្រឹមត្រូវ។",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "ឯកសារ &#39;{0}&#39; មិនត្រូវធំជាង {1} ទេ។",
+      "primefaces.FileValidator.FILE_EMPTY": "ឯកសារទទេ។",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "ឯកសារ '{0}' ទទេ។",
     },
   });
 }

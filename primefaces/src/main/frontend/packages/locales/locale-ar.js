@@ -174,6 +174,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "الحد الأقصى للعدد: {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "حجم الملف غير صالح.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "يجب ألا يكون الملف &#39;{0}&#39; أكبر من {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "الملف فارغ.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "الملف '{0}' فارغ.",
     },
   });
   // Arab Tunisian

@@ -175,6 +175,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "Nombor maksimum: {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "Saiz fail tidak sah.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Fail &#39;{0}&#39; mestilah tidak lebih besar daripada {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Fail kosong.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Fail '{0}' kosong.",
     },
   });
 }

@@ -56,7 +56,8 @@ public abstract class FileUploadBase extends PrimeUIInput implements AjaxAware, 
     @Facet(description = "Custom content to display in the header,  next to the buttons (in advanced mode).")
     public abstract UIComponent getHeaderFacet();
 
-    @Property(description = "Comma separated list of content types to accept.")
+    @Property(description = "Comma-separated list of file extensions or media types, e.g., .png,.jpg or image/*."
+            + " Only filters the files in the file dialog of the browser, it is not a validation, use p:validateFile for this.")
     public abstract String getAccept();
 
     @Property(defaultValue = "false", description = "When enabled, upload starts automatically after selection.")

@@ -152,6 +152,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Nevažeći tip datoteke: '{0}'. Dozvoljeni tipovi: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "Nevažeća veličina datoteke.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Datoteka '{0}' ne smije biti veća od {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Datoteka je prazna.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Datoteka '{0}' je prazna.",
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "mora biti netačno.",
       "jakarta.validation.constraints.AssertTrue.message": "mora biti tačno.",

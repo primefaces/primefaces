@@ -31,13 +31,13 @@ import jakarta.inject.Named;
 @Named
 @ViewScoped
 public class FileUpload013 implements Serializable {
-    private String allowTypes;
+    private String allowExtensions;
 
-    public String getAllowTypes() {
-        return allowTypes;
+    public String getAllowExtensions() {
+        return allowExtensions;
     }
 
-    public void setAllowTypes(String allowTypes) {
-        this.allowTypes = allowTypes;
+    public void setAllowExtensions(String allowExtensions) {
+        this.allowExtensions = allowExtensions;
     }
 }

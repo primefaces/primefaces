@@ -151,6 +151,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Tipo di file non valido: '{0}'. Tipi consentiti: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "Dimensione file non valida.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Il file '{0}' non deve essere più grande di {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Il file è vuoto.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Il file '{0}' è vuoto.",
       //optional for bean validation integration in client side validation
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "dev'essere falso.",

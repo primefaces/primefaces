@@ -148,6 +148,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Tip de fișier nevalid: „{0}”. Tipuri permise: „{1}”.",
       "primefaces.FileValidator.SIZE_LIMIT": "Dimensiunea fișierului nevalidă.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Fișierul „{0}” nu trebuie să fie mai mare de {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Fișierul este gol.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Fișierul „{0}” este gol.",
       //optional for bean validation integration in client side validation
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "trebuie să fie fals",

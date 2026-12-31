@@ -151,6 +151,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Geçersiz dosya türü: '{0}'. İzin verilen türler: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "Geçersiz dosya boyutu.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "'{0}' dosyası {1} boyutundan büyük olmamalıdır.",
+      "primefaces.FileValidator.FILE_EMPTY": "Dosya boş.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "'{0}' dosyası boş.",
       //optional for bean validation integration in client side validation
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "yanlış olmalı",

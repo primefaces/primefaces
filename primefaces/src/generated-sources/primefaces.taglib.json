@@ -8358,7 +8358,7 @@
       "handlerClass": "org.primefaces.component.fileupload.FileUploadHandler",
       "attributes": {
         "accept": {
-          "description": "Comma separated list of content types to accept.",
+          "description": "Comma-separated list of file extensions or media types, e.g., .png,.jpg or image/*. Only filters the files in the file dialog of the browser, it is not a validation, use p:validateFile for this.",
           "type": "String"
         },
         "auto": {
@@ -27229,17 +27229,22 @@
       "validatorClass": "org.primefaces.validate.FileValidator",
       "handlerClass": "org.primefaces.cdk.api.validator.PrimeValidatorHandler",
       "attributes": {
+        "allowEmptyFiles": {
+          "description": "Whether empty files (0 bytes) are allowed.",
+          "type": "Boolean",
+          "default": "true"
+        },
+        "allowExtensions": {
+          "description": "Comma-separated list of allowed file extensions, e.g., png,jpg,jpeg. Case-insensitive.",
+          "type": "String"
+        },
+        "allowFileNamePattern": {
+          "description": "Regular expression for accepted file names, for everything allowExtensions can't express, e.g., ^report_.*\\.csv$. The case is ignored.",
+          "type": "String"
+        },
         "allowMediaTypes": {
-          "description": "Comma-separated list of allowed media types for content type validation. When specified, this takes precedence over the accept attribute for content type validation. Example: \"application/pdf,image/jpeg,image/png,text/plain\"",
+          "description": "Comma-separated list of allowed media types, e.g., image/*,application/pdf. Compared with the media type the server detects by the content of the file. File extensions are not supported, use allowExtensions instead.",
           "type": "String"
-        },
-        "allowTypes": {
-          "description": "Regular expression for accepted file names, e.g., /(\\.|\\/)(gif|jpeg|jpg|png)$/",
-          "type": "String"
-        },
-        "contentType": {
-          "description": "Wheter the content type should be validated based on the accept attribute of the attached component.",
-          "type": "Boolean"
         },
         "fileLimit": {
           "description": "Maximum number of files to be uploaded.",
@@ -27252,7 +27257,7 @@
           "allowedValues": ["selection", "file"]
         },
         "sizeLimit": {
-          "description": "Individual file size limit in bytes.",
+          "description": "Size limit of each single file in bytes.",
           "type": "Long",
           "default": "unlimited"
         },

@@ -150,6 +150,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Недопустимый тип файла: '{0}'. Разрешенные типы: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "Неверный размер файла.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Файл '{0}' не должен быть больше {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Файл пуст.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Файл '{0}' пуст.",
       //Опционально для стороны клиента
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "должно быть ложным",

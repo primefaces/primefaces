@@ -14,7 +14,7 @@
         <h:form id="form" enctype="multipart/form-data">
             <p:fileUpload id="fileupload" listener="#{fileUploadHandler.handleFileUpload}" update="uploadedfiles"
                           accept="text/csv">
-                <p:validateFile contentType="true" />
+                <p:validateFile allowMediaTypes="text/csv,application/vnd.ms-excel" />
             </p:fileUpload>
 
             <p:dataTable id="uploadedfiles" var="file" value="#{fileUploadView.uploadedFiles}">

@@ -175,6 +175,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "Maksymalna liczba: {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "Nieprawidłowy rozmiar pliku.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Plik „{0}” nie może być większy niż {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Plik jest pusty.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Plik „{0}” jest pusty.",
     },
   });
   PrimeFaces.locales["pl_PL"] = PrimeFaces.locales["pl"];

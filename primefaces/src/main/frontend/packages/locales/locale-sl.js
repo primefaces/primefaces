@@ -175,6 +175,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "Največje število: {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "Neveljavna velikost datoteke.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Datoteka &#39;{0}&#39; ne sme biti večja od {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Datoteka je prazna.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Datoteka '{0}' je prazna.",
     },
   });
 }

@@ -152,6 +152,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Netinkamas failo tipas: '{0}'. Leidžiami tipai: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "Netinkamas failo dydis.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Failas '{0}' negali būti didesnis nei {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Failas tuščias.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Failas '{0}' yra tuščias.",
       //optional for bean validation integration in client side validation
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "turi būti neteisinga reikšmė.",

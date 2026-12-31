@@ -151,6 +151,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "অবৈধ ফাইল প্রকার: '{0}'. অনুমোদিত প্রকার: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "অবৈধ ফাইল আকার।",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "ফাইল '{0}' {1} এর চেয়ে বড় হতে পারবে না।",
+      "primefaces.FileValidator.FILE_EMPTY": "ফাইলটি খালি।",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "ফাইল '{0}' খালি।",
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "মিথ্যা হতে হবে।",
       "jakarta.validation.constraints.AssertTrue.message": "সত্য হতে হবে।",

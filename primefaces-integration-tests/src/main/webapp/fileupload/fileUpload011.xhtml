@@ -17,7 +17,7 @@
                           listener="#{fileUploadHandler.handleFileUpload}"
                           mode="advanced" dragDrop="false" maxChunkSize="65536"
                           update="uploadedfiles">
-                  <p:validateFile fileLimit="2" sizeLimit="2097152" virusScan="true" allowTypes="/(\.|\/)(.ar)$/" />
+                  <p:validateFile fileLimit="2" sizeLimit="2097152" virusScan="true" allowFileNamePattern="\.(.ar)$" />
             </p:fileUpload>
 
             <p:dataTable id="uploadedfiles" var="file" value="#{fileUploadView.uploadedFiles}">

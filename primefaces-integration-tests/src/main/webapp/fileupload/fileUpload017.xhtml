@@ -19,7 +19,7 @@
                           listener="#{fileUploadHandler.handleFileUpload}"
                           mode="advanced" dragDrop="false" multiple="true"
                           update="growl">
-                <p:validateFile sizeLimit="100" allowTypes="/(\.|\/)(csv)$/" />
+                <p:validateFile sizeLimit="100" allowExtensions="csv" />
             </p:fileUpload>
 
         </h:form>

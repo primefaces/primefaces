@@ -175,6 +175,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "زۆرترین ژمارە: {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "قەبارەی پەڕگەی نادروست.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "پەڕگەی &#39;{0}&#39; نابێت لە {1} گەورەتر بێت.",
+      "primefaces.FileValidator.FILE_EMPTY": "پەڕگەکە بەتاڵە.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "پەڕگەی '{0}' بەتاڵە.",
     },
   });
 }

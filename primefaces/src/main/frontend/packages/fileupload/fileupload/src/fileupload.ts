@@ -59,11 +59,6 @@ export interface FileValidationError {
  */
 export interface FileUploadCfg extends PrimeFaces.component.BaseComponentCfg {
     /**
-     * Regular expression for accepted file types.
-     */
-    allowTypes: RegExp;
-
-    /**
      * When set to true, selecting a file starts the upload process implicitly.
      */
     auto: boolean;

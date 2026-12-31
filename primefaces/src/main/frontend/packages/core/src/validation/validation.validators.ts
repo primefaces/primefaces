@@ -147,33 +147,40 @@ class RegularExpressionValidator implements PrimeFaces.validation.Validator {
 class FileValidator implements PrimeFaces.validation.Validator {
     private readonly FILE_LIMIT_MESSAGE_ID = 'primefaces.FileValidator.FILE_LIMIT';
     private readonly ALLOW_TYPES_MESSAGE_ID = 'primefaces.FileValidator.ALLOW_TYPES';
+    private readonly FILE_EMPTY_MESSAGE_ID = 'primefaces.FileValidator.FILE_EMPTY';
     private readonly SIZE_LIMIT_MESSAGE_ID = 'primefaces.FileValidator.SIZE_LIMIT';
 
     validate(element: JQuery, value: unknown): void {
         if (value !== null && value instanceof FileList) {
 
             const fileLimit = element.data('p-filelimit');
-            const allowTypes = element.data('p-allowtypes');
+            const allowExtensions: string = element.data('p-allowextensions') ?? '';
+            const fileNamePattern: string = element.data('p-allowfilenamepattern') ?? '';
             const sizeLimit = element.data('p-sizelimit');
+            const allowEmptyFiles = element.data('p-allowemptyfiles') !== false;
             const vc = core.validation.ValidationContext;
             const messages: PrimeFaces.BaseFacesMessage[] = [];
 
-            let allowTypesRegExp = null;
-            if (allowTypes) {
-                // normally a regex is a object like /(\.|\/)(csv)$/
-                // but as we parse the data-attribute from string to RegEx object, we must remove leading and ending slashes
-                const regexParts = allowTypes.match(/^\/(.*)\/[dgimsuvy]*$/);
-                // always ignore the case and the flags, like on the server side
-                allowTypesRegExp = new RegExp(regexParts ? regexParts[1] : allowTypes, 'i');
-            }
+            // already normalized by the server, e.g. ".png, .jpg"
+            const extensions = allowExtensions ? allowExtensions.split(', ') : null;
+
+            // always ignore the case, like on the server side
+            const fileNameRegExp = fileNamePattern ? new RegExp(fileNamePattern, 'i') : null;
 
             if (fileLimit && value.length > fileLimit) {
                 messages.push(vc.getMessage(this.FILE_LIMIT_MESSAGE_ID, fileLimit));
             }
 
             for (const file of value) {
-                if (allowTypesRegExp && !allowTypesRegExp.test(file.name)) {
-                    messages.push(vc.getMessage(this.ALLOW_TYPES_MESSAGE_ID, file.name, utils.formatAllowTypes(allowTypes)));
+                if (extensions && !extensions.some(extension => file.name.toLowerCase().endsWith(extension))) {
+                    messages.push(vc.getMessage(this.ALLOW_TYPES_MESSAGE_ID, file.name, allowExtensions));
+                }
+                else if (fileNameRegExp && !fileNameRegExp.test(file.name)) {
+                    messages.push(vc.getMessage(this.ALLOW_TYPES_MESSAGE_ID, file.name, fileNamePattern));
+                }
+
+                if (!allowEmptyFiles && file.size === 0) {
+                    messages.push(vc.getMessage(this.FILE_EMPTY_MESSAGE_ID, file.name));
                 }
 
                 if (sizeLimit && file.size > sizeLimit) {

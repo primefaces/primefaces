@@ -147,6 +147,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Ongeldig bestandstype: '{0}'. Toegestane typen: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "Ongeldige bestandsgrootte.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Bestand '{0}' mag niet groter zijn dan {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Bestand is leeg.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Bestand '{0}' is leeg.",
       //optional for bean validation integration in client side validation
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "moet false (niet waar) zijn.",

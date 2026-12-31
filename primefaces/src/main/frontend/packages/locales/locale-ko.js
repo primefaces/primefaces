@@ -152,6 +152,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "잘못된 파일 형식: '{0}'. 허용되는 유형: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "파일 크기가 잘못되었습니다.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "파일 '{0}'은(는) {1}보다 클 수 없습니다.",
+      "primefaces.FileValidator.FILE_EMPTY": "파일이 비어 있습니다.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "파일 '{0}'이(가) 비어 있습니다.",
       //optional for bean validation integration in client side validation
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "거짓이어야 한다",

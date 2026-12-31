@@ -175,6 +175,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "حداکثر تعداد: {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "اندازه فایل نامعتبر است.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "فایل &quot;{0}&quot; نباید بزرگتر از {1} باشد.",
+      "primefaces.FileValidator.FILE_EMPTY": "فایل خالی است.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "فایل '{0}' خالی است.",
     },
   });
 }

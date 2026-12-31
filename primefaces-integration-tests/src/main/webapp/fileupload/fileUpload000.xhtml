@@ -18,7 +18,7 @@
             <p:fileUpload id="fileupload"
                           value="#{fileUploadHandler.file}"
                           mode="simple">
-                <p:validateFile fileLimit="1" sizeLimit="100" virusScan="true" allowTypes="/(\.|\/)(csv)$/" />
+                <p:validateFile fileLimit="1" sizeLimit="100" virusScan="true" allowExtensions="csv" />
             </p:fileUpload>
 
             <p:commandButton id="button" value="Submit" ajax="false" action="#{fileUploadHandler.uploadFile}"/>

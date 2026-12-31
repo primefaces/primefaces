@@ -30,8 +30,12 @@ import org.primefaces.cdk.api.validator.PrimeValidator;
 @FacesValidatorBase
 public abstract class FileValidatorBase extends PrimeValidator {
 
-    @Property(description = "Regular expression for accepted file names, e.g., /(\\\\.|\\\\/)(gif|jpeg|jpg|png)$/")
-    public abstract String getAllowTypes();
+    @Property(description = "Comma-separated list of allowed file extensions, e.g., png,jpg,jpeg. Case-insensitive.")
+    public abstract String getAllowExtensions();
+
+    @Property(description = "Regular expression for accepted file names, for everything allowExtensions can't express,"
+            + " e.g., ^report_.*\\\\.csv$. The case is ignored.")
+    public abstract String getAllowFileNamePattern();
 
     @Property(description = "Maximum number of files to be uploaded.")
     public abstract Integer getFileLimit();
@@ -42,17 +46,16 @@ public abstract class FileValidatorBase extends PrimeValidator {
             allowedValues = {"selection", "file"})
     public abstract String getFileLimitMode();
 
-    @Property(description = "Individual file size limit in bytes.", implicitDefaultValue = "unlimited")
+    @Property(description = "Size limit of each single file in bytes.", implicitDefaultValue = "unlimited")
     public abstract Long getSizeLimit();
 
-    @Property(description = "Wheter the content type should be validated based on the accept attribute of the attached component.")
-    public abstract Boolean getContentType();
+    @Property(description = "Whether empty files (0 bytes) are allowed.", implicitDefaultValue = "true")
+    public abstract Boolean getAllowEmptyFiles();
 
     @Property(description = "Whether virus scan should be performed.")
     public abstract Boolean getVirusScan();
 
-    @Property(description = "Comma-separated list of allowed media types for content type validation."
-            + " When specified, this takes precedence over the accept attribute for content type validation."
-            + " Example: \"application/pdf,image/jpeg,image/png,text/plain\"")
+    @Property(description = "Comma-separated list of allowed media types, e.g., image/*,application/pdf."
+            + " Compared with the media type the server detects by the content of the file. File extensions are not supported, use allowExtensions instead.")
     public abstract String getAllowMediaTypes();
 }

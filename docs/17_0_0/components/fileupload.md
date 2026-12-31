@@ -201,52 +201,37 @@ Auto uploads are triggered as soon as files are selected from the dialog.
 <p:fileUpload listener="#{fileUploadView.handleFileUpload}" auto="true" />
 ```
 
-## Client Side Validation
+## Validation
+The files are validated with [p:validateFile](/validators/validateFile.md), each attribute is one check:
 
-You can use [client side validation (CSV)](/core/csv.md) to avoid roundtrips to the server with `p:validateFile` see [Validate File Component](/validators/validateFile.md).
-Especially useful if you want to prevent a huge file from being uploaded to the server if its over its size limit.
+| Attribute | Example | Checks |
+|-----------|---------|--------|
+| `allowExtensions` | `png,jpg,jpeg` | File extension |
+| `allowMediaTypes` | `image/*,application/pdf` | Media type, detected by the server |
+| `allowFileNamePattern` | `^report_\d{4}\.csv$` | File name, with a regular expression |
+| `sizeLimit` | `1048576` | Size of each single file in bytes |
+| `allowEmptyFiles` | `false` | Empty files (0 bytes) |
+| `fileLimit` | `3` | Number of files |
+| `virusScan` | `true` | Viruses, with the configured scanners |
+
+The following example only accepts up to 3 images, each with at most 1 MB:
 
 ```xhtml
-<p:fileUpload listener="#{fileUploadView.handleFileUpload}" >
-   <p:validateFile sizeLimit="10000" />
+<p:fileUpload listener="#{fileUploadView.handleFileUpload}" multiple="true" accept=".png,.jpg,.jpeg">
+   <p:validateFile allowExtensions="png,jpg,jpeg" allowMediaTypes="image/png,image/jpeg" sizeLimit="1048576" fileLimit="3" />
 </p:fileUpload>
 ```
 
-## File Filters
-Users can be restricted to only select the file types you’ve configured, example below demonstrates
-how to accept images only.
+The server always validates, only `fileLimit` is checked by the client alone in advanced mode. Enable [client side validation (CSV)](/core/csv.md) to reject files before they are uploaded, e.g. huge
+files that exceed the size limit.
 
-```xhtml
-<p:fileUpload listener="#{fileBean.handleFileUpload}" >
-   <p:validateFile allowTypes="/(\.|\/)(gif|jpeg|jpg|png)$/"/>
-</p:fileUpload>
-```
-
-
-## File Limit
-FileLimit restricts the number of maximum files that can be uploaded.
-
-```xhtml
-<p:fileUpload listener="#{fileBean.handleFileUpload}">
-   <p:validateFile fileLimit="2" sizeLimit="100" virusScan="true" allowTypes="/(\.|\/)(csv)$/"/>
-</p:fileUpload>
-```
-
+!> `accept` is **not a validation**. It only filters the files in the file dialog of the browser (e.g. `.png,.jpg` or `image/*`)
+and can be bypassed, so always use `p:validateFile`, too.
 
 ## Custom Drop Zone
 The `dropZone` attribute allows you to specify a component that will serve as a custom drop zone for file uploads. 
 When a file is dragged over the specified component, the `p-state-drag` CSS class is automatically added to the target element and removed when the file is no longer being dragged. This allows you to apply custom styling to indicate when files are being dragged over the drop zone.
 
-
-## Size Limit
-Most of the time you might need to restrict the file upload size for a file, this is as simple as setting
-the sizeLimit configuration. Following fileUpload limits the size to 1000 bytes for each file.
-
-```xhtml
-<p:fileUpload listener="#{fileBean.handleFileUpload}" >
-   <p:validateFile  sizeLimit="1000" />
-</p:fileUpload>
-```
 
 ## Skinning
 FileUpload resides in a container element which `style` and `styleClass` options apply. As skinning
@@ -348,12 +333,12 @@ File uploads per se introduce some security risks, for best practices you should
 
 Here are some measures that can be taken into account when using PrimeFaces's `fileUpload` component:
 1. Consider **limiting the size** of uploaded files. This will be double-checked at server side as well: `p:validateFile sizeLimit="1024"`.
-2. Consider **restricting file names** of uploaded files. This will be double-checked at server side as well: `p:validateFile allowTypes="/(\.|\/)(gif|jpeg|jpg|png)$/"`.
-   Only the file name is checked, so the pattern must contain the allowed file extensions and end with `$`.
-3. Consider **enabling content type validation**. This can be used by combining the `accept` and `contentType` attributes: `p:fileUpload accept="image/*"` with `p:validateFile allowTypes="/(\.|\/)(gif|jpeg|jpg|png)$/" contentType="true"`.
-   The content is only checked if either `accept` or `allowMediaTypes` is set. It doesn't replace the check of the file extension, so always combine it with `allowTypes`. File extensions in `accept` (e.g. `.png`) are accepted without comparing the content.
+2. Consider **restricting file names** of uploaded files. This will be double-checked at server side as well: `p:validateFile allowExtensions="gif,jpeg,jpg,png"`.
+   Use `allowFileNamePattern` with a regular expression only for file names `allowExtensions` can't express; the pattern should end with `$`.
+3. Consider **restricting the media types** of uploaded files, which are detected by the server: `p:validateFile allowExtensions="gif,jpeg,jpg,png" allowMediaTypes="image/*"`.
+   It doesn't replace the check of the file extension, so always combine it with `allowExtensions`. The `accept` attribute of `p:fileUpload` is not a validation, it only filters the file dialog of the browser.
    See [validateFile](/validators/validateFile.md) for how these attributes work together.
-   For reliable content type validation we recommend to use [Apache Tika](https://tika.apache.org/) or [mime-types](https://github.com/overview/mime-types), which will be picked up automatically if available in classpath.
+   For a reliable detection we recommend to use [Apache Tika](https://tika.apache.org/) or [mime-types](https://github.com/overview/mime-types), which will be picked up automatically if available in classpath.
    If you wish to use your own [FileTypeDetector](https://docs.oracle.com/javase/8/docs/api/java/nio/file/spi/FileTypeDetector.html) or use one which is not registered as a SPI service, then register it in your webapp in `META-INF/services` directory with filename `java.nio.file.spi.FileTypeDetector`.
    Finally, if you need to execute several FileTypeDetector, you can control order of execution over your SPI file.
 4. Consider **enabling virus scanning**. This feature has been introduced with PrimeFaces 7.0 and can be enabled with `p:validateFile virusScan="true"`. See https://github.com/primefaces/primefaces/issues/4256.

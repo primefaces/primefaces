@@ -146,6 +146,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Érvénytelen fájltípus: '{0}'. Engedélyezett típusok: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "Érvénytelen fájlméret.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "A(z) '{0}' fájl nem lehet nagyobb, mint {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "A fájl üres.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "A(z) '{0}' fájl üres.",
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "hamisnak kell lennie",
       "jakarta.validation.constraints.AssertTrue.message": "igaznak kell lennie",

@@ -243,7 +243,7 @@ class FileUpload011Test extends AbstractFileUploadTest {
 
     @Test
     @Order(6)
-    void advancedSingleChunkedUploadAllowTypes(Page page) {
+    void advancedSingleChunkedUploadAllowExtensions(Page page) {
         // Arrange
         FileUpload fileUpload = page.fileupload;
         assertEquals("", fileUpload.getValue());
@@ -269,7 +269,7 @@ class FileUpload011Test extends AbstractFileUploadTest {
         assertFalse(cfg.getBoolean("dnd"));
         assertEquals(2, Integer.parseInt(fileUpload.getInput().getAttribute("data-p-filelimit")));
         assertEquals(2097152, Long.parseLong(fileUpload.getInput().getAttribute("data-p-sizelimit")));
-        assertEquals("/(\\.|\\/)(.ar)$/", fileUpload.getInput().getAttribute("data-p-allowtypes"));
+        assertEquals("\\.(.ar)$", fileUpload.getInput().getAttribute("data-p-allowfilenamepattern"));
         assertNull(fileUpload.getInput().getAttribute("multiple"));
         assertEquals(65536, cfg.getInt("maxChunkSize"));
     }

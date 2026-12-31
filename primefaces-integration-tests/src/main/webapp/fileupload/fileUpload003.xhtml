@@ -20,7 +20,7 @@
                           mode="simple" skinSimple="true" auto="true"
                           update="uploadedfiles msgs"
                           listener="#{fileUploadHandler.handleFileUpload}">
-                <p:validateFile fileLimit="1" sizeLimit="100" virusScan="true" allowTypes="/(\.|\/)(csv)$/" />
+                <p:validateFile fileLimit="1" sizeLimit="100" virusScan="true" allowExtensions="csv" />
             </p:fileUpload>
 
             <p:dataTable id="uploadedfiles" var="file" value="#{fileUploadView.uploadedFiles}">

@@ -1383,37 +1383,6 @@ export class Utils {
     }
 
     /**
-     * Formats the allowTypes regex pattern in a more human-friendly format.
-     * @param allowTypes The allowTypes regex pattern to format
-     * @return The allowTypes formatted in a more human-friendly format.
-     */
-    formatAllowTypes(allowTypes: string): string {
-        if (!allowTypes) {
-            return allowTypes;
-        }
-
-        // not a correct regex pattern
-        if (!allowTypes.startsWith('/')) {
-            return allowTypes;
-        }
-
-        // formats like /(\.|\/)(gif|jpeg|jpg|png)$/
-        let match = allowTypes.match(/\/\(\\\.\|\\\/\)\(?(.*?)\)?\$?\//);
-        if (match) {
-            return '.' + match[1]?.replace(/\|/g, ', .');
-        }
-
-        // formats like .*\.(xls|xlsx|csv|txt)
-        match = allowTypes.match(/\/\.\*\\\.\(?(.*?)\)?\$?\//);
-        if (match) {
-            return '.' + match[1]?.replace(/\|/g, ', .');
-        }
-
-        // others return unchanged
-        return allowTypes;
-    }
-
-    /**
      * Formats the given data size in a more human-friendly format, e.g., `1.5 MB` etc.
      * @param bytes File size in bytes to format
      * @return The given file size, formatted in a more human-friendly format.

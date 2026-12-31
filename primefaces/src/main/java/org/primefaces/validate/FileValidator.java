@@ -39,10 +39,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
+import jakarta.faces.FacesException;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.component.UIComponent;
 import jakarta.faces.component.html.HtmlInputFile;
@@ -59,17 +58,14 @@ public class FileValidator extends FileValidatorBaseImpl implements ClientValida
     public static final String VALIDATOR_ID = "primefaces.File";
     public static final String FILE_LIMIT_MESSAGE_ID = "primefaces.FileValidator.FILE_LIMIT";
     public static final String ALLOW_TYPES_MESSAGE_ID = "primefaces.FileValidator.ALLOW_TYPES";
+    public static final String FILE_EMPTY_MESSAGE_ID = "primefaces.FileValidator.FILE_EMPTY";
     public static final String SIZE_LIMIT_MESSAGE_ID = "primefaces.FileValidator.SIZE_LIMIT";
-
-    private static final Logger LOGGER = Logger.getLogger(FileValidator.class.getName());
 
     @Override
     public void validate(FacesContext context, UIComponent component, Object value) throws ValidatorException {
-        String componentAccept;
         UploadedFile singleFile = null;
         UploadedFiles multipleFiles = null;
-        if (component instanceof FileUpload fileUpload) {
-            componentAccept = fileUpload.getAccept();
+        if (component instanceof FileUpload) {
             if (value instanceof UploadedFile file) {
                 singleFile = file;
             }
@@ -77,8 +73,7 @@ public class FileValidator extends FileValidatorBaseImpl implements ClientValida
                 multipleFiles = files;
             }
         }
-        else if (component instanceof HtmlInputFile inputFile) {
-            componentAccept = (String) inputFile.getAttributes().get("accept");
+        else if (component instanceof HtmlInputFile) {
             if (value instanceof Part part1) {
                 singleFile = new NativeUploadedFile(part1, getSizeLimit(), null);
             }
@@ -95,80 +90,41 @@ public class FileValidator extends FileValidatorBaseImpl implements ClientValida
         if (value != null && singleFile == null && multipleFiles == null) {
             throw new IllegalArgumentException("Argument of type '" + value.getClass().getName() + "' not supported");
         }
-        String accept = resolveAccept(componentAccept);
-        String allowTypes = resolveAllowTypes(componentAccept, component);
+        checkAllowMediaTypes(component);
         if (singleFile != null) {
-            validateUploadedFile(context, singleFile, accept, allowTypes);
+            validateUploadedFile(context, singleFile);
         }
         else if (multipleFiles != null) {
-            validateUploadedFiles(context, multipleFiles, accept, allowTypes);
+            validateUploadedFiles(context, multipleFiles);
         }
     }
 
-    /**
-     * Resolves the accept value for validation.
-     * If content-type validation is enabled, returns either the validator's allowMediaTypes
-     * or the component's accept attribute.
-     * @param accept Raw accept attribute from the component
-     * @return the accept value to use for validation, or null if content type validation is disabled
-     */
-    private String resolveAccept(String accept) {
-        if (Boolean.TRUE.equals(getContentType())) {
-            if (LangUtils.isNotBlank(getAllowMediaTypes())) {
-                return getAllowMediaTypes();
-            }
-            return accept;
+    private void checkAllowMediaTypes(UIComponent component) {
+        String allowMediaTypes = getAllowMediaTypes();
+        if (LangUtils.isBlank(allowMediaTypes)) {
+            return;
         }
-        return null;
-    }
-
-    /**
-     * Resolves the allowed file types pattern for validation.
-     * Returns the validator's allowTypes if configured. If allowTypes is not configured
-     * and content-type validation is enabled, extracts file extensions from the component's
-     * accept attribute and converts them to a regex pattern.
-     * @param accept Raw accept attribute from the component
-     * @param component The UI component being validated
-     * @return the file types pattern to use for validation, or null if none found
-     */
-    private String resolveAllowTypes(String accept, UIComponent component) {
-        String allowTypes = getAllowTypes();
-        if (LangUtils.isBlank(allowTypes) && Boolean.TRUE.equals(getContentType())) {
-            String extractedAllowTypes = FileUploadUtils.extractAllowTypes(accept);
-            if (LangUtils.isNotBlank(extractedAllowTypes)) {
-                allowTypes = extractedAllowTypes;
-            }
-            else {
-                LOGGER.log(Level.WARNING,
-                    "Either allowTypes attribute in p:validateFile or accept attribute with filename extension(s) in p:fileUpload is required. ClientId: {0}",
-                    component.getClientId());
+        for (String mediaType : allowMediaTypes.split(",")) {
+            if (LangUtils.isNotBlank(mediaType) && !mediaType.contains("/")) {
+                throw new FacesException("'" + mediaType.trim() + "' in allowMediaTypes of p:validateFile is not a media type,"
+                        + " use allowExtensions for file extensions. ClientId: " + component.getClientId());
             }
         }
-        return allowTypes;
     }
 
-    protected void validateUploadedFiles(FacesContext context, UploadedFiles uploadedFiles, String accept, String allowTypes) {
+    protected void validateUploadedFiles(FacesContext context, UploadedFiles uploadedFiles) {
         Integer fileLimit = getFileLimit();
         if (fileLimit != null && uploadedFiles.getFiles().size() > fileLimit) {
             throw new ValidatorException(
                     MessageFactory.getFacesMessage(context, FILE_LIMIT_MESSAGE_ID, FacesMessage.SEVERITY_ERROR, fileLimit));
         }
 
-        long totalSize = 0;
         for (UploadedFile file : uploadedFiles.getFiles()) {
-            totalSize += file.getSize();
-            validateUploadedFile(context, file, accept, allowTypes);
-        }
-
-        Long sizeLimit = getSizeLimit();
-        if (sizeLimit != null && totalSize > sizeLimit) {
-            throw new ValidatorException(
-                    MessageFactory.getFacesMessage(context, SIZE_LIMIT_MESSAGE_ID, FacesMessage.SEVERITY_ERROR,
-                            "*", FileUploadUtils.formatBytes(sizeLimit, LocaleUtils.getCurrentLocale(context))));
+            validateUploadedFile(context, file);
         }
     }
 
-    protected void validateUploadedFile(FacesContext context, UploadedFile uploadedFile, String accept, String allowTypes) {
+    protected void validateUploadedFile(FacesContext context, UploadedFile uploadedFile) {
         PrimeApplicationContext applicationContext = PrimeApplicationContext.getCurrentInstance(context);
 
         Long sizeLimit = getSizeLimit();
@@ -178,10 +134,26 @@ public class FileValidator extends FileValidatorBaseImpl implements ClientValida
                             uploadedFile.getFileName(), FileUploadUtils.formatBytes(sizeLimit, LocaleUtils.getCurrentLocale(context))));
         }
 
-        if (!FileUploadUtils.isValidType(applicationContext, uploadedFile, allowTypes, accept)) {
+        if (Boolean.FALSE.equals(getAllowEmptyFiles()) && uploadedFile.getSize() == 0) {
             throw new ValidatorException(
-                    MessageFactory.getFacesMessage(context, ALLOW_TYPES_MESSAGE_ID, FacesMessage.SEVERITY_ERROR, uploadedFile.getFileName(),
-                            FileUploadUtils.formatAllowTypes(allowTypes)));
+                    MessageFactory.getFacesMessage(context, FILE_EMPTY_MESSAGE_ID, FacesMessage.SEVERITY_ERROR, uploadedFile.getFileName()));
+        }
+
+        String allowExtensions = getAllowExtensions();
+        if (LangUtils.isNotBlank(allowExtensions) && !FileUploadUtils.isValidExtension(uploadedFile, allowExtensions)) {
+            throw invalidType(context, uploadedFile, FileUploadUtils.formatAllowExtensions(allowExtensions));
+        }
+
+        String fileNamePattern = getAllowFileNamePattern();
+        if (LangUtils.isNotBlank(fileNamePattern)
+                && !FileUploadUtils.isValidType(applicationContext, uploadedFile, fileNamePattern, null)) {
+            throw invalidType(context, uploadedFile, fileNamePattern);
+        }
+
+        String allowMediaTypes = getAllowMediaTypes();
+        if (LangUtils.isNotBlank(allowMediaTypes)
+                && !FileUploadUtils.isValidType(applicationContext, uploadedFile, null, allowMediaTypes)) {
+            throw invalidType(context, uploadedFile, allowMediaTypes);
         }
 
         if (Boolean.TRUE.equals(getVirusScan())) {
@@ -193,6 +165,11 @@ public class FileValidator extends FileValidatorBaseImpl implements ClientValida
             }
 
         }
+    }
+
+    private static ValidatorException invalidType(FacesContext context, UploadedFile uploadedFile, String allowed) {
+        return new ValidatorException(
+                MessageFactory.getFacesMessage(context, ALLOW_TYPES_MESSAGE_ID, FacesMessage.SEVERITY_ERROR, uploadedFile.getFileName(), allowed));
     }
 
     @Override
@@ -214,9 +191,18 @@ public class FileValidator extends FileValidatorBaseImpl implements ClientValida
             metadata.put("data-p-sizelimit", sizeLimit);
         }
 
-        String allowTypes = getAllowTypes();
-        if (LangUtils.isNotBlank(allowTypes)) {
-            metadata.put("data-p-allowtypes", allowTypes);
+        if (Boolean.FALSE.equals(getAllowEmptyFiles())) {
+            metadata.put("data-p-allowemptyfiles", "false");
+        }
+
+        String allowExtensions = getAllowExtensions();
+        if (LangUtils.isNotBlank(allowExtensions)) {
+            metadata.put("data-p-allowextensions", FileUploadUtils.formatAllowExtensions(allowExtensions));
+        }
+
+        String fileNamePattern = getAllowFileNamePattern();
+        if (LangUtils.isNotBlank(fileNamePattern)) {
+            metadata.put("data-p-allowfilenamepattern", fileNamePattern);
         }
 
         return metadata;

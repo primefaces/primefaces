@@ -182,6 +182,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "Nombre maximum : {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "Taille de fichier invalide.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Le fichier '{0}' ne doit pas être plus grand que {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Le fichier est vide.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Le fichier '{0}' est vide.",
     },
   });
 }

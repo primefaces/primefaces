@@ -179,6 +179,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Μη έγκυρος τύπος αρχείου: '{0}'. Επιτρεπόμενοι τύποι: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "Μη έγκυρο μέγεθος αρχείου.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Το αρχείο '{0}' δεν πρέπει να είναι μεγαλύτερο από {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Το αρχείο είναι κενό.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Το αρχείο '{0}' είναι κενό.",
       "org.hibernate.validator.constraints.CreditCardNumber.message": "μη έγκυρος αριθμός πιστωτικής κάρτας",
       "org.hibernate.validator.constraints.Currency.message": "μη έγκυρο νόμισμα (πρέπει να είναι ένα από {value})",
       "org.hibernate.validator.constraints.EAN.message": "μη έγκυρο {type} barcode",

@@ -154,6 +154,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Jenis berkas tidak valid: '{0}'. Jenis yang diperbolehkan: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "Ukuran berkas tidak valid.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "File '{0}' tidak boleh lebih besar dari {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Berkas kosong.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Berkas '{0}' kosong.",
       //optional for bean validation integration in client side validation
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "pasti salah",

@@ -175,6 +175,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "Maximálny počet: {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "Neplatná veľkosť súboru.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Súbor '{0}' nesmie byť väčší ako {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Súbor je prázdny.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Súbor '{0}' je prázdny.",
     },
   });
 }

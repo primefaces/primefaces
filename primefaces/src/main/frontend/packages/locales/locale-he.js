@@ -151,6 +151,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "סוג קובץ לא חוקי: '{0}'. סוגים מותרים: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "גודל קובץ לא חוקי.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "הקובץ '{0}' לא יכול להיות גדול מ-{1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "הקובץ ריק.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "הקובץ '{0}' ריק.",
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "חייב להיות שקר",
       "jakarta.validation.constraints.AssertTrue.message": "חייב להיות נכון",

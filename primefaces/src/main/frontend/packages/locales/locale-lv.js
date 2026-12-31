@@ -148,6 +148,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Nederīgs faila tips: '{0}'. Atļautie veidi: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "Nederīgs faila lielums.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Fails '{0}' nedrīkst būt lielāks par {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Fails ir tukšs.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Fails '{0}' ir tukšs.",
       //optional for bean validation integration in client side validation
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "jābūt false.",

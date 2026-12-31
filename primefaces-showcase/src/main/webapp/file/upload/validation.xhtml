@@ -1,0 +1,154 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:ui="jakarta.faces.facelets"
+                xmlns:h="jakarta.faces.html"
+                xmlns:p="primefaces"
+                template="/WEB-INF/template.xhtml">
+
+    <ui:define name="title">
+        FileUpload <span class="subitem">Validation</span>
+    </ui:define>
+
+    <ui:define name="description">
+        <b>p:validateFile</b> validates the files of p:fileUpload. Each attribute is one check, which is active as soon as
+        the attribute is set. Most checks run on the server and, with client side validation, already on the client. It is enabled
+        in this showcase. Every example shows a single attribute, the last one combines them.
+    </ui:define>
+
+    <ui:param name="documentationLink" value="/validators/validateFile"/>
+    <ui:param name="componentLink" value="FileUpload"/>
+    <ui:param name="tagName" value="validateFile"/>
+
+    <ui:define name="implementation">
+
+        <p:growl id="growl" showDetail="true" keepAlive="true"/>
+
+        <div class="card">
+            <h5>allowExtensions</h5>
+
+            <p>Checks the <b>file extension</b> on client and server. Here only <b>png</b>, <b>jpg</b> and <b>jpeg</b> are allowed, the case is ignored.</p>
+
+            <h:form id="allowExtensions" enctype="multipart/form-data">
+                <p:fileUpload id="upload" mode="simple" skinSimple="true" auto="true"
+                              listener="#{fileUploadView.handleFileUpload}"
+                              process="@this" update=":growl">
+                    <p:validateFile allowExtensions="png,jpg,jpeg" />
+                </p:fileUpload>
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h5>allowMediaTypes</h5>
+
+            <p>Checks the <b>content</b> on the server only: the media type is detected with Apache Tika or mime-types. Here all images are allowed.</p>
+
+            <p>Rename a text file to <b>test.png</b> to see the difference: <b>allowExtensions</b> alone accepts it, <b>allowMediaTypes</b> rejects it.</p>
+
+            <h:form id="allowMediaTypes" enctype="multipart/form-data">
+                <p:fileUpload id="upload" mode="simple" skinSimple="true" auto="true"
+                              listener="#{fileUploadView.handleFileUpload}"
+                              process="@this" update=":growl">
+                    <p:validateFile allowMediaTypes="image/*" />
+                </p:fileUpload>
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h5>allowFileNamePattern</h5>
+
+            <p>Checks the <b>file name</b> on client and server with a regular expression, for everything <b>allowExtensions</b> can't express. Here <b>report_2026.csv</b> is allowed, but not <b>test.csv</b>.</p>
+
+            <h:form id="allowFileNamePattern" enctype="multipart/form-data">
+                <p:fileUpload id="upload" mode="simple" skinSimple="true" auto="true"
+                              listener="#{fileUploadView.handleFileUpload}"
+                              process="@this" update=":growl">
+                    <p:validateFile allowFileNamePattern="^report_\d{4}\.csv$" />
+                </p:fileUpload>
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h5>sizeLimit</h5>
+
+            <p>Checks the <b>size of each single file</b> in bytes on client and server. Here a file must not be larger than 100 kB.</p>
+
+            <h:form id="sizeLimit" enctype="multipart/form-data">
+                <p:fileUpload id="upload" mode="simple" skinSimple="true" auto="true"
+                              listener="#{fileUploadView.handleFileUpload}"
+                              process="@this" update=":growl">
+                    <p:validateFile sizeLimit="102400" />
+                </p:fileUpload>
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h5>allowEmptyFiles</h5>
+
+            <p>Empty files (0 bytes) are allowed by default. With <b>false</b>, they are rejected on client and server.</p>
+
+            <h:form id="allowEmptyFiles" enctype="multipart/form-data">
+                <p:fileUpload id="upload" mode="simple" skinSimple="true" auto="true"
+                              listener="#{fileUploadView.handleFileUpload}"
+                              process="@this" update=":growl">
+                    <p:validateFile allowEmptyFiles="false" />
+                </p:fileUpload>
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h5>fileLimit</h5>
+
+            <p>Checks the <b>number of files</b>, in advanced mode on the client only. Here at most 3 files are allowed, if more are selected, the whole selection is rejected.</p>
+
+            <h:form id="fileLimit" enctype="multipart/form-data">
+                <p:fileUpload id="upload" mode="advanced" multiple="true"
+                              listener="#{fileUploadView.handleFileUpload}"
+                              update=":growl">
+                    <p:validateFile fileLimit="3" />
+                </p:fileUpload>
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h5>fileLimitMode</h5>
+
+            <p>With <b>file</b>, the first 3 files of a selection are accepted and only the remaining files are rejected.</p>
+
+            <h:form id="fileLimitMode" enctype="multipart/form-data">
+                <p:fileUpload id="upload" mode="advanced" multiple="true"
+                              listener="#{fileUploadView.handleFileUpload}"
+                              update=":growl">
+                    <p:validateFile fileLimit="3" fileLimitMode="file" />
+                </p:fileUpload>
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h5>accept is not a validation</h5>
+
+            <p><b>accept</b> of p:fileUpload only filters the files in the file dialog of the browser. Users can still select other files, e.g. with "All files" in the dialog, and this example accepts them.</p>
+
+            <h:form id="accept" enctype="multipart/form-data">
+                <p:fileUpload id="upload" mode="simple" skinSimple="true" auto="true" accept=".png,.jpg,.jpeg"
+                              listener="#{fileUploadView.handleFileUpload}"
+                              process="@this" update=":growl" />
+            </h:form>
+        </div>
+
+        <div class="card">
+            <h5>All together</h5>
+
+            <p>All configured checks must pass. For uploads of images, combine at least <b>allowExtensions</b>, <b>allowMediaTypes</b> and <b>sizeLimit</b>, and add <b>accept</b> for a convenient file dialog.</p>
+
+            <h:form id="combined" enctype="multipart/form-data">
+                <p:fileUpload id="upload" mode="simple" skinSimple="true" auto="true" accept=".png,.jpg,.jpeg"
+                              listener="#{fileUploadView.handleFileUpload}"
+                              process="@this" update=":growl">
+                    <p:validateFile allowExtensions="png,jpg,jpeg" allowMediaTypes="image/png,image/jpeg"
+                                    sizeLimit="102400" allowEmptyFiles="false" />
+                </p:fileUpload>
+            </h:form>
+        </div>
+
+    </ui:define>
+
+</ui:composition>

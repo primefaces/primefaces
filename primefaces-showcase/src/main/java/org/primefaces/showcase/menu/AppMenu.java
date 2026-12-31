@@ -466,6 +466,7 @@ public class AppMenu {
         List<MenuItem> uploadMenuItems = new ArrayList<>();
         uploadMenuItems.add(new MenuItem("Simple", "/file/upload/simple"));
         uploadMenuItems.add(new MenuItem("Advanced", "/file/upload/advanced"));
+        uploadMenuItems.add(new MenuItem("Validation", "/file/upload/validation"));
         fileMenuItems.add(new MenuItem("FileUpload", uploadMenuItems));
 
         fileMenuItems.add(new MenuItem("FileDownload", "/file/download"));

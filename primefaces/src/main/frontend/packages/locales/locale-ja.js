@@ -152,6 +152,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "無効なファイル タイプ: '{0}'。許可されるタイプ: '{1}'。",
       "primefaces.FileValidator.SIZE_LIMIT": "ファイル サイズが無効です。",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "ファイル '{0}' は {1} より大きくてはなりません。",
+      "primefaces.FileValidator.FILE_EMPTY": "ファイルが空です。",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "ファイル '{0}' は空です。",
       //optional for bean validation integration in client side validation
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "偽であるに違いない",

@@ -152,6 +152,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Ungültiger Dateityp: '{0}'. Erlaubte Dateitypen: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "Ungültige Dateigröße.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Datei '{0}' darf nicht größer als {1} sein.",
+      "primefaces.FileValidator.FILE_EMPTY": "Datei ist leer.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Datei '{0}' ist leer.",
       "primefaces.inputphone.INVALID": "{0}: Überprüfungsfehler: Wert ist keine gültige Telefonnummer.",
       //optional for bean validation integration in client side validation
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",

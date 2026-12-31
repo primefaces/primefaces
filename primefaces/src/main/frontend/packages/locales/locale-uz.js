@@ -153,6 +153,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Noto'g'ri fayl turi: '{0}'. Ruxsat etilgan turlar: '{1}'.",
       "primefaces.FileValidator.SIZE_LIMIT": "Noto'g'ri fayl o'lchami.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Fayl '{0}' {1} dan katta bo'lmasligi kerak.",
+      "primefaces.FileValidator.FILE_EMPTY": "Fayl bo'sh.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Fayl '{0}' bo'sh.",
       //optional for bean validation integration in client side validation
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{1}: {0}",
       "jakarta.validation.constraints.AssertFalse.message": "noto'g'ri bo'lishi kerak.",

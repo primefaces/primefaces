@@ -168,6 +168,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "Número màxim: {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "Mida del fitxer no vàlida.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "El fitxer '{0}' no ha de ser més gran que {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "El fitxer és buit.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "El fitxer '{0}' és buit.",
     },
   });
 }

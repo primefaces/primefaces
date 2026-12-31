@@ -40,12 +40,12 @@ import static org.junit.jupiter.api.Assertions.*;
 @Tag("SafariExclude")
 class FileUpload013Test extends AbstractFileUploadTest {
     @Test
-    void dynamicAllowTypes(Page page) {
+    void dynamicAllowExtensions(Page page) {
         // Arrange
         FileUpload fileUpload = page.fileupload;
         Messages messages = page.messages;
-        InputText allowTypes = page.allowTypes;
-        assertEquals("", allowTypes.getValue());
+        InputText allowExtensions = page.allowExtensions;
+        assertEquals("", allowExtensions.getValue());
 
         // Act
         File file = locateClientSideFile("file1.csv");
@@ -56,7 +56,7 @@ class FileUpload013Test extends AbstractFileUploadTest {
         assertTrue(messages.isEmpty());
 
         // Act
-        allowTypes.setValue("/(\\.|\\/)(gif)$/");
+        allowExtensions.setValue("gif");
         fileUpload.setValue(file);
         fileUpload.getAdvancedUploadButton().click();
 
@@ -68,8 +68,8 @@ class FileUpload013Test extends AbstractFileUploadTest {
         @FindBy(id = "form:msgs")
         Messages messages;
 
-        @FindBy(id = "form:allowTypes")
-        InputText allowTypes;
+        @FindBy(id = "form:allowExtensions")
+        InputText allowExtensions;
 
         @FindBy(id = "form:fileupload")
         FileUpload fileupload;

@@ -35,7 +35,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.nio.file.spi.FileTypeDetector;
 import java.util.Locale;
-import java.util.stream.Stream;
 
 import jakarta.faces.FacesException;
 import jakarta.faces.application.Application;
@@ -46,18 +45,12 @@ import jakarta.faces.validator.ValidatorException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.Arguments;
-import org.junit.jupiter.params.provider.CsvSource;
-import org.junit.jupiter.params.provider.MethodSource;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -106,40 +99,34 @@ class FileUploadUtilsTest {
                 createFile("test.png", "image/png", inputStream), null, null));
 
         assertTrue(FileUploadUtils.isValidType(appContext,
-                createFile("test.PNG", "image/png", inputStream), "/\\.(gif|png|jpeg|jpg)$/i", null));
+                createFile("test.PNG", "image/png", inputStream), "\\.(gif|png|jpeg|jpg)$", null));
         assertTrue(FileUploadUtils.isValidType(appContext,
-                createFile("test.jpeg", "image/jpeg", inputStream), "/\\.(gif|png|jpeg|jpg)$/i", null));
+                createFile("test.jpeg", "image/jpeg", inputStream), "\\.(gif|png|jpeg|jpg)$", null));
         assertFalse(FileUploadUtils.isValidType(appContext,
-                createFile("test.bmp", "image/bitmap", inputStream), "/\\.(gif|png|jpeg|jpg)$/i", null));
+                createFile("test.bmp", "image/bitmap", inputStream), "\\.(gif|png|jpeg|jpg)$", null));
+    }
+
+    @Test
+    void isValidType_NameWithLineTerminatorOrNull() {
+        assertFalse(FileUploadUtils.isValidType(appContext,
+                createFile("test.png\u2028", "image/png", inputStream), "\\.png$", null));
+        assertFalse(FileUploadUtils.isValidType(appContext,
+                createFile(null, "image/png", inputStream), "\\.png$", null));
     }
 
     @Test
     void isValidType_ClientContentTypeIsIgnored() {
-        String allowTypes = "/(\\.|\\/)(gif|jpeg|jpg|png)$/";
+        String fileNamePattern = "\\.(gif|jpeg|jpg|png)$";
         assertTrue(FileUploadUtils.isValidType(appContext,
-                createFile("test.png", "application/octet-stream", inputStream), allowTypes, null));
+                createFile("test.png", "application/octet-stream", inputStream), fileNamePattern, null));
         assertFalse(FileUploadUtils.isValidType(appContext,
-                createFile("test.xhtml", "image/png", inputStream), allowTypes, null));
+                createFile("test.xhtml", "image/png", inputStream), fileNamePattern, null));
         assertFalse(FileUploadUtils.isValidType(appContext,
-                createFile("test.xhtml", "x.png", inputStream), allowTypes, null));
+                createFile("test.xhtml", "x.png", inputStream), fileNamePattern, null));
         assertFalse(FileUploadUtils.isValidType(appContext,
-                createFile("test.png#.xhtml", "image/png", inputStream), allowTypes, null));
+                createFile("test.png#.xhtml", "image/png", inputStream), fileNamePattern, null));
         assertFalse(FileUploadUtils.isValidType(appContext,
-                createFile("test.png", "image/png", inputStream), "/image/", null));
-    }
-
-    @ParameterizedTest
-    @CsvSource({
-        "test.png, true",
-        "test.PNG, true",
-        "a.b.png, true",
-        "test.png#.xhtml, false",
-        "test.png.xhtml, false",
-        "test.xhtml, false"
-    })
-    void isValidType_ExtensionsOfAccept(String fileName, boolean expected) {
-        assertEquals(expected, FileUploadUtils.isValidType(appContext,
-                createFile(fileName, "image/png", inputStream), FileUploadUtils.extractAllowTypes(".png"), null));
+                createFile("test.png", "image/png", inputStream), "image", null));
     }
 
     @Test
@@ -160,21 +147,11 @@ class FileUploadUtilsTest {
                 createFile("test.png", "image/png", new ByteArrayInputStream(content)), null, "image/*"));
     }
 
-    @ParameterizedTest
-    @ValueSource(strings = {"\\.(gif|png)$", "/\\.(gif|png)$/", "/\\.(gif|png)$/i", "/\\.(gif|png)$/gi"})
-    void isValidType_RegexFormats(String allowTypes) {
-        assertTrue(FileUploadUtils.isValidType(appContext,
-                createFile("test.PNG", "image/png", inputStream), allowTypes, null));
-        assertFalse(FileUploadUtils.isValidType(appContext,
-                createFile("test.png.xhtml", "image/png", inputStream), allowTypes, null));
-    }
-
     @Test
     void isValidTypeContentTypeCheck() throws IOException {
         InputStream tif = new ByteArrayInputStream(new byte[]{0x49, 0x49, 0x2A, 0x00});
         InputStream mp4 = new ByteArrayInputStream(new byte[]{0x00, 0x00, 0x00, 0x00, 0x66, 0x74, 0x79, 0x70, 0x69, 0x73, 0x6F, 0x6D});
         InputStream png = new ByteArrayInputStream(IOUtils.toByteArray(getClass().getClassLoader().getResourceAsStream("test.png")));
-        InputStream bmp = new ByteArrayInputStream(new byte[]{0x42, 0x4D});
         InputStream gif = new ByteArrayInputStream(new byte[]{0x47, 0x49, 0x46, 0x38, 0x39, 0x61});
         InputStream exe = new ByteArrayInputStream(new byte[]{0x4D, 0x5A});
 
@@ -187,11 +164,11 @@ class FileUploadUtilsTest {
                 createFile("test.png", "image/png", png), null, ""));
 
         assertTrue(FileUploadUtils.isValidType(appContext,
-                createFile("test.png", "image/png", png), null, ".png,.bmp"));
+                createFile("test.png", "image/png", png), null, "image/png,image/gif"));
         assertTrue(FileUploadUtils.isValidType(appContext,
-                createFile("test.bmp", "image/bmp", bmp), null, ".png,.bmp"));
+                createFile("test.gif", "image/gif", new ByteArrayInputStream(new byte[]{0x47, 0x49, 0x46, 0x38, 0x39, 0x61})), null, "image/png,image/gif"));
         assertFalse(FileUploadUtils.isValidType(appContext,
-                createFile("test.tif", "image/tif", tif), null, ".png,.bmp"));
+                createFile("test.tif", "image/tif", tif), null, "image/png,image/gif"));
 
         assertFalse(FileUploadUtils.isValidType(appContext,
                 createFile("test.png", "image/png", png), null, "video/*"));
@@ -200,6 +177,10 @@ class FileUploadUtilsTest {
 
         assertFalse(FileUploadUtils.isValidType(appContext,
                 createFile("test.png", "image/png", png), null, "image/tiff"));
+
+        // the case is ignored
+        assertTrue(FileUploadUtils.isValidType(appContext,
+                createFile("test.gif", "image/gif", new ByteArrayInputStream(new byte[]{0x47, 0x49, 0x46, 0x38, 0x39, 0x61})), null, "Image/GIF"));
 
         //Tampered - Apache Tika or Mime Type must be in the classpath for this to work
         assertFalse(FileUploadUtils.isValidType(appContext,
@@ -298,54 +279,6 @@ class FileUploadUtilsTest {
         else {
             assertEquals("Invalid directory, \"invalid\\path*\" is not valid.", ex.getFacesMessage().getDetail());
         }
-    }
-
-    @Test
-    void convertJavaScriptRegex_Normal() {
-        // Arrange
-        String jsRegex = "/(\\.|\\/)(gif|jpeg|jpg|png)$/";
-
-        // Act
-        String result = FileUploadUtils.convertJavaScriptRegex(jsRegex);
-
-        // Assert
-        assertEquals("(\\.|\\/)(gif|jpeg|jpg|png)$", result);
-    }
-
-    @Test
-    void convertJavaScriptRegex_CaseInsensitive() {
-        // Arrange
-        String jsRegex = "/\\.(gif|png|jpeg|jpg)$/i";
-
-        // Act
-        String result = FileUploadUtils.convertJavaScriptRegex(jsRegex);
-
-        // Assert
-        assertEquals("\\.(gif|png|jpeg|jpg)$", result);
-    }
-
-    @Test
-    void convertJavaScriptRegex_Short() {
-        // Arrange
-        String jsRegex = "/x/";
-
-        // Act
-        String result = FileUploadUtils.convertJavaScriptRegex(jsRegex);
-
-        // Assert
-        assertEquals("x", result);
-    }
-
-    @Test
-    void convertJavaScriptRegex_NotRegex() {
-        // Arrange
-        String jsRegex = "x";
-
-        // Act
-        String result = FileUploadUtils.convertJavaScriptRegex(jsRegex);
-
-        // Assert
-        assertEquals("x", result);
     }
 
     @Test
@@ -475,105 +408,6 @@ class FileUploadUtilsTest {
         assertThrows(FacesException.class, () -> FileUploadUtils.requireValidFilename(context, "someFil/eWithUmlautsßöäü.txt"));
         // validate fileName which contains <, which is invalid in a filename
         assertThrows(FacesException.class, () -> FileUploadUtils.requireValidFilename(context, "someFil<eWithUmlautsßöäü.txt"));
-    }
-
-    private static Stream<Arguments> allowTypesTestSource() {
-        return Stream.of(
-                Arguments.of("/(\\.|\\/)(gif|jpeg|jpg|png)$/", ".gif, .jpeg, .jpg, .png"),
-                Arguments.of("/(\\.|\\/)(gif|jpe?g|png)$/", ".gif, .jpe?g, .png"),
-                Arguments.of("/(\\.|\\/)(xls|xlsx)$/", ".xls, .xlsx"),
-                Arguments.of("/(\\.|\\/)(xls|xlsx)$/i", ".xls, .xlsx"),
-                Arguments.of("/(\\.|\\/)(xls)$/", ".xls"),
-                Arguments.of("/(\\.|\\/)(xls)$/i", ".xls"),
-                Arguments.of("/(\\.|\\/)(xls)/", ".xls"),
-                Arguments.of("/.*\\.csv/", ".csv"),
-                Arguments.of("/.*\\.(txt|lnc)/", ".txt, .lnc"),
-                Arguments.of("/.*\\.(xls|xlsx|csv|txt)$/", ".xls, .xlsx, .csv, .txt"),
-                Arguments.of("/.*\\.(zip|xlsx?|csv)/", ".zip, .xlsx?, .csv"),
-                Arguments.of(null, null),
-                Arguments.of("//", "//"),
-                Arguments.of("/.*/", "/.*/"),
-                Arguments.of("", ""),
-                Arguments.of("/(?i)(.*file.*)\\.(xml)/", "/(?i)(.*file.*)\\.(xml)/"),
-                Arguments.of("/[A-Za-z0-9]{2}E[0-9]+\\.[Zz][Ii][Pp]/", "/[A-Za-z0-9]{2}E[0-9]+\\.[Zz][Ii][Pp]/"),
-                Arguments.of("/localizationsImport_[0-9]{1,2}\\.[0-9]{1,2}\\.[0-9]{4}_[0-9]{1,2}\\.[0-9]{1,2}\\.[0-9]{4}\\.zip/",
-                        "/localizationsImport_[0-9]{1,2}\\.[0-9]{1,2}\\.[0-9]{4}_[0-9]{1,2}\\.[0-9]{1,2}\\.[0-9]{4}\\.zip/")
-        );
-    }
-
-    @ParameterizedTest
-    @MethodSource("allowTypesTestSource")
-    void allowTypes(String input, String expected) {
-        assertEquals(expected, FileUploadUtils.formatAllowTypes(input));
-    }
-
-    @Test
-    void extractAllowTypes_Null() {
-        String result = FileUploadUtils.extractAllowTypes(null);
-        assertNull(result);
-    }
-
-    @Test
-    void extractAllowTypes_Whitespace() {
-        String result = FileUploadUtils.extractAllowTypes("   ");
-        assertNull(result);
-    }
-
-    @Test
-    void extractAllowTypes_Single() {
-        String result = FileUploadUtils.extractAllowTypes(".pdf");
-        assertEquals("/.*\\.(pdf)$/", result);
-    }
-
-    @Test
-    void extractAllowTypes_Multiple() {
-        String result = FileUploadUtils.extractAllowTypes(".pdf,.doc,.txt");
-        assertEquals("/.*\\.(pdf|doc|txt)$/", result);
-    }
-
-    @Test
-    void extractAllowTypes_Mixed() {
-        String result = FileUploadUtils.extractAllowTypes("image/*,.jpg,.png,text/plain,.doc");
-        assertEquals("/.*\\.(jpg|png|doc)$/", result);
-    }
-
-    @Test
-    void extractAllowTypes_OnlyMimeTypes() {
-        String result = FileUploadUtils.extractAllowTypes("image/*,text/plain,application/json");
-        assertNull(result);
-    }
-
-    @ParameterizedTest
-    @ValueSource(strings = {
-        ".pdf-backup",
-        ".doc@old",
-        ".txt#new",
-        ".file.ext",
-        ".doc with spaces",
-        ".verylongextensionname",
-        ".123456789012345",
-        ".",
-        ".  ",
-        ".doc-",
-        ".pdf+",
-        ".txt*"
-    })
-    void extractAllowTypes_Invalid(String extension) {
-        String result = FileUploadUtils.extractAllowTypes(extension);
-        assertNull(result);
-    }
-
-    @ParameterizedTest
-    @CsvSource({
-        "'.pdf,.doc', '/.*\\.(pdf|doc)$/'",
-        "'.jpg,.png,.gif', '/.*\\.(jpg|png|gif)$/'",
-        "'.txt,.pdf,.doc,.xlsx', '/.*\\.(txt|pdf|doc|xlsx)$/'",
-        "'.a,.b,.c', '/.*\\.(a|b|c)$/'",
-        "'.mp3,.mp4,.avi', '/.*\\.(mp3|mp4|avi)$/'"
-    })
-    void extractAllowTypes_Regex(String input, String expectedOutput) {
-        String result = FileUploadUtils.extractAllowTypes(input);
-        assertEquals(expectedOutput, result);
     }
 
 }

@@ -24,6 +24,8 @@ primefaces.FileValidator.FILE_LIMIT = Maximum number of files exceeded.
 primefaces.FileValidator.FILE_LIMIT_detail = Maximum number: {0}.
 primefaces.FileValidator.SIZE_LIMIT = Invalid file size.
 primefaces.FileValidator.SIZE_LIMIT_detail = File ''{0}'' must not be larger than {1}.
+primefaces.FileValidator.FILE_EMPTY = File is empty.
+primefaces.FileValidator.FILE_EMPTY_detail = File ''{0}'' is empty.
 primefaces.datepicker.DATE_INVALID_RANGE_MESSAGE_ID = {0}: Validation Error: Start date is greater than the end date.
 primefaces.datepicker.INVALID = {0}: Validation Error: Value is not valid.
 primefaces.datepicker.MAX_DATE = {0}: Validation Error: Value must be {2} or before.
@@ -308,6 +310,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.ALLOW_TYPES_detail": "Invalid file type: '{0}'. Allowed types: ''{1}''.",
       "primefaces.FileValidator.SIZE_LIMIT": "Invalid file size.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "File '{0}' must not be larger than {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "File is empty.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "File '{0}' is empty.",
       //optional for bean validation integration in client side validation
       "jakarta.faces.validator.BeanValidator.MESSAGE": "{0}",
       "jakarta.validation.constraints.AssertFalse.message": "must be false.",

@@ -178,6 +178,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "最大数量：{0}。",
       "primefaces.FileValidator.SIZE_LIMIT": "文件大小无效。",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "文件“{0}”不得大于 {1}。",
+      "primefaces.FileValidator.FILE_EMPTY": "文件为空。",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "文件“{0}”为空。",
     },
   });
   PrimeFaces.locales["zh_CN"] = PrimeFaces.locales["zh"];

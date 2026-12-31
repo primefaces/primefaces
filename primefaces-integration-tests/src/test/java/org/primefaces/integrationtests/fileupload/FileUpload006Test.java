@@ -211,7 +211,7 @@ class FileUpload006Test extends AbstractFileUploadTest {
 
     @Test
     @Order(7)
-    void advancedMultipleUploadAllowTypes(Page page) {
+    void advancedMultipleUploadAllowExtensions(Page page) {
         // Arrange
         FileUpload fileUpload = page.fileupload;
         assertEquals("", fileUpload.getValue());
@@ -261,7 +261,7 @@ class FileUpload006Test extends AbstractFileUploadTest {
         assertFalse(cfg.getBoolean("dnd"));
         assertEquals(4, Integer.parseInt(fileUpload.getInput().getAttribute("data-p-filelimit")));
         assertEquals(100, Long.parseLong(fileUpload.getInput().getAttribute("data-p-sizelimit")));
-        assertEquals("/(\\.|\\/)(csv)$/", fileUpload.getInput().getAttribute("data-p-allowtypes"));
+        assertEquals(".csv", fileUpload.getInput().getAttribute("data-p-allowextensions"));
         assertNotNull(fileUpload.getInput().getAttribute("multiple"));
     }
 

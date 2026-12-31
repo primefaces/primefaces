@@ -175,6 +175,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "Enimmäismäärä: {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "Virheellinen tiedostokoko.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Tiedosto &#39;{0}&#39; ei saa olla suurempi kuin {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Tiedosto on tyhjä.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Tiedosto '{0}' on tyhjä.",
     },
   });
 }

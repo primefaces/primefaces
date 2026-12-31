@@ -18,7 +18,7 @@
                           listener="#{fileUploadHandler.handleFileUpload}"
                           mode="advanced" dragDrop="false" multiple="true" sequential="true"
                           oncomplete="if ( !PF('fileUpload').files.length ) updateUploadedFiles();">
-                <p:validateFile fileLimit="4" sizeLimit="100" virusScan="true" allowTypes="/(\.|\/)(csv)$/" />
+                <p:validateFile fileLimit="4" sizeLimit="100" virusScan="true" allowExtensions="csv" />
             </p:fileUpload>
 
             <p:dataTable id="uploadedfiles" var="file" value="#{fileUploadView.uploadedFiles}">

@@ -176,6 +176,8 @@ if (window.PrimeFaces) {
       "primefaces.FileValidator.FILE_LIMIT_detail": "Maksimalt antal: {0}.",
       "primefaces.FileValidator.SIZE_LIMIT": "Ugyldig filstørrelse.",
       "primefaces.FileValidator.SIZE_LIMIT_detail": "Fil '{0}' må ikke være større end {1}.",
+      "primefaces.FileValidator.FILE_EMPTY": "Filen er tom.",
+      "primefaces.FileValidator.FILE_EMPTY_detail": "Filen '{0}' er tom.",
     },
   });
 
