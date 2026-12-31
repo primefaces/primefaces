@@ -573,6 +573,10 @@ export class FileUpload<Cfg extends FileUploadCfg = FileUploadCfg> extends Prime
                 if ($this.cfg.onerror) {
                     $this.cfg.onerror.call($this, data.jqXHR, data.textStatus, data.jqXHR.pfArgs ?? {});
                 }
+                if ($this.cfg.global) {
+                    const xhr = data.jqXHR as PrimeFaces.ajax.pfXHR | undefined;
+                    $(document).trigger('pfAjaxError', [xhr, xhr?.pfSettings ?? this, data.errorThrown]);
+                }
             },
             progress: function(e, data) {
                 if(window.FormData) {
