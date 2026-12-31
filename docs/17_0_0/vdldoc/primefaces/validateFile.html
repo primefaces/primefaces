@@ -104,43 +104,49 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr id="allowMediaTypes" class="rowColor">
+                        <tr id="allowEmptyFiles" class="rowColor">
+                            <td class="colFirst"><a href="#allowEmptyFiles"><code>allowEmptyFiles</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.Boolean</code>)
+                    </td><td class="colLast">Whether empty files (0 bytes) are allowed.Default is true.</td>
+                        </tr>
+                        <tr id="allowExtensions" class="altColor">
+                            <td class="colFirst"><a href="#allowExtensions"><code>allowExtensions</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Comma-separated list of allowed file extensions, e.g., png,jpg,jpeg. Case-insensitive.</td>
+                        </tr>
+                        <tr id="allowFileNamePattern" class="rowColor">
+                            <td class="colFirst"><a href="#allowFileNamePattern"><code>allowFileNamePattern</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Regular expression for accepted file names, for everything allowExtensions can't express, e.g., ^report_.*\.csv$. The case is ignored.</td>
+                        </tr>
+                        <tr id="allowMediaTypes" class="altColor">
                             <td class="colFirst"><a href="#allowMediaTypes"><code>allowMediaTypes</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
-                    </td><td class="colLast">Comma-separated list of allowed media types for content type validation. When specified, this takes precedence over the accept attribute for content type validation. Example: "application/pdf,image/jpeg,image/png,text/plain"</td>
+                    </td><td class="colLast">Comma-separated list of allowed media types, e.g., image/*,application/pdf. Compared with the media type the server detects by the content of the file. File extensions are not supported, use allowExtensions instead.</td>
                         </tr>
-                        <tr id="allowTypes" class="altColor">
-                            <td class="colFirst"><a href="#allowTypes"><code>allowTypes</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
-                                <br>
-                                (<i>must evaluate to </i><code>java.lang.String</code>)
-                    </td><td class="colLast">Regular expression for accepted file names, e.g., /(\.|\/)(gif|jpeg|jpg|png)$/</td>
-                        </tr>
-                        <tr id="contentType" class="rowColor">
-                            <td class="colFirst"><a href="#contentType"><code>contentType</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
-                                <br>
-                                (<i>must evaluate to </i><code>java.lang.Boolean</code>)
-                    </td><td class="colLast">Wheter the content type should be validated based on the accept attribute of the attached component.</td>
-                        </tr>
-                        <tr id="fileLimit" class="altColor">
+                        <tr id="fileLimit" class="rowColor">
                             <td class="colFirst"><a href="#fileLimit"><code>fileLimit</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Integer</code>)
                     </td><td class="colLast">Maximum number of files to be uploaded.</td>
                         </tr>
-                        <tr id="fileLimitMode" class="rowColor">
+                        <tr id="fileLimitMode" class="altColor">
                             <td class="colFirst"><a href="#fileLimitMode"><code>fileLimitMode</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">What happens if a selection exceeds the fileLimit (advanced mode only): "selection" rejects the whole selection, "file" accepts files until the limit is reached and rejects the rest.Default is selection.</td>
                         </tr>
-                        <tr id="sizeLimit" class="altColor">
+                        <tr id="sizeLimit" class="rowColor">
                             <td class="colFirst"><a href="#sizeLimit"><code>sizeLimit</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Long</code>)
-                    </td><td class="colLast">Individual file size limit in bytes.Default is unlimited.</td>
+                    </td><td class="colLast">Size limit of each single file in bytes.Default is unlimited.</td>
                         </tr>
-                        <tr id="virusScan" class="rowColor">
+                        <tr id="virusScan" class="altColor">
                             <td class="colFirst"><a href="#virusScan"><code>virusScan</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
