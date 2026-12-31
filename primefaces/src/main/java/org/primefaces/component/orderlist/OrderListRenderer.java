@@ -50,6 +50,10 @@ public class OrderListRenderer extends CoreRenderer<OrderList> {
 
     @Override
     public void decode(FacesContext context, OrderList component) {
+        if (component.isDisabled()) {
+            return;
+        }
+
         Map<String, String[]> params = context.getExternalContext().getRequestParameterValuesMap();
 
         String[] values = params.get(component.getClientId(context) + "_values");
