@@ -65,7 +65,8 @@ public class DataTable051 implements Serializable {
                 CountryJpaEntity.class, CountryJpaEntity::getId);
     }
 
-    static void seedData(CountryJpaService countryJpaService) {
+    // synchronized: DataTable051 and DataTable061Lazy share the table and may be initialized concurrently
+    static synchronized void seedData(CountryJpaService countryJpaService) {
         if (countryJpaService.isInitialized()) {
             return;
         }
