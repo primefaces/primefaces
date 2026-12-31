@@ -45,6 +45,10 @@ public class OrderListRenderer extends CoreRenderer {
     @Override
     public void decode(FacesContext context, UIComponent component) {
         OrderList pickList = (OrderList) component;
+        if (pickList.isDisabled()) {
+            return;
+        }
+
         Map<String, String[]> params = context.getExternalContext().getRequestParameterValuesMap();
 
         String[] values = params.get(pickList.getClientId(context) + "_values");
