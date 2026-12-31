@@ -154,6 +154,30 @@ public class WebDriverHooks {
 
 > `@Before` and `@After` must be imported from `io.cucumber.java`, not from JUnit.
 
+### Only for UI Scenarios
+
+If the project also contains scenarios without a UI, e.g. for a REST API, opening a browser for them only costs time.
+Restrict both hooks to a tag:
+
+```java
+@Before("@UI")
+public void openBrowser() {
+    // ...
+}
+
+@After("@UI")
+public void closeBrowser(Scenario scenario) {
+    // ...
+}
+```
+
+Then add the tag to each feature or scenario which needs the browser:
+
+```gherkin
+@UI
+Feature: Ajax validation
+```
+
 ## Feature
 
 The scenarios are written in `src/test/resources/com/example/validation.feature`. They describe what the user does and sees,
