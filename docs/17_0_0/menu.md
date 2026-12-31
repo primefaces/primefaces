@@ -58,6 +58,11 @@
 
   - [ValidateFile](/validators/validateFile.md)
 
+- Testing
+
+  - [PrimeSelenium](/testing/primeselenium.md)
+  - [Cucumber](/testing/cucumber.md)
+
 - Components
 
   - [AccordionPanel](/components/accordionpanel.md)
