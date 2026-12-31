@@ -2,7 +2,7 @@ import { expressions } from "./core.expressions.js";
 import { core } from "./core.js";
 import { utils } from "./core.utils.js";
 import type { BaseComponent } from "./core.component.js";
-import { ajax } from "./core.ajax.js";
+import { ajax, pageUnloading, resetPageUnloading } from "./core.ajax.js";
 
 import { AjaxExceptionHandler } from "../ajaxexceptionhandler/ajaxexceptionhandler.js";
 
@@ -301,6 +301,55 @@ export class AjaxUtils {
                 utils.cleanseDomElement(removedContent);
             }
         }
+    }
+
+    /**
+     * Must be called before a request is sent whose failure is handled via {@link handleRequestError}: errors of the new
+     * request must be handled, even when the browser announced before that the page might be left (e.g. a file download).
+     */
+    prepareRequest(): void {
+        resetPageUnloading();
+    }
+
+    /**
+     * Handles a failed request (e.g. HTTP error, timeout or network failure): calls the given `onerror` callback and
+     * triggers the global `pfAjaxError` event, also for requests with `global="false"` (#3164). Aborted requests and
+     * requests cancelled by leaving the page are ignored; an unauthorized request (401) with a `Location` header is redirected.
+     * @param xhr The failed XHR request, if it was created at all.
+     * @param settings The settings of the request.
+     * @param status Text status of the request.
+     * @param errorThrown The error of the request.
+     * @param onerror Calls the `onerror` callbacks of the source of the request.
+     */
+    handleRequestError(
+        xhr: PrimeFaces.ajax.pfXHR | null | undefined,
+        settings: PrimeFaces.ajax.PrimeFacesSettings | undefined,
+        status: string | undefined,
+        errorThrown: unknown,
+        onerror: () => void,
+    ): void {
+        // Navigation / tab close cancels requests; do not surface as real errors.
+        // Rely on pageUnloading, not jqXHR.status === 0 alone (0 is also used for CORS/network failures).
+        if (pageUnloading || status === "abort") {
+            core.debug('Page unloaded or aborted.');
+            return;
+        }
+
+        const location = xhr?.getResponseHeader("Location");
+        if (xhr?.status === 401 && location) {
+            core.debug('Unauthorized status received. Redirecting to ' + location);
+            // There are subtle differences between
+            // window.location = "..." and window.location.href = "..."
+            // https://github.com/microsoft/TypeScript/issues/48949
+            (window as Window).location = location;
+            return;
+        }
+
+        onerror();
+
+        $(document).trigger('pfAjaxError', [xhr, settings, errorThrown]);
+
+        core.error('Request return with error:' + status + '.');
     }
 
     /**

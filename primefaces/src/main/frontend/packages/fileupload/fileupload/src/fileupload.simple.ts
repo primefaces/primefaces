@@ -374,29 +374,15 @@ export class SimpleFileUpload<Cfg extends SimpleFileUploadCfg = SimpleFileUpload
             }
         };
 
+        PrimeFaces.ajax.Utils.prepareRequest();
+
         const jqXhr = $.ajax(xhrOptions)
             .fail(function(this: PrimeFaces.ajax.PrimeFacesSettings, xhr, status, errorThrown) {
-                // like the core: an aborted request is not an error
-                if (status === "abort") {
-                    return;
-                }
-
-                var location = xhr.getResponseHeader("Location");
-                if (xhr.status === 401 && location) {
-                    PrimeFaces.debug('Unauthorized status received. Redirecting to ' + location);
-                    // There are subtle differences between
-                    // window.location = "..." and window.location.href = "..."
-                    // https://github.com/microsoft/TypeScript/issues/48949
-                    (window as Window).location = location;
-                    return;
-                }
-                if($this.cfg.onerror) {
-                    $this.cfg.onerror.call(this, xhr, status, errorThrown);
-                }
-
-                $(document).trigger('pfAjaxError', [xhr, this, errorThrown]);
-
-                PrimeFaces.error('Request return with error:' + status + '.');
+                PrimeFaces.ajax.Utils.handleRequestError(xhr, this, status, errorThrown, () => {
+                    if($this.cfg.onerror) {
+                        $this.cfg.onerror.call(this, xhr, status, errorThrown);
+                    }
+                });
             })
             .done(function(this: PrimeFaces.ajax.PrimeFacesSettings, data, status, xhr: PrimeFaces.ajax.pfXHR) {
                 PrimeFaces.debug('Response received successfully.');

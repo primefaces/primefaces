@@ -1,7 +1,7 @@
 import { csp } from "./core.csp.js";
 import { expressions } from "./core.expressions.js";
 import { core } from "./core.js";
-import { ajax, pageUnloading, resetPageUnloading } from "./core.ajax.js";
+import { ajax } from "./core.ajax.js";
 
 /**
  * The class containing low-level functionality related to sending AJAX requests.
@@ -405,7 +405,7 @@ export class AjaxRequest {
             xhrOptions['timeout'] = cfg.timeout;
         }
 
-        resetPageUnloading();
+        ajax.Utils.prepareRequest();
 
         const jqXhr = $.ajax(xhrOptions)
             .fail(function(this: PrimeFaces.ajax.PrimeFacesSettings, xhr, status, errorThrown) {
@@ -413,32 +413,14 @@ export class AjaxRequest {
                     cfg.promise.reject({ jqXHR: xhr, textStatus: status, errorThrown: errorThrown });
                 }
 
-                // Navigation / tab close cancels requests; do not surface as real errors.
-                // Rely on pageUnloading, not jqXHR.status === 0 alone (0 is also used for CORS/network failures).
-                if (pageUnloading || status === "abort") {
-                    core.debug('Page unloaded or aborted.');
-                    return;
-                }
-
-                const location = xhr.getResponseHeader("Location");
-                if (xhr.status === 401 && location) {
-                    core.debug('Unauthorized status received. Redirecting to ' + location);
-                    // There are subtle differences between
-                    // window.location = "..." and window.location.href = "..."
-                    // https://github.com/microsoft/TypeScript/issues/48949
-                    (window as Window).location = location;
-                    return;
-                }
-                if (cfg.onerror) {
-                    cfg.onerror.call(this, xhr, status, errorThrown);
-                }
-                if (cfg.ext && cfg.ext.onerror) {
-                    cfg.ext.onerror.call(this, xhr, status, errorThrown);
-                }
-
-                $(document).trigger('pfAjaxError', [xhr, this, errorThrown]);
-
-                core.error('Request return with error:' + status + '.');
+                ajax.Utils.handleRequestError(xhr, this, status, errorThrown, () => {
+                    if (cfg.onerror) {
+                        cfg.onerror.call(this, xhr, status, errorThrown);
+                    }
+                    if (cfg.ext && cfg.ext.onerror) {
+                        cfg.ext.onerror.call(this, xhr, status, errorThrown);
+                    }
+                });
             })
             .done(function(this: PrimeFaces.ajax.PrimeFacesSettings, data, status, xhr: PrimeFaces.ajax.pfXHR) {
                 core.debug('Response received successfully.');

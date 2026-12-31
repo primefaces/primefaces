@@ -413,6 +413,8 @@ export class FileUpload<Cfg extends FileUploadCfg = FileUploadCfg> extends Prime
             source: this.getId(),
             formData: () => this.createPostData(),
             beforeSend: function(xhr: PrimeFaces.ajax.pfXHR, settings) {
+                PrimeFaces.ajax.Utils.prepareRequest();
+
                 xhr.setRequestHeader('Faces-Request', 'partial/ajax');
                 xhr.pfSettings = settings as PrimeFaces.ajax.PrimeFacesSettings;
                 xhr.pfArgs = {}; // default should be an empty object
@@ -604,9 +606,12 @@ export class FileUpload<Cfg extends FileUploadCfg = FileUploadCfg> extends Prime
                     data.context.removeData('retries');
                 }
 
-                if ($this.cfg.onerror) {
-                    $this.cfg.onerror.call($this, data.jqXHR, data.textStatus, String(data.errorThrown));
-                }
+                const xhr = data.jqXHR as PrimeFaces.ajax.pfXHR | undefined;
+                PrimeFaces.ajax.Utils.handleRequestError(xhr, xhr?.pfSettings, data.textStatus, data.errorThrown, () => {
+                    if ($this.cfg.onerror) {
+                        $this.cfg.onerror.call($this, data.jqXHR, data.textStatus, String(data.errorThrown));
+                    }
+                });
             },
             progress: function(e, data) {
                 if(window.FormData) {

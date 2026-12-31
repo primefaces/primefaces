@@ -92,6 +92,7 @@ PrimeFaces.ajax.Queue.abortAll()
 ## Lifecycle events
 
 It's possible to catch the events of the AJAX lifecycle via jQuery, but only when `global` is set to `true`.
+`pfAjaxError` is the exception: it is always triggered, so errors of requests with `global="false"` can be handled, too.
 
 ```js
 $(document).on('pfAjaxComplete', function() {
