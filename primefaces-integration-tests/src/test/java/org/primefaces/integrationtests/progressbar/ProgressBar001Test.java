@@ -105,8 +105,8 @@ class ProgressBar001Test extends AbstractPrimePageTest {
         // Act
         progressBar.start();
         progressBar.waitUntilComplete();
-        // the responses of the overlapping polls arrive after the complete event
-        PrimeSelenium.waitAjax().until(PrimeExpectedConditions.script("return jQuery.active === 0;"));
+        // the responses of the overlapping polls may arrive after the complete event
+        PrimeSelenium.waitAjax().until(PrimeExpectedConditions.ajaxRequestsComplete());
 
         // Assert
         assertEquals("1", page.slowCompleted.getText());

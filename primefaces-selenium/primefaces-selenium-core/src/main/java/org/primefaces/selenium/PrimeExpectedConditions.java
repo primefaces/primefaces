@@ -65,6 +65,17 @@ public final class PrimeExpectedConditions {
         return script("return (!window.PrimeFaces || PrimeFaces.ajax.Queue.isEmpty());");
     }
 
+    /**
+     * No AJAX request is queued or running. In contrast to {@link #ajaxQueueEmpty()} this includes requests with {@code async="true"},
+     * which are sent without the queue, like the polls of {@code p:progressBar}.
+     *
+     * @return the condition
+     */
+    public static ExpectedCondition<Boolean> ajaxRequestsComplete() {
+        return script("return (!window.PrimeFaces || (PrimeFaces.ajax.Queue.isEmpty()"
+                    + " && PrimeFaces.ajax.Queue.xhrs.every(function(xhr) { return xhr.readyState === 4; })));");
+    }
+
     public static ExpectedCondition<Boolean> elementToBeClickable(WebElement element) {
         return ExpectedConditions.and(ExpectedConditions.elementToBeClickable(element));
     }
