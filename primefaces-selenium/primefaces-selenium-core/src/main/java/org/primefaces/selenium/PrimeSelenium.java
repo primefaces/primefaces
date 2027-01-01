@@ -189,15 +189,6 @@ public final class PrimeSelenium {
         if (baseLocation == null) {
             baseLocation = getBaseUrl();
         }
-        if (baseLocation == null) {
-            DeploymentAdapter deploymentAdapter = ConfigProvider.getInstance().getDeploymentAdapter();
-            String message = "Cannot determine base url. Please either configure " + ConfigProvider.DEPLOYMENT_BASEURL + " or " +
-                    (deploymentAdapter != null ?
-                            ("implement " + deploymentAdapter.getClass().getCanonicalName() + "#getBaseUrl") :
-                            "register a DeploymentAdapter in META-INF/services") +
-                    " or implement " + page.getClass().getCanonicalName() + "#getBaseLocation";
-            throw new RuntimeException(message);
-        }
         return baseLocation + page.getLocation();
     }
 
@@ -208,24 +199,25 @@ public final class PrimeSelenium {
      * @return the full URL
      */
     public static String getUrl(String url) {
-        String baseUrl = getBaseUrl();
-        if (baseUrl == null) {
-            DeploymentAdapter deploymentAdapter = ConfigProvider.getInstance().getDeploymentAdapter();
-            String message = "Cannot determine base url. Please either configure " + ConfigProvider.DEPLOYMENT_BASEURL + " or " +
-                    (deploymentAdapter != null ?
-                            ("implement " + deploymentAdapter.getClass().getCanonicalName() + "#getBaseUrl") :
-                            "register a DeploymentAdapter in META-INF/services");
-            throw new RuntimeException(message);
-        }
-        return baseUrl + url;
+        return getBaseUrl() + url;
     }
 
+    /**
+     * Gets the base URL of the application, which is configured or comes from the {@link DeploymentAdapter}.
+     *
+     * @return the base URL
+     * @throws IllegalStateException if there is none
+     */
     public static String getBaseUrl() {
-        DeploymentAdapter deploymentAdapter = ConfigProvider.getInstance().getDeploymentAdapter();
-        if (deploymentAdapter != null) {
-            return deploymentAdapter.getBaseUrl();
+        ConfigProvider config = ConfigProvider.getInstance();
+        DeploymentAdapter deploymentAdapter = config.getDeploymentAdapter();
+        String baseUrl = deploymentAdapter == null ? config.getDeploymentBaseUrl() : deploymentAdapter.getBaseUrl();
+        if (baseUrl == null) {
+            throw new IllegalStateException("Cannot determine the base URL. Please either configure " + ConfigProvider.DEPLOYMENT_BASEURL
+                    + ", register a DeploymentAdapter in META-INF/services/" + DeploymentAdapter.class.getName()
+                    + " or override AbstractPrimePage#getBaseLocation");
         }
-        return ConfigProvider.getInstance().getDeploymentBaseUrl();
+        return baseUrl;
     }
 
     /**

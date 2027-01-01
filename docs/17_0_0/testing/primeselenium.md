@@ -276,12 +276,14 @@ Always use the returned driver, in the `WebDriverProvider` too: the listeners ar
 ## Configuration
 
 All properties of the `config.properties`. Each one can be overridden by a system property or an environment variable with the same name.
-Either `deployment.baseUrl` or a [`DeploymentAdapter`](#starting-the-application) is required.
+
+The file is optional. `deployment.baseUrl` or a [`DeploymentAdapter`](#starting-the-application) is only required if PrimeSelenium opens the pages, with
+`PrimeSelenium.goTo()` or as a parameter of the test method. Components and page fragments work without it, e.g. if your test framework opens the pages.
 
 | Property | Default | Description |
 | --- | --- | --- |
 | `deployment.baseUrl` | | Base URL of a running application. |
-| `webdriver.browser` | | `chrome`, `firefox` or `safari`. Required unless an own [`WebDriverFactory`](#driver) is used. |
+| `webdriver.browser` | | `chrome`, `firefox` or `safari`. Required to start the browser with PrimeSelenium, unless an own [`WebDriverFactory`](#driver) is used. |
 | `webdriver.headless` | `false` | Runs the browser without a window. Not supported by Safari. |
 | `webdriver.version` | matches the browser | Version of the driver to download. |
 | `webdriver.logLevel` | `WARNING` | Log level of the browser: `ALL`, `FINEST`, `FINER`, `FINE`, `INFO`, `WARNING`, `SEVERE` or `OFF`. |

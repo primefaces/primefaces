@@ -97,9 +97,9 @@ Driven by `config.properties` on the test classpath at `/primefaces-selenium/con
 (read once by the singleton `ConfigProvider`). Every property can be overridden by a matching JVM
 system property or environment variable, and values may use `${ENV_VAR}` placeholder syntax.
 
-You **must** provide either `deployment.baseUrl` (remote app) or a registered
-`DeploymentAdapter` (starts/stops a local container, not used if there is a `deployment.baseUrl`) — otherwise `ConfigProvider`
-throws at startup.
+The file is optional. `deployment.baseUrl` (remote app) or a registered `DeploymentAdapter` (starts/stops a local
+container, not used if there is a `deployment.baseUrl`) is only needed by `PrimeSelenium.getBaseUrl()`, which is used by
+`goTo` and `getUrl` and throws if there is none.
 
 | Property | Default | Purpose |
 |---|---|---|

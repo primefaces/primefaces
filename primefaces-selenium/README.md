@@ -35,6 +35,7 @@ PrimeFaces-Selenium comes with the right Selenium version as transitive dependen
 
 PrimeFaces-Selenium provides a hook-in to either startup a local server (`DeploymentAdapter`), or use a remote address (`deployment.baseUrl`).
 The properties are configured in `/src/test/resources/primefaces-selenium/config.properties`, the `DeploymentAdapter` is registered in `META-INF/services`.
+Neither of them is required if PrimeFaces-Selenium does not open the pages, e.g. if only the components are used.
 
 ### Remote Address
 

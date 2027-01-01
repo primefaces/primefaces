@@ -72,81 +72,79 @@ public class ConfigProvider {
     public ConfigProvider() {
         try {
             InputStream config = getClass().getResourceAsStream("/primefaces-selenium/config.properties");
+            Properties properties = new Properties();
             if (config != null) {
-                Properties properties = new Properties();
                 properties.load(config);
+            }
 
-                String timeoutGui = getAndResolveProperty(properties, "timeout.gui");
-                if (timeoutGui != null && !timeoutGui.trim().isEmpty()) {
-                    this.timeoutGui = Integer.parseInt(timeoutGui);
-                }
+            String timeoutGui = getAndResolveProperty(properties, "timeout.gui");
+            if (timeoutGui != null && !timeoutGui.trim().isEmpty()) {
+                this.timeoutGui = Integer.parseInt(timeoutGui);
+            }
 
-                String timeoutAjax = getAndResolveProperty(properties, "timeout.ajax");
-                if (timeoutAjax != null && !timeoutAjax.trim().isEmpty()) {
-                    this.timeoutAjax = Integer.parseInt(timeoutAjax);
-                }
+            String timeoutAjax = getAndResolveProperty(properties, "timeout.ajax");
+            if (timeoutAjax != null && !timeoutAjax.trim().isEmpty()) {
+                this.timeoutAjax = Integer.parseInt(timeoutAjax);
+            }
 
-                String timeoutHttp = getAndResolveProperty(properties, "timeout.http");
-                if (timeoutHttp != null && !timeoutHttp.trim().isEmpty()) {
-                    this.timeoutHttp = Integer.parseInt(timeoutHttp);
-                }
+            String timeoutHttp = getAndResolveProperty(properties, "timeout.http");
+            if (timeoutHttp != null && !timeoutHttp.trim().isEmpty()) {
+                this.timeoutHttp = Integer.parseInt(timeoutHttp);
+            }
 
-                String timeoutDocumentLoad = getAndResolveProperty(properties, "timeout.documentLoad");
-                if (timeoutDocumentLoad != null && !timeoutDocumentLoad.trim().isEmpty()) {
-                    this.timeoutDocumentLoad = Integer.parseInt(timeoutDocumentLoad);
-                }
+            String timeoutDocumentLoad = getAndResolveProperty(properties, "timeout.documentLoad");
+            if (timeoutDocumentLoad != null && !timeoutDocumentLoad.trim().isEmpty()) {
+                this.timeoutDocumentLoad = Integer.parseInt(timeoutDocumentLoad);
+            }
 
-                String timeoutFileUpload = getAndResolveProperty(properties, "timeout.fileUpload");
-                if (timeoutFileUpload != null && !timeoutFileUpload.trim().isEmpty()) {
-                    this.timeoutFileUpload = Integer.parseInt(timeoutFileUpload);
-                }
+            String timeoutFileUpload = getAndResolveProperty(properties, "timeout.fileUpload");
+            if (timeoutFileUpload != null && !timeoutFileUpload.trim().isEmpty()) {
+                this.timeoutFileUpload = Integer.parseInt(timeoutFileUpload);
+            }
 
-                String disableAnimations = getAndResolveProperty(properties, "disableAnimations");
-                if (disableAnimations != null && !disableAnimations.trim().isEmpty()) {
-                    this.disableAnimations = Boolean.parseBoolean(disableAnimations);
-                }
+            String disableAnimations = getAndResolveProperty(properties, "disableAnimations");
+            if (disableAnimations != null && !disableAnimations.trim().isEmpty()) {
+                this.disableAnimations = Boolean.parseBoolean(disableAnimations);
+            }
 
-                String scrollElementIntoView = getAndResolveProperty(properties, "scrollElementIntoView");
-                if (scrollElementIntoView != null && !scrollElementIntoView.trim().isEmpty()) {
-                    this.scrollElementIntoView = scrollElementIntoView;
-                }
+            String scrollElementIntoView = getAndResolveProperty(properties, "scrollElementIntoView");
+            if (scrollElementIntoView != null && !scrollElementIntoView.trim().isEmpty()) {
+                this.scrollElementIntoView = scrollElementIntoView;
+            }
 
-                String deploymentBaseUrl = getAndResolveProperty(properties, DEPLOYMENT_BASEURL);
-                if (deploymentBaseUrl != null && !deploymentBaseUrl.trim().isEmpty()) {
-                    this.deploymentBaseUrl = deploymentBaseUrl;
-                }
+            String deploymentBaseUrl = getAndResolveProperty(properties, DEPLOYMENT_BASEURL);
+            if (deploymentBaseUrl != null && !deploymentBaseUrl.trim().isEmpty()) {
+                this.deploymentBaseUrl = deploymentBaseUrl;
+            }
 
-                String webdriverBrowser = getAndResolveProperty(properties, "webdriver.browser");
-                if (webdriverBrowser != null && !webdriverBrowser.trim().isEmpty()) {
-                    this.webdriverBrowser = webdriverBrowser;
-                }
+            String webdriverBrowser = getAndResolveProperty(properties, "webdriver.browser");
+            if (webdriverBrowser != null && !webdriverBrowser.trim().isEmpty()) {
+                this.webdriverBrowser = webdriverBrowser;
+            }
 
-                String webdriverHeadless = getAndResolveProperty(properties, "webdriver.headless");
-                if (webdriverHeadless != null && !webdriverHeadless.trim().isEmpty()) {
-                    this.webdriverHeadless = Boolean.parseBoolean(webdriverHeadless);
-                }
+            String webdriverHeadless = getAndResolveProperty(properties, "webdriver.headless");
+            if (webdriverHeadless != null && !webdriverHeadless.trim().isEmpty()) {
+                this.webdriverHeadless = Boolean.parseBoolean(webdriverHeadless);
+            }
 
-                String webdriverVersion = getAndResolveProperty(properties, "webdriver.version");
-                if (webdriverVersion != null && !webdriverVersion.trim().isEmpty()) {
-                    this.webdriverVersion = webdriverVersion;
-                }
+            String webdriverVersion = getAndResolveProperty(properties, "webdriver.version");
+            if (webdriverVersion != null && !webdriverVersion.trim().isEmpty()) {
+                this.webdriverVersion = webdriverVersion;
+            }
 
-                String webdriverLogLevel = getAndResolveProperty(properties, "webdriver.logLevel");
-                if (webdriverLogLevel != null && !webdriverLogLevel.trim().isEmpty()) {
-                    this.webdriverLogLevel = Level.parse(webdriverLogLevel);
-                }
+            String webdriverLogLevel = getAndResolveProperty(properties, "webdriver.logLevel");
+            if (webdriverLogLevel != null && !webdriverLogLevel.trim().isEmpty()) {
+                this.webdriverLogLevel = Level.parse(webdriverLogLevel);
+            }
 
-                String screenshotDirectory = getAndResolveProperty(properties, "screenshotDirectory");
-                if (screenshotDirectory != null && !screenshotDirectory.trim().isEmpty() && !"${SCREENSHOT_DIRECTORY}".equalsIgnoreCase(screenshotDirectory)) {
-                    this.screenshotDirectory = screenshotDirectory;
-                }
+            String screenshotDirectory = getAndResolveProperty(properties, "screenshotDirectory");
+            if (screenshotDirectory != null && !screenshotDirectory.trim().isEmpty() && !"${SCREENSHOT_DIRECTORY}".equalsIgnoreCase(screenshotDirectory)) {
+                this.screenshotDirectory = screenshotDirectory;
             }
 
             // a configured URL wins, so the tests can also run against a running application
             if (deploymentBaseUrl == null) {
-                deploymentAdapter = Services.find(DeploymentAdapter.class).orElseThrow(() -> new IllegalStateException("Please either configure "
-                        + DEPLOYMENT_BASEURL + " in config.properties or register a DeploymentAdapter in META-INF/services/"
-                        + DeploymentAdapter.class.getName()));
+                deploymentAdapter = Services.find(DeploymentAdapter.class).orElse(null);
             }
 
             buildOnloadScripts();
