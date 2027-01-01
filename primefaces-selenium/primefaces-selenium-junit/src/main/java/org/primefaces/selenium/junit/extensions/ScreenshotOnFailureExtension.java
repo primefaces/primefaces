@@ -23,8 +23,8 @@
  */
 package org.primefaces.selenium.junit.extensions;
 
+import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.internal.ConfigProvider;
-import org.primefaces.selenium.spi.WebDriverProvider;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -50,7 +50,7 @@ public class ScreenshotOnFailureExtension implements TestWatcher {
         String screenshotDirectory = ConfigProvider.getInstance().getScreenshotDirectory();
 
         if (screenshotDirectory != null && !screenshotDirectory.isBlank()) {
-            File scrFile = ((TakesScreenshot) WebDriverProvider.get()).getScreenshotAs(OutputType.FILE);
+            File scrFile = ((TakesScreenshot) PrimeSelenium.getWebDriver()).getScreenshotAs(OutputType.FILE);
             String filename = screenshotDirectory + LocalDateTime.now().format(DATE_TIME_FORMATTER) + "_" + UUID.randomUUID().toString();
 
             try {

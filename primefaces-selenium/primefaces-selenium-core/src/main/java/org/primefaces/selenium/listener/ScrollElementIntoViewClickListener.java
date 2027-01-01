@@ -21,36 +21,43 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-package org.primefaces.selenium.internal;
+package org.primefaces.selenium.listener;
 
-import java.lang.reflect.Method;
+import org.primefaces.selenium.PrimeSelenium;
 
-import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.events.WebDriverListener;
 
-public class OnloadScriptsEventListener implements WebDriverListener {
+/**
+ * Scrolls an element into view before it is clicked.
+ */
+public class ScrollElementIntoViewClickListener implements WebDriverListener {
 
-    @Override
-    public void afterAnyNavigationCall(WebDriver.Navigation navigation, Method method, Object[] args, Object result) {
-        OnloadScripts.execute();
+    private String option;
+
+    public ScrollElementIntoViewClickListener() {
+
     }
 
-    @Override
-    public void afterGet(WebDriver driver, String url) {
-        // install right away: if it got installed by a later call, it could disable the CSS transitions of an animation a
-        // client component already started, whose transitionend then never fires (PrimeFaces.animationActive stays true)
-        OnloadScripts.execute();
+    /**
+     * @param option the argument of <code>scrollIntoView()</code> of the browser, a boolean or object
+     */
+    public ScrollElementIntoViewClickListener(String option) {
+        this.option = option;
     }
-
 
     @Override
     public void beforeClick(WebElement element) {
-        OnloadScripts.execute();
-    }
+        if (!PrimeSelenium.isElementDisplayed(element) || PrimeSelenium.isVisibleInViewport(element)) {
+            return;
+        }
 
-    @Override
-    public void afterClick(WebElement element) {
-        OnloadScripts.execute();
+        // Rely on scrolling through JS
+        // this will try to align the top of the element to the top of the window and
+        // completely avoid collisions with the navigationbar
+        // See:
+        // https://developer.mozilla.org/de/docs/Web/API/Element/scrollIntoView
+        // https://www.w3.org/TR/webdriver/#dfn-scrolls-into-view
+        PrimeSelenium.executeScript("arguments[0].scrollIntoView(" + option + ")", element);
     }
 }

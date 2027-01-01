@@ -21,11 +21,8 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-package org.primefaces.selenium.spi;
+package org.primefaces.selenium;
 
-import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageFragment;
-import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.findby.FindByParentPartialId;
 import org.primefaces.selenium.findby.FindByParentPartialIdElementLocator;
 import org.primefaces.selenium.internal.OnloadScripts;
@@ -94,7 +91,7 @@ public class PrimePageFragmentFactory {
                         return method.invoke(el.findElement(), args);
                     }));
 
-            WebDriver driver = WebDriverProvider.get();
+            WebDriver driver = PrimeSelenium.getWebDriver();
 
             if (proxy instanceof AbstractPrimePage page) {
                 page.setWebDriver(driver);

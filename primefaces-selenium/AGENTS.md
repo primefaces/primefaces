@@ -76,10 +76,14 @@ the `ajax="false"` download case). When you add a wrapper, follow the same detec
 rather than sprinkling `Thread.sleep`.
 
 ### WebDriver management
-- `WebDriverProvider` holds the driver in a **`ThreadLocal`** (enabling parallel execution) and
-  decorates it with an `EventFiringDecorator` so onload scripts are re-injected after every
-  navigation (`OnloadScriptsEventListener`) and optional scroll-into-view-before-click behavior.
-- `DefaultWebDriverAdapter` builds Chrome/Firefox/Safari drivers, resolving the binary via
+- `WebDriverProvider` is the interface which returns the driver of the current test. It is implemented by the
+  test framework integration and found via `ServiceLoader` (exactly one). In `-junit` this is
+  `WebDriverExtension`, which holds the driver in a **`ThreadLocal`** (enabling parallel execution).
+  Use `PrimeSelenium.getWebDriver()` to access it.
+- `WebDriverFactory` creates a driver, `PrimeSelenium.createWebDriver()` calls it. An own one is found via
+  `ServiceLoader` too. The `DefaultWebDriverFactory` decorates it with an `EventFiringDecorator` so onload scripts are
+  re-injected after every navigation (`OnloadScriptsEventListener`) and optional scroll-into-view-before-click behavior.
+- `DefaultWebDriverFactory#createWebDriver` builds Chrome/Firefox/Safari drivers, resolving the binary via
   Selenium Manager (part of Selenium) unless a `webdriver.<x>.driver` system property is set. Headless
   uses a 1920×1080 window; Safari has no headless and gets various timing workarounds.
 
@@ -93,15 +97,13 @@ Driven by `config.properties` on the test classpath at `/primefaces-selenium/con
 (read once by the singleton `ConfigProvider`). Every property can be overridden by a matching JVM
 system property or environment variable, and values may use `${ENV_VAR}` placeholder syntax.
 
-You **must** provide either `deployment.baseUrl` (remote app) or `deployment.adapter` (a
-`DeploymentAdapter` implementation that starts/stops a local container) — otherwise `ConfigProvider`
+You **must** provide either `deployment.baseUrl` (remote app) or a registered
+`DeploymentAdapter` (starts/stops a local container, not used if there is a `deployment.baseUrl`) — otherwise `ConfigProvider`
 throws at startup.
 
 | Property | Default | Purpose |
 |---|---|---|
 | `deployment.baseUrl` | — | base URL for a remote app |
-| `deployment.adapter` | — | `DeploymentAdapter` class to start/stop a local container |
-| `webdriver.adapter` | `DefaultWebDriverAdapter` | custom `WebDriverAdapter` to build the driver yourself |
 | `webdriver.browser` | — | `chrome` / `firefox` / `safari` |
 | `webdriver.headless` | `false` | run headless |
 | `webdriver.version` | matches the browser | pin a driver version |
@@ -114,19 +116,25 @@ throws at startup.
 | `disableAnimations` | `true` | inject CSS/jQuery to kill animations (stabilizes tests) |
 | `scrollElementIntoView` | — | scroll-before-click `scrollIntoView` option (boolean/object) |
 | `screenshotDirectory` | — | where failure screenshots/text go |
-| `onloadScripts.adapter` | — | `OnloadScriptsAdapter` to register extra onload scripts |
 
 A real example lives at
 `primefaces-integration-tests/src/test/resources-filtered/primefaces-selenium/config.properties`
-(uses `TomcatDeploymentAdapter` and `${...}` placeholders filtered by Maven).
+(`${...}` placeholders are filtered by Maven).
 
 ## SPI / extension points
 
 Implement these to plug the framework into an environment (all in `org.primefaces.selenium.spi`):
 - `DeploymentAdapter` — `startup()` / `getBaseUrl()` / `shutdown()`. Canonical example:
   `primefaces-integration-tests` `TomcatDeploymentAdapter`.
-- `WebDriverAdapter` — `initialize(config)` + `createWebDriver()` to fully control driver creation.
-- `OnloadScriptsAdapter` — append custom JS to the onload bundle.
+- `WebDriverProvider` — `get()` returns the driver of the current test, for other test frameworks than JUnit.
+- `WebDriverFactory` — `create()` to fully control driver creation. Extend `DefaultWebDriverFactory` to only replace
+  the plain driver.
+- `OnloadScriptsAdapter` — append custom JS to the onload bundle, any number of them.
+
+All are found via `ServiceLoader` (`internal/Services`) and registered in `META-INF/services`.
+
+The listeners in `org.primefaces.selenium.listener` are public API too: other test frameworks attach them to their own
+driver with an `EventFiringDecorator`.
 
 ## Writing / changing a component wrapper
 

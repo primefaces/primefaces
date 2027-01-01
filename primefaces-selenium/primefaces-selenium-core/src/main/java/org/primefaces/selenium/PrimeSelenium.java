@@ -25,9 +25,10 @@ package org.primefaces.selenium;
 
 import org.primefaces.selenium.internal.ConfigProvider;
 import org.primefaces.selenium.internal.Guard;
+import org.primefaces.selenium.internal.Services;
+import org.primefaces.selenium.spi.DefaultWebDriverFactory;
 import org.primefaces.selenium.spi.DeploymentAdapter;
-import org.primefaces.selenium.spi.PrimePageFactory;
-import org.primefaces.selenium.spi.PrimePageFragmentFactory;
+import org.primefaces.selenium.spi.WebDriverFactory;
 import org.primefaces.selenium.spi.WebDriverProvider;
 
 import java.time.Duration;
@@ -49,6 +50,9 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 public final class PrimeSelenium {
 
+    private static WebDriverProvider webDriverProvider;
+    private static WebDriverFactory webDriverFactory;
+
     private PrimeSelenium() {
         super();
     }
@@ -59,7 +63,16 @@ public final class PrimeSelenium {
      * @return the {@link WebDriver} currently being used
      */
     public static WebDriver getWebDriver() {
-        return WebDriverProvider.get();
+        return getWebDriverProvider().get();
+    }
+
+    /**
+     * Starts a new browser with the {@link WebDriverFactory}. The caller has to quit it.
+     *
+     * @return the new {@link WebDriver}
+     */
+    public static WebDriver createWebDriver() {
+        return getWebDriverFactory().create();
     }
 
     /**
@@ -117,7 +130,7 @@ public final class PrimeSelenium {
      * @return the {@link AbstractPrimePage} page created
      */
     public static <T extends AbstractPrimePage> T goTo(Class<T> pageClass) {
-        WebDriver driver = WebDriverProvider.get();
+        WebDriver driver = getWebDriver();
 
         T page = PrimePageFactory.create(pageClass, driver);
         driver.get(getUrl(page));
@@ -137,7 +150,7 @@ public final class PrimeSelenium {
      * @param page the {@link AbstractPrimePage} to go to
      */
     public static void goTo(AbstractPrimePage page) {
-        WebDriver driver = WebDriverProvider.get();
+        WebDriver driver = getWebDriver();
         driver.get(getUrl(page));
         PrimeSelenium.waitGui().until(PrimeExpectedConditions.documentLoaded());
         if (isSafari()) {
@@ -154,7 +167,7 @@ public final class PrimeSelenium {
      * @param partialUrl the partial URL
      */
     public static void goTo(String partialUrl) {
-        WebDriver driver = WebDriverProvider.get();
+        WebDriver driver = getWebDriver();
         driver.get(getUrl(partialUrl));
         PrimeSelenium.waitGui().until(PrimeExpectedConditions.documentLoaded());
         if (isSafari()) {
@@ -181,7 +194,7 @@ public final class PrimeSelenium {
             String message = "Cannot determine base url. Please either configure " + ConfigProvider.DEPLOYMENT_BASEURL + " or " +
                     (deploymentAdapter != null ?
                             ("implement " + deploymentAdapter.getClass().getCanonicalName() + "#getBaseUrl") :
-                            ("define " + ConfigProvider.DEPLOYMENT_ADAPTER + " with implemented DeploymentAdapter#getBaseUrl")) +
+                            "register a DeploymentAdapter in META-INF/services") +
                     " or implement " + page.getClass().getCanonicalName() + "#getBaseLocation";
             throw new RuntimeException(message);
         }
@@ -201,7 +214,7 @@ public final class PrimeSelenium {
             String message = "Cannot determine base url. Please either configure " + ConfigProvider.DEPLOYMENT_BASEURL + " or " +
                     (deploymentAdapter != null ?
                             ("implement " + deploymentAdapter.getClass().getCanonicalName() + "#getBaseUrl") :
-                            ("define " + ConfigProvider.DEPLOYMENT_ADAPTER + " with implemented DeploymentAdapter#getBaseUrl"));
+                            "register a DeploymentAdapter in META-INF/services");
             throw new RuntimeException(message);
         }
         return baseUrl + url;
@@ -484,7 +497,7 @@ public final class PrimeSelenium {
      */
     public static WebDriverWait waitGui() {
         ConfigProvider config = ConfigProvider.getInstance();
-        WebDriver driver = WebDriverProvider.get();
+        WebDriver driver = getWebDriver();
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(config.getTimeoutGui()), Duration.ofMillis(100));
         return wait;
     }
@@ -496,7 +509,7 @@ public final class PrimeSelenium {
      */
     public static WebDriverWait waitAjax() {
         ConfigProvider config = ConfigProvider.getInstance();
-        WebDriver driver = WebDriverProvider.get();
+        WebDriver driver = getWebDriver();
         return new WebDriverWait(driver, Duration.ofSeconds(config.getTimeoutAjax()), Duration.ofMillis(100));
     }
 
@@ -507,7 +520,7 @@ public final class PrimeSelenium {
      */
     public static WebDriverWait waitDocumentLoad() {
         ConfigProvider config = ConfigProvider.getInstance();
-        WebDriver driver = WebDriverProvider.get();
+        WebDriver driver = getWebDriver();
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(config.getTimeoutDocumentLoad()), Duration.ofMillis(100));
         wait.until(PrimeExpectedConditions.documentLoaded());
@@ -720,5 +733,21 @@ public final class PrimeSelenium {
         }
 
         return null;
+    }
+
+    private static synchronized WebDriverProvider getWebDriverProvider() {
+        if (webDriverProvider == null) {
+            webDriverProvider = Services.find(WebDriverProvider.class).orElseThrow(() -> new IllegalStateException("No " + WebDriverProvider.class.getName()
+                    + " found. Please either add primefaces-selenium-junit or register your own implementation in META-INF/services/"
+                    + WebDriverProvider.class.getName()));
+        }
+        return webDriverProvider;
+    }
+
+    private static synchronized WebDriverFactory getWebDriverFactory() {
+        if (webDriverFactory == null) {
+            webDriverFactory = Services.find(WebDriverFactory.class).orElseGet(DefaultWebDriverFactory::new);
+        }
+        return webDriverFactory;
     }
 }

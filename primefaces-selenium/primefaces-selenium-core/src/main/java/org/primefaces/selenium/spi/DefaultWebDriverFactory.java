@@ -21,15 +21,21 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-package org.primefaces.selenium.internal;
+package org.primefaces.selenium.spi;
 
-import org.primefaces.selenium.spi.WebDriverAdapter;
+import org.primefaces.selenium.internal.ConfigProvider;
+import org.primefaces.selenium.listener.OnloadScriptsEventListener;
+import org.primefaces.selenium.listener.ScrollElementIntoViewClickListener;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebDriverException;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -39,22 +45,74 @@ import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.logging.LoggingPreferences;
 import org.openqa.selenium.safari.SafariDriver;
 import org.openqa.selenium.safari.SafariOptions;
+import org.openqa.selenium.support.events.EventFiringDecorator;
+import org.openqa.selenium.support.events.WebDriverListener;
 
-public class DefaultWebDriverAdapter implements WebDriverAdapter {
+/**
+ * Starts Chrome, Firefox or Safari as configured, sets the size of the window and attaches the listeners of PrimeFaces Selenium.
+ * Override {@link #createWebDriver()} to only replace the driver, e.g. for a Selenium Grid.
+ */
+public class DefaultWebDriverFactory implements WebDriverFactory {
+
+    private static final int CREATE_WEBDRIVER_RETRIES = 3;
 
     @Override
-    public void initialize(ConfigProvider configProvider) {
-        // the driver is resolved by Selenium Manager when the browser is started, it also reads system properties with the prefix SE_
-        if (configProvider.getWebdriverVersion() != null) {
-            System.setProperty("SE_DRIVER_VERSION", configProvider.getWebdriverVersion());
+    public WebDriver create() {
+        WebDriver driver = null;
+        int fails = 0;
+
+        do {
+            /*
+             * Avoid issues like 2021-01-18T20:31:34.5805460Z org.openqa.selenium.WebDriverException: 2021-01-18T20:31:34.5810490Z
+             * java.net.ConnectException: Failed to connect to localhost/0:0:0:0:0:0:0:1:27231 which sometimes occur during Github Action jobs.
+             */
+            try {
+                driver = createWebDriver();
+            }
+            catch (WebDriverException ex) {
+                fails++;
+                if (fails >= CREATE_WEBDRIVER_RETRIES) {
+                    throw ex;
+                }
+            }
+        } while (driver == null);
+
+        /*
+         * Define window-size for headless-mode. Selenium WebDriver-default seems to be 800x600. This causes issues with modern themes (eg Saga) which use
+         * more space for some components. (eg DatePicker-popup)
+         */
+        if (ConfigProvider.getInstance().isWebdriverHeadless()) {
+            driver.manage().window().setSize(new Dimension(1920, 1080));
         }
+        else {
+            driver.manage().window().setSize(new Dimension(1280, 1000));
+        }
+
+        List<WebDriverListener> listeners = new ArrayList<>();
+        listeners.add(new OnloadScriptsEventListener());
+
+        if (ConfigProvider.getInstance().getScrollElementIntoView() != null) {
+            listeners.add(
+                    new ScrollElementIntoViewClickListener(ConfigProvider.getInstance().getScrollElementIntoView()));
+        }
+
+        return new EventFiringDecorator<>(listeners.toArray(new WebDriverListener[0])).decorate(driver);
     }
 
-    @Override
-    public WebDriver createWebDriver() {
+    /**
+     * Creates the plain driver, without listeners.
+     *
+     * @return the new driver
+     */
+    protected WebDriver createWebDriver() {
         ConfigProvider config = ConfigProvider.getInstance();
         if (config.getWebdriverBrowser() == null) {
-            throw new RuntimeException("No webdriver.browser configured; Please either configure it or implement WebDriverAdapter#getWebDriver!");
+            throw new RuntimeException("No webdriver.browser configured; Please either configure it or register your own WebDriverFactory!");
+        }
+
+        // the driver is resolved by Selenium Manager, it also reads system properties with the prefix SE_
+        if (config.getWebdriverVersion() != null) {
+            System.setProperty("SE_DRIVER_VERSION", config.getWebdriverVersion());
         }
 
         LoggingPreferences logPrefs = new LoggingPreferences();
@@ -106,5 +164,4 @@ public class DefaultWebDriverAdapter implements WebDriverAdapter {
 
         throw new RuntimeException("Current supported browsers are: safari, firefox, chrome");
     }
-
 }

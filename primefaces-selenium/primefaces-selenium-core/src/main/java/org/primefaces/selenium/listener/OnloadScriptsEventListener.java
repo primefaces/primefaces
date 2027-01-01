@@ -21,30 +21,41 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-package org.primefaces.selenium.spi;
+package org.primefaces.selenium.listener;
 
-import org.primefaces.selenium.AbstractPrimePage;
+import org.primefaces.selenium.internal.OnloadScripts;
+
+import java.lang.reflect.Method;
 
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.pagefactory.DefaultElementLocatorFactory;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.events.WebDriverListener;
 
-public class PrimePageFactory {
+/**
+ * Installs the page script right after a page was loaded or an element was clicked.
+ */
+public class OnloadScriptsEventListener implements WebDriverListener {
 
-    private PrimePageFactory() {
+    @Override
+    public void afterAnyNavigationCall(WebDriver.Navigation navigation, Method method, Object[] args, Object result) {
+        OnloadScripts.execute();
     }
 
-    public static <T extends AbstractPrimePage> T create(Class<T> page, WebDriver driver) {
-        try {
-            T instance = page.getDeclaredConstructor().newInstance();
+    @Override
+    public void afterGet(WebDriver driver, String url) {
+        // install right away: if it got installed by a later call, it could disable the CSS transitions of an animation a
+        // client component already started, whose transitionend then never fires (PrimeFaces.animationActive stays true)
+        OnloadScripts.execute();
+    }
 
-            PrimePageFragmentFactory.setMembers(driver, new DefaultElementLocatorFactory(driver), instance);
 
-            instance.setWebDriver(driver);
+    @Override
+    public void beforeClick(WebElement element) {
+        OnloadScripts.execute();
+    }
 
-            return instance;
-        }
-        catch (Throwable t) {
-            throw new RuntimeException("Could not create Page: " + page.getName(), t);
-        }
+    @Override
+    public void afterClick(WebElement element) {
+        OnloadScripts.execute();
     }
 }

@@ -21,37 +21,28 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-package org.primefaces.selenium.internal;
+package org.primefaces.selenium;
 
-import org.primefaces.selenium.PrimeSelenium;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.pagefactory.DefaultElementLocatorFactory;
 
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.events.WebDriverListener;
+public class PrimePageFactory {
 
-public class ScrollElementIntoViewClickListener implements WebDriverListener {
-
-    private String option;
-
-    public ScrollElementIntoViewClickListener() {
-
+    private PrimePageFactory() {
     }
 
-    public ScrollElementIntoViewClickListener(String option) {
-        this.option = option;
-    }
+    public static <T extends AbstractPrimePage> T create(Class<T> page, WebDriver driver) {
+        try {
+            T instance = page.getDeclaredConstructor().newInstance();
 
-    @Override
-    public void beforeClick(WebElement element) {
-        if (!PrimeSelenium.isElementDisplayed(element) || PrimeSelenium.isVisibleInViewport(element)) {
-            return;
+            PrimePageFragmentFactory.setMembers(driver, new DefaultElementLocatorFactory(driver), instance);
+
+            instance.setWebDriver(driver);
+
+            return instance;
         }
-
-        // Rely on scrolling through JS
-        // this will try to align the top of the element to the top of the window and
-        // completely avoid collisions with the navigationbar
-        // See:
-        // https://developer.mozilla.org/de/docs/Web/API/Element/scrollIntoView
-        // https://www.w3.org/TR/webdriver/#dfn-scrolls-into-view
-        PrimeSelenium.executeScript("arguments[0].scrollIntoView(" + option + ")", element);
+        catch (Throwable t) {
+            throw new RuntimeException("Could not create Page: " + page.getName(), t);
+        }
     }
 }

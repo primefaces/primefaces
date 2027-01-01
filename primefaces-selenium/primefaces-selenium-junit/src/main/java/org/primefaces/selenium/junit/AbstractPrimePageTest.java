@@ -29,7 +29,6 @@ import org.primefaces.selenium.junit.extensions.BootstrapExtension;
 import org.primefaces.selenium.junit.extensions.PageInjectionExtension;
 import org.primefaces.selenium.junit.extensions.ScreenshotOnFailureExtension;
 import org.primefaces.selenium.junit.extensions.WebDriverExtension;
-import org.primefaces.selenium.spi.WebDriverProvider;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
@@ -282,7 +281,7 @@ public abstract class AbstractPrimePageTest {
     }
 
     protected WebDriver getWebDriver() {
-        return WebDriverProvider.get();
+        return PrimeSelenium.getWebDriver();
     }
 
     /**

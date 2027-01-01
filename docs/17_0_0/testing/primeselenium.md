@@ -32,7 +32,7 @@ Java 17+ and an installed browser are required.
 Selenium and [JUnit](https://junit.org) are included as transitive dependencies.
 
 `primefaces-selenium-junit` contains `AbstractPrimePageTest`, which starts the browser and injects the pages. Leave it out to use the components with
-another test framework, see [Cucumber](/testing/cucumber.md) for an example.
+[another test framework](#other-test-frameworks).
 
 > `${primefaces.version}` must be the PrimeFaces version of the application under test. The wrappers rely on the rendered HTML, which changes between
 > major versions: e.g. the CSS classes start with `ui-` up to PrimeFaces 16 and with `p-` since 17.
@@ -210,29 +210,81 @@ public class MyDeploymentAdapter implements DeploymentAdapter {
 }
 ```
 
-Configure it instead of `deployment.baseUrl`:
+Register it in the file `src/test/resources/META-INF/services/org.primefaces.selenium.spi.DeploymentAdapter`:
 
-```properties
-deployment.adapter = com.example.MyDeploymentAdapter
 ```
+com.example.MyDeploymentAdapter
+```
+
+It is not used if `deployment.baseUrl` is configured. So remove the property from the `config.properties`, and set it as system property to run the same
+tests against a running application: `-Ddeployment.baseUrl=https://test.example.com/myapp/`.
 
 PrimeFaces itself uses a
 [TomcatDeploymentAdapter](https://github.com/primefaces/primefaces/blob/master/primefaces-integration-tests/src/test/java/org/primefaces/integrationtests/TomcatDeploymentAdapter.java).
 
+## Other Test Frameworks
+
+`primefaces-selenium-junit` is only needed for JUnit. With another test framework, `primefaces-selenium-components` is enough.
+
+PrimeSelenium gets the browser of the current test from a `WebDriverProvider`. `primefaces-selenium-junit` comes with one, for another test framework
+implement your own:
+
+```java
+package com.example;
+
+import org.primefaces.selenium.spi.WebDriverProvider;
+
+import org.openqa.selenium.WebDriver;
+
+public class MyWebDriverProvider implements WebDriverProvider {
+
+    @Override
+    public WebDriver get() {
+        return MyTestFramework.getBrowser(); // the browser of the current test
+    }
+}
+```
+
+Register it in the file `src/test/resources/META-INF/services/org.primefaces.selenium.spi.WebDriverProvider`:
+
+```
+com.example.MyWebDriverProvider
+```
+
+If the test framework does not start a browser itself, create it with `PrimeSelenium.createWebDriver()` before the test and quit it afterwards, see
+[Cucumber](/testing/cucumber.md?id=browser) for a complete example.
+
+> There must be exactly one `WebDriverProvider`, so do not combine your own with `primefaces-selenium-junit`.
+
+### Listeners
+
+`PrimeSelenium.createWebDriver()` attaches the `OnloadScriptsEventListener` to the browser, and the `ScrollElementIntoViewClickListener` if
+`scrollElementIntoView` is configured. Attach the first one to your own browser too: without it, the page script is only installed when a component is
+used, so animations which are already running may not be disabled. The second one is optional. Wrap the browser before the tests use it:
+
+```java
+WebDriver driver = new EventFiringDecorator<>(
+        // installs the page script and disables the animations right after a page was loaded
+        new OnloadScriptsEventListener(),
+        // scrolls an element into view before it is clicked, the property scrollElementIntoView is not used here
+        new ScrollElementIntoViewClickListener("true")
+).decorate(originalDriver);
+```
+
+Always use the returned driver, in the `WebDriverProvider` too: the listeners are not called for the original one.
+
 ## Configuration
 
 All properties of the `config.properties`. Each one can be overridden by a system property or an environment variable with the same name.
-Either `deployment.baseUrl` or `deployment.adapter` is required.
+Either `deployment.baseUrl` or a [`DeploymentAdapter`](#starting-the-application) is required.
 
 | Property | Default | Description |
 | --- | --- | --- |
 | `deployment.baseUrl` | | Base URL of a running application. |
-| `deployment.adapter` | | `DeploymentAdapter` class which starts and stops the application. |
-| `webdriver.browser` | | `chrome`, `firefox` or `safari`. Required unless a `webdriver.adapter` is used. |
+| `webdriver.browser` | | `chrome`, `firefox` or `safari`. Required unless an own [`WebDriverFactory`](#driver) is used. |
 | `webdriver.headless` | `false` | Runs the browser without a window. Not supported by Safari. |
 | `webdriver.version` | matches the browser | Version of the driver to download. |
 | `webdriver.logLevel` | `WARNING` | Log level of the browser: `ALL`, `FINEST`, `FINER`, `FINE`, `INFO`, `WARNING`, `SEVERE` or `OFF`. |
-| `webdriver.adapter` | | `WebDriverAdapter` class to create the driver yourself, e.g. for a Selenium Grid. |
 | `timeout.gui` | `2` | Timeout of `waitGui()` in seconds. |
 | `timeout.ajax` | `10` | Timeout of AJAX guards in seconds. |
 | `timeout.http` | `10` | Timeout of HTTP guards in seconds. |
@@ -241,7 +293,6 @@ Either `deployment.baseUrl` or `deployment.adapter` is required.
 | `disableAnimations` | `true` | Disables animations, which makes the tests faster and more stable. |
 | `scrollElementIntoView` | | Scrolls an element into view before it is clicked. Boolean or object, passed to `scrollIntoView()` of the browser. |
 | `screenshotDirectory` | | Directory for screenshots of failed tests, including the trailing slash. |
-| `onloadScripts.adapter` | | `OnloadScriptsAdapter` class to run additional scripts on every page. |
 
 ### Driver
 
@@ -255,3 +306,44 @@ which is part of Selenium. It is configured with environment variables, for exam
 | `SE_AVOID_STATS` | `true` to not send anonymous usage statistics to the Selenium project. |
 
 To use your own driver, set the system property `webdriver.chrome.driver` or `webdriver.gecko.driver` to its path.
+
+To create the browser yourself, e.g. for a Selenium Grid, extend the `DefaultWebDriverFactory`. It still sets the size of the window and attaches the
+[listeners](#listeners):
+
+```java
+public class GridWebDriverFactory extends DefaultWebDriverFactory {
+
+    @Override
+    protected WebDriver createWebDriver() {
+        return new RemoteWebDriver(gridUrl, new ChromeOptions());
+    }
+}
+```
+
+Register it in the file `src/test/resources/META-INF/services/org.primefaces.selenium.spi.WebDriverFactory`:
+
+```
+com.example.GridWebDriverFactory
+```
+
+Implement the interface `WebDriverFactory` instead to control everything yourself.
+
+### Page Scripts
+
+To run additional scripts on every page, implement an `OnloadScriptsAdapter`:
+
+```java
+public class MyOnloadScriptsAdapter implements OnloadScriptsAdapter {
+
+    @Override
+    public void registerOnloadScripts(List<String> scripts) {
+        scripts.add("console.log('page loaded')");
+    }
+}
+```
+
+Register it in the file `src/test/resources/META-INF/services/org.primefaces.selenium.spi.OnloadScriptsAdapter`, several ones are possible:
+
+```
+com.example.MyOnloadScriptsAdapter
+```

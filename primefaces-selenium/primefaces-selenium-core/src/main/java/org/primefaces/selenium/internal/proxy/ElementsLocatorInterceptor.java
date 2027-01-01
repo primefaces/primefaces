@@ -23,7 +23,7 @@
  */
 package org.primefaces.selenium.internal.proxy;
 
-import org.primefaces.selenium.spi.PrimePageFragmentFactory;
+import org.primefaces.selenium.PrimePageFragmentFactory;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;

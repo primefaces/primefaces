@@ -8,7 +8,7 @@ The JUnit integration also supports parallel test execution to speed up tests.
 PrimeFaces-Selenium provides a hook-in to either startup a local server, or use a remote address.
 
 It also manage and download the Selenium WebDriver. Currently supported: `firefox`, `chrome` and `safari`  
-You can also manage it by yourself via `webdriver.adapter`.
+You can also manage it by yourself via an own `WebDriverFactory`, registered in `META-INF/services`.
 
 ## Dependencies
 
@@ -33,8 +33,8 @@ You can also manage it by yourself via `webdriver.adapter`.
 
 PrimeFaces-Selenium comes with the right Selenium version as transitive dependency. So don't include your own version of Selenium or better check the version, which is used by PrimeFaces-Selenium.
 
-PrimeFaces-Selenium provides a hook-in to either startup a local server (`deployment.adapter`), or use a remote address (`deployment.baseUrl`).
-Both can be set configured by providing a `/src/test/resources/primefaces-selenium/config.properties`.
+PrimeFaces-Selenium provides a hook-in to either startup a local server (`DeploymentAdapter`), or use a remote address (`deployment.baseUrl`).
+The properties are configured in `/src/test/resources/primefaces-selenium/config.properties`, the `DeploymentAdapter` is registered in `META-INF/services`.
 
 ### Remote Address
 
@@ -50,13 +50,14 @@ webdriver.browser = chrome
 
 A sample `DeploymentAdapter` for Tomcat can be found here: [Tomcat Adapter](https://github.com/primefaces/primefaces/blob/master/primefaces-integration-tests/src/test/java/org/primefaces/integrationtests/TomcatDeploymentAdapter.java)
 
-This needs to be placed in the web project you would like to deploy. It can be configured via:
+This needs to be placed in the web project you would like to deploy. Register it in the file
+`src/test/resources/META-INF/services/org.primefaces.selenium.spi.DeploymentAdapter`:
 
-```properties
-deployment.adapter = org.primefaces.integrationtests.TomcatDeploymentAdapter
-
-webdriver.browser = chrome
 ```
+org.primefaces.integrationtests.TomcatDeploymentAdapter
+```
+
+It is not used if `deployment.baseUrl` is configured.
 
 ### Configuration
 
@@ -64,8 +65,6 @@ Properties:
 |       property name      |   type  | default |                 description                 |
 |:------------------------:|:-------:|---------|:-------------------------------------------:|
 |   deployment.baseUrl     | String  |         | the base URL                                |
-|   deployment.adapter     | org.primefaces.extensions.selenium.spi.DeploymentAdapter |      | Adapter implementation to start/stop a container |
-|    webdriver.adapter     | org.primefaces.extensions.selenium.spi.WebDriverAdapter  |      | Adapter implementation to create a WebDriver  |
 |    webdriver.browser     | String  |         |       firefox / chrome / safari             |
 |   webdriver.headless     | boolean | false   |    if browser should be openend headless    |
 |   webdriver.version      | String  | matches the browser |  the webdriver version which should be used |
@@ -75,7 +74,6 @@ Properties:
 |       timeout.http       |   int   | 10      |      HTTP timeout for guards in seconds     |
 |   timeout.documentLoad   |   int   | 15      |       Document load timeout in seconds      |
 |    timeout.fileUpload    |   int   | 20      |         FileUpload timeout in seconds       |
-|   onloadScripts.adapter  | org.primefaces.extensions.selenium.spi.OnloadScriptsAdapter | | Adapter implementation to provide custom onload scripts  |
 |    disableAnimations     | boolean | true    | If animations should be disabled for tests  |
 |  scrollElementIntoView   | String  |         | Scroll the element to be clicked into view via the configured #scrollIntoView option. Valid options are a boolean or object |
 |   screenshotDirectory    | String  |         | Path where browser-screenshots should be saved if a test fails |

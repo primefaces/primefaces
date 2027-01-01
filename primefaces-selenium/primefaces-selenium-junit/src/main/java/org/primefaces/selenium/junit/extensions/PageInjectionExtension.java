@@ -24,9 +24,8 @@
 package org.primefaces.selenium.junit.extensions;
 
 import org.primefaces.selenium.AbstractPrimePage;
+import org.primefaces.selenium.PrimePageFactory;
 import org.primefaces.selenium.PrimeSelenium;
-import org.primefaces.selenium.spi.PrimePageFactory;
-import org.primefaces.selenium.spi.WebDriverProvider;
 
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
@@ -73,7 +72,7 @@ public class PageInjectionExtension implements ParameterResolver, TestInstancePo
     public Object resolveParameter(ParameterContext parameterContext, ExtensionContext extensionContext)
                 throws ParameterResolutionException {
 
-        WebDriver driver = WebDriverProvider.get(true);
+        WebDriver driver = WebDriverExtension.getOrCreate();
 
         AbstractPrimePage page = PrimePageFactory.create((Class<? extends AbstractPrimePage>) parameterContext.getParameter().getType(), driver);
 
@@ -91,7 +90,7 @@ public class PageInjectionExtension implements ParameterResolver, TestInstancePo
                         && AbstractPrimePage.class.isAssignableFrom(field.getType())
                         && field.get(testInstance) == null) {
 
-                WebDriver driver = WebDriverProvider.get(true);
+                WebDriver driver = WebDriverExtension.getOrCreate();
 
                 AbstractPrimePage page = PrimePageFactory.create((Class<? extends AbstractPrimePage>) field.getType(), driver);
 

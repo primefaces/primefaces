@@ -25,7 +25,6 @@ package org.primefaces.selenium.internal;
 
 import org.primefaces.selenium.spi.DeploymentAdapter;
 import org.primefaces.selenium.spi.OnloadScriptsAdapter;
-import org.primefaces.selenium.spi.WebDriverAdapter;
 
 import java.io.BufferedReader;
 import java.io.InputStream;
@@ -41,7 +40,6 @@ import java.util.stream.Collectors;
 
 public class ConfigProvider {
 
-    public static final String DEPLOYMENT_ADAPTER = "deployment.adapter";
     public static final String DEPLOYMENT_BASEURL = "deployment.baseUrl";
     public static final String DISABLE_TRANSITIONS_STYLE_ID = "pfselenium-disable-transitions";
 
@@ -59,7 +57,6 @@ public class ConfigProvider {
 
     private boolean disableAnimations = true;
 
-    private WebDriverAdapter webdriverAdapter;
     private String webdriverBrowser;
     private boolean webdriverHeadless = false;
     private String webdriverVersion;
@@ -67,8 +64,6 @@ public class ConfigProvider {
 
     private String deploymentBaseUrl;
     private DeploymentAdapter deploymentAdapter;
-
-    private OnloadScriptsAdapter onloadScriptsAdapter;
 
     private List<String> onloadScripts;
 
@@ -121,16 +116,6 @@ public class ConfigProvider {
                     this.deploymentBaseUrl = deploymentBaseUrl;
                 }
 
-                String deploymentAdapter = getAndResolveProperty(properties, DEPLOYMENT_ADAPTER);
-                if (deploymentAdapter != null && !deploymentAdapter.trim().isEmpty()) {
-                    this.deploymentAdapter = (DeploymentAdapter) Class.forName(deploymentAdapter).getDeclaredConstructor().newInstance();
-                }
-
-                String webdriverAdapter = getAndResolveProperty(properties, "webdriver.adapter");
-                if (webdriverAdapter != null && !webdriverAdapter.trim().isEmpty()) {
-                    this.webdriverAdapter = (WebDriverAdapter) Class.forName(webdriverAdapter).getDeclaredConstructor().newInstance();
-                }
-
                 String webdriverBrowser = getAndResolveProperty(properties, "webdriver.browser");
                 if (webdriverBrowser != null && !webdriverBrowser.trim().isEmpty()) {
                     this.webdriverBrowser = webdriverBrowser;
@@ -151,29 +136,20 @@ public class ConfigProvider {
                     this.webdriverLogLevel = Level.parse(webdriverLogLevel);
                 }
 
-                String onloadScriptsAdapter = getAndResolveProperty(properties, "onloadScripts.adapter");
-                if (onloadScriptsAdapter != null && !onloadScriptsAdapter.trim().isEmpty()) {
-                    this.onloadScriptsAdapter = (OnloadScriptsAdapter) Class.forName(onloadScriptsAdapter).getDeclaredConstructor().newInstance();
-                }
-
                 String screenshotDirectory = getAndResolveProperty(properties, "screenshotDirectory");
                 if (screenshotDirectory != null && !screenshotDirectory.trim().isEmpty() && !"${SCREENSHOT_DIRECTORY}".equalsIgnoreCase(screenshotDirectory)) {
                     this.screenshotDirectory = screenshotDirectory;
                 }
             }
 
-            if (webdriverAdapter == null) {
-                webdriverAdapter = new DefaultWebDriverAdapter();
-            }
-
-            if (deploymentBaseUrl == null && deploymentAdapter == null) {
-                throw new RuntimeException("Please either provide a " + DEPLOYMENT_BASEURL + " for remote testing or "
-                        + DEPLOYMENT_ADAPTER + " via config.properties!");
+            // a configured URL wins, so the tests can also run against a running application
+            if (deploymentBaseUrl == null) {
+                deploymentAdapter = Services.find(DeploymentAdapter.class).orElseThrow(() -> new IllegalStateException("Please either configure "
+                        + DEPLOYMENT_BASEURL + " in config.properties or register a DeploymentAdapter in META-INF/services/"
+                        + DeploymentAdapter.class.getName()));
             }
 
             buildOnloadScripts();
-
-            webdriverAdapter.initialize(this);
         }
         catch (Exception e) {
             throw new RuntimeException(e);
@@ -220,8 +196,8 @@ public class ConfigProvider {
             onloadScripts.add("if (window.PrimeFaces) { $(function() { PrimeFaces.hideOverlaysOnViewportChange = false; }); }");
         }
 
-        if (onloadScriptsAdapter != null) {
-            onloadScriptsAdapter.registerOnloadScripts(onloadScripts);
+        for (OnloadScriptsAdapter adapter : Services.findAll(OnloadScriptsAdapter.class)) {
+            adapter.registerOnloadScripts(onloadScripts);
         }
     }
 
@@ -267,14 +243,6 @@ public class ConfigProvider {
 
     public List<String> getOnloadScripts() {
         return onloadScripts;
-    }
-
-    public WebDriverAdapter getWebdriverAdapter() {
-        return webdriverAdapter;
-    }
-
-    public OnloadScriptsAdapter getOnloadScriptsAdapter() {
-        return onloadScriptsAdapter;
     }
 
     public String getWebdriverBrowser() {

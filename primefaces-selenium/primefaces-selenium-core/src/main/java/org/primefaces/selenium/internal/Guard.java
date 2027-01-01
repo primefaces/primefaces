@@ -25,7 +25,6 @@ package org.primefaces.selenium.internal;
 
 import org.primefaces.selenium.PrimeExpectedConditions;
 import org.primefaces.selenium.PrimeSelenium;
-import org.primefaces.selenium.spi.WebDriverProvider;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationHandler;
@@ -73,7 +72,7 @@ public class Guard {
                     Thread.sleep(delay);
                 }
 
-                WebDriver driver = WebDriverProvider.get();
+                WebDriver driver = PrimeSelenium.getWebDriver();
 
                 WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(timeout), Duration.ofMillis(100));
                 wait.until(ExpectedConditions.and(expectedConditions));
@@ -95,7 +94,7 @@ public class Guard {
 
                 Object result = method.invoke(target, args);
 
-                WebDriver driver = WebDriverProvider.get();
+                WebDriver driver = PrimeSelenium.getWebDriver();
 
                 WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(ConfigProvider.getInstance().getTimeoutHttp()), Duration.ofMillis(100));
                 wait.until((ExpectedCondition<Boolean>) d -> {
@@ -119,7 +118,7 @@ public class Guard {
     public static <T> T ajax(String script, Object... args) {
         OnloadScripts.execute();
 
-        WebDriver driver = WebDriverProvider.get();
+        WebDriver driver = PrimeSelenium.getWebDriver();
         JavascriptExecutor executor = (JavascriptExecutor) driver;
         try {
             executor.executeScript("pfselenium.xhr = 'somethingJustNotNull';");
@@ -143,7 +142,7 @@ public class Guard {
         OnloadScripts.execute();
 
         return proxy(target, (Object p, Method method, Object[] args) -> {
-            WebDriver driver = WebDriverProvider.get();
+            WebDriver driver = PrimeSelenium.getWebDriver();
             JavascriptExecutor executor = (JavascriptExecutor) driver;
             try {
                 executor.executeScript("pfselenium.xhr = 'somethingJustNotNull';");

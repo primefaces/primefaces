@@ -23,8 +23,6 @@
  */
 package org.primefaces.selenium;
 
-import org.primefaces.selenium.spi.WebDriverProvider;
-
 import org.openqa.selenium.WebDriver;
 
 public abstract class AbstractPrimePage {
@@ -42,7 +40,7 @@ public abstract class AbstractPrimePage {
     }
 
     public boolean isAt() {
-        return WebDriverProvider.get().getCurrentUrl().contains(getLocation());
+        return PrimeSelenium.getWebDriver().getCurrentUrl().contains(getLocation());
     }
 
     public WebDriver getWebDriver() {

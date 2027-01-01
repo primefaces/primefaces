@@ -83,7 +83,7 @@ timeout.gui = 10
 timeout.ajax = 30
 ```
 
-> A `deployment.adapter` is started by the JUnit Jupiter extensions too, so it is not started in Cucumber. Use `deployment.baseUrl` with a running application.
+> A `DeploymentAdapter` is started by the JUnit Jupiter extensions too, so it is not started in Cucumber. Use `deployment.baseUrl` with a running application.
 
 Cucumber is configured in `src/test/resources/junit-platform.properties`. `cucumber.glue` contains the packages of your steps and hooks:
 
@@ -117,6 +117,7 @@ The class does not depend on a page, so it can be copied as it is:
 ```java
 package com.example;
 
+import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.spi.WebDriverProvider;
 
 import io.cucumber.java.After;
@@ -126,16 +127,23 @@ import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 
-public class WebDriverHooks {
+public class WebDriverHooks implements WebDriverProvider {
+
+    private static final ThreadLocal<WebDriver> WEB_DRIVER = new ThreadLocal<>();
+
+    @Override
+    public WebDriver get() {
+        return WEB_DRIVER.get();
+    }
 
     @Before
     public void openBrowser() {
-        WebDriverProvider.get(true);
+        WEB_DRIVER.set(PrimeSelenium.createWebDriver());
     }
 
     @After
     public void closeBrowser(Scenario scenario) {
-        WebDriver driver = WebDriverProvider.get();
+        WebDriver driver = WEB_DRIVER.get();
         if (driver == null) {
             return;
         }
@@ -145,7 +153,7 @@ public class WebDriverHooks {
             }
         }
         finally {
-            WebDriverProvider.set(null);
+            WEB_DRIVER.remove();
             driver.quit();
         }
     }
@@ -153,6 +161,13 @@ public class WebDriverHooks {
 ```
 
 > `@Before` and `@After` must be imported from `io.cucumber.java`, not from JUnit.
+
+PrimeSelenium gets the browser from this class. Register it in the file
+`src/test/resources/META-INF/services/org.primefaces.selenium.spi.WebDriverProvider`:
+
+```
+com.example.WebDriverHooks
+```
 
 ### Only for UI Scenarios
 

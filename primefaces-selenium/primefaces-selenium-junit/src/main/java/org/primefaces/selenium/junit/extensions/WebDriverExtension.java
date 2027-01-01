@@ -23,6 +23,7 @@
  */
 package org.primefaces.selenium.junit.extensions;
 
+import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.spi.WebDriverProvider;
 
 import org.junit.jupiter.api.extension.AfterAllCallback;
@@ -30,19 +31,41 @@ import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.openqa.selenium.WebDriver;
 
-public class WebDriverExtension implements BeforeAllCallback, AfterAllCallback {
+/**
+ * Manages one browser per thread, which is shared by all tests of a class.
+ */
+public class WebDriverExtension implements WebDriverProvider, BeforeAllCallback, AfterAllCallback {
+
+    private static final ThreadLocal<WebDriver> WEB_DRIVER = new ThreadLocal<>();
+
+    @Override
+    public WebDriver get() {
+        return WEB_DRIVER.get();
+    }
 
     @Override
     public void beforeAll(ExtensionContext context) throws Exception {
-        WebDriverProvider.get(true);
+        getOrCreate();
     }
 
     @Override
     public void afterAll(ExtensionContext context) throws Exception {
-        WebDriver webDriver = WebDriverProvider.get();
+        WebDriver webDriver = WEB_DRIVER.get();
+        WEB_DRIVER.remove();
         if (webDriver != null) {
             webDriver.quit();
         }
-        WebDriverProvider.set(null);
+    }
+
+    /**
+     * The test instance is created before {@link #beforeAll(ExtensionContext)}, so the page injection might need the browser earlier.
+     */
+    static WebDriver getOrCreate() {
+        WebDriver webDriver = WEB_DRIVER.get();
+        if (webDriver == null) {
+            webDriver = PrimeSelenium.createWebDriver();
+            WEB_DRIVER.set(webDriver);
+        }
+        return webDriver;
     }
 }

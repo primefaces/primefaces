@@ -21,15 +21,31 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-package org.primefaces.selenium.spi;
+package org.primefaces.selenium.internal;
 
-import org.primefaces.selenium.internal.ConfigProvider;
+import java.util.List;
+import java.util.Optional;
+import java.util.ServiceLoader;
 
-import org.openqa.selenium.WebDriver;
+/**
+ * Finds the implementations of the interfaces in <code>org.primefaces.selenium.spi</code>, which are registered in <code>META-INF/services</code>.
+ */
+public final class Services {
 
-public interface WebDriverAdapter {
+    private Services() {
+    }
 
-    void initialize(ConfigProvider configProvider);
+    public static <T> List<T> findAll(Class<T> type) {
+        return ServiceLoader.load(type, type.getClassLoader()).stream()
+                .map(ServiceLoader.Provider::get)
+                .toList();
+    }
 
-    WebDriver createWebDriver();
+    public static <T> Optional<T> find(Class<T> type) {
+        List<T> services = findAll(type);
+        if (services.size() > 1) {
+            throw new IllegalStateException("Only one " + type.getName() + " is allowed, but found: " + services);
+        }
+        return services.stream().findFirst();
+    }
 }
