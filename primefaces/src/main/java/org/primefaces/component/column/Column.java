@@ -34,7 +34,6 @@ import java.util.List;
 
 import jakarta.faces.component.FacesComponent;
 import jakarta.faces.component.UIComponent;
-import jakarta.faces.component.UINamingContainer;
 import jakarta.faces.context.FacesContext;
 
 @FacesComponent(value = Column.COMPONENT_TYPE, namespace = Column.COMPONENT_FAMILY)
@@ -58,12 +57,6 @@ public class Column extends ColumnBaseImpl {
     @Override
     public String getColumnKey() {
         return getClientId();
-    }
-
-    @Override
-    public String getColumnKey(UIComponent parent, String rowIndex) {
-        char separator = UINamingContainer.getSeparatorChar(getFacesContext());
-        return getColumnKey().replace(parent.getId() + separator + rowIndex + separator, parent.getId() + separator);
     }
 
     @Override

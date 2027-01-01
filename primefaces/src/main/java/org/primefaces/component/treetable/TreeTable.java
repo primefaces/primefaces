@@ -294,6 +294,11 @@ public class TreeTable extends TreeTableBaseImpl {
     }
 
     @Override
+    public String getCurrentRowId() {
+        return getNodePath();
+    }
+
+    @Override
     public List<UIColumn> getColumns() {
         if (this.columns != null) {
             return this.columns;

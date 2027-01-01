@@ -39,8 +39,6 @@ public class DynamicColumn implements UIColumn {
 
     private final int index;
     private final Columns columns;
-    private final String baseColumnKey;
-    private final char separatorChar;
     private final String columnKey;
 
     public DynamicColumn(int index, Columns columns, FacesContext context) {
@@ -56,9 +54,7 @@ public class DynamicColumn implements UIColumn {
     public DynamicColumn(int index, Columns columns, String baseColumnKey, FacesContext context) {
         this.index = index;
         this.columns = columns;
-        this.baseColumnKey = baseColumnKey;
-        this.separatorChar = UINamingContainer.getSeparatorChar(context);
-        this.columnKey = baseColumnKey + separatorChar + index;
+        this.columnKey = baseColumnKey + UINamingContainer.getSeparatorChar(context) + index;
     }
 
     @Override
@@ -242,11 +238,6 @@ public class DynamicColumn implements UIColumn {
     @Override
     public String getColumnKey() {
         return columnKey;
-    }
-
-    @Override
-    public String getColumnKey(UIComponent parent, String rowIndex) {
-        return getColumnKey().replace(parent.getId() + separatorChar + rowIndex + separatorChar, parent.getId() + separatorChar);
     }
 
     @Override

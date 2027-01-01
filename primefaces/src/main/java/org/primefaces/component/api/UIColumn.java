@@ -43,6 +43,7 @@ import jakarta.faces.FacesException;
 import jakarta.faces.component.EditableValueHolder;
 import jakarta.faces.component.UIComponent;
 import jakarta.faces.component.UIData;
+import jakarta.faces.component.UINamingContainer;
 import jakarta.faces.context.FacesContext;
 
 public interface UIColumn {
@@ -133,14 +134,23 @@ public interface UIColumn {
     }
 
     /**
-     * Special {@link #getColumnKey()} method which must be used when we are inside e.g.
-     * the DataTable "row state".
+     * The {@link #getColumnKey()} without the row the table is currently positioned on, e.g. {@code form:table:name}
+     * instead of {@code form:table:0:name}.
      *
-     * @param parent
-     * @param rowKey
-     * @return
+     * @param parent the table
+     * @param rowId the row index of a DataTable or the node path of a TreeTable, {@code null} if the table is not
+     * positioned on a row
+     * @return the key, which is the same for all rows
      */
-    String getColumnKey(UIComponent parent, String rowKey);
+    default String getColumnKey(UIComponent parent, String rowId) {
+        String columnKey = getColumnKey();
+        if (rowId == null) {
+            return columnKey;
+        }
+
+        char separator = UINamingContainer.getSeparatorChar(FacesContext.getCurrentInstance());
+        return columnKey.replace(parent.getId() + separator + rowId + separator, parent.getId() + separator);
+    }
 
     String getClientId();
 

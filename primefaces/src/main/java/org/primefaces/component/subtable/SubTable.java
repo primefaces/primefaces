@@ -44,6 +44,12 @@ public class SubTable extends SubTableBaseImpl implements ColumnAware {
     private List<UIColumn> columns;
 
     @Override
+    public String getCurrentRowId() {
+        int rowIndex = getRowIndex();
+        return rowIndex == -1 ? null : String.valueOf(rowIndex);
+    }
+
+    @Override
     public List<UIColumn> getColumns() {
         if (this.columns != null) {
             return this.columns;
