@@ -27098,6 +27098,7 @@
       "description": "Callback executes JavaScript on an event of the component instead of an AJAX request like p:ajax.",
       "behaviorId": "org.primefaces.behavior.CallbackBehavior",
       "behaviorClass": "org.primefaces.behavior.callback.CallbackBehavior",
+      "handlerClass": "org.primefaces.cdk.api.behavior.PrimeClientBehaviorHandler",
       "attributes": {
         "disabled": {
           "description": "Disables the callback.",
@@ -27118,6 +27119,7 @@
       "description": "ClientValidator is a behavior element used in Client Side Validation to do instant validation in case you do not want to wait for the users to fill in the form and hit commandButton/commandLink.",
       "behaviorId": "org.primefaces.behavior.ClientValidatorBehavior",
       "behaviorClass": "org.primefaces.behavior.validate.ClientValidatorBehavior",
+      "handlerClass": "org.primefaces.cdk.api.behavior.PrimeClientBehaviorHandler",
       "attributes": {
         "disabled": {
           "description": "Disables the client validator behavior.",
@@ -27134,7 +27136,7 @@
       "description": "Confirm is a behavior element used to integrate with global confirm dialog.",
       "behaviorId": "org.primefaces.behavior.ConfirmBehavior",
       "behaviorClass": "org.primefaces.behavior.confirm.ConfirmBehavior",
-      "handlerClass": "org.primefaces.behavior.confirm.ConfirmBehaviorHandler",
+      "handlerClass": "org.primefaces.cdk.api.behavior.PrimeClientBehaviorHandler",
       "attributes": {
         "beforeShow": {
           "description": "JavaScript callback to execute before showing the confirmation dialog.",
@@ -27205,6 +27207,7 @@
       "description": "Printer allows sending a specific Faces component to the printer, not the whole page.",
       "behaviorId": "org.primefaces.component.PrinterBehavior",
       "behaviorClass": "org.primefaces.behavior.printer.PrinterBehavior",
+      "handlerClass": "org.primefaces.cdk.api.behavior.PrimeClientBehaviorHandler",
       "attributes": {
         "configuration": {
           "description": "Configuration options for the printer.",

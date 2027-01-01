@@ -25,6 +25,7 @@ package org.primefaces.component.filedownload;
 
 import org.primefaces.cdk.api.FacesTagHandler;
 import org.primefaces.cdk.api.Property;
+import org.primefaces.cdk.api.taghandler.PrimeTagHandler;
 
 import java.io.IOException;
 
@@ -38,11 +39,10 @@ import jakarta.faces.view.facelets.FaceletContext;
 import jakarta.faces.view.facelets.FaceletException;
 import jakarta.faces.view.facelets.TagAttribute;
 import jakarta.faces.view.facelets.TagConfig;
-import jakarta.faces.view.facelets.TagHandler;
 
 @FacesTagHandler(description = "Traditionally, dynamic binary data was presented to the client by writing a servlet or filter to stream the data."
         + " FileDownload simplifies this process.")
-public class FileDownloadTagHandler extends TagHandler {
+public class FileDownloadTagHandler extends PrimeTagHandler {
 
     @Property(description = "A streamed content instance.", required = true)
     private final TagAttribute value;
@@ -63,9 +63,9 @@ public class FileDownloadTagHandler extends TagHandler {
     public FileDownloadTagHandler(TagConfig tagConfig) {
         super(tagConfig);
         value = getRequiredAttribute("value");
-        contentDisposition = getAttribute("contentDisposition");
-        monitorKey = getAttribute("monitorKey");
-        store = getAttribute("store");
+        contentDisposition = getAttributeOrAlias("contentDisposition");
+        monitorKey = getAttributeOrAlias("monitorKey");
+        store = getAttributeOrAlias("store");
     }
 
     @Override

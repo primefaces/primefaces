@@ -29,6 +29,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.BiFunction;
+import java.util.stream.Collectors;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -149,11 +150,11 @@ public final class TaglibJsonParser {
     }
 
     /**
-     * Parses an object whose keys are the names of the elements.
+     * Parses an object whose keys are the names of the elements. The list is modifiable, so that e.g. a DataTable can sort it.
      */
     private static <T> List<T> parseList(JSONObject json, String key, BiFunction<String, JSONObject, T> parser) {
         JSONObject elements = json.optJSONObject(key, new JSONObject());
-        return elements.keySet().stream().sorted().map(name -> parser.apply(name, elements.getJSONObject(name))).toList();
+        return elements.keySet().stream().sorted().map(name -> parser.apply(name, elements.getJSONObject(name))).collect(Collectors.toList());
     }
 
     private static List<String> parseStrings(JSONObject json, String key) {

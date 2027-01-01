@@ -23,19 +23,26 @@
  */
 package org.primefaces.showcase.util.taglib;
 
+import org.primefaces.cdk.api.utils.ReflectionUtils;
+import org.primefaces.cdk.spi.taglib.Tag;
 import org.primefaces.cdk.spi.taglib.TagType;
 import org.primefaces.cdk.spi.taglib.Taglib;
-import org.primefaces.cdk.spi.taglib.TaglibXmlParser;
+import org.primefaces.cdk.spi.taglib.TaglibJsonParser;
 import org.primefaces.util.LangUtils;
 
-import java.util.Comparator;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
+import java.util.SortedMap;
+import java.util.TreeMap;
+import java.util.concurrent.ConcurrentHashMap;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.faces.FacesException;
+import jakarta.faces.application.ResourceDependency;
+import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
 
 import lombok.Getter;
@@ -46,33 +53,48 @@ import lombok.Getter;
 public class TagLibProvider {
 
     private Taglib taglib;
-    private Map<String, TagInfo> tags;
-    private List<TagInfo> tagsSorted;
-    private List<FunctionInfo> functionsSorted;
+    private SortedMap<String, Tag> tags;
     private int componentCount;
+    private final Map<String, String> rendererClasses = new ConcurrentHashMap<>();
+    private final Map<String, List<ResourceDependency>> resourceDependencies = new ConcurrentHashMap<>();
 
     @PostConstruct
     public void init() {
-        TaglibXmlParser taglibParser = new TaglibXmlParser();
-        try {
-            taglib = taglibParser.parse(this.getClass().getResourceAsStream("/META-INF/primefaces.taglib.xml"));
-            tags = taglib.getTags().stream().collect(
-                    Collectors.toMap(t -> t.getTagName(), t -> new TagInfo(t)));
-            tagsSorted = tags.values().stream()
-                    .sorted(Comparator.comparing(o -> o.getTag().getTagName()))
-                    .collect(Collectors.toList());
-            functionsSorted = taglib.getFunctions().stream()
-                    .map(f -> new FunctionInfo(f))
-                    .sorted(Comparator.comparing(o -> o.getFunction().getName()))
-                    .collect(Collectors.toList());
-            // rendered components only: no child-only tags like p:tab or p:menuitem
-            componentCount = (int) taglib.getTags().stream()
-                    .filter(t -> t.getType() == TagType.COMPONENT && LangUtils.isNotBlank(t.getRendererType()))
-                    .count();
+        try (InputStream is = getClass().getResourceAsStream("/META-INF/primefaces.taglib.json")) {
+            taglib = TaglibJsonParser.parse(is);
         }
-        catch (Exception e) {
+        catch (IOException e) {
             throw new FacesException("Could not parse taglib!", e);
         }
+
+        tags = new TreeMap<>();
+        taglib.getTags().forEach(t -> tags.put(t.getTagName(), t));
+        // rendered components only: no child-only tags like p:tab or p:menuitem
+        componentCount = (int) taglib.getTags().stream()
+                .filter(t -> t.getType() == TagType.COMPONENT && LangUtils.isNotBlank(t.getRendererType()))
+                .count();
     }
 
+    // not part of the taglib
+
+    public String getRendererClass(Tag tag) {
+        if (LangUtils.isBlank(tag.getRendererType())) {
+            return null;
+        }
+        return rendererClasses.computeIfAbsent(tag.getTagName(), name -> {
+            FacesContext context = FacesContext.getCurrentInstance();
+            String family = context.getApplication().createComponent(tag.getComponentType()).getFamily();
+            return context.getRenderKit().getRenderer(family, tag.getRendererType()).getClass().getName();
+        });
+    }
+
+    public List<ResourceDependency> getResourceDependencies(Tag tag) {
+        return resourceDependencies.computeIfAbsent(tag.getTagName(), name -> {
+            String className = tag.getType() == TagType.BEHAVIOR ? tag.getBehaviorClass() : tag.getComponentClass();
+            if (className == null) {
+                return List.of();
+            }
+            return List.of(ReflectionUtils.tryToLoadClassForName(className).getAnnotationsByType(ResourceDependency.class));
+        });
+    }
 }

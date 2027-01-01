@@ -8,83 +8,79 @@
       xmlns:composite="jakarta.faces.composite">
 
     <composite:interface>
-        <composite:attribute name="value" type="org.primefaces.showcase.util.taglib.TagInfo"/>
+        <composite:attribute name="value" type="org.primefaces.cdk.spi.taglib.Tag"/>
     </composite:interface>
 
     <composite:implementation>
 
         <div id="#{cc.clientId}" class="taglib-component">
 
-            #{cc.attrs.value.tag.description}
+            #{cc.attrs.value.description}
             <br />
             <br />
             <p:tabView>
                 <p:tab title="Properties">
-                    <p:dataTable value="#{cc.attrs.value.properties}" var="prop" stripedRows="true">
-                        <p:column headerText="Name" style="width:200px;" sortBy="#{prop.name}" filterBy="#{prop.name} #{prop.alias} #{prop.relocatedFrom}" filterMatchMode="contains">
-                            #{prop.name}
-                            <ui:fragment rendered="#{not empty prop.alias}">
-                                <br /><small>Alias: #{prop.alias}</small>
+                    <p:dataTable value="#{cc.attrs.value.attributes}" var="attr" stripedRows="true">
+                        <p:column headerText="Name" style="width:200px;" sortBy="#{attr.name}" filterBy="#{attr.name}" filterMatchMode="contains">
+                            #{attr.name}
+                            <ui:fragment rendered="#{not empty attr.aliasOf}">
+                                <br /><small>Alias of: #{attr.aliasOf}</small>
                             </ui:fragment>
-                            <ui:fragment rendered="#{not empty prop.relocatedFrom}">
-                                <br /><small>Relocated from: #{prop.relocatedFrom}</small>
+                            <ui:fragment rendered="#{not empty attr.relocatedTo}">
+                                <br /><small>Relocated to: #{attr.relocatedTo}</small>
                             </ui:fragment>
                         </p:column>
-                        <p:column headerText="Type" style="width:150px;" field="type.name" filterMatchMode="contains">
-                            <span title="#{prop.type.name}">#{prop.type.simpleName}</span>
+                        <p:column headerText="Type" style="width:150px;" field="type" filterMatchMode="contains">
+                            <span title="#{attr.type}">#{tagLibController.getSimpleName(attr.type)}</span>
                         </p:column>
                         <p:column headerText="Required" style="width:50px;">
-                            #{prop.required}
+                            #{attr.required}
                         </p:column>
                         <p:column headerText="Default" style="width:160px;">
-                            #{tagLibController.resolveDefaultValue(prop)}
+                            #{attr.defaultValue}
                         </p:column>
                         <p:column headerText="Description" field="description" filterMatchMode="contains" />
                     </p:dataTable>
                 </p:tab>
 
-                <p:tab title="Facets" rendered="#{cc.attrs.value.component}">
+                <p:tab title="Facets" rendered="#{not empty cc.attrs.value.componentType}">
                     <p:dataTable value="#{cc.attrs.value.facets}" var="facet" stripedRows="true">
                         <p:column headerText="Name" style="width:200px;" field="name" filterMatchMode="contains"/>
                         <p:column headerText="Description" field="description" filterMatchMode="contains"/>
                     </p:dataTable>
                 </p:tab>
 
-                <p:tab title="Events" rendered="#{cc.attrs.value.component}">
-                    <p:dataTable value="#{cc.attrs.value.clientBehaviorsEvents}"
-                                 var="prop"
+                <p:tab title="Events" rendered="#{not empty cc.attrs.value.componentType}">
+                    <p:dataTable value="#{cc.attrs.value.events}"
+                                 var="event"
                                  stripedRows="true">
                         <p:column headerText="Name" style="width:200px;" field="name" filterMatchMode="contains"/>
-                        <p:column headerText="Type" style="width:150px;" field="type.name" filterMatchMode="contains">
-                            <span title="#{prop.type.name}">#{prop.type.simpleName}</span>
+                        <p:column headerText="Type" style="width:150px;" field="eventClass" filterMatchMode="contains">
+                            <span title="#{event.eventClass}">#{tagLibController.getSimpleName(event.eventClass)}</span>
                         </p:column>
                         <p:column headerText="Default" style="width:50px;">
-                            #{prop.defaultEvent}
+                            #{event.defaultEvent}
                         </p:column>
                         <p:column headerText="Description" field="description" filterMatchMode="contains"/>
                     </p:dataTable>
                 </p:tab>
 
                 <p:tab title="Resource Dependencies">
-                    <p:dataTable value="#{cc.attrs.value.resourceDependencies}"
+                    <p:dataTable value="#{tagLibProvider.getResourceDependencies(cc.attrs.value)}"
                                  var="resourceDependency"
                                  stripedRows="true">
-                        <p:column field="name" filterMatchMode="contains"/>
-                        <p:column field="library" filterMatchMode="contains"/>
-                        <p:column field="target" filterMatchMode="contains"/>
+                        <p:column headerText="Name" filterBy="#{resourceDependency.name()}" filterMatchMode="contains">#{resourceDependency.name()}</p:column>
+                        <p:column headerText="Library" filterBy="#{resourceDependency.library()}" filterMatchMode="contains">#{resourceDependency.library()}</p:column>
+                        <p:column headerText="Target" filterBy="#{resourceDependency.target()}" filterMatchMode="contains">#{resourceDependency.target()}</p:column>
                     </p:dataTable>
                 </p:tab>
 
                 <p:tab title="Information">
                     <div class="component-meta">
-                        <ui:fragment rendered="#{cc.attrs.value.component}">
-                            <div class="meta-card">
-                                <span class="meta-label">Family</span>
-                                <span class="meta-value">#{cc.attrs.value.componentFamily}</span>
-                            </div>
+                        <ui:fragment rendered="#{not empty cc.attrs.value.componentType}">
                             <div class="meta-card">
                                 <span class="meta-label">Type</span>
-                                <span class="meta-value">#{cc.attrs.value.tag.componentType}</span>
+                                <span class="meta-value">#{cc.attrs.value.componentType}</span>
                             </div>
                             <div class="meta-card">
                                 <span class="meta-label">Class</span>
@@ -92,47 +88,47 @@
                             </div>
                             <div class="meta-card">
                                 <span class="meta-label">Renderer Type</span>
-                                <span class="meta-value">#{cc.attrs.value.tag.rendererType}</span>
+                                <span class="meta-value">#{cc.attrs.value.rendererType}</span>
                             </div>
                             <div class="meta-card">
                                 <span class="meta-label">Renderer Class</span>
-                                <span class="meta-value">#{cc.attrs.value.rendererClass}</span>
+                                <span class="meta-value">#{tagLibProvider.getRendererClass(cc.attrs.value)}</span>
                             </div>
                         </ui:fragment>
-                        <ui:fragment rendered="#{cc.attrs.value.behavior}">
+                        <ui:fragment rendered="#{not empty cc.attrs.value.behaviorId}">
                             <div class="meta-card">
                                 <span class="meta-label">Behavior Id</span>
-                                <span class="meta-value">#{cc.attrs.value.tag.behaviorId}</span>
+                                <span class="meta-value">#{cc.attrs.value.behaviorId}</span>
                             </div>
                             <div class="meta-card">
                                 <span class="meta-label">Behavior Class</span>
                                 <span class="meta-value">#{cc.attrs.value.behaviorClass}</span>
                             </div>
                         </ui:fragment>
-                        <ui:fragment rendered="#{cc.attrs.value.converter}">
+                        <ui:fragment rendered="#{not empty cc.attrs.value.converterClass}">
                             <div class="meta-card">
                                 <span class="meta-label">Converter Id</span>
-                                <span class="meta-value">#{cc.attrs.value.tag.converterId}</span>
+                                <span class="meta-value">#{cc.attrs.value.converterId}</span>
                             </div>
                             <div class="meta-card">
                                 <span class="meta-label">Converter Class</span>
                                 <span class="meta-value">#{cc.attrs.value.converterClass}</span>
                             </div>
                         </ui:fragment>
-                        <ui:fragment rendered="#{cc.attrs.value.validator}">
+                        <ui:fragment rendered="#{not empty cc.attrs.value.validatorId}">
                             <div class="meta-card">
                                 <span class="meta-label">Validator Id</span>
-                                <span class="meta-value">#{cc.attrs.value.tag.validatorId}</span>
+                                <span class="meta-value">#{cc.attrs.value.validatorId}</span>
                             </div>
                             <div class="meta-card">
                                 <span class="meta-label">Validator Class</span>
                                 <span class="meta-value">#{cc.attrs.value.validatorClass}</span>
                             </div>
                         </ui:fragment>
-                        <ui:fragment rendered="#{not empty cc.attrs.value.tag.handlerClass}">
+                        <ui:fragment rendered="#{not empty cc.attrs.value.handlerClass}">
                             <div class="meta-card">
                                 <span class="meta-label">Handler Class</span>
-                                <span class="meta-value">#{cc.attrs.value.tag.handlerClass}</span>
+                                <span class="meta-value">#{cc.attrs.value.handlerClass}</span>
                             </div>
                         </ui:fragment>
                     </div>

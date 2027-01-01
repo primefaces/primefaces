@@ -23,13 +23,8 @@
  */
 package org.primefaces.cdk.api.component;
 
-import org.primefaces.cdk.api.PrimePropertyKeys;
 import org.primefaces.cdk.api.Property;
-import org.primefaces.cdk.api.utils.ReflectionUtils;
-
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import org.primefaces.cdk.api.utils.AttributeAliases;
 
 import jakarta.faces.view.facelets.ComponentConfig;
 import jakarta.faces.view.facelets.ComponentHandler;
@@ -40,37 +35,14 @@ import jakarta.faces.view.facelets.MetaRuleset;
  */
 public class PrimeComponentHandler extends ComponentHandler {
 
-    private static final ClassValue<Map<String, String>> ALIASES = new ClassValue<>() {
-        @Override
-        protected Map<String, String> computeValue(Class<?> type) {
-            Map<String, String> aliases = new HashMap<>();
-            for (PrimePropertyKeys key : ReflectionUtils.getPropertyKeys(type)) {
-                for (String alias : List.of(key.getAlias(), key.getRelocatedFrom())) {
-                    if (!alias.isEmpty()) {
-                        aliases.putIfAbsent(alias, key.getName());
-                    }
-                }
-            }
-            return aliases;
-        }
-    };
-
     public PrimeComponentHandler(ComponentConfig config) {
         super(config);
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     protected MetaRuleset createMetaRuleset(Class type) {
         MetaRuleset metaRuleset = super.createMetaRuleset(type);
-        ALIASES.get(type).forEach((alias, property) -> {
-            if (getAttribute(property) == null) {
-                metaRuleset.alias(alias, property);
-            }
-            else {
-                metaRuleset.ignore(alias);
-            }
-        });
+        AttributeAliases.apply(metaRuleset, type, tag);
         return metaRuleset;
     }
 }

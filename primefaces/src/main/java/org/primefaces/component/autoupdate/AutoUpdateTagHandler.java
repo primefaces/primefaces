@@ -25,6 +25,7 @@ package org.primefaces.component.autoupdate;
 
 import org.primefaces.cdk.api.FacesTagHandler;
 import org.primefaces.cdk.api.Property;
+import org.primefaces.cdk.api.taghandler.PrimeTagHandler;
 import org.primefaces.util.LangUtils;
 import org.primefaces.util.Lazy;
 
@@ -42,11 +43,10 @@ import jakarta.faces.view.facelets.FaceletContext;
 import jakarta.faces.view.facelets.FaceletException;
 import jakarta.faces.view.facelets.TagAttribute;
 import jakarta.faces.view.facelets.TagConfig;
-import jakarta.faces.view.facelets.TagHandler;
 
 @FacesTagHandler(description = "AutoUpdate is a TagHandler to mark the parent component to be updated at every AJAX request."
         + " AutoUpdate is ignored if the trigger (p:commandButton, p:ajax...) of AJAX request has the attribute ignoreAutoUpdate set to 'true'")
-public class AutoUpdateTagHandler extends TagHandler {
+public class AutoUpdateTagHandler extends PrimeTagHandler {
 
     private static final Logger LOGGER = Logger.getLogger(AutoUpdateTagHandler.class.getName());
 
@@ -61,8 +61,8 @@ public class AutoUpdateTagHandler extends TagHandler {
     public AutoUpdateTagHandler(TagConfig tagConfig) {
         super(tagConfig);
 
-        disabled = getAttribute("disabled");
-        on = getAttribute("on");
+        disabled = getAttributeOrAlias("disabled");
+        on = getAttributeOrAlias("on");
     }
 
     @Override

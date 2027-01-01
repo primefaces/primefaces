@@ -25,13 +25,14 @@ package org.primefaces.cdk.impl.taglib;
 
 import org.primefaces.cdk.api.FacesTagHandler;
 import org.primefaces.cdk.api.Function;
-import org.primefaces.cdk.api.component.PrimeComponentHandler;
+import org.primefaces.cdk.api.Property;
 import org.primefaces.cdk.impl.container.BehaviorInfo;
 import org.primefaces.cdk.impl.container.ComponentInfo;
 import org.primefaces.cdk.impl.container.ConverterInfo;
 import org.primefaces.cdk.impl.container.FunctionInfo;
 import org.primefaces.cdk.impl.container.TagHandlerInfo;
 import org.primefaces.cdk.impl.container.ValidatorInfo;
+import org.primefaces.cdk.spi.taglib.TagType;
 import org.primefaces.cdk.spi.taglib.Taglib;
 
 import java.io.File;
@@ -46,6 +47,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -283,17 +285,21 @@ public class TaglibMojo extends AbstractMojo {
                     + ", type: " + componentInfo.getComponentType()
                     + ", tag: " + componentInfo.getTagName());
 
-            if (TaglibUtils.isPrimeComponentHandlerMissing(componentInfo)) {
-                Class<?> handlerClass = componentInfo.getHandlerClass();
-                getLog().warn("The handler of " + componentClass.getName() + (handlerClass == null ? "" : " (" + handlerClass.getName() + ")")
-                        + " must extend " + PrimeComponentHandler.class.getName() + " to support alias and relocation of attributes");
-            }
+            checkAliasHandler(TagType.COMPONENT, componentClass, componentInfo.getHandlerClass(), componentInfo.getProperties());
 
             return componentInfo;
         }
         catch (Exception e) {
             getLog().error("Error processing component class: " + componentClass.getName(), e);
             return null;
+        }
+    }
+
+    private void checkAliasHandler(TagType tagType, Class<?> clazz, Class<?> handlerClass, Map<String, Property> properties) {
+        if (TaglibUtils.isAliasHandlerMissing(tagType, handlerClass, properties)) {
+            getLog().warn("The handler of " + clazz.getName() + (handlerClass == null || handlerClass == clazz ? "" : " (" + handlerClass.getName() + ")")
+                    + " must extend " + TaglibUtils.getAliasHandlers(tagType).stream().map(Class::getName).collect(Collectors.joining(" or "))
+                    + " to support alias and relocation of attributes");
         }
     }
 
@@ -307,6 +313,8 @@ public class TaglibMojo extends AbstractMojo {
                     + ", id: " + behaviorInfo.getBehaviorId()
                     + ", renderer: " + behaviorInfo.getRendererType()
                     + ", tag: " + behaviorInfo.getTagName());
+
+            checkAliasHandler(TagType.BEHAVIOR, behaviorClass, behaviorInfo.getHandlerClass(), behaviorInfo.getProperties());
 
             return behaviorInfo;
         }
@@ -359,6 +367,8 @@ public class TaglibMojo extends AbstractMojo {
 
             getLog().info("Processing tagHandler: " + behaviorInfo.getClazz().getName()
                     + ", tag: " + behaviorInfo.getTagName());
+
+            checkAliasHandler(TagType.TAG_HANDLER, tagHandlerClass, tagHandlerClass, behaviorInfo.getProperties());
 
             return behaviorInfo;
         }

@@ -139,8 +139,15 @@ public @interface Property {
      *
      * <p>Getter, setter and state use the name of the property, the taglib contains both names. If both are set, the property
      * wins, except for {@code class}, which is mapped by the Faces implementation.
-     * Only supported for components, their handler must extend
-     * {@link org.primefaces.cdk.api.component.PrimeComponentHandler}, otherwise the build warns. Can't be combined with {@link #required()}.</p>
+     * Can't be combined with {@link #required()} and not supported for the {@code event} of a behavior.</p>
+     *
+     * <p>Own handlers must extend one of the following classes, otherwise the build warns:</p>
+     * <ul>
+     *     <li>component: {@link org.primefaces.cdk.api.component.PrimeComponentHandler}</li>
+     *     <li>behavior: {@link org.primefaces.cdk.api.behavior.PrimeClientBehaviorHandler}</li>
+     *     <li>tag handler: {@link org.primefaces.cdk.api.taghandler.PrimeTagHandler}, which must read the attribute with
+     *     {@code getAttributeOrAlias}</li>
+     * </ul>
      *
      * @return the alias, empty if there is none
      */

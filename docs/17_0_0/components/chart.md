@@ -275,7 +275,7 @@ Charts are canvas based and can be exported as static images with client side ap
 
 <p:commandButton type="button" value="Export" icon="pi pi-home" onclick="exportChart()" styleClass="mr-2 mb-2"/>
 <p:commandButton type="button" value="Print"  icon="pi pi-print" styleClass="mr-2 mb-2">
-   <p:printer target="barChart" title="Bar Chart" />
+   <p:printer target="barChart" />
 </p:commandButton>
 
 <p:dialog ref="dlg" showEffect="fade" modal="true" header="Chart as an Image" resizable="false">

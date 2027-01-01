@@ -24,11 +24,14 @@
 package org.primefaces.cdk.impl.taglib;
 
 import org.primefaces.cdk.api.Property;
+import org.primefaces.cdk.api.behavior.PrimeClientBehaviorHandler;
 import org.primefaces.cdk.api.component.PrimeComponentHandler;
+import org.primefaces.cdk.api.taghandler.PrimeTagHandler;
 import org.primefaces.cdk.impl.container.ComponentInfo;
 import org.primefaces.cdk.spi.taglib.Tag;
 import org.primefaces.cdk.spi.taglib.TagAttribute;
 import org.primefaces.cdk.spi.taglib.TagEvent;
+import org.primefaces.cdk.spi.taglib.TagType;
 
 import java.util.Collection;
 import java.util.List;
@@ -36,7 +39,9 @@ import java.util.Map;
 
 import jakarta.faces.component.UIInput;
 import jakarta.faces.component.behavior.ClientBehaviorHolder;
+import jakarta.faces.view.facelets.BehaviorHandler;
 import jakarta.faces.view.facelets.ComponentHandler;
+import jakarta.faces.view.facelets.TagHandler;
 
 import org.junit.jupiter.api.Test;
 
@@ -96,21 +101,26 @@ class TaglibFactoryTest {
     }
 
     @Test
-    void primeComponentHandlerMissing() {
+    void aliasHandlerMissing() {
         Property.Literal property = Property.Literal.of("Style class.", false, "", "", false, String.class, false);
         Map<String, Property> properties = Map.of("styleClass", property.withNames("class", ""),
                 "panelClass", property.withNames("", "panelStyleClass"));
 
-        assertTrue(isPrimeComponentHandlerMissing(null, properties));
-        assertTrue(isPrimeComponentHandlerMissing(ComponentHandler.class, properties));
-        assertFalse(isPrimeComponentHandlerMissing(PrimeComponentHandler.class, properties));
-        assertFalse(isPrimeComponentHandlerMissing(null, Map.of("styleClass", property.withNames("class", ""))));
-    }
+        assertTrue(TaglibUtils.isAliasHandlerMissing(TagType.COMPONENT, null, properties));
+        assertTrue(TaglibUtils.isAliasHandlerMissing(TagType.COMPONENT, ComponentHandler.class, properties));
+        assertFalse(TaglibUtils.isAliasHandlerMissing(TagType.COMPONENT, PrimeComponentHandler.class, properties));
 
-    private static boolean isPrimeComponentHandlerMissing(Class<? extends ComponentHandler> handlerClass, Map<String, Property> properties) {
-        ComponentInfo info = new ComponentInfo(WithoutEvents.class, "", "test", null, "test", handlerClass);
-        info.setProperties(properties);
-        return TaglibUtils.isPrimeComponentHandlerMissing(info);
+        assertTrue(TaglibUtils.isAliasHandlerMissing(TagType.BEHAVIOR, BehaviorHandler.class, properties));
+        assertFalse(TaglibUtils.isAliasHandlerMissing(TagType.BEHAVIOR, PrimeClientBehaviorHandler.class, properties));
+
+        assertTrue(TaglibUtils.isAliasHandlerMissing(TagType.TAG_HANDLER, TagHandler.class, properties));
+        assertFalse(TaglibUtils.isAliasHandlerMissing(TagType.TAG_HANDLER, PrimeTagHandler.class, properties));
+
+        // only mapped by Faces for components
+        Map<String, Property> classAlias = Map.of("styleClass", property.withNames("class", ""));
+        assertFalse(TaglibUtils.isAliasHandlerMissing(TagType.COMPONENT, null, classAlias));
+        assertTrue(TaglibUtils.isAliasHandlerMissing(TagType.TAG_HANDLER, TagHandler.class, classAlias));
+        assertFalse(TaglibUtils.isAliasHandlerMissing(TagType.TAG_HANDLER, TagHandler.class, Map.of("styleClass", property)));
     }
 
     private static Tag createTag(Class<?> componentClass) {

@@ -44,7 +44,7 @@ public class AjaxBehavior extends AjaxBehaviorBaseImpl implements AjaxSource {
 }
 ```
 
-**`PrimeClientBehaviorHandler`** - Simplifies custom behavior tag handlers
+**`PrimeClientBehaviorHandler`** - Default handler for behaviors, extend it for a custom one and set it with `@FacesBehaviorHandler`
 ```java
 public class AjaxBehaviorHandler extends PrimeClientBehaviorHandler<AjaxBehavior> {
 
@@ -70,7 +70,7 @@ ConfirmBehaviorBase       (abstract, extends PrimeClientBehavior, @Property)
     ↓ extends
 ConfirmBehaviorBaseImpl   (generated, abstract, PropertyKeys, getAllProperties())
     ↓ extends
-ConfirmBehavior           (concrete, @FacesBehavior, @FacesBehaviorHandler)
+ConfirmBehavior           (concrete, @FacesBehavior)
 ```
 
 ### Component Classes
@@ -324,7 +324,7 @@ The goal also writes a `*.taglib.json`, which additionally contains facets, even
         <tag-name>confirm</tag-name>
         <behavior>
             <behavior-id>org.primefaces.component.ConfirmBehavior</behavior-id>
-            <handler-class>org.primefaces.component.ConfirmBehaviorHandler</handler-class>
+            <handler-class>org.primefaces.cdk.api.behavior.PrimeClientBehaviorHandler</handler-class>
         </behavior>
     </tag>
     

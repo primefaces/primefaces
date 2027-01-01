@@ -25,6 +25,7 @@ package org.primefaces.component.importenum;
 
 import org.primefaces.cdk.api.FacesTagHandler;
 import org.primefaces.cdk.api.Property;
+import org.primefaces.cdk.api.taghandler.PrimeTagHandler;
 import org.primefaces.context.PrimeApplicationContext;
 import org.primefaces.util.LangUtils;
 
@@ -46,7 +47,7 @@ import jakarta.faces.view.facelets.TagHandler;
  * {@link TagHandler} for the <code>ImportEnum</code> component.
  */
 @FacesTagHandler(description = "Utility tag to import enums.")
-public class ImportEnumTagHandler extends TagHandler {
+public class ImportEnumTagHandler extends PrimeTagHandler {
 
     private static final String DEFAULT_ALL_SUFFIX = "ALL_VALUES";
     private static final Logger LOG = Logger.getLogger(ImportEnumTagHandler.class.getName());
@@ -69,8 +70,8 @@ public class ImportEnumTagHandler extends TagHandler {
         super(config);
 
         type = super.getRequiredAttribute("type");
-        var = super.getAttribute("var");
-        allSuffix = super.getAttribute("allSuffix");
+        var = getAttributeOrAlias("var");
+        allSuffix = getAttributeOrAlias("allSuffix");
     }
 
     @Override

@@ -25,6 +25,7 @@ package org.primefaces.component.resetinput;
 
 import org.primefaces.cdk.api.FacesTagHandler;
 import org.primefaces.cdk.api.Property;
+import org.primefaces.cdk.api.taghandler.PrimeTagHandler;
 
 import java.io.IOException;
 
@@ -39,11 +40,10 @@ import jakarta.faces.view.facelets.FaceletException;
 import jakarta.faces.view.facelets.TagAttribute;
 import jakarta.faces.view.facelets.TagConfig;
 import jakarta.faces.view.facelets.TagException;
-import jakarta.faces.view.facelets.TagHandler;
 
 @FacesTagHandler(description = "Input components keep their local values at state when validation fails." +
         " ResetInput is used to clear the cached values from state so that components retrieve their values from the backing bean model instead.")
-public class ResetInputTagHandler extends TagHandler {
+public class ResetInputTagHandler extends PrimeTagHandler {
 
     @Property(description = "Comma or white-space separated list of component ids.", required = true)
     private final TagAttribute target;
@@ -54,7 +54,7 @@ public class ResetInputTagHandler extends TagHandler {
     public ResetInputTagHandler(TagConfig tagConfig) {
         super(tagConfig);
         target = getRequiredAttribute("target");
-        clearModel = getAttribute("clearModel");
+        clearModel = getAttributeOrAlias("clearModel");
     }
 
     @Override

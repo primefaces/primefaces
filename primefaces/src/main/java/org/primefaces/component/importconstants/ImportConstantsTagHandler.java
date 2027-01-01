@@ -25,6 +25,7 @@ package org.primefaces.component.importconstants;
 
 import org.primefaces.cdk.api.FacesTagHandler;
 import org.primefaces.cdk.api.Property;
+import org.primefaces.cdk.api.taghandler.PrimeTagHandler;
 import org.primefaces.context.PrimeApplicationContext;
 import org.primefaces.util.LangUtils;
 
@@ -47,7 +48,7 @@ import jakarta.faces.view.facelets.TagHandler;
  * {@link TagHandler} for the <code>ImportConstants</code> component.
  */
 @FacesTagHandler(description = "Utility tag to import constants.")
-public class ImportConstantsTagHandler extends TagHandler {
+public class ImportConstantsTagHandler extends PrimeTagHandler {
 
     @Property(description = "The constants class.", required = true, type = String.class)
     private final TagAttribute type;
@@ -61,7 +62,7 @@ public class ImportConstantsTagHandler extends TagHandler {
         super(config);
 
         type = super.getRequiredAttribute("type");
-        var = super.getAttribute("var");
+        var = getAttributeOrAlias("var");
     }
 
     @Override

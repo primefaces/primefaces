@@ -23,10 +23,16 @@
  */
 package org.primefaces.cdk.api.validator;
 
+import org.primefaces.cdk.api.Property;
+import org.primefaces.cdk.api.utils.AttributeAliases;
+
 import jakarta.faces.view.facelets.MetaRuleset;
 import jakarta.faces.view.facelets.ValidatorConfig;
 import jakarta.faces.view.facelets.ValidatorHandler;
 
+/**
+ * Maps the {@link Property#alias() alias} and the {@link Property#relocatedFrom() old name} of the attributes to their property.
+ */
 public class PrimeValidatorHandler extends ValidatorHandler {
     public PrimeValidatorHandler(ValidatorConfig config) {
         super(config);
@@ -36,6 +42,7 @@ public class PrimeValidatorHandler extends ValidatorHandler {
     protected MetaRuleset createMetaRuleset(Class type) {
         MetaRuleset ruleset = super.createMetaRuleset(type);
         ruleset.addRule(PrimeValidatorMetaRule.INSTANCE);
+        AttributeAliases.apply(ruleset, type, tag);
 
         return ruleset;
     }

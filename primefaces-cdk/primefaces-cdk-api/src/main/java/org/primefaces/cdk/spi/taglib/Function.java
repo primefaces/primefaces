@@ -31,6 +31,7 @@ public class Function {
     private String name;
     private String functionClass;
     private String functionSignature;
+    private String functionSignatureShort;
     private String description;
     private boolean deprecated;
 
@@ -40,6 +41,7 @@ public class Function {
 
     public void setName(String name) {
         this.name = name;
+        this.functionSignatureShort = null;
     }
 
     public String getFunctionClass() {
@@ -56,6 +58,21 @@ public class Function {
 
     public void setFunctionSignature(String functionSignature) {
         this.functionSignature = functionSignature;
+        this.functionSignatureShort = null;
+    }
+
+    /**
+     * The signature for documentation: with the name of the function instead of the Java method and without packages,
+     * e.g. {@code String closestRef(UIComponent)}.
+     */
+    public String getFunctionSignatureShort() {
+        String result = functionSignatureShort;
+        if (result == null) {
+            String signature = functionSignature.replaceAll("[\\w$]+\\.", "").replaceAll(",\\s*", ", ");
+            result = signature.substring(0, signature.indexOf(' ') + 1) + name + signature.substring(signature.indexOf('('));
+            functionSignatureShort = result;
+        }
+        return result;
     }
 
     public String getDescription() {

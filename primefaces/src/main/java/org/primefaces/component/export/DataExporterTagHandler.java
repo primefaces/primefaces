@@ -25,6 +25,7 @@ package org.primefaces.component.export;
 
 import org.primefaces.cdk.api.FacesTagHandler;
 import org.primefaces.cdk.api.Property;
+import org.primefaces.cdk.api.taghandler.PrimeTagHandler;
 
 import jakarta.el.ELException;
 import jakarta.el.MethodExpression;
@@ -35,11 +36,10 @@ import jakarta.faces.view.facelets.ComponentHandler;
 import jakarta.faces.view.facelets.FaceletContext;
 import jakarta.faces.view.facelets.TagAttribute;
 import jakarta.faces.view.facelets.TagConfig;
-import jakarta.faces.view.facelets.TagHandler;
 
 @FacesTagHandler(description =
         "DataExporter is handy for exporting data listed using a PrimeFaces Datatable to various formats such as excel, pdf, csv and xml.")
-public class DataExporterTagHandler extends TagHandler {
+public class DataExporterTagHandler extends PrimeTagHandler {
 
     @Property(description = "Search expression to resolve one or multiple target components.", required = true, type = String.class)
     private final TagAttribute target;
@@ -93,18 +93,18 @@ public class DataExporterTagHandler extends TagHandler {
         target = getRequiredAttribute("target");
         type = getRequiredAttribute("type");
         fileName = getRequiredAttribute("fileName");
-        pageOnly = getAttribute("pageOnly");
-        selectionOnly = getAttribute("selectionOnly");
-        visibleOnly = getAttribute("visibleOnly");
-        exportHeader = getAttribute("exportHeader");
-        exportFooter = getAttribute("exportFooter");
-        encoding = getAttribute("encoding");
-        preProcessor = getAttribute("preProcessor");
-        postProcessor = getAttribute("postProcessor");
-        options = getAttribute("options");
-        onTableRender = getAttribute("onTableRender");
-        onRowExport = getAttribute("onRowExport");
-        bufferSize = getAttribute("bufferSize");
+        pageOnly = getAttributeOrAlias("pageOnly");
+        selectionOnly = getAttributeOrAlias("selectionOnly");
+        visibleOnly = getAttributeOrAlias("visibleOnly");
+        exportHeader = getAttributeOrAlias("exportHeader");
+        exportFooter = getAttributeOrAlias("exportFooter");
+        encoding = getAttributeOrAlias("encoding");
+        preProcessor = getAttributeOrAlias("preProcessor");
+        postProcessor = getAttributeOrAlias("postProcessor");
+        options = getAttributeOrAlias("options");
+        onTableRender = getAttributeOrAlias("onTableRender");
+        onRowExport = getAttributeOrAlias("onRowExport");
+        bufferSize = getAttributeOrAlias("bufferSize");
     }
 
     @Override

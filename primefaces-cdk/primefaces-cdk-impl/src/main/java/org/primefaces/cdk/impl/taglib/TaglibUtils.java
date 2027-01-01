@@ -33,9 +33,12 @@ import org.primefaces.cdk.api.FacesValidatorInfo;
 import org.primefaces.cdk.api.Function;
 import org.primefaces.cdk.api.PrimePropertyKeys;
 import org.primefaces.cdk.api.Property;
+import org.primefaces.cdk.api.behavior.PrimeClientBehavior;
+import org.primefaces.cdk.api.behavior.PrimeClientBehaviorHandler;
 import org.primefaces.cdk.api.component.PrimeComponent;
 import org.primefaces.cdk.api.component.PrimeComponentHandler;
 import org.primefaces.cdk.api.converter.PrimeConverterHandler;
+import org.primefaces.cdk.api.taghandler.PrimeTagHandler;
 import org.primefaces.cdk.api.utils.ReflectionUtils;
 import org.primefaces.cdk.api.validator.PrimeValidatorHandler;
 import org.primefaces.cdk.impl.CdkUtils;
@@ -293,7 +296,10 @@ public final class TaglibUtils {
 
     private static Class<? extends TagHandler> getBehaviorHandlerClass(Class<?> behaviorClass) {
         FacesBehaviorHandler annotation = behaviorClass.getAnnotation(FacesBehaviorHandler.class);
-        return annotation == null ? null : annotation.value();
+        if (annotation != null) {
+            return annotation.value();
+        }
+        return PrimeClientBehavior.class.isAssignableFrom(behaviorClass) ? PrimeClientBehaviorHandler.class : null;
     }
 
     private static Class<? extends ComponentHandler> getComponentHandlerClass(Class<?> componentClass) {
@@ -305,16 +311,29 @@ public final class TaglibUtils {
     }
 
     /**
-     * Whether the component has an alias or a relocated attribute, but its handler does not extend {@link PrimeComponentHandler}.
-     * {@code class} always works, it is mapped by Faces.
+     * The handlers which support alias and relocation of attributes. Converters and validators always have such a handler.
      */
-    static boolean isPrimeComponentHandlerMissing(ComponentInfo info) {
-        if (info.getHandlerClass() != null && PrimeComponentHandler.class.isAssignableFrom(info.getHandlerClass())) {
+    static List<Class<?>> getAliasHandlers(TagType tagType) {
+        return switch (tagType) {
+            case COMPONENT -> List.of(PrimeComponentHandler.class);
+            case BEHAVIOR -> List.of(PrimeClientBehaviorHandler.class);
+            case CONVERTER -> List.of(PrimeConverterHandler.class);
+            case VALIDATOR -> List.of(PrimeValidatorHandler.class);
+            case TAG_HANDLER -> List.of(PrimeTagHandler.class);
+        };
+    }
+
+    /**
+     * Whether the tag has an alias or a relocated attribute, but its handler does not extend one of {@link #getAliasHandlers(TagType)}.
+     * {@code class} of a component always works, it is mapped by Faces.
+     */
+    static boolean isAliasHandlerMissing(TagType tagType, Class<?> handlerClass, Map<String, Property> properties) {
+        if (handlerClass != null && getAliasHandlers(tagType).stream().anyMatch(handler -> handler.isAssignableFrom(handlerClass))) {
             return false;
         }
-        return info.getProperties().values().stream()
+        return properties.values().stream()
                 .flatMap(property -> Stream.of(property.alias(), property.relocatedFrom()))
-                .anyMatch(name -> !name.isEmpty() && !"class".equals(name));
+                .anyMatch(name -> !name.isEmpty() && !(tagType == TagType.COMPONENT && "class".equals(name)));
     }
 
     private static Map<String, Property> findAllProperties(Class<?> clazz, TagType tagType) throws ClassNotFoundException {
@@ -330,16 +349,7 @@ public final class TaglibUtils {
         }
 
         if (tagType == TagType.TAG_HANDLER) {
-            Class<?> cls = clazz;
-            while (cls != null && !cls.equals(Object.class)) {
-                for (Field field : cls.getDeclaredFields()) {
-                    Property property = field.getAnnotation(Property.class);
-                    if (property != null) {
-                        properties.put(field.getName(), property);
-                    }
-                }
-                cls = cls.getSuperclass();
-            }
+            properties.putAll(ReflectionUtils.getProperties(clazz));
         }
 
         return properties;

@@ -24,10 +24,14 @@
 package org.primefaces.cdk.api.utils;
 
 import org.primefaces.cdk.api.PrimePropertyKeys;
+import org.primefaces.cdk.api.Property;
 
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public final class ReflectionUtils {
 
@@ -96,6 +100,22 @@ public final class ReflectionUtils {
             }
         }
         return keys;
+    }
+
+    /**
+     * Finds the {@link Property} fields of a tag handler class and its superclasses by their name, a field of the subclass wins.
+     */
+    public static Map<String, Property> getProperties(Class<?> clazz) {
+        Map<String, Property> properties = new HashMap<>();
+        for (Class<?> current = clazz; current != null; current = current.getSuperclass()) {
+            for (Field field : current.getDeclaredFields()) {
+                Property property = field.getAnnotation(Property.class);
+                if (property != null) {
+                    properties.putIfAbsent(field.getName(), property);
+                }
+            }
+        }
+        return properties;
     }
 
 }

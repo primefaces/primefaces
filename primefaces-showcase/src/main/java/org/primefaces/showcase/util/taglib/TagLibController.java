@@ -23,9 +23,6 @@
  */
 package org.primefaces.showcase.util.taglib;
 
-import org.primefaces.cdk.api.PrimePropertyKeys;
-import org.primefaces.util.LangUtils;
-
 import java.io.Serializable;
 
 import jakarta.annotation.PostConstruct;
@@ -44,21 +41,18 @@ public class TagLibController implements Serializable {
 
     @Inject private TagLibProvider tagLibProvider;
 
-    private TagInfo selectedTag;
+    private String selectedTag;
 
     @PostConstruct
     public void init() {
-        selectedTag = tagLibProvider.getTagsSorted().get(0);
+        selectedTag = tagLibProvider.getTags().firstKey();
     }
 
     public String getTagName(String tagName) {
         return tagName.substring(0, 1).toUpperCase() + tagName.substring(1);
     }
 
-    public String resolveDefaultValue(PrimePropertyKeys property) {
-        if (LangUtils.isNotBlank(property.getImplicitDefaultValue())) {
-            return property.getImplicitDefaultValue();
-        }
-        return property.getDefaultValue();
+    public String getSimpleName(String type) {
+        return type.substring(type.lastIndexOf('.') + 1);
     }
 }

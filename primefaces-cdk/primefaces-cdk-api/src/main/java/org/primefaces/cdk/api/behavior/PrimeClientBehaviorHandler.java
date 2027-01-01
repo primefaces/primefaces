@@ -25,6 +25,7 @@ package org.primefaces.cdk.api.behavior;
 
 import org.primefaces.cdk.api.PrimePropertyKeys;
 import org.primefaces.cdk.api.state.ValueExpressionStateHelper;
+import org.primefaces.cdk.api.utils.AttributeAliases;
 import org.primefaces.cdk.api.utils.ReflectionUtils;
 
 import java.beans.BeanDescriptor;
@@ -48,14 +49,14 @@ import jakarta.faces.view.AttachedObjectHandler;
 import jakarta.faces.view.AttachedObjectTarget;
 import jakarta.faces.view.BehaviorHolderAttachedObjectHandler;
 import jakarta.faces.view.BehaviorHolderAttachedObjectTarget;
+import jakarta.faces.view.facelets.BehaviorConfig;
 import jakarta.faces.view.facelets.ComponentHandler;
 import jakarta.faces.view.facelets.FaceletContext;
 import jakarta.faces.view.facelets.TagAttribute;
-import jakarta.faces.view.facelets.TagConfig;
 import jakarta.faces.view.facelets.TagException;
 import jakarta.faces.view.facelets.TagHandler;
 
-public abstract class PrimeClientBehaviorHandler<E extends PrimeClientBehavior>
+public class PrimeClientBehaviorHandler<E extends PrimeClientBehavior>
         extends TagHandler implements BehaviorHolderAttachedObjectHandler {
 
     protected static final String MOJARRA_ATTACHED_OBJECT_HANDLERS_KEY = "jakarta.faces.view.AttachedObjectHandlers";
@@ -64,6 +65,7 @@ public abstract class PrimeClientBehaviorHandler<E extends PrimeClientBehavior>
 
     private static final Logger LOGGER = Logger.getLogger(PrimeClientBehaviorHandler.class.getName());
 
+    private final String behaviorId;
     private final TagAttribute event;
 
     static {
@@ -80,9 +82,10 @@ public abstract class PrimeClientBehaviorHandler<E extends PrimeClientBehavior>
         }
     }
 
-    protected PrimeClientBehaviorHandler(TagConfig config) {
+    public PrimeClientBehaviorHandler(BehaviorConfig config) {
         super(config);
 
+        behaviorId = config.getBehaviorId();
         event = getAttribute("event");
     }
 
@@ -92,7 +95,7 @@ public abstract class PrimeClientBehaviorHandler<E extends PrimeClientBehavior>
             return;
         }
 
-        String eventName = getEventName();
+        String eventName = getEventName(faceletContext);
 
         if (UIComponent.isCompositeComponent(parent)) {
             boolean tagApplied = false;
@@ -163,6 +166,10 @@ public abstract class PrimeClientBehaviorHandler<E extends PrimeClientBehavior>
 
     @Override
     public String getEventName() {
+        return getEventName(getFaceletContext(FacesContext.getCurrentInstance()));
+    }
+
+    private String getEventName(FaceletContext faceletContext) {
         if (event == null) {
             return null;
         }
@@ -171,7 +178,6 @@ public abstract class PrimeClientBehaviorHandler<E extends PrimeClientBehavior>
             return event.getValue();
         }
         else {
-            FaceletContext faceletContext = getFaceletContext(FacesContext.getCurrentInstance());
             ValueExpression expression = event.getValueExpression(faceletContext, String.class);
             return expression.getValue(faceletContext);
         }
@@ -179,16 +185,23 @@ public abstract class PrimeClientBehaviorHandler<E extends PrimeClientBehavior>
 
     protected void setBehaviorAttribute(FaceletContext ctx, E behavior, TagAttribute attr, Class<?> type) {
         if (attr != null) {
-            String attributeName = attr.getLocalName();
+            setBehaviorAttribute(ctx, behavior, attr.getLocalName(), attr, type);
+        }
+    }
 
+    /**
+     * @param property the name of the property, the attribute has another name if it was set by an alias
+     */
+    protected void setBehaviorAttribute(FaceletContext ctx, E behavior, String property, TagAttribute attr, Class<?> type) {
+        if (attr != null) {
             StateHelper stateHelper = behavior.getStateHelper();
             if (!(stateHelper instanceof ValueExpressionStateHelper) || attr.isLiteral()) {
-                stateHelper.put(attributeName, attr.getObject(ctx, type));
+                stateHelper.put(property, attr.getObject(ctx, type));
 
                 return;
             }
 
-            ((ValueExpressionStateHelper) stateHelper).setBinding(attributeName, attr.getValueExpression(ctx, type));
+            ((ValueExpressionStateHelper) stateHelper).setBinding(property, attr.getValueExpression(ctx, type));
         }
     }
 
@@ -205,7 +218,7 @@ public abstract class PrimeClientBehaviorHandler<E extends PrimeClientBehavior>
     public void applyAttachedObject(FaceletContext faceletContext, UIComponent parent) {
         ClientBehaviorHolder holder = (ClientBehaviorHolder) parent;
 
-        String eventName = getEventName();
+        String eventName = getEventName(faceletContext);
 
         if (null == eventName) {
             eventName = holder.getDefaultEventName();
@@ -227,7 +240,9 @@ public abstract class PrimeClientBehaviorHandler<E extends PrimeClientBehavior>
         holder.addClientBehavior(eventName, behavior);
     }
 
-    public abstract String getBehaviorId();
+    public String getBehaviorId() {
+        return behaviorId;
+    }
 
     @Override
     public String getFor() {
@@ -236,8 +251,8 @@ public abstract class PrimeClientBehaviorHandler<E extends PrimeClientBehavior>
 
     protected void init(FaceletContext ctx, E behavior, String eventName, UIComponent parent) {
         for (PrimePropertyKeys property : behavior.getPropertyKeys()) {
-            TagAttribute tag = getAttribute(property.getName());
-            setBehaviorAttribute(ctx, behavior, tag, property.getType());
+            TagAttribute attr = AttributeAliases.getAttribute(tag, property.getName(), property.getAlias(), property.getRelocatedFrom());
+            setBehaviorAttribute(ctx, behavior, property.getName(), attr, property.getType());
         }
     }
 }

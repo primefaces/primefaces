@@ -23,10 +23,16 @@
  */
 package org.primefaces.cdk.api.converter;
 
+import org.primefaces.cdk.api.Property;
+import org.primefaces.cdk.api.utils.AttributeAliases;
+
 import jakarta.faces.view.facelets.ConverterConfig;
 import jakarta.faces.view.facelets.ConverterHandler;
 import jakarta.faces.view.facelets.MetaRuleset;
 
+/**
+ * Maps the {@link Property#alias() alias} and the {@link Property#relocatedFrom() old name} of the attributes to their property.
+ */
 public class PrimeConverterHandler extends ConverterHandler {
     public PrimeConverterHandler(ConverterConfig config) {
         super(config);
@@ -36,6 +42,7 @@ public class PrimeConverterHandler extends ConverterHandler {
     protected MetaRuleset createMetaRuleset(Class type) {
         MetaRuleset ruleset = super.createMetaRuleset(type);
         ruleset.addRule(PrimeConverterMetaRule.INSTANCE);
+        AttributeAliases.apply(ruleset, type, tag);
 
         return ruleset;
     }

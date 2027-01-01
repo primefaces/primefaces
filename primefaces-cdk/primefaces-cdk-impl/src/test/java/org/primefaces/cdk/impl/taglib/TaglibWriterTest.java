@@ -100,6 +100,18 @@ class TaglibWriterTest {
         }
     }
 
+    @Test
+    void functionSignatureShort() {
+        Function function = new Function();
+        function.setName("dir");
+        function.setFunctionSignature("java.lang.String currentDir()");
+        assertEquals("String dir()", function.getFunctionSignatureShort());
+
+        function.setName("find");
+        function.setFunctionSignature("boolean findIt(java.lang.String,jakarta.faces.component.UIComponent)");
+        assertEquals("boolean find(String, UIComponent)", function.getFunctionSignatureShort());
+    }
+
     private static void assertCommon(Taglib taglib) {
         assertEquals("test", taglib.getShortName());
         Tag tag = taglib.getTags().get(0);

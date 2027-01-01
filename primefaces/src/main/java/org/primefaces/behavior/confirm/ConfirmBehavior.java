@@ -23,7 +23,6 @@
  */
 package org.primefaces.behavior.confirm;
 
-import org.primefaces.cdk.api.FacesBehaviorHandler;
 import org.primefaces.cdk.api.FacesBehaviorInfo;
 import org.primefaces.component.api.Confirmable;
 import org.primefaces.util.ComponentUtils;
@@ -38,7 +37,6 @@ import jakarta.faces.context.FacesContext;
 import org.json.JSONObject;
 
 @FacesBehavior(ConfirmBehavior.BEHAVIOR_ID)
-@FacesBehaviorHandler(ConfirmBehaviorHandler.class)
 @FacesBehaviorInfo(description = "Confirm is a behavior element used to integrate with global confirm dialog.")
 public class ConfirmBehavior extends ConfirmBehaviorBaseImpl {
 
