@@ -27,12 +27,10 @@ import org.primefaces.selenium.AbstractPrimePage;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.Tree;
-import org.primefaces.selenium.component.model.tree.TreeNode;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
@@ -43,17 +41,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class Tree013Test extends AbstractTreeTest {
 
-    private static void toggleCheckbox(TreeNode node) {
-        node.getWebElement().findElement(By.cssSelector(".p-checkbox-box")).click();
-    }
-
     @Test
     @Order(1)
     @DisplayName("Tree: nodeKey: a dropped node keeps its key and its selection")
     void dragDrop(Page page) {
         // Arrange
         Tree tree = page.tree;
-        toggleCheckbox(tree.getNode("a_a2"));
+        tree.getNode("a_a2").toggleCheckbox();
 
         // Act
         WebElement source = tree.getNode("a_a2").getLabel();

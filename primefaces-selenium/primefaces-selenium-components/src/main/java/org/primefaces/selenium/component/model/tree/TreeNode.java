@@ -78,17 +78,7 @@ public class TreeNode {
      * Guards AJAX only if the select/unselect is AJAXified.
      */
     public void toggleSelection() {
-        boolean selecting = !isSelected();
-        boolean ajaxified;
-        if (selecting) {
-            ajaxified = ComponentUtils.hasBehavior(tree, "select")
-                    || (tree.getClientConfiguration().optBoolean("dynamic")
-                            && "checkbox".equals(tree.getClientConfiguration().optString("selectionMode")));
-        }
-        else {
-            ajaxified = ComponentUtils.hasBehavior(tree, "unselect");
-        }
-
+        boolean ajaxified = isSelectionAjaxified(!isSelected());
         Keys metaKey = PrimeSelenium.isMacOs() ? Keys.COMMAND : Keys.CONTROL;
         Action action = new Actions(PrimeSelenium.getWebDriver()).keyDown(metaKey).click(getLabel()).keyUp(metaKey).build();
         if (ajaxified) {
@@ -97,6 +87,29 @@ public class TreeNode {
         else {
             action.perform();
         }
+    }
+
+    /**
+     * Clicks the checkbox of this node (checkbox selection).
+     * Guards AJAX only if the select/unselect is AJAXified.
+     */
+    public void toggleCheckbox() {
+        WebElement checkbox = getWebElement().findElement(By.cssSelector(".p-treenode-content .p-checkbox-box"));
+        if (isSelectionAjaxified(!isSelected())) {
+            PrimeSelenium.guardAjax(checkbox).click();
+        }
+        else {
+            checkbox.click();
+        }
+    }
+
+    private boolean isSelectionAjaxified(boolean selecting) {
+        if (selecting) {
+            return ComponentUtils.hasBehavior(tree, "select")
+                    || (tree.getClientConfiguration().optBoolean("dynamic")
+                            && "checkbox".equals(tree.getClientConfiguration().optString("selectionMode")));
+        }
+        return ComponentUtils.hasBehavior(tree, "unselect");
     }
 
     public WebElement getTreeToggler() {

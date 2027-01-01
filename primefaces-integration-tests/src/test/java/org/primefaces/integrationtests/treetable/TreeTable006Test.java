@@ -63,28 +63,28 @@ class TreeTable006Test extends AbstractTreeTableTest {
         // Act - edit row and accept
         treeTable.getRow(1).startEdit();
 
-        InputText input = PrimeSelenium.createFragment(InputText.class, treeTable.getRow(1).getCell(0).getWebElement().findElement(By.cssSelector("input")));
+        InputText input = PrimeSelenium.createFragment(InputText.class, treeTable.getRow(1).getCell(0).getWebElement(), By.tagName("input"));
         input.setValue("Spanish - IT");
 
-        input = PrimeSelenium.createFragment(InputText.class, treeTable.getRow(1).getCell(2).getWebElement().findElement(By.cssSelector("input")));
+        input = PrimeSelenium.createFragment(InputText.class, treeTable.getRow(1).getCell(2).getWebElement(), By.tagName("input"));
         input.setValue("Folder - IT");
 
         treeTable.getRow(1).saveEdit();
 
         // Assert
-        PrimeSelenium.guardAjax(treeTable.getRow(1).getCell(3).getWebElement().findElement(By.cssSelector("button"))).click();
+        PrimeSelenium.createFragment(CommandButton.class, treeTable.getRow(1).getCell(3).getWebElement(), By.tagName("button")).click();
         assertMessage(page.messages, 0, "selected document", "Spanish - IT;10kb;Folder - IT");
 
         // Act - edit row and undo
         treeTable.getRow(3).startEdit();
 
-        input = PrimeSelenium.createFragment(InputText.class, treeTable.getRow(3).getCell(0).getWebElement().findElement(By.cssSelector("input")));
+        input = PrimeSelenium.createFragment(InputText.class, treeTable.getRow(3).getCell(0).getWebElement(), By.tagName("input"));
         input.setValue("xxx");
 
         treeTable.getRow(3).cancelEdit();
 
         // Assert
-        PrimeSelenium.guardAjax(treeTable.getRow(3).getCell(3).getWebElement().findElement(By.cssSelector("button"))).click();
+        PrimeSelenium.createFragment(CommandButton.class, treeTable.getRow(3).getCell(3).getWebElement(), By.tagName("button")).click();
         assertMessage(page.messages, 0, "selected document", "tutorial-a2.txt;5kb;Text");
 
         assertConfiguration(treeTable.getClientConfiguration());

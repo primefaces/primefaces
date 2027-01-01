@@ -31,8 +31,11 @@ import org.primefaces.selenium.findby.FindByParentPartialId;
 
 import java.util.List;
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 /**
  * Component wrapper for the PrimeFaces {@code selectCheckboxMenu }.
@@ -170,6 +173,36 @@ public abstract class SelectCheckboxMenu extends AbstractInputComponent {
         if (isEnabled()) {
             PrimeSelenium.executeScript(getClientComponentScript() + ".selectValue('" + value + "');");
         }
+    }
+
+    /**
+     * Shows the panel and clicks the item with the given label like the user, which checks or unchecks it.
+     * Waits until the requests it may send, also by a custom {@code onchange}, are done.
+     *
+     * @param label the label of the item
+     */
+    public void toggleItem(String label) {
+        show();
+        WebElement item = getPanel().findElements(By.className("p-selectcheckboxmenu-item")).stream()
+                .filter(it -> label.equals(it.getText().trim()))
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException("Item not found: " + label));
+        clickAndWait(item.findElement(By.className("p-checkbox-box")));
+    }
+
+    /**
+     * Shows the panel and clicks the checkbox in its header like the user, which checks or unchecks all items.
+     * Waits until the requests it may send, also by a custom {@code onchange}, are done.
+     */
+    public void toggleAll() {
+        show();
+        clickAndWait(getPanel().findElement(By.cssSelector(".p-selectcheckboxmenu-header .p-checkbox-box")));
+    }
+
+    private void clickAndWait(WebElement checkbox) {
+        checkbox.click();
+        PrimeSelenium.waitAjax().until(ExpectedConditions.and(
+                PrimeExpectedConditions.ajaxQueueEmpty(), PrimeExpectedConditions.animationNotActive()));
     }
 
 }

@@ -25,6 +25,7 @@ package org.primefaces.integrationtests.datatable;
 
 import org.primefaces.selenium.AbstractPrimePage;
 import org.primefaces.selenium.PrimeSelenium;
+import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.DataTable;
 import org.primefaces.selenium.component.model.datatable.Row;
 
@@ -405,8 +406,7 @@ class DataTable049Test extends AbstractDataTableTest {
         assertFalse(expectedId.isEmpty(), "row[1] must have an ID after filter");
 
         // Act — normal AJAX button click (NOT a partialUpdate=false request)
-        WebElement btn = dataTable.getRow(1).getCell(3).getWebElement().findElement(By.className("p-button"));
-        PrimeSelenium.guardAjax(btn).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getRow(1).getCell(3).getWebElement(), By.tagName("button")).click();
 
         // Assert — bean must have received the item that was visually in row[1]
         assertEquals(expectedId, page.selectedOutput.getText(),
@@ -430,8 +430,7 @@ class DataTable049Test extends AbstractDataTableTest {
         String expectedId = dataTable.getRow(0).getCell(0).getText();
         assertFalse(expectedId.isEmpty());
 
-        WebElement btn = dataTable.getRow(0).getCell(3).getWebElement().findElement(By.className("p-button"));
-        PrimeSelenium.guardAjax(btn).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getRow(0).getCell(3).getWebElement(), By.tagName("button")).click();
 
         assertEquals(expectedId, page.selectedOutput.getText(),
                 "actionListener received wrong row — processChildren likely loaded unsorted data");
@@ -453,8 +452,7 @@ class DataTable049Test extends AbstractDataTableTest {
         String expectedId = dataTable.getRow(0).getCell(0).getText();
         assertFalse(expectedId.isEmpty());
 
-        WebElement btn = dataTable.getRow(0).getCell(3).getWebElement().findElement(By.className("p-button"));
-        PrimeSelenium.guardAjax(btn).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getRow(0).getCell(3).getWebElement(), By.tagName("button")).click();
 
         assertEquals(expectedId, page.selectedOutput.getText(),
                 "actionListener received wrong row — processChildren likely loaded page 1 data");
@@ -476,8 +474,7 @@ class DataTable049Test extends AbstractDataTableTest {
         String expectedId = dataTable.getRow(0).getCell(0).getText();
         assertFalse(expectedId.isEmpty(), "row[0] must have an ID after filter");
 
-        WebElement btn = dataTable.getRow(0).getCell(3).getWebElement().findElement(By.className("p-button"));
-        PrimeSelenium.guardAjax(btn).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getRow(0).getCell(3).getWebElement(), By.tagName("button")).click();
 
         assertEquals(expectedId, page.selectedOutput.getText(),
                 "actionListener received wrong row — processChildren likely iterated unfiltered list");

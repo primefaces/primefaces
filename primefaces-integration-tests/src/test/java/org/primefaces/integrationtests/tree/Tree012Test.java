@@ -26,7 +26,6 @@ package org.primefaces.integrationtests.tree;
 import org.primefaces.selenium.AbstractPrimePage;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.Tree;
-import org.primefaces.selenium.component.model.tree.TreeNode;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
@@ -43,17 +42,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class Tree012Test extends AbstractTreeTest {
 
-    private static void toggleCheckbox(TreeNode node) {
-        node.getWebElement().findElement(By.cssSelector(".p-checkbox-box")).click();
-    }
-
     @Test
     @Order(1)
     @DisplayName("Tree: nodeKey: the selection is kept after the model was loaded again")
     void keepSelection(Page page) {
         // Arrange
         Tree tree = page.tree;
-        toggleCheckbox(tree.getNode("documents_Home-x2e-txt"));
+        tree.getNode("documents_Home-x2e-txt").toggleCheckbox();
         assertTrue(tree.getNode("documents").isPartialSelected());
 
         // Act
@@ -79,7 +74,7 @@ class Tree012Test extends AbstractTreeTest {
     @DisplayName("Tree: nodeKey: a new child of a selected node is not selected")
     void newChild(Page page) {
         // Act
-        toggleCheckbox(page.tree.getNode("documents"));
+        page.tree.getNode("documents").toggleCheckbox();
         page.submit.click();
         assertEquals("Documents,Home.txt,Work", page.selection.getText());
         page.reload.click();
@@ -137,7 +132,7 @@ class Tree012Test extends AbstractTreeTest {
         assertEquals("a,aa,ab", page.dynamicSelection.getText());
 
         // Act
-        toggleCheckbox(tree.getNode("keya_keyaa"));
+        tree.getNode("keya_keyaa").toggleCheckbox();
         page.submit.click();
 
         // Assert

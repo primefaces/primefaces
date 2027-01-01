@@ -34,7 +34,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Tag("DataTable-selection")
@@ -42,23 +41,20 @@ class DataTable035Test extends AbstractDataTableTest {
 
     @Test
     @DisplayName("DataTable: Manually assign selection doesnt show")
-    void test(Page page) throws InterruptedException {
-        assertDoesNotThrow(() -> {
+    void test(Page page) {
+        // trigger selection on row1
+        WebElement nameRow1 = getWebDriver().findElement(By.id("form:datatable:1:name"));
+        PrimeSelenium.guardAjax(nameRow1).click();
 
-            // trigger selection on row1
-            WebElement nameRow1 = getWebDriver().findElement(By.id("form:datatable:1:name"));
-            PrimeSelenium.guardAjax(nameRow1).click();
+        // assert selection
+        assertTrue(page.dataTable.getRow(1).isSelected());
 
-            // assert selection
-            assertTrue(page.dataTable.getRow(1).isSelected());
+        // trigger selection on row2 via button
+        WebElement buttonRow2 = getWebDriver().findElement(By.id("form:datatable:2:select"));
+        PrimeSelenium.guardAjax(buttonRow2).click();
 
-            // trigger selection on row2 via button
-            WebElement buttonRow2 = getWebDriver().findElement(By.id("form:datatable:2:select"));
-            PrimeSelenium.guardAjax(buttonRow2).click();
-
-            // assert selection
-            assertTrue(page.dataTable.getRow(2).isSelected());
-        });
+        // assert selection
+        assertTrue(page.dataTable.getRow(2).isSelected());
     }
 
     public static class Page extends AbstractPrimePage {

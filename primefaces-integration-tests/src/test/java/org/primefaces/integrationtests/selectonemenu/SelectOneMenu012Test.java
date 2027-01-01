@@ -39,7 +39,6 @@ import org.openqa.selenium.logging.LogEntry;
 import org.openqa.selenium.logging.LogType;
 import org.openqa.selenium.support.FindBy;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 class SelectOneMenu012Test extends AbstractPrimePageTest {
@@ -48,16 +47,14 @@ class SelectOneMenu012Test extends AbstractPrimePageTest {
     @Order(1)
     @DisplayName("SelectOneMenu: GitHub #8765 menu is generating duplicate IDs")
     void basic(Page page) {
-        assertDoesNotThrow(() -> {
-            // Arrange
-            SelectOneMenu menu = page.selectOneMenu;
+        // Arrange
+        SelectOneMenu menu = page.selectOneMenu;
 
-            // Act (do nothing)
-            menu.show();
+        // Act (do nothing)
+        menu.show();
 
-            // Assert (when fixed there should no longer be JS errors about duplicate ids)
-            assertNoJavascriptErrors();
-        });
+        // Assert (when fixed there should no longer be JS errors about duplicate ids)
+        assertNoJavascriptErrors();
     }
 
    /**

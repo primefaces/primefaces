@@ -34,8 +34,6 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.support.FindBy;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-
 /**
  * Test for multiple filtered columns added via
  * {@link jakarta.faces.view.facelets.FaceletContext#includeFacelet} and filtered
@@ -51,50 +49,46 @@ class DataTable023Test extends AbstractDataTableTest {
     @Order(1)
     @DisplayName("DataTable: filter by name")
     void filterByName(Page page) {
-        assertDoesNotThrow(() -> {
-            // Arrange
-            DataTable dataTable = page.dataTable;
+        // Arrange
+        DataTable dataTable = page.dataTable;
 
-            // Act
-            dataTable.filter(NAME, "C#");
+        // Act
+        dataTable.filter(NAME, "C#");
 
-            // Assert
-            List<ProgrammingLanguage> langsFiltered = filterByName("C#");
-            assertRows(dataTable, langsFiltered);
+        // Assert
+        List<ProgrammingLanguage> langsFiltered = filterByName("C#");
+        assertRows(dataTable, langsFiltered);
 
-            // Act
-            dataTable.removeFilter(NAME);
+        // Act
+        dataTable.removeFilter(NAME);
 
-            // Assert
-            assertRows(dataTable, languages);
+        // Assert
+        assertRows(dataTable, languages);
 
-            assertNoJavascriptErrors();
-        });
+        assertNoJavascriptErrors();
     }
 
     @Test
     @Order(0)
     @DisplayName("DataTable: filter by id")
     void filterById(Page page) {
-        assertDoesNotThrow(() -> {
-            // Arrange
-            DataTable dataTable = page.dataTable;
+        // Arrange
+        DataTable dataTable = page.dataTable;
 
-            // Act
-            dataTable.filter(ID, "1");
+        // Act
+        dataTable.filter(ID, "1");
 
-            // Assert
-            List<ProgrammingLanguage> langsFiltered = filterById(1);
-            assertRows(dataTable, langsFiltered);
+        // Assert
+        List<ProgrammingLanguage> langsFiltered = filterById(1);
+        assertRows(dataTable, langsFiltered);
 
-            // Act
-            dataTable.removeFilter(ID);
+        // Act
+        dataTable.removeFilter(ID);
 
-            // Assert
-            assertRows(dataTable, languages);
+        // Assert
+        assertRows(dataTable, languages);
 
-            assertNoJavascriptErrors();
-        });
+        assertNoJavascriptErrors();
     }
 
     public static class Page extends AbstractPrimePage {

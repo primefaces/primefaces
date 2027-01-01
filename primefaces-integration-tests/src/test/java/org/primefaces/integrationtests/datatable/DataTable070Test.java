@@ -25,6 +25,7 @@ package org.primefaces.integrationtests.datatable;
 
 import org.primefaces.selenium.AbstractPrimePage;
 import org.primefaces.selenium.PrimeSelenium;
+import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.DataTable;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.model.datatable.Row;
@@ -83,7 +84,7 @@ class DataTable070Test extends AbstractDataTableTest {
         dataTable.selectPage(3);
 
         // Act
-        PrimeSelenium.guardAjax(dataTable.getCell(4, 2).getWebElement().findElement(By.className("p-button"))).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getCell(4, 2).getWebElement(), By.tagName("button")).click();
 
         // Assert
         assertEquals("Selected", page.messages.getMessage(0).getSummary());

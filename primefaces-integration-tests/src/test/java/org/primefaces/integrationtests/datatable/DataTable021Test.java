@@ -38,7 +38,6 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -96,8 +95,7 @@ class DataTable021Test extends AbstractDataTableTest {
         for (int cnt = 0; cnt < 2; cnt++) {
             // Act
             int rows = dataTable.getRows().size();
-            WebElement removeButton = dataTable.getRow(0).getCell(3).getWebElement().findElement(By.className("p-button"));
-            PrimeSelenium.guardAjax(removeButton).click();
+            PrimeSelenium.createFragment(CommandButton.class, dataTable.getRow(0).getCell(3).getWebElement(), By.tagName("button")).click();
 
             // Assert - one row less than before
             assertEquals(rows - 1, dataTable.getRows().size());
@@ -124,8 +122,7 @@ class DataTable021Test extends AbstractDataTableTest {
         for (int cnt = 0; cnt < 2; cnt++) {
             // Act
             int rows = dataTable.getRows().size();
-            WebElement removeButton = dataTable.getRow(0).getCell(4).getWebElement().findElement(By.className("p-button"));
-            PrimeSelenium.guardAjax(removeButton).click();
+            PrimeSelenium.createFragment(CommandButton.class, dataTable.getRow(0).getCell(4).getWebElement(), By.tagName("button")).click();
 
             // Assert - one row less than before
             assertEquals(rows - 1, dataTable.getRows().size());
@@ -143,8 +140,7 @@ class DataTable021Test extends AbstractDataTableTest {
         int rows = dataTable.getRows().size();
 
         // Act
-        WebElement removeButton = dataTable.getRow(0).getCell(3).getWebElement().findElement(By.className("p-button"));
-        PrimeSelenium.guardAjax(removeButton).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getRow(0).getCell(3).getWebElement(), By.tagName("button")).click();
 
         // Assert - one row less than before
         assertEquals(rows - 1, dataTable.getRows().size());
@@ -161,8 +157,7 @@ class DataTable021Test extends AbstractDataTableTest {
         int rows = dataTable.getRows().size();
 
         // Act
-        WebElement removeButton = dataTable.getRow(0).getCell(4).getWebElement().findElement(By.className("p-button"));
-        PrimeSelenium.guardAjax(removeButton).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getRow(0).getCell(4).getWebElement(), By.tagName("button")).click();
 
         // Assert - one row less than before
         assertEquals(rows - 1, dataTable.getRows().size());
@@ -180,8 +175,7 @@ class DataTable021Test extends AbstractDataTableTest {
         int rows = dataTable.getRows().size();
 
         // Act
-        WebElement removeButton = dataTable.getRow(0).getCell(3).getWebElement().findElement(By.className("p-button"));
-        PrimeSelenium.guardAjax(removeButton).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getRow(0).getCell(3).getWebElement(), By.tagName("button")).click();
 
         // Assert - one row less than before
         assertEquals(rows - 1, dataTable.getRows().size());
@@ -199,8 +193,7 @@ class DataTable021Test extends AbstractDataTableTest {
         int rows = dataTable.getRows().size();
 
         // Act
-        WebElement removeButton = dataTable.getRow(0).getCell(4).getWebElement().findElement(By.className("p-button"));
-        PrimeSelenium.guardAjax(removeButton).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getRow(0).getCell(4).getWebElement(), By.tagName("button")).click();
 
         // Assert - one row less than before
         assertEquals(rows - 1, dataTable.getRows().size());
@@ -242,16 +235,14 @@ class DataTable021Test extends AbstractDataTableTest {
         int rows = dataTable.getRows().size();
 
         // Act - remove one row
-        WebElement removeButton = dataTable.getRow(0).getCell(3).getWebElement().findElement(By.className("p-button"));
-        PrimeSelenium.guardAjax(removeButton).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getRow(0).getCell(3).getWebElement(), By.tagName("button")).click();
 
         // Assert - one row less than before
         assertEquals(rows - 1, dataTable.getRows().size());
 
         // Act - remove another row
         rows = dataTable.getRows().size();
-        removeButton = dataTable.getRow(0).getCell(3).getWebElement().findElement(By.className("p-button"));
-        PrimeSelenium.guardAjax(removeButton).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getRow(0).getCell(3).getWebElement(), By.tagName("button")).click();
 
         // Assert - one row less than before
         assertEquals(rows - 1, dataTable.getRows().size());
@@ -293,16 +284,14 @@ class DataTable021Test extends AbstractDataTableTest {
         int rows = dataTable.getRows().size();
 
         // Act - remove one row
-        WebElement removeButton = dataTable.getRow(0).getCell(4).getWebElement().findElement(By.className("p-button"));
-        PrimeSelenium.guardAjax(removeButton).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getRow(0).getCell(4).getWebElement(), By.tagName("button")).click();
 
         // Assert - one row less than before
         assertEquals(rows - 1, dataTable.getRows().size());
 
         // Act - remove another row
         rows = dataTable.getRows().size();
-        removeButton = dataTable.getRow(0).getCell(4).getWebElement().findElement(By.className("p-button"));
-        PrimeSelenium.guardAjax(removeButton).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getRow(0).getCell(4).getWebElement(), By.tagName("button")).click();
 
         // Assert - one row less than before
         assertEquals(rows - 1, dataTable.getRows().size());

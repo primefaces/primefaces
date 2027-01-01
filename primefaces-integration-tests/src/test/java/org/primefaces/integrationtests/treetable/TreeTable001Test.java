@@ -262,7 +262,7 @@ class TreeTable001Test extends AbstractTreeTableTest {
         treeTable.sort("Name");
 
         // Act
-        PrimeSelenium.guardAjax(treeTable.getRow(0).getCell(3).getWebElement().findElement(By.cssSelector("button"))).click();
+        PrimeSelenium.createFragment(CommandButton.class, treeTable.getRow(0).getCell(3).getWebElement(), By.tagName("button")).click();
 
         // Assert
         assertMessage(page.messages, 0, "selected document", "Applications");

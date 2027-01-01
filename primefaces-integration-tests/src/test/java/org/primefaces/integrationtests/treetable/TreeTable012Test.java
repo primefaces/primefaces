@@ -122,7 +122,7 @@ class TreeTable012Test extends AbstractTreeTableTest {
         assertEquals(List.of("Other", "todo.txt"), names(treeTable));
 
         // Act - a command of a row of the filtered page
-        PrimeSelenium.guardAjax(treeTable.getRow(1).getCell(3).getWebElement().findElement(By.cssSelector("button"))).click();
+        PrimeSelenium.createFragment(CommandButton.class, treeTable.getRow(1).getCell(3).getWebElement(), By.tagName("button")).click();
 
         // Assert
         assertMessage(page.messages, 0, "selected document", "todo.txt");

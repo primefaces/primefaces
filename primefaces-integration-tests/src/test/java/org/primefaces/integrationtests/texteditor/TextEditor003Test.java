@@ -61,7 +61,7 @@ class TextEditor003Test extends AbstractPrimePageTest {
         // Arrange
         Messages messages = page.messages;
         WebElement quillEditor = page.editor.getContentEditable();
-        Keys command = PrimeSelenium.isSafari() ? Keys.COMMAND : Keys.CONTROL;
+        Keys command = PrimeSelenium.isMacOs() ? Keys.COMMAND : Keys.CONTROL;
 
         // Act
         quillEditor.sendKeys("Hello world");
@@ -83,7 +83,7 @@ class TextEditor003Test extends AbstractPrimePageTest {
 
         // Act
         quillEditor.sendKeys("Hello world");
-        quillEditor.sendKeys(Keys.chord(PrimeSelenium.isSafari() ? Keys.COMMAND : Keys.CONTROL, "a"));
+        quillEditor.sendKeys(Keys.chord(PrimeSelenium.isMacOs() ? Keys.COMMAND : Keys.CONTROL, "a"));
         formatBold.click();
 
         // Assert

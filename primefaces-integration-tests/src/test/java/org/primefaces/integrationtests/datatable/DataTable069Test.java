@@ -33,15 +33,12 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Tag("DataTable-rendering")
 class DataTable069Test extends AbstractPrimePageTest {
-
-    private static final String RESIZER = "p-column-resizer";
 
     @Test
     @Order(1)
@@ -53,8 +50,7 @@ class DataTable069Test extends AbstractPrimePageTest {
         int before = firstHeader.getSize().getWidth();
 
         // Act - drag the resizer of the first column 100px to the right
-        WebElement resizer = firstHeader.findElement(By.className(RESIZER));
-        new Actions(page.getWebDriver()).clickAndHold(resizer).moveByOffset(50, 0).moveByOffset(50, 0).release().perform();
+        page.dataTable.resizeColumn(0, 100);
 
         // Assert - the column grows by the dragged distance and the table stays inside its container
         int after = firstHeader.getSize().getWidth();

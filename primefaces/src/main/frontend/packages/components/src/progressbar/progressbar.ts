@@ -44,7 +44,7 @@ export class ProgressBar<Cfg extends ProgressBarCfg = ProgressBarCfg> extends Pr
 
         // a running poll survives a refresh (same component instance), but must stop when the component is gone
         this.addDestroyListener(() => {
-            clearInterval(this.progressPoll);
+            this.stopPolling();
         });
     }
 
@@ -130,8 +130,8 @@ export class ProgressBar<Cfg extends ProgressBarCfg = ProgressBarCfg> extends Pr
 
             this.callBehavior('start');
 
-            clearInterval(this.progressPoll);
-            this.progressPoll = window.setInterval(() => {
+            this.stopPolling();
+            const poll = window.setInterval(() => {
                 const options: PrimeFaces.ajax.Configuration = {
                     source: this.getId(),
                     process: this.getId(),
@@ -139,7 +139,9 @@ export class ProgressBar<Cfg extends ProgressBarCfg = ProgressBarCfg> extends Pr
                     global: this.cfg.global,
                     async: true,
                     oncomplete: (_xhr, _status, args) => {
-                        if (!args) {
+                        // polls overlap if the server is slower than the interval: ignore the late responses, e.g. after
+                        // the completion, which would fire the complete event again
+                        if (!args || this.progressPoll !== poll) {
                             return;
                         }
                         const value = args[this.getId() + '_value'] as number;
@@ -157,11 +159,12 @@ export class ProgressBar<Cfg extends ProgressBarCfg = ProgressBarCfg> extends Pr
                 PrimeFaces.ajax.Request.handle(options);
 
             }, this.cfg.interval);
+            this.progressPoll = poll;
         }
     }
 
     private fireCompleteEvent(): void {
-        clearInterval(this.progressPoll);
+        this.stopPolling();
 
         this.callBehavior('complete');
     }
@@ -170,8 +173,16 @@ export class ProgressBar<Cfg extends ProgressBarCfg = ProgressBarCfg> extends Pr
      * Stops the polling and resets the value to `0`.
      */
     cancel(): void {
-        clearInterval(this.progressPoll);
+        this.stopPolling();
         this.setValue(0);
+    }
+
+    /**
+     * Stops the polling in AJAX mode. Responses of polls which are still running are ignored.
+     */
+    private stopPolling(): void {
+        clearInterval(this.progressPoll);
+        this.progressPoll = undefined;
     }
 
     private enableARIA(): void {

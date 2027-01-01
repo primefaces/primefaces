@@ -32,7 +32,7 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.support.FindBy;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class SelectOneMenu010Test extends AbstractPrimePageTest {
 
@@ -40,9 +40,12 @@ class SelectOneMenu010Test extends AbstractPrimePageTest {
     @Order(1)
     @DisplayName("SelectOneMenu: basic usecase with groups")
     void basic(Page page) {
-        assertDoesNotThrow(() -> {
-            page.selectOneMenu.select(1);
-        });
+        // Act
+        page.selectOneMenu.select(1);
+
+        // Assert
+        assertTrue(page.selectOneMenu.isSelected(1));
+        assertNoJavascriptErrors();
     }
 
     public static class Page extends AbstractPrimePage {

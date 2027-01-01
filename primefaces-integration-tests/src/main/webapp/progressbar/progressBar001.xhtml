@@ -20,6 +20,12 @@
                 <p:ajax event="start" listener="#{progressBar001.onStart}"/>
                 <p:ajax event="complete" listener="#{progressBar001.onComplete}" update="form:msgs"/>
             </p:progressBar>
+
+            <!-- the server is slower than the interval -->
+            <p:progressBar id="slow" ajax="true" interval="100" value="#{progressBar001.slowProgress}">
+                <p:ajax event="complete" listener="#{progressBar001.onSlowComplete}" update="form:slowCompleted"/>
+            </p:progressBar>
+            <h:outputText id="slowCompleted" value="#{progressBar001.slowCompleted}"/>
         </h:form>
 
     </h:body>

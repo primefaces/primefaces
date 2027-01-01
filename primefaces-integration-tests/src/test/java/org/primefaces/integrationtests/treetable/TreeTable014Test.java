@@ -25,33 +25,30 @@ package org.primefaces.integrationtests.treetable;
 
 import org.primefaces.selenium.AbstractPrimePage;
 import org.primefaces.selenium.AbstractPrimePageTest;
+import org.primefaces.selenium.component.TreeTable;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TreeTable014Test extends AbstractPrimePageTest {
 
-    private static final String RESIZER = "p-column-resizer";
-
     @Test
     @Order(1)
     @DisplayName("TreeTable: GitHub #15642 column resizing works when the container is sized after the table was rendered")
     void resizeAfterContainerSized(Page page) {
         // Arrange
-        WebElement firstHeader = page.treeTable.findElement(By.cssSelector("thead > tr > th"));
+        WebElement firstHeader = page.treeTable.getHeader().getCell(0).getWebElement();
         int containerWidth = page.container.getSize().getWidth();
         int before = firstHeader.getSize().getWidth();
 
         // Act - drag the resizer of the first column 100px to the right
-        WebElement resizer = firstHeader.findElement(By.className(RESIZER));
-        new Actions(page.getWebDriver()).clickAndHold(resizer).moveByOffset(50, 0).moveByOffset(50, 0).release().perform();
+        page.treeTable.resizeColumn(0, 100);
 
         // Assert - the column grows by the dragged distance and the table stays inside its container
         int after = firstHeader.getSize().getWidth();
@@ -64,7 +61,7 @@ class TreeTable014Test extends AbstractPrimePageTest {
 
     public static class Page extends AbstractPrimePage {
         @FindBy(id = "form:treeTable")
-        WebElement treeTable;
+        TreeTable treeTable;
 
         @FindBy(id = "container")
         WebElement container;

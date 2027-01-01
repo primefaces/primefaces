@@ -25,6 +25,8 @@ package org.primefaces.integrationtests.progressbar;
 
 import org.primefaces.selenium.AbstractPrimePage;
 import org.primefaces.selenium.AbstractPrimePageTest;
+import org.primefaces.selenium.PrimeExpectedConditions;
+import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.ProgressBar;
 
@@ -32,6 +34,7 @@ import org.json.JSONObject;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -91,6 +94,25 @@ class ProgressBar001Test extends AbstractPrimePageTest {
         assertConfiguration(progressBar.getClientConfiguration());
     }
 
+    @Test
+    @Order(3)
+    @DisplayName("ProgressBar: complete is fired once if the server is slower than the interval")
+    void slowServer(Page page) {
+        // Arrange
+        ProgressBar progressBar = page.slow;
+        assertEquals("0", page.slowCompleted.getText());
+
+        // Act
+        progressBar.start();
+        progressBar.waitUntilComplete();
+        // the responses of the overlapping polls arrive after the complete event
+        PrimeSelenium.waitAjax().until(PrimeExpectedConditions.script("return jQuery.active === 0;"));
+
+        // Assert
+        assertEquals("1", page.slowCompleted.getText());
+        assertNoJavascriptErrors();
+    }
+
     private void assertConfiguration(JSONObject cfg) {
         assertNoJavascriptErrors();
         assertTrue(cfg.has("ref"));
@@ -110,6 +132,12 @@ class ProgressBar001Test extends AbstractPrimePageTest {
 
         @FindBy(id = "form:ajax")
         ProgressBar ajax;
+
+        @FindBy(id = "form:slow")
+        ProgressBar slow;
+
+        @FindBy(id = "form:slowCompleted")
+        WebElement slowCompleted;
 
         @Override
         public String getLocation() {

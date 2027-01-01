@@ -84,6 +84,24 @@ public abstract class AbstractTable<T extends Row> extends AbstractPageableData 
     }
 
     /**
+     * Resizes a column by dragging its resizer ({@code resizableColumns="true"}). Guards AJAX if a colResize behavior exists.
+     *
+     * @param index the index of the column
+     * @param dx the horizontal distance in pixels, negative to drag to the left
+     */
+    public void resizeColumn(int index, int dx) {
+        WebElement resizer = getHeader().getCell(index).getWebElement().findElement(By.className("p-column-resizer"));
+        // the drag only starts with the first move, so do it in two steps
+        Action action = new Actions(getWebDriver()).clickAndHold(resizer).moveByOffset(dx / 2, 0).moveByOffset(dx - dx / 2, 0).release().build();
+        if (ComponentUtils.hasBehavior(this, "colResize")) {
+            PrimeSelenium.guardAjax(action).perform();
+        }
+        else {
+            action.perform();
+        }
+    }
+
+    /**
      * Sorts the column found by its header text. It toggles to the next sort direction.
      *
      * @param headerText the header text to look for

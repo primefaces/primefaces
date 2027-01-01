@@ -33,7 +33,6 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.support.FindBy;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class CascadeSelect001Test extends BaseCascadeSelectTest {
@@ -69,35 +68,31 @@ class CascadeSelect001Test extends BaseCascadeSelectTest {
     @Order(2)
     @DisplayName("CascadeSelect: show panel")
     void showPanel(Page page) {
-        assertDoesNotThrow(() -> {
-            // Arrange
-            CascadeSelect cascadeSelect = page.cascadeSelect;
+        // Arrange
+        CascadeSelect cascadeSelect = page.cascadeSelect;
 
-            // Act
-            cascadeSelect.show();
+        // Act
+        cascadeSelect.show();
 
-            // Assert
-            assertDisplayed(cascadeSelect.getPanel());
-            assertConfiguration(cascadeSelect.getClientConfiguration());
-        });
+        // Assert
+        assertDisplayed(cascadeSelect.getPanel());
+        assertConfiguration(cascadeSelect.getClientConfiguration());
     }
 
     @Test
     @Order(3)
     @DisplayName("CascadeSelect: hide panel")
     void hidePanel(Page page) {
-        assertDoesNotThrow(() -> {
-            // Arrange
-            CascadeSelect cascadeSelect = page.cascadeSelect;
+        // Arrange
+        CascadeSelect cascadeSelect = page.cascadeSelect;
 
-            // Act
-            cascadeSelect.show();
-            cascadeSelect.hide();
+        // Act
+        cascadeSelect.show();
+        cascadeSelect.hide();
 
-            // Assert
-            assertNotDisplayed(cascadeSelect.getPanel());
-            assertConfiguration(cascadeSelect.getClientConfiguration());
-        });
+        // Assert
+        assertNotDisplayed(cascadeSelect.getPanel());
+        assertConfiguration(cascadeSelect.getClientConfiguration());
     }
 
     @Test

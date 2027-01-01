@@ -24,7 +24,6 @@
 package org.primefaces.integrationtests.datatable;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.DataTable;
 import org.primefaces.selenium.component.SelectCheckboxMenu;
@@ -39,8 +38,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -66,9 +63,7 @@ class DataTable039Test extends AbstractDataTableTest {
         dataTable.selectPage(1);
         dataTable.sort("First Appeared");
         SelectCheckboxMenu filterType = page.filterType;
-        filterType.togglePanel();
-        List<WebElement> filterTypeCheckboxes = filterType.getPanel().findElements(By.cssSelector(".p-checkbox-box"));
-        PrimeSelenium.guardAjax(filterTypeCheckboxes.get(1)).click();
+        filterType.toggleItem("COMPILED");
 
         // Assert
         List<Row> rows = dataTable.getRows();

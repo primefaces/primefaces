@@ -67,6 +67,13 @@ public abstract class DataTable extends AbstractTable<Row> {
     }
 
     /**
+     * Loads the next rows of a table with {@code liveScroll="true"}, without the need to scroll to its end.
+     */
+    public void loadLiveRows() {
+        PrimeSelenium.executeScript(true, getClientComponentScript() + ".loadLiveRows();");
+    }
+
+    /**
      * Is the table empty, i.e. does it show the empty message instead of rows?
      *
      * @return true if the empty message is shown

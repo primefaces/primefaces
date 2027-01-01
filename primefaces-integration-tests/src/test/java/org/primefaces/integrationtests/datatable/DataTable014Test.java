@@ -23,7 +23,6 @@
  */
 package org.primefaces.integrationtests.datatable;
 
-import org.primefaces.integrationtests.general.utilities.TestUtils;
 import org.primefaces.selenium.AbstractPrimePage;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.DataTable;
@@ -34,7 +33,6 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
@@ -59,13 +57,11 @@ class DataTable014Test extends AbstractDataTableTest {
         assertNotNull(dataTableWrapper);
 
         // Act
-        JavascriptExecutor js = (JavascriptExecutor) getWebDriver();
         int scrollDown = 2000;
-        js.executeScript("window.scrollBy(0," + scrollDown + ")");
-        TestUtils.wait(1000); //compensate weird Firefox (81) timing issue with assigning p-sticky
+        PrimeSelenium.executeScript("window.scrollBy(0, arguments[0]);", scrollDown);
 
-        // Assert
-        assertTrue(PrimeSelenium.hasCssClass(dataTableSticky, "p-sticky"));
+        // Assert - the header becomes sticky in the scroll event, which is fired asynchronously
+        PrimeSelenium.waitGui().until(d -> PrimeSelenium.hasCssClass(dataTableSticky, "p-sticky"));
         assertEquals(dataTableWidth, dataTableSticky.getSize().getWidth());
         assertEquals(dataTableWidth, dataTableWrapper.getSize().getWidth());
         assertEquals(dataTableLocationX, dataTableWrapper.getLocation().getX());
@@ -75,11 +71,10 @@ class DataTable014Test extends AbstractDataTableTest {
         }
 
         // Act
-        js.executeScript("window.scrollTo(0,0)");
-        TestUtils.wait(1000); //compensate weird Firefox (81) timing issue with removing p-sticky
+        PrimeSelenium.executeScript("window.scrollTo(0, 0);");
 
         // Assert
-        assertFalse(PrimeSelenium.hasCssClass(dataTableSticky, "p-sticky"));
+        PrimeSelenium.waitGui().until(d -> !PrimeSelenium.hasCssClass(dataTableSticky, "p-sticky"));
 
         assertConfiguration(dataTable.getClientConfiguration());
     }

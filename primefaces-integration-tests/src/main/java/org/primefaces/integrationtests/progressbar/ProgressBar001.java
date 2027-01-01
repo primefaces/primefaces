@@ -42,6 +42,7 @@ public class ProgressBar001 implements Serializable {
 
     private boolean running;
     private int progress;
+    private int slowCompleted;
 
     /**
      * Each poll reads the value once, so the progress advances by 25 per poll after the start.
@@ -62,5 +63,23 @@ public class ProgressBar001 implements Serializable {
     public void onComplete() {
         running = false;
         FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_INFO, "Progress Completed", null));
+    }
+
+    /**
+     * The first poll is already complete, but takes longer than the interval, so further polls are sent before its response arrives.
+     *
+     * @return the progress
+     * @throws InterruptedException never
+     */
+    public int getSlowProgress() throws InterruptedException {
+        if (!FacesContext.getCurrentInstance().isPostback()) {
+            return 0;
+        }
+        Thread.sleep(500);
+        return 100;
+    }
+
+    public void onSlowComplete() {
+        slowCompleted++;
     }
 }

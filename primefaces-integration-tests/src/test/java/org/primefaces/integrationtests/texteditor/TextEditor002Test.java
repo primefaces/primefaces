@@ -32,26 +32,22 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.support.FindBy;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-
 class TextEditor002Test extends AbstractPrimePageTest {
 
     @Test
     @DisplayName("TextEditor: Prevent regression of GitHub #2802 when upgrading QuillJS: https://github.com/primefaces/primefaces/issues/2802")
     void submit(Page page) {
-        assertDoesNotThrow(() -> {
-            // Arrange
-            assertClickable(page.updateForm);
-            assertDisplayed(page.accordionPanel);
+        // Arrange
+        assertClickable(page.updateForm);
+        assertDisplayed(page.accordionPanel);
 
-            // Act
-            page.updateForm.click(); // update form
-            page.accordionPanel.toggleTab(1); // expand tab 2
+        // Act
+        page.updateForm.click(); // update form
+        page.accordionPanel.toggleTab(1); // expand tab 2
 
-            // Assert
-            // NOTE: if we get Javascript errors someone upgraded QuillJS but did not reapply the patch
-            assertNoJavascriptErrors();
-        });
+        // Assert
+        // NOTE: if we get Javascript errors someone upgraded QuillJS but did not reapply the patch
+        assertNoJavascriptErrors();
     }
 
     public static class Page extends AbstractPrimePage {

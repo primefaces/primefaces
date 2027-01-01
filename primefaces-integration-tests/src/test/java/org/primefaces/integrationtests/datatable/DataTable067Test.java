@@ -102,10 +102,10 @@ class DataTable067Test extends AbstractPrimePageTest {
 
     private void goToAndScroll(int times) {
         goTo("datatable/dataTable067.xhtml");
-        for (int i = 0; i < times; i++) {
-            PrimeSelenium.executeScript(true, "PF('dtComponent').loadLiveRows()");
-        }
         DataTable dataTable = PrimeSelenium.createFragment(DataTable.class, By.id("form:datatable"));
+        for (int i = 0; i < times; i++) {
+            dataTable.loadLiveRows();
+        }
         assertEquals(5 * (times + 1), dataTable.getRows().size());
         PrimeSelenium.executeScript(true, "resetLoads()");
     }

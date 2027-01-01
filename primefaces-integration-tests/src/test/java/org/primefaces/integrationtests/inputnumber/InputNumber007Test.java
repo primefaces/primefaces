@@ -36,7 +36,6 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.support.FindBy;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class InputNumber007Test extends AbstractPrimePageTest {
@@ -45,22 +44,20 @@ class InputNumber007Test extends AbstractPrimePageTest {
     @Order(1)
     @DisplayName("InputNumber: no valueChange event after it has been updated, is blurred and NO inputs were made")
     void noValueChangeEventAfterUpdate(Page page) {
-        assertDoesNotThrow(() -> {
-            // Arrange
-            Messages messages = page.messages;
-            InputText otherInput = page.otherInput;
+        // Arrange
+        Messages messages = page.messages;
+        InputText otherInput = page.otherInput;
 
-            // Act
-            // Sends tab after changing input, focus is on inputNumber afterwards
-            otherInput.setValue("asdf");
+        // Act
+        // Sends tab after changing input, focus is on inputNumber afterwards
+        otherInput.setValue("asdf");
 
-            // blur inputNumber without sending any inputs. no guardAjax used here, ajax should not be happening
-            otherInput.getInput().click();
-            TestUtils.wait(100);
+        // blur inputNumber without sending any inputs. no guardAjax used here, ajax should not be happening
+        otherInput.getInput().click();
+        TestUtils.wait(100);
 
-            // Assert
-            assertNotDisplayed(messages);
-        });
+        // Assert
+        assertNotDisplayed(messages);
     }
 
     @Test

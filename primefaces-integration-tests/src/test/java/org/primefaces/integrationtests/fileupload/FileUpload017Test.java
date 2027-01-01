@@ -35,8 +35,8 @@ import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -61,8 +61,7 @@ class FileUpload017Test extends AbstractFileUploadTest {
 
         // Assert
         assertEquals(List.of("file1.csv"), page.fileupload.getFilenames());
-        List<String> titles = getGrowlTitles();
-        assertEquals(2, titles.size(), titles.toString());
+        List<String> titles = getGrowlTitles(2);
         assertTrue(titles.toString().contains("Invalid file size"), titles.toString());
         assertTrue(titles.toString().contains("Invalid file type"), titles.toString());
 
@@ -70,15 +69,14 @@ class FileUpload017Test extends AbstractFileUploadTest {
         page.fileupload.setValue(locateClientSideFile("file2.png"));
 
         // Assert
-        titles = getGrowlTitles();
-        assertEquals(3, titles.size(), titles.toString());
+        getGrowlTitles(3);
         assertNoJavascriptErrors();
     }
 
-    private List<String> getGrowlTitles() {
-        WebElement container = getWebDriver().findElement(By.id("form:growl_container"));
-        PrimeSelenium.wait(500); // messages fade in
-        return container.findElements(By.className("p-growl-title")).stream()
+    /** Waits until the growl has exactly the expected number of messages. */
+    private List<String> getGrowlTitles(int expected) {
+        return PrimeSelenium.waitGui()
+                .until(ExpectedConditions.numberOfElementsToBe(By.cssSelector("[id='form:growl_container'] .p-growl-title"), expected)).stream()
                 .map(e -> e.getAttribute("textContent"))
                 .collect(Collectors.toList());
     }

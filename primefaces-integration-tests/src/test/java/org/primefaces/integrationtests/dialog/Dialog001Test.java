@@ -129,7 +129,8 @@ class Dialog001Test extends AbstractPrimePageTest {
         page.inputText2Dialog.setValue("testabc");
 
         // Act
-        page.buttonDlgCancel.click();
+        // closes the dialog with a script, only the close event of the dialog is AJAX
+        PrimeSelenium.guardAjax(page.buttonDlgCancel.getRoot()).click();
 
         // Assert
         assertDialog(page, false);

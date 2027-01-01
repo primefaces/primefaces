@@ -34,8 +34,10 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -47,13 +49,16 @@ class AutoComplete009Test extends AbstractPrimePageTest {
     void forceSelectionTypingWhileSubmitQueued(Page page) {
         // Arrange - type an invalid value and let the slow search start
         page.autoComplete.getInput().sendKeys("xyz");
-        PrimeSelenium.wait(500);
+        PrimeSelenium.waitGui().until(ExpectedConditions.not(PrimeExpectedConditions.ajaxQueueEmpty()));
 
         // Act - submit (queued behind the search) and type again before it is sent
         page.button.clickUnguarded();
-        // look the input up again, the queued requests may have re-rendered it
-        getWebDriver().findElement(By.id("form:autocomplete_input")).sendKeys("x");
-        waitForQueue();
+        // look the input up again, the queued requests may re-render it, even between the lookup and the typing
+        PrimeSelenium.waitGui().ignoring(StaleElementReferenceException.class).until(driver -> {
+            driver.findElement(By.id("form:autocomplete_input")).sendKeys("x");
+            return true;
+        });
+        waitForQueue(page.autoComplete);
 
         // Assert - no invalid value reached the model
         assertEquals("[]", page.submittedValues.getText());
@@ -71,7 +76,7 @@ class AutoComplete009Test extends AbstractPrimePageTest {
 
         // Act
         page.button.click();
-        waitForQueue();
+        waitForQueue(page.autoComplete);
 
         // Assert
         assertEquals("[B]", page.submittedValues.getText());
@@ -79,10 +84,11 @@ class AutoComplete009Test extends AbstractPrimePageTest {
         assertNoJavascriptErrors();
     }
 
-    private void waitForQueue() {
-        // let any pending search timer fire and the slow completeMethod finish
-        PrimeSelenium.wait(1500);
-        PrimeSelenium.waitAjax().until(PrimeExpectedConditions.ajaxQueueEmpty());
+    private void waitForQueue(AutoComplete autoComplete) {
+        // no search timer pending (it would send another request) and the slow completeMethod finished
+        PrimeSelenium.waitAjax().until(ExpectedConditions.and(
+                PrimeExpectedConditions.script("return !" + autoComplete.getClientComponentScript() + ".timeout;"),
+                PrimeExpectedConditions.ajaxQueueEmpty()));
     }
 
     public static class Page extends AbstractPrimePage {

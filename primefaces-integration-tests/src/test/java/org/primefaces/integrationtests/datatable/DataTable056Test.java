@@ -62,7 +62,7 @@ class DataTable056Test extends AbstractPrimePageTest {
         assertEquals(5, dataTable.getRows().size());
         assertEquals("Ada", dataTable.getCell(0, 1).getText());
 
-        PrimeSelenium.guardAjax(dataTable.getCell(0, 2).getWebElement().findElement(By.tagName("button"))).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getCell(0, 2).getWebElement(), By.tagName("button")).click();
         assertEquals("Ada", page.messages.getMessage(0).getDetail());
         assertNoJavascriptErrors();
     }

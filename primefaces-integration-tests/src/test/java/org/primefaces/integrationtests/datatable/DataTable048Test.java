@@ -37,8 +37,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -58,11 +56,8 @@ class DataTable048Test extends AbstractDataTableTest {
         assertNotNull(filter1);
         assertNotNull(filter2);
 
-        filter1.show();
-        List<WebElement> filterTypeCheckboxes = filter1.getPanel().findElements(By.cssSelector(".p-checkbox-box"));
         // In filter all
-//        filter1.checkAll(); // alternative to the following line probably without Ajax guard
-        PrimeSelenium.guardAjax(filterTypeCheckboxes.get(0)).click();
+        filter1.toggleAll();
         filter1.hide();
 
         // Equals filter 2
@@ -83,12 +78,10 @@ class DataTable048Test extends AbstractDataTableTest {
         filter2.select("Empty");
         PrimeSelenium.waitAjax().until(PrimeExpectedConditions.ajaxQueueEmpty());
 
-        filter1.togglePanel();
-        filterTypeCheckboxes = filter1.getPanel().findElements(By.cssSelector(".p-checkbox-box"));
-        PrimeSelenium.guardAjax(filterTypeCheckboxes.get(0)).click();
+        filter1.toggleAll();
         // In filter null
-        PrimeSelenium.guardAjax(filterTypeCheckboxes.get(1)).click();
-        filter1.togglePanel();
+        filter1.toggleItem("Empty");
+        filter1.hide();
 
         // Assert
         rows = dataTable.getRows();

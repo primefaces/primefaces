@@ -54,7 +54,7 @@ class DataView005Test extends AbstractPrimePageTest {
         page.list.selectPage(2);
 
         // Act
-        PrimeSelenium.guardAjax(page.list.getRowsWebElement().get(1).findElement(By.className("p-button"))).click();
+        PrimeSelenium.createFragment(CommandButton.class, page.list.getRowsWebElement().get(1), By.tagName("button")).click();
 
         // Assert
         assertEquals("Selected", page.messages.getMessage(0).getSummary());

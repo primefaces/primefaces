@@ -97,6 +97,19 @@ public final class PrimeSelenium {
     }
 
     /**
+     * Creates the PrimeFaces Selenium component for an element inside another element, e.g. for a button in a table cell.
+     *
+     * @param fragmentClass the component class to create like InputText.class
+     * @param parent the element to search in
+     * @param by the selector to find the component by inside the parent
+     * @param <T> the type of component returned
+     * @return the component
+     */
+    public static <T extends WebElement> T createFragment(Class<T> fragmentClass, WebElement parent, By by) {
+        return createFragment(fragmentClass, parent.findElement(by));
+    }
+
+    /**
      * Goto a particular page.
      *
      * @param pageClass the Page class to go to

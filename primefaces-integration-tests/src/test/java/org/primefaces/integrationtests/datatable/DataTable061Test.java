@@ -40,7 +40,6 @@ import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -663,8 +662,7 @@ class DataTable061Test extends AbstractPrimePageTest {
         int width = th.getSize().getWidth();
 
         // Act
-        WebElement resizer = th.findElement(By.className("p-column-resizer"));
-        new Actions(PrimeSelenium.getWebDriver()).clickAndHold(resizer).moveByOffset(10, 0).moveByOffset(30, 0).release().perform();
+        dataTable.resizeColumn(0, 40);
 
         // Assert - resized, and the recloned copy is disabled and shows the second input
         assertTrue(cell(dataTable, "ID").getWebElement().getSize().getWidth() > width);

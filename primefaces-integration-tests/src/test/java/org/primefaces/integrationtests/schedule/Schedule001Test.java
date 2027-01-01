@@ -170,6 +170,8 @@ public class Schedule001Test extends AbstractPrimePageTest {
     private void selectSlot(Page page, String time) {
         Schedule schedule = page.schedule;
         schedule.getWeekButton().click();
+        // the view change and a previous timezone change load the events, each response renders the schedule or the messages again
+        PrimeSelenium.waitAjax().until(PrimeExpectedConditions.ajaxQueueEmpty());
         List<WebElement> slotLaneElements = schedule.findElements(By.cssSelector(".fc-timegrid-slots table tr .fc-timegrid-slot-lane"));
         for (WebElement slotLaneElt : slotLaneElements) {
             if (slotLaneElt.getAttribute("data-time").equals(time)) {

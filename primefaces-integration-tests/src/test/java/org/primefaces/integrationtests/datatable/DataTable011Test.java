@@ -72,7 +72,7 @@ class DataTable011Test extends AbstractDataTableTest {
 
         // Act
         dataTable.sort("Name");
-        PrimeSelenium.guardAjax(dataTable.getCell(1, 3).getWebElement().findElement(By.tagName("button"))).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataTable.getCell(1, 3).getWebElement(), By.tagName("button")).click();
 
         // Assert
         page.dataTable.getRows()

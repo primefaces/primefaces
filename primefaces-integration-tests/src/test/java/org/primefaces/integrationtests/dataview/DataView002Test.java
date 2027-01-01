@@ -112,12 +112,12 @@ class DataView002Test extends AbstractDataTableTest {
         // Act & Assert
         for (int row = 3; row > 1; row--) {
             assertEquals(row, dataView.getRowsWebElement().size());
-            PrimeSelenium.guardAjax(dataView.getRowWebElement(0).findElement(By.className("p-button"))).click();
+            PrimeSelenium.createFragment(CommandButton.class, dataView.getRowWebElement(0), By.tagName("button")).click();
             assertEquals(9, dataView.getPaginator().getActivePage().getNumber());
         }
 
         // Act - delete last row on page 9
-        PrimeSelenium.guardAjax(dataView.getRowWebElement(0).findElement(By.className("p-button"))).click();
+        PrimeSelenium.createFragment(CommandButton.class, dataView.getRowWebElement(0), By.tagName("button")).click();
 
         // Assert
         assertEquals(8, dataView.getPaginator().getActivePage().getNumber());

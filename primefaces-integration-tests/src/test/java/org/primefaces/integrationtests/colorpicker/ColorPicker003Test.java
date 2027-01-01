@@ -24,7 +24,6 @@
 package org.primefaces.integrationtests.colorpicker;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.ColorPicker;
 import org.primefaces.selenium.component.Messages;
 
@@ -98,7 +97,6 @@ class ColorPicker003Test extends AbstractColorPickerTest {
 
         // Act
         colorPicker.setColor("rgb(0, 183, 255)");
-        PrimeSelenium.wait(300);
 
         // Assert
         assertConfiguration(colorPicker.getClientConfiguration());

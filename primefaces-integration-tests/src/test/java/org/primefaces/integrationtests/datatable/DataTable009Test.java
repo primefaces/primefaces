@@ -56,7 +56,6 @@ class DataTable009Test extends AbstractDataTableTest {
         // Act - do some filtering
         dataTable.sort("Name");
         dataTable.filter("Name", "Java");
-        PrimeExpectedConditions.visibleAndAnimationComplete(page.messages);
 
         // Assert
         assertEquals("FilterValue for name", page.messages.getMessage(0).getSummary());
@@ -102,8 +101,7 @@ class DataTable009Test extends AbstractDataTableTest {
 
         // Act - do some filtering
         dataTable.sort("Name");
-        page.firstAppearedFilter.select("2000");
-        PrimeExpectedConditions.visibleAndAnimationComplete(page.messages);
+        selectFirstAppeared(page, "2000");
 
         // Assert
         validateFirstAppeared(dataTable, page.firstAppearedFilter, "2000");
@@ -122,7 +120,7 @@ class DataTable009Test extends AbstractDataTableTest {
         assertEquals("C#", page.messages.getMessage(0).getDetail());
 
         // Act - do some other filtering
-        page.firstAppearedFilter.select("1995");
+        selectFirstAppeared(page, "1995");
 
         // Assert
         validateFirstAppeared(dataTable, page.firstAppearedFilter, "1995");
@@ -172,6 +170,12 @@ class DataTable009Test extends AbstractDataTableTest {
         assertEquals("2020", firstAppeared.getSelectedLabel());
 
         assertConfiguration(dataTable.getClientConfiguration());
+    }
+
+    private void selectFirstAppeared(Page page, String firstAppeared) {
+        page.firstAppearedFilter.select(firstAppeared);
+        // the onchange calls PF('progLanguagesTables').filter(), which the wrapper can't detect as AJAX
+        PrimeSelenium.waitAjax().until(PrimeExpectedConditions.ajaxQueueEmpty());
     }
 
     private void validateFirstAppeared(DataTable dataTable, SelectOneMenu firstAppearedFilter, String firstAppearedExpected) {

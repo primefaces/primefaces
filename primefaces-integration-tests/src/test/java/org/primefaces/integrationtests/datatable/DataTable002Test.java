@@ -43,7 +43,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -199,9 +198,7 @@ class DataTable002Test extends AbstractDataTableTest {
         dataTable.selectPage(1);
         dataTable.sort("First Appeared");
         SelectCheckboxMenu filterType = getFilterType();
-        filterType.togglePanel();
-        List<WebElement> filterTypeCheckboxes = filterType.getPanel().findElements(By.cssSelector(".p-checkbox-box"));
-        PrimeSelenium.guardAjax(filterTypeCheckboxes.get(1)).click();
+        filterType.toggleItem("COMPILED");
 
         // Assert
         List<Row> rows = dataTable.getRows();
@@ -312,12 +309,12 @@ class DataTable002Test extends AbstractDataTableTest {
         // Act & Assert
         for (int row = 5; row > 1; row--) {
             assertEquals(row, getDataTable().getRows().size());
-            PrimeSelenium.guardAjax(getDataTable().getCell(0, colDeleteButton).getWebElement().findElement(By.className("p-button"))).click();
+            PrimeSelenium.createFragment(CommandButton.class, getDataTable().getCell(0, colDeleteButton).getWebElement(), By.tagName("button")).click();
             assertEquals(8, getDataTable().getPaginator().getActivePage().getNumber());
         }
 
         // Act & Assert - delete last row on page 8
-        PrimeSelenium.guardAjax(getDataTable().getCell(0, colDeleteButton).getWebElement().findElement(By.className("p-button"))).click();
+        PrimeSelenium.createFragment(CommandButton.class, getDataTable().getCell(0, colDeleteButton).getWebElement(), By.tagName("button")).click();
         assertEquals(7, getDataTable().getPaginator().getActivePage().getNumber());
         assertEquals(10, getDataTable().getRows().size());
 
@@ -329,7 +326,7 @@ class DataTable002Test extends AbstractDataTableTest {
         assertEquals(row0ProgLang, getMessages().getMessage(0).getDetail());
 
         // Act & Assert - delete first row on page 7
-        PrimeSelenium.guardAjax(getDataTable().getCell(0, colDeleteButton).getWebElement().findElement(By.className("p-button"))).click();
+        PrimeSelenium.createFragment(CommandButton.class, getDataTable().getCell(0, colDeleteButton).getWebElement(), By.tagName("button")).click();
         assertEquals(1, getMessages().getAllMessages().size());
         assertEquals("ProgrammingLanguage Deleted", getMessages().getMessage(0).getSummary());
         assertEquals(row0ProgLang, getMessages().getMessage(0).getDetail());

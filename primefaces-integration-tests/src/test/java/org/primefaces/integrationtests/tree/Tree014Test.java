@@ -50,9 +50,9 @@ class Tree014Test extends AbstractTreeTest {
         assertEquals("d,s,t", page.loaded.getText());
 
         // Act: select, submit, render, filter and sort
-        checkbox(page.tree, "form:tree:da").click();
-        checkbox(page.staticTree, "form:static:sa").click();
-        PrimeSelenium.guardAjax(checkbox(page.treeTable, "form:treeTable_node_ta")).click();
+        page.tree.getNode("da").toggleCheckbox();
+        page.staticTree.getNode("sa").toggleCheckbox();
+        page.treeTable.getRow("ta").toggleCheckbox();
         page.submit.click();
         page.render.click();
         PrimeSelenium.guardAjax(page.getWebDriver().findElement(By.id("form:tree_filter"))).sendKeys("d");
@@ -79,7 +79,7 @@ class Tree014Test extends AbstractTreeTest {
         assertEquals("da,daa,dab;sa,saa,sab;ta,taa,tab", page.selection.getText());
 
         // Act: unselect a loaded child
-        checkbox(page.staticTree, "form:static:sa_saa").click();
+        page.staticTree.getNode("sa_saa").toggleCheckbox();
         page.render.click();
 
         // Assert
@@ -94,9 +94,9 @@ class Tree014Test extends AbstractTreeTest {
     @DisplayName("Tree, TreeTable: a new model doesn't load collapsed nodes to keep the selection")
     void reload(Page page) {
         // Arrange
-        checkbox(page.tree, "form:tree:db").click();
+        page.tree.getNode("db").toggleCheckbox();
         page.tree.getNode("da").toggle();
-        checkbox(page.tree, "form:tree:da_daa").click();
+        page.tree.getNode("da_daa").toggleCheckbox();
 
         // Act
         page.reload.click();
@@ -120,10 +120,6 @@ class Tree014Test extends AbstractTreeTest {
         PrimeSelenium.waitGui().until(d -> "true".equals(page.emptyTree.findElement(By.cssSelector("[aria-expanded]")).getDomAttribute("aria-expanded")));
         assertEquals(0L, PrimeSelenium.<Long>executeScript("return window.requests;"));
         assertNoJavascriptErrors();
-    }
-
-    private static WebElement checkbox(WebElement component, String nodeId) {
-        return component.findElement(By.id(nodeId)).findElement(By.cssSelector(".p-checkbox-box"));
     }
 
     public static class Page extends AbstractPrimePage {
