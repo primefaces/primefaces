@@ -31,7 +31,6 @@ import java.lang.reflect.Method;
 import net.bytebuddy.implementation.bind.annotation.AllArguments;
 import net.bytebuddy.implementation.bind.annotation.Origin;
 import net.bytebuddy.implementation.bind.annotation.RuntimeType;
-import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.pagefactory.ElementLocator;
 
@@ -45,25 +44,21 @@ public class ElementLocatorInterceptor {
 
     @RuntimeType
     public Object intercept(@Origin Method method, @AllArguments Object[] args) throws Throwable {
-        WebElement located;
-        try {
-            located = locator.findElement();
+        String methodName = method.getName();
+        if ("getWrappedElement".equals(methodName)) {
+            return locator.findElement();
         }
-        catch (NoSuchElementException e) {
-            throw e;
+        if ("hashCode".equals(methodName)) {
+            return locator.findElement().hashCode();
         }
-
-        if (method.getName().equals("getWrappedElement")) {
-            return located;
-        }
-        if (method.getName().equals("hashCode")) {
-            return located.hashCode();
-        }
-        if (method.getName().equals("equals")) {
-            return located.equals(args[0]);
+        if ("equals".equals(methodName)) {
+            return locator.findElement().equals(args[0]);
         }
 
+        // must run before locating the element: it waits for the document to load, and the element could go stale meanwhile
         OnloadScripts.execute();
+
+        WebElement located = locator.findElement();
 
         try {
             return method.invoke(located, args);
