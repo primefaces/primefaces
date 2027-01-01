@@ -221,7 +221,7 @@ Either `deployment.baseUrl` or `deployment.adapter` is required.
 | `deployment.adapter` | | `DeploymentAdapter` class which starts and stops the application. |
 | `webdriver.browser` | | `chrome`, `firefox` or `safari`. Required unless a `webdriver.adapter` is used. |
 | `webdriver.headless` | `false` | Runs the browser without a window. Not supported by Safari. |
-| `webdriver.version` | newest | Version of the driver to download. |
+| `webdriver.version` | matches the browser | Version of the driver to download. |
 | `webdriver.logLevel` | `WARNING` | Log level of the browser: `ALL`, `FINEST`, `FINER`, `FINE`, `INFO`, `WARNING`, `SEVERE` or `OFF`. |
 | `webdriver.adapter` | | `WebDriverAdapter` class to create the driver yourself, e.g. for a Selenium Grid. |
 | `timeout.gui` | `2` | Timeout of `waitGui()` in seconds. |
@@ -233,3 +233,16 @@ Either `deployment.baseUrl` or `deployment.adapter` is required.
 | `scrollElementIntoView` | | Scrolls an element into view before it is clicked. Boolean or object, passed to `scrollIntoView()` of the browser. |
 | `screenshotDirectory` | | Directory for screenshots of failed tests, including the trailing slash. |
 | `onloadScripts.adapter` | | `OnloadScriptsAdapter` class to run additional scripts on every page. |
+
+### Driver
+
+The driver which matches the installed browser is found or downloaded by [Selenium Manager](https://www.selenium.dev/documentation/selenium_manager/),
+which is part of Selenium. It is configured with environment variables, for example:
+
+| Environment variable | Description |
+| --- | --- |
+| `SE_PROXY` | Proxy for the downloads. |
+| `SE_AVOID_BROWSER_DOWNLOAD` | `true` to not download a browser if it is not installed. |
+| `SE_AVOID_STATS` | `true` to not send anonymous usage statistics to the Selenium project. |
+
+To use your own driver, set the system property `webdriver.chrome.driver` or `webdriver.gecko.driver` to its path.

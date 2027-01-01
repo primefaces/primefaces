@@ -28,7 +28,6 @@ import org.primefaces.selenium.spi.WebDriverAdapter;
 import java.util.HashMap;
 import java.util.Map;
 
-import io.github.bonigarcia.wdm.WebDriverManager;
 import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -45,33 +44,9 @@ public class DefaultWebDriverAdapter implements WebDriverAdapter {
 
     @Override
     public void initialize(ConfigProvider configProvider) {
-        WebDriverManager webDriverManager = null;
-        if ("firefox".equals(configProvider.getWebdriverBrowser())) {
-            if (!System.getProperties().contains("webdriver.gecko.driver")) {
-                webDriverManager = WebDriverManager.firefoxdriver();
-            }
-        }
-        else if ("chrome".equals(configProvider.getWebdriverBrowser())) {
-            if (!System.getProperties().contains("webdriver.chrome.driver")) {
-                webDriverManager = WebDriverManager.chromedriver();
-
-                // uncomment if you need to clear cache getting Chrome mismatch errors
-                //webDriverManager.clearDriverCache();
-                //webDriverManager.clearResolutionCache();
-            }
-        }
-        else if ("safari".equals(configProvider.getWebdriverBrowser())) {
-            if (!System.getProperties().contains("webdriver.safari.driver")) {
-                webDriverManager = WebDriverManager.safaridriver();
-            }
-        }
-
-        if (webDriverManager != null) {
-            if (configProvider.getWebdriverVersion() != null) {
-                webDriverManager = webDriverManager.driverVersion(configProvider.getWebdriverVersion());
-            }
-
-            webDriverManager.setup();
+        // the driver is resolved by Selenium Manager when the browser is started, it also reads system properties with the prefix SE_
+        if (configProvider.getWebdriverVersion() != null) {
+            System.setProperty("SE_DRIVER_VERSION", configProvider.getWebdriverVersion());
         }
     }
 

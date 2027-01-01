@@ -66,7 +66,7 @@ Properties:
 |    webdriver.adapter     | org.primefaces.extensions.selenium.spi.WebDriverAdapter  |      | Adapter implementation to create a WebDriver  |
 |    webdriver.browser     | String  |         |       firefox / chrome / safari             |
 |   webdriver.headless     | boolean | false   |    if browser should be openend headless    |
-|   webdriver.version      | String  | newest  |  the webdriver version which should be used |
+|   webdriver.version      | String  | matches the browser |  the webdriver version which should be used |
 |   webdriver.logLevel     | String  | WARNING |  the JUL log level which will be passed to the browser: ALL, FINEST, FINER, FINE, INFO, WARNING, SEVERE, OFF |
 |       timeout.gui        |   int   | 2       |       GUI timeout for waits in seconds      |
 |       timeout.ajax       |   int   | 10      |      AJAX timeout for guards in seconds     |

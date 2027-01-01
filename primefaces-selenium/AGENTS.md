@@ -22,7 +22,7 @@ This is an aggregator (`pom` packaging) with two published JARs:
 
 | Submodule | Artifact | Contents                                                                                                                                                                                              |
 |---|---|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `primefaces-selenium-core` | `primefaces-selenium-core` | Framework engine: JUnit Jupiter extensions, page/fragment factories, WebDriver lifecycle, AJAX/HTTP guards, config, SPI hooks. Depends only on Selenium + JUnit + byte-buddy + org.json + webdrivermanager. |
+| `primefaces-selenium-core` | `primefaces-selenium-core` | Framework engine: JUnit Jupiter extensions, page/fragment factories, WebDriver lifecycle, AJAX/HTTP guards, config, SPI hooks. Depends only on Selenium + JUnit + byte-buddy + org.json. |
 | `primefaces-selenium-components` | `primefaces-selenium-components` | Component wrappers (e.g. `DataTable`, `DatePicker`, `SelectOneMenu`, …) under `org.primefaces.selenium.component`. Depends on `-core`.                                                                |
 
 `-core` knows nothing about specific components; `-components` knows nothing about the
@@ -78,7 +78,7 @@ rather than sprinkling `Thread.sleep`.
   decorates it with an `EventFiringDecorator` so onload scripts are re-injected after every
   navigation (`OnloadScriptsEventListener`) and optional scroll-into-view-before-click behavior.
 - `DefaultWebDriverAdapter` builds Chrome/Firefox/Safari drivers, resolving the binary via
-  `webdrivermanager` (Boni Garcia) unless a `webdriver.<x>.driver` system property is set. Headless
+  Selenium Manager (part of Selenium) unless a `webdriver.<x>.driver` system property is set. Headless
   uses a 1920×1080 window; Safari has no headless and gets various timing workarounds.
 
 ### `@FindByParentPartialId`
@@ -102,7 +102,7 @@ throws at startup.
 | `webdriver.adapter` | `DefaultWebDriverAdapter` | custom `WebDriverAdapter` to build the driver yourself |
 | `webdriver.browser` | — | `chrome` / `firefox` / `safari` |
 | `webdriver.headless` | `false` | run headless |
-| `webdriver.version` | newest | pin a driver version |
+| `webdriver.version` | matches the browser | pin a driver version |
 | `webdriver.logLevel` | `WARNING` | JUL level passed to the browser logs |
 | `timeout.gui` | `2` | GUI wait (`waitGui`), seconds |
 | `timeout.ajax` | `10` | AJAX guard, seconds |

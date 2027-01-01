@@ -30,13 +30,12 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
 
-import org.apache.commons.io.FileUtils;
-import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.TestWatcher;
 import org.openqa.selenium.OutputType;
@@ -50,12 +49,14 @@ public class ScreenshotOnFailureExtension implements TestWatcher {
     public void testFailed(ExtensionContext context, Throwable cause) {
         String screenshotDirectory = ConfigProvider.getInstance().getScreenshotDirectory();
 
-        if (StringUtils.isNotBlank(screenshotDirectory)) {
+        if (screenshotDirectory != null && !screenshotDirectory.isBlank()) {
             File scrFile = ((TakesScreenshot) WebDriverProvider.get()).getScreenshotAs(OutputType.FILE);
             String filename = screenshotDirectory + LocalDateTime.now().format(DATE_TIME_FORMATTER) + "_" + UUID.randomUUID().toString();
 
             try {
-                FileUtils.moveFile(scrFile, new File(filename + ".png"));
+                Path target = Path.of(filename + ".png").toAbsolutePath();
+                Files.createDirectories(target.getParent());
+                Files.move(scrFile.toPath(), target);
 
                 // write additional textfile with context-information
                 PrintWriter printWriter = new PrintWriter(new FileWriter(filename + ".txt"));
@@ -64,7 +65,8 @@ public class ScreenshotOnFailureExtension implements TestWatcher {
                 }
                 printWriter.println("Test-description: " + context.getDisplayName());
                 printWriter.println("");
-                printWriter.println("Stacktrace: " + ExceptionUtils.getStackTrace(cause));
+                printWriter.print("Stacktrace: ");
+                cause.printStackTrace(printWriter);
                 printWriter.close();
             }
             catch (IOException ex) {
