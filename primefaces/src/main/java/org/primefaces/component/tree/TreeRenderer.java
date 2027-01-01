@@ -23,11 +23,12 @@
  */
 package org.primefaces.component.tree;
 
-import org.primefaces.PrimeFaces;
 import org.primefaces.cdk.api.FacesRendererInfo;
 import org.primefaces.component.api.UITree;
 import org.primefaces.expression.SearchExpressionUtils;
+import org.primefaces.model.CheckboxTreeNode;
 import org.primefaces.model.TreeNode;
+import org.primefaces.model.TreeSelection;
 import org.primefaces.model.filter.FilterConstraint;
 import org.primefaces.model.filter.FilterConstraints;
 import org.primefaces.model.filter.FunctionFilterConstraint;
@@ -38,11 +39,9 @@ import org.primefaces.util.ComponentUtils;
 import org.primefaces.util.HTML;
 import org.primefaces.util.LangUtils;
 import org.primefaces.util.LocaleUtils;
-import org.primefaces.util.SharedStringBuilder;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -57,8 +56,6 @@ import jakarta.faces.render.FacesRenderer;
 @FacesRenderer(rendererType = Tree.DEFAULT_RENDERER, componentFamily = Tree.COMPONENT_FAMILY)
 @FacesRendererInfo
 public class TreeRenderer extends CoreRenderer<Tree> {
-
-    private static final String SB_DECODE_SELECTION = TreeRenderer.class.getName() + "#decodeSelection";
 
     protected enum NodeOrder {
         FIRST,
@@ -96,12 +93,12 @@ public class TreeRenderer extends CoreRenderer<Tree> {
         String clientId = component.getClientId(context);
         String selection = params.get(clientId + "_selection");
 
-        String[] selectedRowKeys = isValueBlank(selection) ? new String[0] : selection.split(",");
-        if (!multiple && selectedRowKeys.length > 1) {
-            selectedRowKeys = new String[] {selectedRowKeys[0]};
+        String[] selectedNodePaths = isValueBlank(selection) ? new String[0] : selection.split(",");
+        if (!multiple && selectedNodePaths.length > 1) {
+            selectedNodePaths = new String[] {selectedNodePaths[0]};
         }
 
-        List<TreeNode<?>> selectedNodes = component.decodeSelectedNodes(root, selectedRowKeys, component.getSelection());
+        List<TreeNode<?>> selectedNodes = component.decodeSelectedNodes(root, selectedNodePaths, component.getSelection());
         if (multiple) {
             component.setSelection(selectionType.isArray()
                     ? selectedNodes.toArray(new TreeNode[selectedNodes.size()])
@@ -112,56 +109,41 @@ public class TreeRenderer extends CoreRenderer<Tree> {
         }
 
         if (component.isCheckboxSelectionMode() && component.isDynamic() && component.isSelectionRequest(context) && component.isPropagateSelectionDown()) {
-            String selectedNodeRowKey = params.get(clientId + "_instantSelection");
-            component.setRowKey(root, selectedNodeRowKey);
-            TreeNode<?> selectedNode = component.getRowNode();
-            List<String> descendantRowKeys = new ArrayList<>();
-            component.populateRowKeys(selectedNode, descendantRowKeys);
-            int size = descendantRowKeys.size();
-            StringBuilder sb = SharedStringBuilder.get(context, SB_DECODE_SELECTION);
-
-            for (int i = 0; i < size; i++) {
-                sb.append(descendantRowKeys.get(i));
-                if (i != (size - 1)) {
-                    sb.append(",");
-                }
-            }
-
-            PrimeFaces.current().ajax().addCallbackParam("descendantRowKeys", sb.toString());
-            sb.setLength(0);
+            String selectedNodePath = params.get(clientId + "_instantSelection");
+            component.setNodePath(root, selectedNodePath);
+            component.addDescendantsToSelection(component.getRowNode(), true);
         }
     }
 
     public void decodeDragDrop(FacesContext context, Tree component, TreeNode<?> root) {
         Map<String, String> params = context.getExternalContext().getRequestParameterMap();
         String clientId = component.getClientId(context);
-        String dragNodeRowKey = params.get(clientId + "_dragNode");
-        String dropNodeRowKey = params.get(clientId + "_dropNode");
+        String dragNodePath = params.get(clientId + "_dragNode");
+        String dropNodePath = params.get(clientId + "_dropNode");
         String dragSource = params.get(clientId + "_dragSource");
         int dndIndex = Integer.parseInt(params.get(clientId + "_dndIndex"));
         boolean isDroppedNodeCopy = Boolean.parseBoolean(params.get(clientId + "_isDroppedNodeCopy"));
-        String[] dragNodeRowKeyArr = dragNodeRowKey.split(",");
+        String[] dragNodePathArr = dragNodePath.split(",");
         List<TreeNode<?>> dragNodeList = new ArrayList<>();
         TreeNode dropNode;
+        Tree sourceTree = component;
 
-        for (String rowKey : dragNodeRowKeyArr) {
+        for (String nodePath : dragNodePathArr) {
             if (dragSource.equals(clientId)) {
-                component.setRowKey(root, rowKey);
-                dragNodeList.add(component.getRowNode());
+                dragNodeList.add(component.setRequiredNodePath(root, nodePath));
             }
             else {
-                Tree otherTree = (Tree) SearchExpressionUtils.contextlessResolveComponent(context, context.getViewRoot(), dragSource);
-                otherTree.setRowKey(otherTree.getValue(), rowKey);
-                dragNodeList.add(otherTree.getRowNode());
+                sourceTree = (Tree) SearchExpressionUtils.contextlessResolveComponent(context, context.getViewRoot(), dragSource);
+                dragNodeList.add(sourceTree.setRequiredNodePath(sourceTree.getValue(), nodePath));
+                sourceTree.setNodePath(sourceTree.getValue(), null);
             }
         }
 
-        if (isValueBlank(dropNodeRowKey)) {
+        if (isValueBlank(dropNodePath)) {
             dropNode = component.getValue();
         }
         else {
-            component.setRowKey(root, dropNodeRowKey);
-            dropNode = component.getRowNode();
+            dropNode = component.setRequiredNodePath(root, dropNodePath);
         }
 
         component.setDropNode(dropNode);
@@ -180,6 +162,8 @@ public class TreeRenderer extends CoreRenderer<Tree> {
         }
 
         List<TreeNode> dropNodeChildren = dropNode.getChildren();
+        List<TreeNode<?>> dragParents = new ArrayList<>();
+        TreeNode[] droppedNodes = new TreeNode[dragNodes.length];
 
         if (component.isMultipleDrag()) {
             for (TreeNode dragNode : dragNodes) {
@@ -187,10 +171,15 @@ public class TreeRenderer extends CoreRenderer<Tree> {
             }
         }
 
-        for (TreeNode dragNode : dragNodes) {
+        for (int i = 0; i < dragNodes.length; i++) {
+            TreeNode dragNode = dragNodes[i];
             if (isDroppedNodeCopy) {
                 dragNode = component.createCopyOfTreeNode(dragNode);
             }
+            else if (dragNode.getParent() != null) {
+                dragParents.add(dragNode.getParent());
+            }
+            droppedNodes[i] = dragNode;
 
             if (dndIndex >= 0 && dndIndex < dropNode.getChildCount()) {
                 dropNodeChildren.add(dndIndex, dragNode);
@@ -198,6 +187,19 @@ public class TreeRenderer extends CoreRenderer<Tree> {
             else {
                 dropNodeChildren.add(dragNode);
             }
+        }
+        component.setDroppedNodes(droppedNodes);
+
+        for (TreeNode<?> dragParent : dragParents) {
+            updateParentSelection(sourceTree, dragParent);
+        }
+        updateParentSelection(component, dropNode);
+    }
+
+    private void updateParentSelection(Tree component, TreeNode<?> parent) {
+        // CheckboxTreeNode propagates itself
+        if (component.isCheckboxSelectionMode() && component.isPropagateSelectionUp() && !(parent instanceof CheckboxTreeNode)) {
+            TreeSelection.update(parent);
         }
     }
 
@@ -214,27 +216,28 @@ public class TreeRenderer extends CoreRenderer<Tree> {
             boolean vertical = component.getOrientation().equals("vertical");
             String clientId = component.getClientId(context);
             Map<String, String> params = context.getExternalContext().getRequestParameterMap();
-            String rowKey = params.get(clientId + "_expandNode");
+            String nodePath = params.get(clientId + "_expandNode");
 
-            if (!vertical && rowKey.equals(UITree.ROOT_ROW_KEY)) {
+            if (!vertical && nodePath.equals(UITree.ROOT_NODE_PATH)) {
                 encodeHorizontalTreeNodeChildren(context, component, root, root, component.getClientId(context), null, component.isDynamic(),
                         component.isCheckboxSelectionMode());
             }
             else {
-                component.setRowKey(root, rowKey);
-                TreeNode<?> node = component.getRowNode();
+                TreeNode<?> node = component.setRequiredNodePath(root, nodePath);
+                boolean loaded = node.isLoaded();
                 node.setExpanded(true);
+                component.updateSelectionAfterExpand(node, loaded);
 
                 if (vertical) {
-                    encodeTreeNodeChildren(context, component, root, node, clientId, component.isDynamic(), component.isCheckboxSelectionMode(),
-                            component.isDroppable());
+                    encodeTreeNodeChildren(context, component, root, node, nodePath, clientId, component.isDynamic(),
+                            component.isCheckboxSelectionMode(), component.isDroppable());
                 }
                 else {
-                    encodeHorizontalTreeNodeChildren(context, component, root, node, component.getClientId(context), rowKey, component.isDynamic(),
+                    encodeHorizontalTreeNodeChildren(context, component, root, node, component.getClientId(context), nodePath, component.isDynamic(),
                             component.isCheckboxSelectionMode());
                 }
 
-                component.setRowKey(root, null);
+                component.setNodePath(root, null);
             }
         }
         else if (component.isFilterRequest(context)) {
@@ -243,23 +246,18 @@ public class TreeRenderer extends CoreRenderer<Tree> {
             String filteredValue = params.get(clientId + "_filter");
             Locale filterLocale = LocaleUtils.getCurrentLocale(context);
 
-            component.getFilteredRowKeys().clear();
+            component.prepareModel();
+            component.getFilteredNodePaths().clear();
             if (LangUtils.isNotBlank(filteredValue)) {
-                encodeFilteredNodes(context, component, component.getValue(), filteredValue, filterLocale);
-                if (component.getFilteredRowKeys().isEmpty()) {
+                encodeFilteredNodes(context, component, root, root, null, filteredValue, filterLocale);
+                if (component.getFilteredNodePaths().isEmpty()) {
                     // PF #14763 Force filtering so no match shows none not all
-                    component.getFilteredRowKeys().add("");
+                    component.getFilteredNodePaths().add("");
                 }
             }
 
-            if (root != null && root.getRowKey() == null) {
-                root.setRowKey(UITree.ROOT_ROW_KEY);
-                component.buildRowKeys(root);
-                component.initPreselection();
-            }
-
             if (root != null) {
-                encodeTreeNodeChildren(context, component, root, root, clientId, component.isDynamic(), component.isCheckboxSelectionMode(),
+                encodeTreeNodeChildren(context, component, root, root, null, clientId, component.isDynamic(), component.isCheckboxSelectionMode(),
                         component.isDroppable());
             }
         }
@@ -269,9 +267,10 @@ public class TreeRenderer extends CoreRenderer<Tree> {
         }
     }
 
-    protected void encodeFilteredNodes(FacesContext context, Tree component, TreeNode<?> node, String filteredValue, Locale filterLocale)
-            throws IOException {
-        int childCount = node.getChildCount();
+    protected void encodeFilteredNodes(FacesContext context, Tree component, TreeNode<?> root, TreeNode<?> node, String nodePath,
+            String filteredValue, Locale filterLocale) throws IOException {
+        List<? extends TreeNode<?>> children = UITree.getLoadedChildren(node);
+        int childCount = children.size();
         if (childCount > 0) {
             String var = component.getVar();
             Map<String, Object> requestMap = context.getExternalContext().getRequestMap();
@@ -279,16 +278,17 @@ public class TreeRenderer extends CoreRenderer<Tree> {
             FilterConstraint filterConstraint = getFilterConstraint(component);
 
             for (int i = 0; i < childCount; i++) {
-                TreeNode<?> childNode = node.getChildren().get(i);
+                TreeNode<?> childNode = children.get(i);
+                String childNodePath = component.childNodePath(root, childNode, i, nodePath);
                 requestMap.put(var, childNode.getData());
 
                 Object value = component.getFilterFunction() == null
                         ? filterByVE.getValue(context.getELContext())
                         : childNode;
                 if (filterConstraint.isMatching(context, value, filteredValue, filterLocale)) {
-                    component.getFilteredRowKeys().add(childNode.getRowKey());
+                    component.getFilteredNodePaths().add(childNodePath);
                 }
-                encodeFilteredNodes(context, component, childNode, filteredValue, filterLocale);
+                encodeFilteredNodes(context, component, root, childNode, childNodePath, filteredValue, filterLocale);
             }
 
             requestMap.remove(var);
@@ -317,6 +317,10 @@ public class TreeRenderer extends CoreRenderer<Tree> {
             wb.attr("selectionMode", selectionMode);
             wb.attr("propagateUp", component.isPropagateSelectionUp());
             wb.attr("propagateDown", component.isPropagateSelectionDown());
+        }
+
+        if (component.hasNodeKeys()) {
+            wb.attr("nodeKeys", true);
         }
 
         if (component.isDraggable()) {
@@ -349,11 +353,7 @@ public class TreeRenderer extends CoreRenderer<Tree> {
         boolean vertical = component.getOrientation().equals("vertical");
         TreeNode<?> root = component.getValue();
 
-        if (root != null && root.getRowKey() == null) {
-            root.setRowKey(UITree.ROOT_ROW_KEY);
-            component.buildRowKeys(root);
-            component.initPreselection();
-        }
+        component.prepareModel();
 
         if (vertical) {
             encodeVerticalTree(context, component, root);
@@ -372,12 +372,6 @@ public class TreeRenderer extends CoreRenderer<Tree> {
         boolean checkboxSelectionMode = selectionEnabled && component.isCheckboxSelectionMode();
         boolean droppable = component.isDroppable();
         boolean isDisabled = component.isDisabled();
-
-        if (root != null && root.getRowKey() == null) {
-            root.setRowKey(UITree.ROOT_ROW_KEY);
-            component.buildRowKeys(root);
-            component.initPreselection();
-        }
 
         //container class
         String containerClass = getStyleClassBuilder(context)
@@ -407,13 +401,13 @@ public class TreeRenderer extends CoreRenderer<Tree> {
         writer.writeAttribute("class", Tree.ROOT_NODES_CLASS, null);
 
         if (root != null) {
-            encodeTreeNodeChildren(context, component, root, root, clientId, dynamic, checkboxSelectionMode, droppable);
+            encodeTreeNodeChildren(context, component, root, root, null, clientId, dynamic, checkboxSelectionMode, droppable);
         }
 
         writer.endElement("ul");
 
         if (selectionEnabled) {
-            encodeStateHolder(context, component, clientId + "_selection", component.getSelectedRowKeysAsString());
+            encodeStateHolder(context, component, clientId + "_selection", component.getSelectedNodePathsAsString());
         }
 
         encodeStateHolder(context, component, clientId + "_scrollState", component.getScrollState());
@@ -470,14 +464,14 @@ public class TreeRenderer extends CoreRenderer<Tree> {
         }
 
         if (component.isSelectionEnabled()) {
-            encodeStateHolder(context, component, clientId + "_selection", component.getSelectedRowKeysAsString());
+            encodeStateHolder(context, component, clientId + "_selection", component.getSelectedNodePathsAsString());
         }
 
         writer.endElement("div");
     }
 
     protected void encodeHorizontalTreeNode(FacesContext context, Tree component, TreeNode<?> root, TreeNode<?> node, String clientId,
-                                            String rowKey, NodeOrder nodeOrder, boolean dynamic, boolean checkbox)
+                                            String nodePath, NodeOrder nodeOrder, boolean dynamic, boolean checkbox)
             throws IOException {
 
         ResponseWriter writer = context.getResponseWriter();
@@ -501,13 +495,16 @@ public class TreeRenderer extends CoreRenderer<Tree> {
         writer.startElement("td", null);
         writer.writeAttribute("data-nodetype", uiTreeNode.getType(), null);
 
-        if (rowKey != null) {
-            component.setRowKey(root, rowKey);
-            writer.writeAttribute("data-rowkey", rowKey, null);
+        if (nodePath != null) {
+            component.setRowNode(node, nodePath);
+            writer.writeAttribute("data-nodepath", nodePath, null);
         }
         else {
             context.getExternalContext().getRequestMap().put(component.getVar(), component.getValue().getData());
-            writer.writeAttribute("data-rowkey", UITree.ROOT_ROW_KEY, null);
+            writer.writeAttribute("data-nodepath", UITree.ROOT_NODE_PATH, null);
+        }
+        if (!node.isLoaded()) {
+            writer.writeAttribute("data-unloaded", "true", null);
         }
 
         String nodeClass = getStyleClassBuilder(context)
@@ -573,7 +570,7 @@ public class TreeRenderer extends CoreRenderer<Tree> {
             writer.writeAttribute("class", Tree.CHILDREN_NODES_CLASS, null);
 
             if ((dynamic && expanded) || !dynamic) {
-                encodeHorizontalTreeNodeChildren(context, component, root, node, clientId, rowKey, dynamic, checkbox);
+                encodeHorizontalTreeNodeChildren(context, component, root, node, clientId, nodePath, dynamic, checkbox);
             }
 
             writer.endElement("div");
@@ -586,34 +583,29 @@ public class TreeRenderer extends CoreRenderer<Tree> {
     }
 
     protected void encodeHorizontalTreeNodeChildren(FacesContext context, Tree component, TreeNode<?> root, TreeNode<?> node,
-                                                    String clientId, String rowKey, boolean dynamic, boolean checkbox)
+                                                    String clientId, String nodePath, boolean dynamic, boolean checkbox)
             throws IOException {
 
-        if (node.getChildCount() == 0) {
-            return;
-        }
-
-        int childIndex = 0;
-        for (Iterator<? extends TreeNode<?>> iterator = node.getChildren().iterator(); iterator.hasNext(); ) {
-            String childRowKey = rowKey == null ? String.valueOf(childIndex) : rowKey + UITree.SEPARATOR + childIndex;
+        List<? extends TreeNode<?>> children = UITree.getLoadedChildren(node);
+        for (int childIndex = 0; childIndex < children.size(); childIndex++) {
+            TreeNode<?> child = children.get(childIndex);
+            String childNodePath = component.childNodePath(root, child, childIndex, nodePath);
 
             NodeOrder no = null;
-            if (node.getChildCount() == 1) {
+            if (children.size() == 1) {
                 no = NodeOrder.NONE;
             }
             else if (childIndex == 0) {
                 no = NodeOrder.FIRST;
             }
-            else if (childIndex == (node.getChildCount() - 1)) {
+            else if (childIndex == (children.size() - 1)) {
                 no = NodeOrder.LAST;
             }
             else {
                 no = NodeOrder.MIDDLE;
             }
 
-            encodeHorizontalTreeNode(context, component, root, iterator.next(), clientId, childRowKey, no, dynamic, checkbox);
-
-            childIndex++;
+            encodeHorizontalTreeNode(context, component, root, child, clientId, childNodePath, no, dynamic, checkbox);
         }
     }
 
@@ -649,15 +641,12 @@ public class TreeRenderer extends CoreRenderer<Tree> {
         writer.endElement("td");
     }
 
-    public void encodeTreeNode(FacesContext context, Tree component, TreeNode<?> root, TreeNode<?> node, String clientId,
+    public void encodeTreeNode(FacesContext context, Tree component, TreeNode<?> root, TreeNode<?> node, String nodePath, String clientId,
                                boolean dynamic, boolean checkbox, boolean dragdrop)
             throws IOException {
 
-        //preselection
-        String rowKey = node.getRowKey();
-        if (rowKey == null) {
-            component.buildRowKeys(node.getParent());
-            rowKey = node.getRowKey();
+        if (node.getPosition() == null) {
+            component.updateNodePositions(node.getParent());
         }
         boolean selected = node.isSelected();
         boolean partialSelected = node.isPartialSelected();
@@ -668,17 +657,17 @@ public class TreeRenderer extends CoreRenderer<Tree> {
             return;
         }
 
-        List<String> filteredRowKeys = component.getFilteredRowKeys();
+        List<String> filteredNodePaths = component.getFilteredNodePaths();
         boolean match = false;
         boolean hidden = false;
-        if (component.isFiltering() && !filteredRowKeys.isEmpty()) {
-            for (String filteredRowKey : filteredRowKeys) {
-                String rowKeyExt = rowKey + "_";
-                String filteredRowKeyExt = filteredRowKey + "_";
-                boolean isNodeAncestorOfMatch = filteredRowKey.startsWith(rowKeyExt);
-                boolean isNodeDescendantOfMatch = rowKey.startsWith(filteredRowKeyExt);
+        if (component.isFiltering() && !filteredNodePaths.isEmpty()) {
+            for (String filteredNodePath : filteredNodePaths) {
+                String nodePathExt = nodePath + "_";
+                String filteredNodePathExt = filteredNodePath + "_";
+                boolean isNodeAncestorOfMatch = filteredNodePath.startsWith(nodePathExt);
+                boolean isNodeDescendantOfMatch = nodePath.startsWith(filteredNodePathExt);
                 if (isNodeAncestorOfMatch || (!isStrictMode && isNodeDescendantOfMatch)
-                        || filteredRowKey.equals(rowKey)) {
+                        || filteredNodePath.equals(nodePath)) {
                     match = true;
                     if (!node.isLeaf() && isNodeAncestorOfMatch) {
                         node.setExpanded(true);
@@ -695,13 +684,13 @@ public class TreeRenderer extends CoreRenderer<Tree> {
         }
 
         ResponseWriter writer = context.getResponseWriter();
-        component.setRowKey(root, rowKey);
+        component.setRowNode(node, nodePath);
         boolean isLeaf = node.isLeaf();
         boolean expanded = node.isExpanded();
         boolean selectable = component.isSelectionEnabled() && node.isSelectable();
         String stateIcon = isLeaf ? Tree.LEAF_ICON_CLASS : Tree.TOGGLER_CLASS_V;
         Object datakey = component.getDatakey();
-        String nodeId = clientId + UINamingContainer.getSeparatorChar(context) + rowKey;
+        String nodeId = clientId + UINamingContainer.getSeparatorChar(context) + nodePath;
 
         //style class of node
         String selectedStateClass;
@@ -724,7 +713,10 @@ public class TreeRenderer extends CoreRenderer<Tree> {
 
         writer.startElement("li", null);
         writer.writeAttribute("id", nodeId, null);
-        writer.writeAttribute("data-rowkey", rowKey, null);
+        writer.writeAttribute("data-nodepath", nodePath, null);
+        if (!node.isLoaded()) {
+            writer.writeAttribute("data-unloaded", "true", null);
+        }
         writer.writeAttribute("data-nodetype", uiTreeNode.getType(), null);
         writer.writeAttribute("class", containerClass, null);
 
@@ -784,7 +776,7 @@ public class TreeRenderer extends CoreRenderer<Tree> {
         }
 
         if ((dynamic && expanded) || !dynamic) {
-            encodeTreeNodeChildren(context, component, root, node, clientId, dynamic, checkbox, dragdrop);
+            encodeTreeNodeChildren(context, component, root, node, nodePath, clientId, dynamic, checkbox, dragdrop);
         }
 
         writer.endElement("ul");
@@ -796,21 +788,24 @@ public class TreeRenderer extends CoreRenderer<Tree> {
         }
     }
 
-    public void encodeTreeNodeChildren(FacesContext context, Tree component, TreeNode<?> root, TreeNode<?> node, String clientId,
+    public void encodeTreeNodeChildren(FacesContext context, Tree component, TreeNode<?> root, TreeNode<?> node, String nodePath, String clientId,
                                        boolean dynamic, boolean checkbox, boolean droppable)
             throws IOException {
 
-        int childCount = node.getChildCount();
+        List<? extends TreeNode<?>> children = UITree.getLoadedChildren(node);
+        int childCount = children.size();
         if (childCount > 0) {
             for (int i = 0; i < childCount; i++) {
                 if (i == 0 && droppable) {
                     encodeDropTarget(context, component);
                 }
 
-                encodeTreeNode(context, component, root, node.getChildren().get(i), clientId, dynamic, checkbox, droppable);
+                TreeNode<?> child = children.get(i);
+                encodeTreeNode(context, component, root, child, component.childNodePath(root, child, i, nodePath), clientId, dynamic,
+                        checkbox, droppable);
             }
         }
-        else if (droppable && UITree.ROOT_ROW_KEY.equals(node.getRowKey())) {
+        else if (droppable && node == root) {
             encodeDropTarget(context, component);
         }
     }

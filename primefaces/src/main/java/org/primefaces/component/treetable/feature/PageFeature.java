@@ -37,7 +37,7 @@ public class PageFeature implements TreeTableFeature {
     public void encode(FacesContext context, TreeTableRenderer renderer, TreeTable tt) throws IOException {
         TreeNode root = tt.getValue();
         tt.updatePaginationData(context);
-        renderer.encodeNodeChildren(context, tt, root, root, tt.getFirst(), tt.getRows());
+        renderer.encodeNodeChildren(context, tt, root, root, null, tt.getFirst(), tt.getRows());
     }
 
     @Override

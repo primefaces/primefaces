@@ -24,6 +24,7 @@
 package org.primefaces.component.treetable.feature;
 
 import org.primefaces.component.treetable.TreeTable;
+import org.primefaces.mock.FacesContextMock;
 import org.primefaces.model.DefaultTreeNode;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.TreeNode;
@@ -54,7 +55,7 @@ class TreeTableFilterFeatureTest {
     private static FilterFeature matching(String data) {
         return new FilterFeature() {
             @Override
-            protected boolean isMatching(FacesContext context, TreeTable tt, TreeNode<?> root, TreeNode<?> node, Map<String, FilterMeta> filterBy,
+            protected boolean isMatching(FacesContext context, TreeTable tt, TreeNode<?> node, String nodePath, Map<String, FilterMeta> filterBy,
                     Locale filterLocale) {
                 return data.equals(node.getData());
             }
@@ -63,8 +64,11 @@ class TreeTableFilterFeatureTest {
 
     private static Set<TreeNode<?>> collect(FilterFeature filterFeature, TreeNode<?> root, boolean expandMatches, boolean pruneDescendants) {
         Set<TreeNode<?>> filteredNodes = Collections.newSetFromMap(new IdentityHashMap<>());
-        filterFeature.collectFilteredNodes(null, null, root, root, Collections.emptyMap(), Locale.ENGLISH, false, expandMatches,
-                pruneDescendants, filteredNodes);
+        new FacesContextMock();
+        TreeTable treeTable = new TreeTable();
+        treeTable.setFilterPrune(pruneDescendants ? "descendants" : null);
+        filterFeature.collectFilteredNodes(null, treeTable, root, root, null, Collections.emptyMap(), Locale.ENGLISH, false, expandMatches,
+                filteredNodes);
         return filteredNodes;
     }
 

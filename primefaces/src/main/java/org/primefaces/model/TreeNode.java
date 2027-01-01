@@ -57,9 +57,56 @@ public interface TreeNode<T> {
 
     void setPartialSelected(boolean value);
 
-    void setRowKey(String rowKey);
+    /**
+     * The own key of this node, which is unique among its siblings and doesn't change when the model is loaded again.
+     * The component builds the node path, which the browser sends, from the keys of a node and its parents. If the first
+     * node of a tree has a key, all nodes need one, except the root.
+     *
+     * @return the key exactly as it was set, or {@code null} if this node has none
+     */
+    default String getNodeKey() {
+        return null;
+    }
 
-    String getRowKey();
+    /**
+     * Sets the own key of this node, see {@link #getNodeKey()}.
+     *
+     * @param nodeKey the key, or {@code null} to remove it
+     * @throws IllegalArgumentException if the key is blank
+     */
+    default void setNodeKey(String nodeKey) {
+        throw new UnsupportedOperationException(getClass().getName() + " does not support node keys.");
+    }
+
+    /**
+     * The indexes of this node and its parents, e.g. {@code 0_3}. Maintained by the model and the component.
+     *
+     * @return the position, {@code root} for an initialized root, or {@code null} if it isn't known yet
+     */
+    String getPosition();
+
+    /**
+     * Only called by the model and the component, applications must not set it.
+     *
+     * @param position the position
+     */
+    void setPosition(String position);
+
+    /**
+     * @return the position of this node, which is not the node path sent by the browser if the tree has node keys
+     * @deprecated use {@link #getPosition()}, {@link #getNodeKey()} or {@code UITree#getNodePath(TreeNode)}
+     */
+    @Deprecated(since = "17.0.0")
+    default String getRowKey() {
+        return getPosition();
+    }
+
+    /**
+     * @return {@code false} if the children of this node were not loaded yet, i.e. reading them would load them
+     */
+    default boolean isLoaded() {
+        return true;
+    }
 
     void clearParent();
 }

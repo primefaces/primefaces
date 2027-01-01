@@ -34,15 +34,15 @@ public class CheckboxTreeNodeChildren<T> extends DefaultTreeNodeChildren<T> {
     }
 
     @Override
-    protected void updateRowKeys(TreeNode<?> node) {
-        super.updateRowKeys(node);
+    protected void updateNodePositions(TreeNode<?> node) {
+        super.updateNodePositions(node);
 
         updateSelectionState(parent);
     }
 
     @Override
-    protected void updateRowKeys(int index, TreeNode<?> node) {
-        super.updateRowKeys(index, node);
+    protected void updateNodePositions(int index, TreeNode<?> node) {
+        super.updateNodePositions(index, node);
 
         updateSelectionState(parent);
     }

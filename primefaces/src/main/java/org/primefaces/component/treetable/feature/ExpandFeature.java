@@ -39,16 +39,22 @@ public class ExpandFeature implements TreeTableFeature {
         TreeNode root = tt.getValue();
         String clientId = tt.getClientId(context);
         Map<String, String> params = context.getExternalContext().getRequestParameterMap();
-        String nodeKey = params.get(clientId + "_expand");
-        tt.setRowKey(root, nodeKey);
-        TreeNode node = tt.getRowNode();
+        String nodePath = params.get(clientId + "_expand");
+        TreeNode<?> node = tt.setRequiredNodePath(root, nodePath);
+        boolean loaded = node.isLoaded();
         node.setExpanded(true);
+        // the children might have just been loaded
+        tt.resetFilteredNodes();
+        if (tt.isSortingCurrentlyActive()) {
+            TreeTableFeatures.sortFeature().sortChildren(context, tt, node);
+        }
+        tt.updateSelectionAfterExpand(node, loaded);
 
         if (tt.getExpandMode().equals("self")) {
-            renderer.encodeNode(context, tt, root, node);
+            renderer.encodeNode(context, tt, root, node, nodePath);
         }
         else {
-            renderer.encodeNodeChildren(context, tt, root, node);
+            renderer.encodeNodeChildren(context, tt, root, node, nodePath);
         }
     }
 

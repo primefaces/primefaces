@@ -37,10 +37,10 @@ export interface DroppedNodeParams {
  * Describes a drag & drop that occurred, see {@link VerticalTree.fireDragDropEvent}.
  */
 export interface DragDropEvent {
-    /** Comma separated row keys of the dragged nodes. */
-    dragNodeKey: string;
-    /** Row key of the node on which the nodes were dropped. */
-    dropNodeKey: string;
+    /** Comma separated node paths of the dragged nodes. */
+    dragNodePath: string;
+    /** Node path of the node on which the nodes were dropped. */
+    dropNodePath: string;
     /** ID of the tree component of the dragged nodes. */
     dragSource: string | string[];
     /** Index of the dropped nodes within their new parent. */
@@ -77,13 +77,13 @@ export interface VerticalTreeCfg extends BaseTreeCfg {
 export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends BaseTree<Cfg> {
     /** The DOM element for the tree container. */
     container: JQuery = $();
-    /** For drag&drop with `multipleDrag`, the row keys of the dragged nodes. */
+    /** For drag&drop with `multipleDrag`, the node paths of the dragged nodes. */
     draggedSourceKeys?: string[] | null;
     /** List of parameter describing the drag & drop operations. */
     droppedNodeParams: DroppedNodeParams[] = [];
     /** The DOM element for the filter input field that lets the user search the tree. */
     filterInput: JQuery = $();
-    /** A list of row keys for rows that are not valid drag sources. */
+    /** A list of node paths for rows that are not valid drag sources. */
     invalidSourceKeys?: string[] | null;
     /** The set-interval time ID of the timer for scrolling. */
     scrollInterval?: number;
@@ -208,25 +208,15 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
                 return;
             }
 
-            let searchRowkey = "";
-
             switch (e.code) {
                 case 'ArrowLeft': {
-                    const rowkey = this.focusedNode.data('rowkey').toString(),
-                        keyLength = rowkey.length;
-
                     if (this.isExpanded(this.focusedNode)) {
                         this.collapseNode(this.focusedNode);
                     }
                     else {
-                        let nodeToFocus: JQuery | null = null;
-                        for (let i = 1; i < parseInt(String(keyLength / 2)) + 1; i++) {
-                            searchRowkey = rowkey.substring(0, keyLength - 2 * i);
-                            nodeToFocus = this.container.find("li:visible[data-rowkey = '" + searchRowkey + "']");
-                            if (nodeToFocus.length) {
-                                this.focusNode(nodeToFocus);
-                                break;
-                            }
+                        const nodeToFocus = this.focusedNode.parents('li.p-treenode:visible').first();
+                        if (nodeToFocus.length) {
+                            this.focusNode(nodeToFocus);
                         }
                     }
 
@@ -236,15 +226,12 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
 
                 case 'ArrowRight': {
                     if (!this.focusedNode.hasClass('p-treenode-leaf')) {
-                        const rowkey = this.focusedNode.data('rowkey').toString();
-
                         if (!this.isExpanded(this.focusedNode)) {
                             this.expandNode(this.focusedNode);
                         }
 
                         if (!this.isExpanded(this.focusedNode) && !this.cfg.dynamic) {
-                            searchRowkey = rowkey + '_0';
-                            const nodeToFocus = this.container.find("li:visible[data-rowkey = '" + searchRowkey + "']");
+                            const nodeToFocus = this.getChildNodes(this.focusedNode).first().filter(':visible');
 
                             if (nodeToFocus.length) {
                                 this.focusNode(nodeToFocus);
@@ -288,12 +275,8 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
                     else if (this.nextNode(this.focusedNode).length) {
                         nodeToFocus = this.nextNode(this.focusedNode);
                     }
-                    else {
-                        const rowkey = this.focusedNode.data('rowkey').toString();
-
-                        if (rowkey.length !== 1) {
-                            nodeToFocus = this.searchDown(this.focusedNode);
-                        }
+                    else if (this.focusedNode.parents('li.p-treenode').length) {
+                        nodeToFocus = this.searchDown(this.focusedNode);
                     }
 
                     if (nodeToFocus && nodeToFocus.length) {
@@ -414,12 +397,8 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
         else if (node.hasClass('p-treenode-leaf') && node.closest('ul').parent('li').length == 0) {
             nodeToFocus = node;
         }
-        else {
-            const rowkey = node.data('rowkey').toString();
-
-            if (rowkey.length !== 1) {
-                nodeToFocus = this.searchDown(node.closest('ul').parent('li'));
-            }
+        else if (node.parents('li.p-treenode').length) {
+            nodeToFocus = this.searchDown(node.closest('ul').parent('li'));
         }
 
         return nodeToFocus;
@@ -508,7 +487,7 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
         node.attr('aria-selected', 'true').removeClass('p-treenode-unselected').addClass('p-treenode-selected')
             .find('> .p-treenode-content').addClass('p-state-highlight');
 
-        this.addToSelection(this.getRowKey(node));
+        this.addToSelection(this.getNodePath(node));
         this.writeSelections();
 
         if (!silent)
@@ -516,12 +495,12 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
     }
 
     override unselectNode(node: JQuery, silent?: boolean): void {
-        const rowKey = this.getRowKey(node);
+        const nodePath = this.getNodePath(node);
 
         node.attr('aria-selected', 'false').removeClass('p-treenode-selected').addClass('p-treenode-unselected')
             .find('> .p-treenode-content').removeClass('p-state-highlight');
 
-        this.removeFromSelection(rowKey);
+        this.removeFromSelection(nodePath);
         this.writeSelections();
 
         if (!silent)
@@ -533,8 +512,8 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
             checked = checkbox.find('> .p-checkbox-box > .p-checkbox-icon').hasClass('p-checkbox-checked-icon');
 
         if (this.cfg.propagateDown) {
-            const skippedRowKeys: string[] = [];
-            this.propagateCheckboxDown(this.getChildNodes(node), checked, skippedRowKeys);
+            const skippedNodePaths: string[] = [];
+            this.propagateCheckboxDown(this.getChildNodes(node), checked, skippedNodePaths);
 
             // a non-selectable child can never be selected via its checkbox, so it must not keep its parent from
             // being fully selected, see #14798
@@ -555,7 +534,7 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
             }
 
             if (this.cfg.dynamic) {
-                this.removeDescendantsFromSelection(node.data('rowkey'), skippedRowKeys);
+                this.removeDescendantsFromSelection(this.getNodePath(node), skippedNodePaths);
             }
         } else {
             this.toggleCheckboxState(checkbox, checked);
@@ -697,12 +676,12 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
                     dropSource = this,
                     dropPoint = $(event.target),
                     dropNode = dropPoint.closest('li.p-treenode-parent'),
-                    dropNodeKey = this.getRowKey(dropNode),
+                    dropNodePath = this.getNodePath(dropNode),
                     transfer = (dragSource.id !== dropSource.id),
                     isDroppedNodeCopy = this.cfg.dropMode === 'copy' || (this.cfg.dropCopyNode && this.shiftKey);
                 let draggedSourceKeys: (string | undefined)[] | null | undefined = dragSource.draggedSourceKeys,
                     draggedNodes: JQuery[],
-                    dragNodeKey: string | undefined;
+                    dragNodePath: string | undefined;
 
                 if (draggedSourceKeys) {
                     draggedNodes = dragSource.findNodes(draggedSourceKeys as string[]);
@@ -724,9 +703,9 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
                     dragNode = (isDroppedNodeCopy) ? dragNode.clone() : dragNode;
                     const targetDragNode = this.findTargetDragNode(dragNode, dragMode);
 
-                    dragNodeKey = this.getRowKey(targetDragNode);
+                    dragNodePath = this.getNodePath(targetDragNode);
 
-                    if (!transfer && dropNodeKey && dropNodeKey.indexOf(dragNodeKey + '_') === 0) {
+                    if (!transfer && dropNodePath && dropNodePath.indexOf(dragNodePath + '_') === 0) {
                         return;
                     }
 
@@ -747,7 +726,7 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
                 }
 
                 if (!draggedSourceKeys) {
-                    draggedSourceKeys = [dragNodeKey];
+                    draggedSourceKeys = [dragNodePath];
                 }
                 draggedSourceKeys = draggedSourceKeys.filter((key) => {
                     return $.inArray(key, this.invalidSourceKeys!) === -1;
@@ -756,8 +735,8 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
                 const dndIndex = dropPoint.prevAll('li.p-treenode').length;
                 if (draggedSourceKeys && draggedSourceKeys.length) {
                     this.fireDragDropEvent({
-                        'dragNodeKey': draggedSourceKeys.reverse().join(','),
-                        'dropNodeKey': dropNodeKey,
+                        'dragNodePath': draggedSourceKeys.reverse().join(','),
+                        'dropNodePath': dropNodePath,
                         'dragSource': dragSource.id,
                         'dndIndex': dndIndex,
                         'transfer': transfer,
@@ -795,8 +774,8 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
         const validDrop = this.validateDropPoint(dragNode, dropPoint);
         if (!validDrop) {
             if (this.invalidSourceKeys) {
-                const dragNodeKey = this.getRowKey(targetDragNode);
-                this.invalidSourceKeys.push(dragNodeKey);
+                const dragNodePath = this.getNodePath(targetDragNode);
+                this.invalidSourceKeys.push(dragNodePath);
             }
             return;
         }
@@ -853,12 +832,12 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
                     dropSource = this,
                     droppable = $(event.target),
                     dropNode = droppable.closest('li.p-treenode'),
-                    dropNodeKey = this.getRowKey(dropNode),
+                    dropNodePath = this.getNodePath(dropNode),
                     transfer = (dragSource.id !== dropSource.id),
                     isDroppedNodeCopy = (this.cfg.dropCopyNode && this.shiftKey);
                 let draggedSourceKeys: (string | undefined)[] | null | undefined = dragSource.draggedSourceKeys,
                     draggedNodes: JQuery[],
-                    dragNodeKey: string | undefined,
+                    dragNodePath: string | undefined,
                     dndIndex: number | undefined;
 
                 if (draggedSourceKeys) {
@@ -885,9 +864,9 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
                         dndIndex = dropNode.find('>.p-treenode-children>li.p-treenode').length;
                     }
 
-                    dragNodeKey = this.getRowKey(targetDragNode);
+                    dragNodePath = this.getNodePath(targetDragNode);
 
-                    if (!transfer && dropNodeKey && dropNodeKey.indexOf(dragNodeKey + '_') === 0) {
+                    if (!transfer && dropNodePath && dropNodePath.indexOf(dragNodePath + '_') === 0) {
                         return;
                     }
 
@@ -908,7 +887,7 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
                 }
 
                 if (!draggedSourceKeys) {
-                    draggedSourceKeys = [dragNodeKey];
+                    draggedSourceKeys = [dragNodePath];
                 }
                 draggedSourceKeys = draggedSourceKeys.filter((key) => {
                     return $.inArray(key, this.invalidSourceKeys!) === -1;
@@ -916,8 +895,8 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
 
                 if (draggedSourceKeys && draggedSourceKeys.length) {
                     this.fireDragDropEvent({
-                        'dragNodeKey': draggedSourceKeys.reverse().join(','),
-                        'dropNodeKey': dropNodeKey,
+                        'dragNodePath': draggedSourceKeys.reverse().join(','),
+                        'dropNodePath': dropNodePath,
                         'dragSource': dragSource.id,
                         'dndIndex': dndIndex,
                         'transfer': transfer,
@@ -956,8 +935,8 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
         const validDrop = this.validateDropNode(dragNode, dropNode, oldParentNode);
         if (!validDrop) {
             if (this.invalidSourceKeys) {
-                const dragNodeKey = this.getRowKey(targetDragNode);
-                this.invalidSourceKeys.push(dragNodeKey);
+                const dragNodePath = this.getNodePath(targetDragNode);
+                this.invalidSourceKeys.push(dragNodePath);
             }
             return;
         }
@@ -998,9 +977,9 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
     }
 
     /**
-     * Filters the given array of row keys and removes child nodes of parent node in the array.
-     * @param arr A list of row keys to check.
-     * @return A list of parent row keys.
+     * Filters the given array of node paths and removes child nodes of parent node in the array.
+     * @param arr A list of node paths to check.
+     * @return A list of parent node paths.
      */
     findSelectedParentKeys(arr: (string | -1)[]): string[] {
         for (let i = 0; i < arr.length; i++) {
@@ -1107,44 +1086,46 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
     }
 
     /**
-     * Finds the nodes with the given row keys.
-     * @param rowkeys A list of row keys.
-     * @return A list of nodes corresponding to the given row keys, in that order.
+     * Finds the nodes with the given node paths.
+     * @param nodePaths A list of node paths.
+     * @return A list of nodes corresponding to the given node paths, in that order.
      */
-    findNodes(rowkeys: string[]): JQuery[] {
+    findNodes(nodePaths: string[]): JQuery[] {
         const nodes: JQuery[] = [];
-        for (let i = 0; i < rowkeys.length; i++) {
-            nodes.push($(this.jqId + '\\:' + rowkeys[i]));
+        for (let i = 0; i < nodePaths.length; i++) {
+            nodes.push($(this.jqId + '\\:' + nodePaths[i]));
         }
 
         return nodes;
     }
 
     /**
-     * Updates the row keys of all nodes.
+     * Updates the node paths of all nodes.
      */
-    updateRowKeys(): void {
+    updateNodePaths(): void {
         const children = this.jq.find('> ul.p-tree-container > li.p-treenode');
-        this.updateChildrenRowKeys(children, null);
+        this.updateChildrenNodePaths(children, null);
     }
 
     /**
-     * Updates the row keys of all given children.
+     * Updates the node paths of all given children.
      * @param children List of children to update.
-     * @param rowkey Base prefix for the new rowkey.
+     * @param nodePath Base prefix for the new node paths.
      */
-    updateChildrenRowKeys(children: JQuery, rowkey: string | null): void {
+    updateChildrenNodePaths(children: JQuery, nodePath: string | null): void {
         children.each((i, el) => {
             const childNode = $(el),
-                newRowKey = (rowkey === null) ? i.toString() : rowkey + '_' + i;
+                // the key of a node stays the same when it is moved, its position doesn't
+                key = this.cfg.nodeKeys ? this.getNodePath(childNode).split('_').pop()! : i.toString(),
+                newNodePath = (nodePath === null) ? key : nodePath + '_' + key;
 
             childNode.attr({
-                'id': this.id + ':' + newRowKey,
-                'data-rowkey': newRowKey
+                'id': this.id + ':' + newNodePath,
+                'data-nodepath': newNodePath
             });
 
             if (childNode.hasClass('p-treenode-parent')) {
-                this.updateChildrenRowKeys(childNode.find('> ul.p-treenode-children > li.p-treenode'), newRowKey);
+                this.updateChildrenNodePaths(childNode.find('> ul.p-treenode-children > li.p-treenode'), newNodePath);
             }
         });
     }
@@ -1232,15 +1213,15 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
         if (this.cfg.selectionMode) {
             const selectedNodes = this.findNodes(this.selections);
 
-            this.updateRowKeys();
+            this.updateNodePaths();
             this.selections = [];
             $.each(selectedNodes, (i, item) => {
-                this.selections.push(item.attr('data-rowkey')!);
+                this.selections.push(item.attr('data-nodepath')!);
             });
             this.writeSelections();
         }
         else {
-            this.updateRowKeys();
+            this.updateNodePaths();
         }
     }
 
@@ -1251,11 +1232,11 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
      * @param newParentNode New node that is to be the parent of the dropped node.
      */
     syncDNDCheckboxes(dragSource: VerticalTree, oldParentNode: JQuery, newParentNode: JQuery): void {
-        if (oldParentNode.length) {
+        if (oldParentNode.length && dragSource.cfg.propagateUp) {
             dragSource.propagateDNDCheckbox(oldParentNode);
         }
 
-        if (newParentNode.length) {
+        if (newParentNode.length && this.cfg.propagateUp) {
             this.propagateDNDCheckbox(newParentNode);
         }
     }
@@ -1286,8 +1267,15 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
      * @param node Node to which to limit the update.
      */
     propagateDNDCheckbox(node: JQuery): void {
+        // a non-selectable node is never changed by the propagation and stops it, see TreeSelection
+        if (!this.isSelectableNode(node)) {
+            return;
+        }
+
         const checkbox = node.find('> .p-treenode-content > .p-checkbox'),
-            children = node.find('> .p-treenode-children > .p-treenode');
+            children = node.find('> .p-treenode-children > .p-treenode').filter((_i, el) => {
+                return this.isSelectableNode($(el));
+            });
 
         if (children.length) {
             if (children.filter('.p-treenode-unselected').length === children.length)
@@ -1316,9 +1304,9 @@ export class VerticalTree<Cfg extends VerticalTreeCfg = VerticalTreeCfg> extends
 
         options.params = [
             { name: this.id + '_dragdrop', value: true },
-            { name: this.id + '_dragNode', value: event.dragNodeKey },
+            { name: this.id + '_dragNode', value: event.dragNodePath },
             { name: this.id + '_dragSource', value: event.dragSource },
-            { name: this.id + '_dropNode', value: event.dropNodeKey },
+            { name: this.id + '_dropNode', value: event.dropNodePath },
             { name: this.id + '_dndIndex', value: event.dndIndex },
             { name: this.id + '_isDroppedNodeCopy', value: event.isDroppedNodeCopy }
         ];

@@ -86,9 +86,10 @@ public class Tree extends TreeBaseImpl {
     private Map<String, UITreeNode> nodes;
     private TreeNode<?> dragNode;
     private TreeNode<?>[] dragNodes;
+    private TreeNode<?>[] droppedNodes;
     private TreeNode<?> dropNode;
     private boolean retValOnDrop = true;
-    private List<String> filteredRowKeys = new ArrayList<>();
+    private List<String> filteredNodePaths = new ArrayList<>();
 
     public UITreeNode getUITreeNodeByType(String type) {
         UITreeNode node = getTreeNodes().get(type);
@@ -143,28 +144,26 @@ public class Tree extends TreeBaseImpl {
             TreeNode<?> root = getValue();
 
             if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.expand)) {
-                setRowKey(root, params.get(clientId + "_expandNode"));
-                TreeNode<?> expandedNode = getRowNode();
+                TreeNode<?> expandedNode = setRequiredNodePath(root, params.get(clientId + "_expandNode"));
                 expandedNode.setExpanded(true);
 
                 wrapperEvent = new NodeExpandEvent(this, behaviorEvent.getBehavior(), expandedNode);
             }
             else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.collapse)) {
-                setRowKey(root, params.get(clientId + "_collapseNode"));
-                TreeNode<?> collapsedNode = getRowNode();
+                TreeNode<?> collapsedNode = setRequiredNodePath(root, params.get(clientId + "_collapseNode"));
                 collapsedNode.setExpanded(false);
 
                 wrapperEvent = new NodeCollapseEvent(this, behaviorEvent.getBehavior(), collapsedNode);
             }
             else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.select)) {
-                setRowKey(root, params.get(clientId + "_instantSelection"));
+                TreeNode<?> selectedNode = setRequiredNodePath(root, params.get(clientId + "_instantSelection"));
 
-                wrapperEvent = new NodeSelectEvent(this, behaviorEvent.getBehavior(), getRowNode());
+                wrapperEvent = new NodeSelectEvent(this, behaviorEvent.getBehavior(), selectedNode);
             }
             else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.unselect)) {
-                setRowKey(root, params.get(clientId + "_instantUnselection"));
+                TreeNode<?> unselectedNode = setRequiredNodePath(root, params.get(clientId + "_instantUnselection"));
 
-                wrapperEvent = new NodeUnselectEvent(this, behaviorEvent.getBehavior(), getRowNode());
+                wrapperEvent = new NodeUnselectEvent(this, behaviorEvent.getBehavior(), unselectedNode);
             }
             else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.dragdrop)) {
                 if (!retValOnDrop) {
@@ -175,16 +174,18 @@ public class Tree extends TreeBaseImpl {
                 boolean isDroppedNodeCopy = Boolean.parseBoolean(params.get(clientId + "_isDroppedNodeCopy"));
 
                 if (isMultipleDrag()) {
-                    wrapperEvent = new TreeDragDropEvent(this, behaviorEvent.getBehavior(), dragNodes, dropNode, dndIndex, isDroppedNodeCopy);
+                    wrapperEvent = new TreeDragDropEvent(this, behaviorEvent.getBehavior(), dragNodes, droppedNodes, dropNode, dndIndex,
+                            isDroppedNodeCopy);
                 }
                 else {
-                    wrapperEvent = new TreeDragDropEvent(this, behaviorEvent.getBehavior(), dragNode, dropNode, dndIndex, isDroppedNodeCopy);
+                    wrapperEvent = new TreeDragDropEvent(this, behaviorEvent.getBehavior(), dragNode, droppedNodes[0], dropNode, dndIndex,
+                            isDroppedNodeCopy);
                 }
             }
             else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.contextMenu)) {
-                setRowKey(root, params.get(clientId + "_contextMenuNode"));
+                TreeNode<?> node = setRequiredNodePath(root, params.get(clientId + "_contextMenuNode"));
 
-                wrapperEvent = new NodeSelectEvent(this, behaviorEvent.getBehavior(), getRowNode(), true);
+                wrapperEvent = new NodeSelectEvent(this, behaviorEvent.getBehavior(), node, true);
             }
             else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.filter)) {
                 wrapperEvent = behaviorEvent;
@@ -198,7 +199,7 @@ public class Tree extends TreeBaseImpl {
 
             super.queueEvent(wrapperEvent);
 
-            setRowKey(root, null);
+            setNodePath(root, null);
         }
         else {
             super.queueEvent(event);
@@ -272,6 +273,10 @@ public class Tree extends TreeBaseImpl {
         this.dragNodes = dragNodes;
     }
 
+    void setDroppedNodes(TreeNode<?>[] droppedNodes) {
+        this.droppedNodes = droppedNodes;
+    }
+
     TreeNode<?> getDropNode() {
         return dropNode;
     }
@@ -286,8 +291,8 @@ public class Tree extends TreeBaseImpl {
     }
 
     @Override
-    protected void processColumnChildren(FacesContext context, PhaseId phaseId, TreeNode<?> root, String nodeKey) {
-        setRowKey(root, nodeKey);
+    protected void processColumnChildren(FacesContext context, PhaseId phaseId, TreeNode<?> node, String nodePath) {
+        setRowNode(node, nodePath);
         TreeNode<?> treeNode = getRowNode();
 
         if (treeNode == null) {
@@ -327,18 +332,24 @@ public class Tree extends TreeBaseImpl {
 
     public TreeNode<?> createCopyOfTreeNode(TreeNode<?> node) {
         TreeNode newNode;
-        if (node instanceof CheckboxTreeNode) {
+        boolean unloaded = !node.isLoaded() && node instanceof DefaultTreeNode<?> defaultNode && defaultNode.isLazy();
+        if (unloaded) {
+            // the copy loads its children itself
+            newNode = ((DefaultTreeNode<?>) node).copyUnloaded();
+        }
+        else if (node instanceof CheckboxTreeNode) {
             newNode = new CheckboxTreeNode<>(node.getData());
         }
         else {
             newNode = new DefaultTreeNode<>(node.getData());
         }
 
+        newNode.setNodeKey(node.getNodeKey());
         newNode.setType(node.getType());
         newNode.setSelectable(node.isSelectable());
         newNode.setExpanded(node.isExpanded());
 
-        if (node.getChildCount() > 0) {
+        if (!unloaded && node.getChildCount() > 0) {
             for (TreeNode childNode : node.getChildren()) {
                 newNode.getChildren().add(createCopyOfTreeNode(childNode));
             }
@@ -379,12 +390,12 @@ public class Tree extends TreeBaseImpl {
         return value == null ? "0,0" : value;
     }
 
-    public List<String> getFilteredRowKeys() {
-        return filteredRowKeys;
+    public List<String> getFilteredNodePaths() {
+        return filteredNodePaths;
     }
 
-    public void setFilteredRowKeys(List<String> filteredRowKeys) {
-        this.filteredRowKeys = filteredRowKeys;
+    public void setFilteredNodePaths(List<String> filteredNodePaths) {
+        this.filteredNodePaths = filteredNodePaths;
     }
 
     @Override
@@ -393,9 +404,10 @@ public class Tree extends TreeBaseImpl {
         nodes = null;
         dragNode = null;
         dragNodes = null;
+        droppedNodes = null;
         dropNode = null;
         retValOnDrop = true;
-        filteredRowKeys = new ArrayList<>();
+        filteredNodePaths = new ArrayList<>();
 
         return super.saveState(context);
     }

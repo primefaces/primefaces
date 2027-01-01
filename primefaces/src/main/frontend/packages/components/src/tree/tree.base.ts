@@ -36,6 +36,8 @@ export interface BaseTreeCfg extends PrimeFaces.component.BaseComponentCfg {
      * to always fetch the content from the server.
      */
     cache: boolean;
+    /** `true` if the node paths are built from the keys of the nodes, or `false` if they are built from their positions. */
+    nodeKeys: boolean;
     /** Optional scope for the dragging and dropping, of the draggables and droppables. */
     dragdropScope: string;
     /** `true` if nodes are draggable, or `false` otherwise. */
@@ -114,7 +116,7 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
     focusedNode: JQuery | null = null;
     /** Target of the context menu, when a context menu is used. */
     jqTargetId?: string;
-    /** List of nodes which are currently selected. Each item is the row key of a selected node. */
+    /** List of nodes which are currently selected. Each item is the node path of a selected node. */
     selections: string[] = [];
     /** DOM element of the hidden form element that holds the list of selected nodes. */
     selectionHolder: JQuery = $();
@@ -144,7 +146,7 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
         this.selections = selectionsValue === '' ? [] : selectionsValue.split(',');
 
         if (this.cursorNode) {
-            this.cursorNode = this.jq.find('.p-treenode[data-rowkey="' + CSS.escape(this.cursorNode.data('rowkey')) + '"]');
+            this.cursorNode = this.jq.find('.p-treenode[data-nodepath="' + CSS.escape(this.getNodePath(this.cursorNode)) + '"]');
         }
 
         if (this.isCheckboxSelection() && this.cfg.propagateUp) {
@@ -194,7 +196,8 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
      * @param node Node to expand.
      */
     expandNode(node: JQuery): void {
-        if (this.cfg.dynamic) {
+        // without dynamic, only the children of a lazy node are missing
+        if (this.cfg.dynamic || (node.is('[data-unloaded]') && this.getNodeChildrenContainer(node).children().length === 0)) {
             if (this.cfg.cache && this.getNodeChildrenContainer(node).children().length > 0) {
                 this.showNodeChildren(node);
 
@@ -214,7 +217,7 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
                 update: this.getId(),
                 formId: this.getParentFormId(),
                 params: [
-                    { name: this.id + '_expandNode', value: this.getRowKey(node) }
+                    { name: this.id + '_expandNode', value: this.getNodePath(node) }
                 ],
                 onsuccess: (responseXML, status, xhr) => {
                     PrimeFaces.ajax.Response.handle(responseXML, status, xhr, {
@@ -238,8 +241,9 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
 
                     return true;
                 },
-                oncomplete: () => {
+                oncomplete: (_xhr, _status, args) => {
                     node.removeData('processing');
+                    this.addDescendantsToSelection(args);
                 }
             };
 
@@ -266,7 +270,7 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
         if (this.hasBehavior('expand')) {
             const ext = {
                 params: [
-                    { name: this.id + '_expandNode', value: this.getRowKey(node) }
+                    { name: this.id + '_expandNode', value: this.getNodePath(node) }
                 ]
             };
 
@@ -282,7 +286,7 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
         if (this.hasBehavior('collapse')) {
             const ext = {
                 params: [
-                    { name: this.id + '_collapseNode', value: this.getRowKey(node) }
+                    { name: this.id + '_collapseNode', value: this.getNodePath(node) }
                 ]
             };
 
@@ -315,6 +319,20 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
     }
 
     /**
+     * Adds the descendants to the selection which the server selected, as they are not rendered or were just loaded.
+     * @param args Callback parameters of the response.
+     */
+    addDescendantsToSelection(args: PrimeFaces.ajax.PrimeFacesArgs | undefined): void {
+        if (args && args.descendantNodePaths) {
+            const nodePaths = (args.descendantNodePaths as string).split(',');
+            for (let i = 0; i < nodePaths.length; i++) {
+                this.addToSelection(nodePaths[i]!);
+            }
+            this.writeSelections();
+        }
+    }
+
+    /**
      * Called when a node was selected. Fire the appropriate event.
      * @param node The node for which to fire the event.
      */
@@ -326,17 +344,11 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
             };
 
             options.params = [
-                { name: this.id + '_instantSelection', value: this.getRowKey(node) }
+                { name: this.id + '_instantSelection', value: this.getNodePath(node) }
             ];
 
             options.oncomplete = (_xhr, _status, args) => {
-                if (args!.descendantRowKeys && args!.descendantRowKeys !== '') {
-                    const rowKeys = (args!.descendantRowKeys as string).split(',');
-                    for (let i = 0; i < rowKeys.length; i++) {
-                        this.addToSelection(rowKeys[i]!);
-                    }
-                    this.writeSelections();
-                }
+                this.addDescendantsToSelection(args);
             };
 
             if (this.hasBehavior('select')) {
@@ -350,7 +362,7 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
             if (this.hasBehavior('select')) {
                 const ext = {
                     params: [
-                        { name: this.id + '_instantSelection', value: this.getRowKey(node) }
+                        { name: this.id + '_instantSelection', value: this.getNodePath(node) }
                     ]
                 };
 
@@ -367,7 +379,7 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
         if (this.hasBehavior('unselect')) {
             const ext = {
                 params: [
-                    { name: this.id + '_instantUnselection', value: this.getRowKey(node) }
+                    { name: this.id + '_instantUnselection', value: this.getNodePath(node) }
                 ]
             };
 
@@ -384,7 +396,7 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
         if (this.hasBehavior('contextMenu')) {
             const ext: Partial<PrimeFaces.ajax.ConfigurationExtender> = {
                 params: [
-                    { name: this.id + '_contextMenuNode', value: this.getRowKey(node) }
+                    { name: this.id + '_contextMenuNode', value: this.getNodePath(node) }
                 ],
                 oncomplete: () => {
                     fnShowMenu();
@@ -398,12 +410,12 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
     }
 
     /**
-     * Finds the row key (unique ID) of the given node.
-     * @param node A node for which to find the row key.
-     * @return The key of the given node.
+     * Finds the node path (unique ID) of the given node.
+     * @param node A node for which to find the node path.
+     * @return The node path of the given node.
      */
-    getRowKey(node: JQuery): string {
-        return node.attr('data-rowkey') as string;
+    getNodePath(node: JQuery): string {
+        return node.attr('data-nodepath') as string;
     }
 
     /**
@@ -412,7 +424,7 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
      * @return `true` if the given node is selected, or `false` otherwise.
      */
     isNodeSelected(node: JQuery): boolean {
-        return $.inArray(this.getRowKey(node), this.selections) != -1;
+        return $.inArray(this.getNodePath(node), this.selections) != -1;
     }
 
     /**
@@ -441,39 +453,39 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
 
     /**
      * Adds the given node to the list of selected nodes.
-     * @param rowKey Row key of the node to add to the selected nodes.
+     * @param nodePath Node path of the node to add to the selected nodes.
      */
-    addToSelection(rowKey: string): void {
-        if (!PrimeFaces.inArray(this.selections, rowKey)) {
-            this.selections.push(rowKey);
+    addToSelection(nodePath: string): void {
+        if (!PrimeFaces.inArray(this.selections, nodePath)) {
+            this.selections.push(nodePath);
         }
     }
 
     /**
      * Removes the given node from the list of currently selected nodes.
-     * @param rowKey Row key of a node to to remove from the current selection.
+     * @param nodePath Node path of a node to to remove from the current selection.
      */
-    removeFromSelection(rowKey: string): void {
+    removeFromSelection(nodePath: string): void {
         this.selections = $.grep(this.selections, (r) => {
-            return r !== rowKey;
+            return r !== nodePath;
         });
     }
 
     /**
      * Removes all chilren of the given node from the list of currently selected nodes.
-     * @param rowKey Row key of a node to process.
-     * @param keptRowKeys Row keys of non-selectable descendants which, together with their own descendants, keep
+     * @param nodePath Node path of a node to process.
+     * @param keptNodePaths Node paths of non-selectable descendants which, together with their own descendants, keep
      * their selection state.
      */
-    removeDescendantsFromSelection(rowKey: string, keptRowKeys?: string[]): void {
-        keptRowKeys = keptRowKeys || [];
+    removeDescendantsFromSelection(nodePath: string, keptNodePaths?: string[]): void {
+        keptNodePaths = keptNodePaths || [];
         const newSelections: string[] = [];
         for (let i = 0; i < this.selections.length; i++) {
             const selection = this.selections[i]!;
-            let kept = selection.indexOf(rowKey + '_') !== 0;
+            let kept = selection.indexOf(nodePath + '_') !== 0;
 
-            for (let j = 0; !kept && j < keptRowKeys.length; j++) {
-                kept = selection === keptRowKeys[j] || selection.indexOf(keptRowKeys[j] + '_') === 0;
+            for (let j = 0; !kept && j < keptNodePaths.length; j++) {
+                kept = selection === keptNodePaths[j] || selection.indexOf(keptNodePaths[j] + '_') === 0;
             }
 
             if (kept)
@@ -494,16 +506,16 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
     /**
      * Toggles the checkbox of the given child nodes and their descendants when the selection propagates down. A
      * non-selectable node and its whole subtree are left untouched, just like
-     * `CheckboxTreeNode#propagateSelectionDown` does on the server side, see #14798.
+     * `TreeSelection#select` does on the server side, see #14798.
      * @param children Child nodes to toggle.
      * @param checked `true` if the parent node was checked before it was toggled, `false` otherwise.
-     * @param skippedRowKeys Collects the row keys of the skipped non-selectable nodes.
+     * @param skippedNodePaths Collects the node paths of the skipped non-selectable nodes.
      */
-    propagateCheckboxDown(children: JQuery, checked: boolean, skippedRowKeys: string[]): void {
+    propagateCheckboxDown(children: JQuery, checked: boolean, skippedNodePaths: string[]): void {
         children.each((_i, el) => {
             const child = $(el);
             if (!this.isSelectableNode(child)) {
-                skippedRowKeys.push(this.getRowKey(child));
+                skippedNodePaths.push(this.getNodePath(child));
                 return;
             }
 
@@ -511,7 +523,7 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
             if (checkbox.length) {
                 this.toggleCheckboxState(checkbox, checked);
             }
-            this.propagateCheckboxDown(this.getChildNodes(child), checked, skippedRowKeys);
+            this.propagateCheckboxDown(this.getChildNodes(child), checked, skippedNodePaths);
         });
     }
 
@@ -704,7 +716,7 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
         const box = checkbox.children('.p-checkbox-box'),
             icon = box.children('.p-checkbox-icon'),
             treeNode = checkbox.closest('.p-treenode'),
-            rowKey = this.getRowKey(treeNode);
+            nodePath = this.getNodePath(treeNode);
 
         box.removeClass('p-state-active');
         treeNode.find('> .p-treenode-content').removeClass('p-state-highlight')
@@ -712,7 +724,7 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
         icon.removeClass('p-checkbox-checked-icon').addClass('p-checkbox-indeterminate-icon');
         treeNode.removeClass('p-treenode-selected p-treenode-unselected').addClass('p-treenode-hasselected').attr('aria-checked', 'false').attr('aria-selected', 'false');
 
-        this.removeFromSelection(rowKey);
+        this.removeFromSelection(nodePath);
     }
 
     /**
@@ -723,13 +735,13 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
         const box = checkbox.children('.p-checkbox-box'),
             icon = box.children('.p-checkbox-icon'),
             treeNode = checkbox.closest('.p-treenode'),
-            rowKey = this.getRowKey(treeNode);
+            nodePath = this.getNodePath(treeNode);
 
         box.addClass('p-state-active');
         icon.removeClass('p-checkbox-indeterminate-icon').addClass('p-checkbox-checked-icon');
         treeNode.removeClass('p-treenode-hasselected p-treenode-unselected').addClass('p-treenode-selected').attr('aria-checked', 'true').attr('aria-selected', 'true');
 
-        this.addToSelection(rowKey);
+        this.addToSelection(nodePath);
     }
 
     /**
@@ -740,13 +752,13 @@ export class BaseTree<Cfg extends BaseTreeCfg = BaseTreeCfg> extends PrimeFaces.
         const box = checkbox.children('.p-checkbox-box'),
             icon = box.children('.p-checkbox-icon'),
             treeNode = checkbox.closest('.p-treenode'),
-            rowKey = this.getRowKey(treeNode);
+            nodePath = this.getNodePath(treeNode);
 
         box.removeClass('p-state-active');
         icon.removeClass('p-checkbox-indeterminate-icon p-checkbox-checked-icon');
         treeNode.removeClass('p-treenode-hasselected p-treenode-selected').addClass('p-treenode-unselected').attr('aria-checked', 'false').attr('aria-selected', 'false');
 
-        this.removeFromSelection(rowKey);
+        this.removeFromSelection(nodePath);
     }
 
     /**

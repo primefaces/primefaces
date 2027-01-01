@@ -74,7 +74,7 @@ public class TreeTable007 implements Serializable {
         Object newValue = event.getNewValue();
 
         if (newValue != null && !newValue.equals(oldValue)) {
-            TestUtils.addMessage( "Cell Changed", "Old: " + oldValue + ", New:" + newValue);
+            TestUtils.addMessage( "Cell Changed", "Old: " + oldValue + ", New:" + newValue + ", Path: " + event.getNodePath());
         }
     }
 

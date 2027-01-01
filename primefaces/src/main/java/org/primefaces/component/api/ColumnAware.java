@@ -406,7 +406,7 @@ public interface ColumnAware {
             return rowIndex == -1 ? null : String.valueOf(rowIndex);
         }
         if (this instanceof UITree uiTree) {
-            return uiTree.getRowKey();
+            return uiTree.getNodePath();
         }
         return null;
     }

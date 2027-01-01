@@ -43,7 +43,7 @@ public class CellEditFeature implements TreeTableFeature {
         Map<String, String> params = context.getExternalContext().getRequestParameterMap();
         String clientId = tt.getClientId(context);
         String[] cellInfo = params.get(clientId + "_cellInfo").split(",");
-        String rowKey = cellInfo[0];
+        String nodePath = cellInfo[0];
         int cellIndex = Integer.parseInt(cellInfo[1]);
         int i = -1;
         UIColumn column = null;
@@ -62,7 +62,7 @@ public class CellEditFeature implements TreeTableFeature {
             throw new FacesException("No column found for cellIndex: " + cellIndex);
         }
 
-        tt.setRowKey(root, rowKey);
+        tt.setRequiredNodePath(root, nodePath);
 
         if (column.isDynamic()) {
             DynamicColumn dynamicColumn = (DynamicColumn) column;

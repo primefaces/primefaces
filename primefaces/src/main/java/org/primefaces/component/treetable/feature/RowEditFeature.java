@@ -46,11 +46,10 @@ public class RowEditFeature implements TreeTableFeature {
         TreeNode root = tt.getValue();
         Map<String, String> params = context.getExternalContext().getRequestParameterMap();
         String clientId = tt.getClientId(context);
-        String editedRowKey = params.get(clientId + "_rowEditIndex");
+        String editedNodePath = params.get(clientId + "_rowEditIndex");
         String action = params.get(clientId + "_rowEditAction");
 
-        tt.setRowKey(root, editedRowKey);
-        TreeNode node = tt.getRowNode();
+        TreeNode<?> node = tt.setRequiredNodePath(root, editedNodePath);
 
         if ("cancel".equals(action)) {
             VisitContext visitContext = null;
@@ -74,7 +73,7 @@ public class RowEditFeature implements TreeTableFeature {
             }
         }
 
-        renderer.encodeNode(context, tt, root, node);
+        renderer.encodeNode(context, tt, root, node, editedNodePath);
     }
 
     @Override

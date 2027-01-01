@@ -190,11 +190,7 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
             component.calculateFirst();
         }
 
-        if (root.getRowKey() == null) {
-            root.setRowKey(UITree.ROOT_ROW_KEY);
-            component.buildRowKeys(root);
-            component.initPreselection();
-        }
+        component.prepareModel();
 
         String containerClass = getStyleClassBuilder(context)
                 .add(component.isResizableColumns(), TreeTable.RESIZABLE_CONTAINER_CLASS, TreeTable.CONTAINER_CLASS)
@@ -222,7 +218,7 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
         }
 
         if (component.getSelectionMode() != null) {
-            encodeStateHolder(context, component, clientId + "_selection", component.getSelectedRowKeysAsString());
+            encodeStateHolder(context, component, clientId + "_selection", component.getSelectedNodePathsAsString());
         }
 
         if (scrollable) {
@@ -463,26 +459,26 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
             if (component.isPaginator()) {
                 int first = component.getFirst();
                 int rows = component.getRows() == 0 ? component.getRowCount() : component.getRows();
-                encodeNodeChildren(context, component, root, root, first, rows);
+                encodeNodeChildren(context, component, root, root, null, first, rows);
             }
             else {
-                encodeNodeChildren(context, component, root, root);
+                encodeNodeChildren(context, component, root, root, null);
             }
         }
 
-        component.setRowKey(root, null);
+        component.setNodePath(root, null);
 
         if (!dataOnly) {
             writer.endElement("tbody");
         }
     }
 
-    public void encodeNode(FacesContext context, TreeTable component, TreeNode root, TreeNode treeNode) throws IOException {
+    public void encodeNode(FacesContext context, TreeTable component, TreeNode root, TreeNode treeNode, String nodePath) throws IOException {
         ResponseWriter writer = context.getResponseWriter();
-        String rowKey = treeNode.getRowKey();
-        String parentRowKey = treeNode.getParent() != null ? treeNode.getParent().getRowKey() : null;
-        component.setRowKey(root, rowKey);
-        int level = rowKey.split(UITree.SEPARATOR).length;
+        int parentEnd = nodePath.lastIndexOf(UITree.SEPARATOR);
+        String parentNodePath = parentEnd < 0 ? UITree.ROOT_NODE_PATH : nodePath.substring(0, parentEnd);
+        component.setRowNode(treeNode, nodePath);
+        int level = nodePath.split(UITree.SEPARATOR).length;
         int depth = level - 1;
         boolean selectionEnabled = component.isSelectionEnabled();
         boolean selectable = treeNode.isSelectable() && selectionEnabled;
@@ -503,15 +499,13 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
                 .build();
 
         writer.startElement("tr", null);
-        writer.writeAttribute("id", component.getClientId(context) + "_node_" + rowKey, null);
+        writer.writeAttribute("id", component.getClientId(context) + "_node_" + nodePath, null);
         writer.writeAttribute("class", rowStyleClass, null);
         writer.writeAttribute("title", component.getRowTitle(), null);
         writer.writeAttribute(HTML.ARIA_EXPANDED, String.valueOf(treeNode.isExpanded()), null);
-        writer.writeAttribute("data-rk", rowKey, null);
+        writer.writeAttribute("data-nodepath", nodePath, null);
 
-        if (parentRowKey != null) {
-            writer.writeAttribute("data-prk", parentRowKey, null);
-        }
+        writer.writeAttribute("data-parent-nodepath", parentNodePath, null);
 
         if (selectionEnabled) {
             writer.writeAttribute(HTML.ARIA_SELECTED, String.valueOf(selected), null);
@@ -521,7 +515,7 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
         Map<String, ColumnMeta> columnMetaMap = component.getColumnMeta();
         for (int i = 0; i < columns.size(); i++) {
             UIColumn column = columns.get(i);
-            ColumnMeta columnMeta = columnMetaMap.isEmpty() ? null : columnMetaMap.get(column.getColumnKey(component, rowKey));
+            ColumnMeta columnMeta = columnMetaMap.isEmpty() ? null : columnMetaMap.get(column.getColumnKey(component, nodePath));
 
             if (column.isDynamic()) {
                 ((DynamicColumn) column).applyModel();
@@ -581,9 +575,8 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
 
                     writer.startElement("span", null);
                     writer.writeAttribute("class", TreeTable.TOGGLER_CLASS, null);
-                    // a node whose children are all hidden by the filter can't be expanded either; only checked while
-                    // filtering, getChildCount() loads the children of a LazyDefaultTreeNode
-                    if (treeNode.isLeaf() || (component.getFilteredNodes() != null && treeNode.getChildCount() > 0
+                    // a node whose children are all hidden by the filter can't be expanded either
+                    if (treeNode.isLeaf() || (component.getFilteredNodes() != null && !UITree.getLoadedChildren(treeNode).isEmpty()
                             && component.getVisibleChildren(treeNode).isEmpty())) {
                         writer.writeAttribute("style", "visibility:hidden", null);
                     }
@@ -616,7 +609,7 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
         writer.endElement("tr");
 
         if (treeNode.isExpanded()) {
-            encodeNodeChildren(context, component, root, treeNode);
+            encodeNodeChildren(context, component, root, treeNode, nodePath);
         }
     }
 
@@ -824,24 +817,25 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
         }
     }
 
-    public void encodeNodeChildren(FacesContext context, TreeTable component, TreeNode root, TreeNode treeNode) throws IOException {
-        int childCount = treeNode.getChildCount();
-        encodeNodeChildren(context, component, root, treeNode, 0, childCount);
+    public void encodeNodeChildren(FacesContext context, TreeTable component, TreeNode root, TreeNode treeNode, String nodePath) throws IOException {
+        int childCount = UITree.getLoadedChildren(treeNode).size();
+        encodeNodeChildren(context, component, root, treeNode, nodePath, 0, childCount);
     }
 
-    public void encodeNodeChildren(FacesContext context, TreeTable component, TreeNode root, TreeNode treeNode, int first, int size)
+    public void encodeNodeChildren(FacesContext context, TreeTable component, TreeNode root, TreeNode treeNode, String nodePath, int first, int size)
             throws IOException {
 
-        if (size > 0) {
-            List<TreeNode<?>> children = component.getVisibleChildren(treeNode);
-            int childCount = children.size();
-            int last = (first + size);
-            if (last > childCount) {
-                last = childCount;
-            }
-
-            for (int i = first; i < last; i++) {
-                encodeNode(context, component, root, children.get(i));
+        // the page is a slice of the displayed children, the position is the index of all children
+        List<? extends TreeNode<?>> children = UITree.getLoadedChildren(treeNode);
+        int last = first + size;
+        int visibleIndex = 0;
+        for (int i = 0; i < children.size() && visibleIndex < last; i++) {
+            TreeNode<?> child = children.get(i);
+            if (component.isNodeVisible(child)) {
+                if (visibleIndex >= first) {
+                    encodeNode(context, component, root, child, component.childNodePath(root, child, i, nodePath));
+                }
+                visibleIndex++;
             }
         }
     }

@@ -46,9 +46,9 @@ public class UIDataContextCallback implements ContextCallback {
         String dataId = idTokens[idTokens.length - 2];
 
         if (component instanceof UITree uiTree) {
-            uiTree.setRowKey(dataId);
+            uiTree.setNodePath(dataId);
             data = uiTree.getRowNode();
-            uiTree.setRowKey(null);
+            uiTree.setNodePath(null);
         }
         else {
             UIData uiData = (UIData) component;

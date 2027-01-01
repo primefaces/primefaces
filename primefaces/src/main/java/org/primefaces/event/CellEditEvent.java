@@ -61,9 +61,14 @@ public class CellEditEvent<T> extends AbstractAjaxBehaviorEvent {
     private int rowIndex;
 
     /**
-     * (Optional) Row Key used only for TreeTable to identify TreeNode
+     * (Optional) Row Key used only for DataTable to identify row
      */
     private String rowKey;
+
+    /**
+     * (Optional) Node path used only for TreeTable to identify TreeNode
+     */
+    private String nodePath;
 
     /**
      * Column of the cell being edited
@@ -87,9 +92,9 @@ public class CellEditEvent<T> extends AbstractAjaxBehaviorEvent {
         this.rowKey = rowKey;
     }
 
-    public CellEditEvent(UIComponent component, Behavior behavior, UIColumn column, String rowKey) {
+    public CellEditEvent(UIComponent component, Behavior behavior, UIColumn column, String nodePath) {
         super(component, behavior);
-        this.rowKey = rowKey;
+        this.nodePath = nodePath;
         this.column = column;
         this.oldValue = resolveValue();
     }
@@ -120,8 +125,18 @@ public class CellEditEvent<T> extends AbstractAjaxBehaviorEvent {
         return column;
     }
 
+    /**
+     * @return the row key of the edited row of a DataTable, {@code null} for a TreeTable
+     */
     public String getRowKey() {
         return rowKey;
+    }
+
+    /**
+     * @return the path of the edited node of a TreeTable, {@code null} for a DataTable
+     */
+    public String getNodePath() {
+        return nodePath;
     }
 
     private Object resolveRowData() {
@@ -132,7 +147,7 @@ public class CellEditEvent<T> extends AbstractAjaxBehaviorEvent {
         }
         else if (source instanceof UITree) {
             TreeTable data = (TreeTable) source;
-            data.setRowKey(data.getValue(), rowKey);
+            data.setNodePath(data.getValue(), nodePath);
             return data.getRowNode();
         }
         return null;
@@ -145,7 +160,7 @@ public class CellEditEvent<T> extends AbstractAjaxBehaviorEvent {
         }
         else if (source instanceof UITree) {
             TreeTable data = (TreeTable) source;
-            data.setRowKey(data.getValue(), rowKey);
+            data.setNodePath(data.getValue(), nodePath);
         }
 
         if (column.isDynamic()) {

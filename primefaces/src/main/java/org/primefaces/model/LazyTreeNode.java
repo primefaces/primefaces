@@ -25,8 +25,11 @@ package org.primefaces.model;
 
 /**
  * Interface to mark different implementations of a {@link TreeNode} as lazy,
- * so that our rowKey generation algorithm can skip unloaded nodes and skip triggering lazy loading.
+ * so that the calculation of the positions can skip unloaded nodes and avoid triggering lazy loading.
+ *
+ * @deprecated use {@link TreeNode#isLoaded()}
  */
+@Deprecated(since = "17.0.0")
 public interface LazyTreeNode {
 
     boolean isLoaded();

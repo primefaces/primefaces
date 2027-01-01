@@ -198,7 +198,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
     scrollStateHolder?: JQuery;
     /** The value of the {@link scrollStateHolder}. */
     scrollStateVal?: string | null;
-    /** A list of row keys of the currently selected rows. */
+    /** A list of node paths of the currently selected rows. */
     selections: string[] = [];
     /** The DOM elements for the list of sortable columns. */
     sortableColumns: JQuery = $();
@@ -968,14 +968,14 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
      * @param node A node to expand, must be a TR element.
      */
     expandNode(node: JQuery): void {
-        const nodeKey = node.attr('data-rk'),
+        const nodePath = node.attr('data-nodepath'),
             options: PrimeFaces.ajax.Configuration = {
                 source: this.getId(),
                 process: this.getId(),
                 update: this.getId(),
                 params: [
                     { name: this.id + '_encodeFeature', value: true },
-                    { name: this.id + '_expand', value: nodeKey }
+                    { name: this.id + '_expand', value: nodePath }
                 ],
                 onsuccess: (responseXML, status, xhr) => {
                     PrimeFaces.ajax.Response.handle(responseXML, status, xhr, {
@@ -997,9 +997,10 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
 
                     return true;
                 },
-                oncomplete: () => {
+                oncomplete: (_xhr, _status, args) => {
                     node.data('processing', false);
                     this.updateVerticalScroll();
+                    this.addDescendantsToSelection(args);
                 }
             };
 
@@ -1018,14 +1019,14 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
      * @param node A node to collapse, must be a TR element.
      */
     collapseNode(node: JQuery): void {
-        const nodeKey = node.attr('data-rk'),
+        const nodePath = node.attr('data-nodepath'),
             nextNodes = node.nextAll();
 
         for (let i = 0; i < nextNodes.length; i++) {
             const nextNode = nextNodes.eq(i),
-                nextNodeRowKey = nextNode.attr('data-rk')!;
+                nextNodePath = nextNode.attr('data-nodepath')!;
 
-            if (nextNodeRowKey.indexOf(nodeKey + '_') === 0) {
+            if (nextNodePath.indexOf(nodePath + '_') === 0) {
                 nextNode.remove();
             }
             else {
@@ -1046,7 +1047,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             update: this.getId(),
             params: [
                 { name: this.id + '_encodeFeature', value: true },
-                { name: this.id + '_collapse', value: nodeKey }
+                { name: this.id + '_collapse', value: nodePath }
             ],
             onsuccess: (responseXML, status, xhr) => {
                 PrimeFaces.ajax.Response.handle(responseXML, status, xhr, {
@@ -1117,7 +1118,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
      */
     onRowDblclick(event: JQuery.TriggeredEvent, node: JQuery): void {
         const selected = node.hasClass('p-state-highlight'),
-            nodeKey = node.attr('data-rk')!;
+            nodePath = node.attr('data-nodepath')!;
 
         if (this.isCheckboxSelection()) {
             if (!selected) {
@@ -1131,7 +1132,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             this.selectNode(node, true);
         }
 
-        this.fireSelectEvent(nodeKey, 'dblselect');
+        this.fireSelectEvent(nodePath, 'dblselect');
 
         if (this.cfg.disabledTextSelection) {
             PrimeFaces.clearSelection();
@@ -1148,7 +1149,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
      */
     onRowRightClick(event: JQuery.TriggeredEvent, node: JQuery, fnShowMenu?: () => void): boolean {
         const selected = node.hasClass('p-state-highlight'),
-            nodeKey = node.attr('data-rk')!;
+            nodePath = node.attr('data-nodepath')!;
 
         if (this.isCheckboxSelection()) {
             if (!selected) {
@@ -1162,7 +1163,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             this.selectNode(node, true);
         }
 
-        this.fireSelectEvent(nodeKey, 'contextMenu', fnShowMenu);
+        this.fireSelectEvent(nodePath, 'contextMenu', fnShowMenu);
 
         if (this.cfg.disabledTextSelection) {
             PrimeFaces.clearSelection();
@@ -1173,14 +1174,14 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
 
     /**
      * Sends a select event on server side to invoke a select listener if defined.
-     * @param nodeKey The key of the node that was selected.
+     * @param nodePath Node path of the node that was selected.
      * @param behaviorEvent Name of the event to fire.
      * @param fnShowMenu Optional callback function invoked when the menu was opened.
      */
-    fireSelectEvent(nodeKey: string, behaviorEvent: string, fnShowMenu?: () => void): void {
+    fireSelectEvent(nodePath: string, behaviorEvent: string, fnShowMenu?: () => void): void {
         if (this.hasBehavior(behaviorEvent)) {
             const ext: Partial<PrimeFaces.ajax.ConfigurationExtender> = {
-                params: [{ name: this.id + '_instantSelection', value: nodeKey }
+                params: [{ name: this.id + '_instantSelection', value: nodePath }
                 ],
                 oncomplete: () => {
                     if (typeof fnShowMenu === "function") {
@@ -1204,10 +1205,10 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
      * @param silent If set to `true`, does not trigger event listeners.
      */
     selectNode(node: JQuery, silent?: boolean): void {
-        const nodeKey = node.attr('data-rk')!;
+        const nodePath = node.attr('data-nodepath')!;
 
         node.removeClass('p-treetable-partialselected').addClass('p-state-highlight').attr('aria-selected', 'true');
-        this.addToSelection(nodeKey);
+        this.addToSelection(nodePath);
         this.writeSelections();
 
         if (this.isCheckboxSelection()) {
@@ -1218,7 +1219,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
         }
 
         if (!silent) {
-            this.fireSelectNodeEvent(nodeKey);
+            this.fireSelectNodeEvent(nodePath);
         }
     }
 
@@ -1228,10 +1229,10 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
      * @param silent If set to `true`, does not trigger event listeners.
      */
     unselectNode(node: JQuery, silent?: boolean): void {
-        const nodeKey = node.attr('data-rk')!;
+        const nodePath = node.attr('data-nodepath')!;
 
         node.removeClass('p-state-highlight p-treetable-partialselected').attr('aria-selected', 'false');
-        this.removeSelection(nodeKey);
+        this.removeSelection(nodePath);
         this.writeSelections();
 
         if (this.isCheckboxSelection()) {
@@ -1242,7 +1243,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
         }
 
         if (!silent) {
-            this.fireUnselectNodeEvent(nodeKey);
+            this.fireUnselectNodeEvent(nodePath);
         }
     }
 
@@ -1300,7 +1301,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
      */
     toggleCheckboxNode(node: JQuery): void {
         const selected = node.hasClass('p-state-highlight'),
-            rowKey = node.data('rk');
+            nodePath = node.attr('data-nodepath')!;
 
         //toggle itself
         if (selected)
@@ -1309,26 +1310,26 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             this.selectNode(node, true);
 
         //propagate down
-        const skippedKeys: string[] = [];
+        const skippedNodePaths: string[] = [];
         if (this.cfg.propagateSelectionDown) {
             const descendants = this.getDescendants(node);
-            let skippedKey: string | null = null;
+            let skippedNodePath: string | null = null;
 
             for (let i = 0; i < descendants.length; i++) {
                 const descendant = descendants[i]!,
-                    descendantKey = descendant.attr('data-rk')!;
+                    descendantNodePath = descendant.attr('data-nodepath')!;
 
                 // descendants are in depth-first order, so everything below a skipped node is still skipped
-                if (skippedKey && descendantKey.indexOf(skippedKey + '_') === 0) {
+                if (skippedNodePath && descendantNodePath.indexOf(skippedNodePath + '_') === 0) {
                     continue;
                 }
-                skippedKey = null;
+                skippedNodePath = null;
 
                 // a non-selectable node and its subtree are never changed by the propagation, neither selected nor
-                // unselected, just like CheckboxTreeNode#propagateSelectionDown does on the server side, see #14798
+                // unselected, just like TreeSelection#select does on the server side, see #14798
                 if (!descendant.hasClass('p-treetable-selectable-node')) {
-                    skippedKey = descendantKey;
-                    skippedKeys.push(descendantKey);
+                    skippedNodePath = descendantNodePath;
+                    skippedNodePaths.push(descendantNodePath);
                     continue;
                 }
 
@@ -1340,7 +1341,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
         }
 
         if (selected) {
-            this.removeDescendantsFromSelection(node.data('rk'), skippedKeys);
+            this.removeDescendantsFromSelection(nodePath, skippedNodePaths);
         }
 
         //propagate up
@@ -1354,9 +1355,9 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
         this.writeSelections();
 
         if (selected)
-            this.fireUnselectNodeEvent(rowKey);
+            this.fireUnselectNodeEvent(nodePath);
         else
-            this.fireSelectNodeEvent(rowKey);
+            this.fireSelectNodeEvent(nodePath);
     }
 
     /**
@@ -1366,15 +1367,15 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
      * not have descendants.
      */
     getDescendants(node: JQuery): JQuery[] {
-        const nodeKey = node.attr('data-rk'),
+        const nodePath = node.attr('data-nodepath'),
             nextNodes = node.nextAll(),
             descendants: JQuery[] = [];
 
         for (let i = 0; i < nextNodes.length; i++) {
             const nextNode = nextNodes.eq(i),
-                nextNodeRowKey = nextNode.attr('data-rk')!;
+                nextNodePath = nextNode.attr('data-nodepath')!;
 
-            if (nextNodeRowKey.indexOf(nodeKey + '_') === 0) {
+            if (nextNodePath.indexOf(nodePath + '_') === 0) {
                 descendants.push(nextNode);
             }
             else {
@@ -1392,15 +1393,15 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
      * have children.
      */
     getChildren(node: JQuery): JQuery[] {
-        const nodeKey = node.attr('data-rk'),
+        const nodePath = node.attr('data-nodepath'),
             nextNodes = node.nextAll(),
             children: JQuery[] = [];
 
         for (let i = 0; i < nextNodes.length; i++) {
             const nextNode = nextNodes.eq(i),
-                nextNodeParentKey = nextNode.attr('data-prk');
+                nextNodeParentNodePath = nextNode.attr('data-parent-nodepath');
 
-            if (nextNodeParentKey === nodeKey) {
+            if (nextNodeParentNodePath === nodePath) {
                 children.push(nextNode);
             }
         }
@@ -1459,7 +1460,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             else
                 checkbox.removeClass('p-checkbox-checked-icon').addClass('p-checkbox-indeterminate-icon').closest('.p-checkbox-box').removeClass('p-state-active');
 
-            this.removeSelection(node.attr('data-rk')!);
+            this.removeSelection(node.attr('data-nodepath')!);
         }
         else {
             node.removeClass('p-state-highlight p-treetable-partialselected').attr('aria-selected', 'false');
@@ -1469,7 +1470,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             else
                 checkbox.removeClass('p-checkbox-checked-icon p-checkbox-indeterminate-icon').closest('.p-checkbox-box').removeClass('p-state-active');
 
-            this.removeSelection(node.attr('data-rk')!);
+            this.removeSelection(node.attr('data-nodepath')!);
         }
 
         const parent = this.getParent(node);
@@ -1484,26 +1485,26 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
      * @return The parent of the given row, or `null` if it does not have a parent.
      */
     getParent(node: JQuery): JQuery | null {
-        const parent = $(this.jqId + '_node_' + node.attr('data-prk'));
+        const parent = $(this.jqId + '_node_' + node.attr('data-parent-nodepath'));
 
         return parent.length === 1 ? parent : null;
     }
 
     /**
      * Removes all children of the given row from the list of currently selected rows.
-     * @param rowKey A row with children that were unselected.
-     * @param keptRowKeys Row keys of non-selectable descendants which, together with their own descendants, keep
+     * @param nodePath A row with children that were unselected.
+     * @param keptNodePaths Node paths of non-selectable descendants which, together with their own descendants, keep
      * their selection state.
      */
-    removeDescendantsFromSelection(rowKey: string, keptRowKeys?: string[]): void {
-        keptRowKeys = keptRowKeys || [];
+    removeDescendantsFromSelection(nodePath: string, keptNodePaths?: string[]): void {
+        keptNodePaths = keptNodePaths || [];
         this.selections = $.grep(this.selections, (value) => {
-            if (value.indexOf(rowKey + '_') !== 0) {
+            if (value.indexOf(nodePath + '_') !== 0) {
                 return true;
             }
 
-            for (let i = 0; i < keptRowKeys.length; i++) {
-                if (value === keptRowKeys[i] || value.indexOf(keptRowKeys[i] + '_') === 0) {
+            for (let i = 0; i < keptNodePaths.length; i++) {
+                if (value === keptNodePaths[i] || value.indexOf(keptNodePaths[i] + '_') === 0) {
                     return true;
                 }
             }
@@ -1514,31 +1515,31 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
 
     /**
      * Removes the given row from the list of currently selected rows.
-     * @param nodeKey A row that was unselected.
+     * @param nodePath A row that was unselected.
      */
-    removeSelection(nodeKey: string): void {
+    removeSelection(nodePath: string): void {
         this.selections = $.grep(this.selections, (value) => {
-            return value !== nodeKey;
+            return value !== nodePath;
         });
     }
 
     /**
      * Adds the given row to the list of currently selected rows.
-     * @param rowKey A row that was selected.
+     * @param nodePath A row that was selected.
      */
-    addToSelection(rowKey: string): void {
-        if (!this.isSelected(rowKey)) {
-            this.selections.push(rowKey);
+    addToSelection(nodePath: string): void {
+        if (!this.isSelected(nodePath)) {
+            this.selections.push(nodePath);
         }
     }
 
     /**
      * Checks whether the given row is currently selected.
-     * @param nodeKey Key of a row to check.
+     * @param nodePath Node path of a row to check.
      * @return Whether the given row is selected.
      */
-    isSelected(nodeKey: string): boolean {
-        return PrimeFaces.inArray(this.selections, nodeKey);
+    isSelected(nodePath: string): boolean {
+        return PrimeFaces.inArray(this.selections, nodePath);
     }
 
     /**
@@ -1573,10 +1574,24 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
     }
 
     /**
-     * Callback for when a node was selected. Invokes the appropriate behaviors.
-     * @param nodeKey Key of the row that was selected.
+     * Adds the descendants to the selection which the server selected, as they are not rendered or were just loaded.
+     * @param args Callback parameters of the response.
      */
-    fireSelectNodeEvent(nodeKey: string): void {
+    addDescendantsToSelection(args: PrimeFaces.ajax.PrimeFacesArgs | undefined): void {
+        if (args && args.descendantNodePaths) {
+            const nodePaths = (args.descendantNodePaths as string).split(',');
+            for (let i = 0; i < nodePaths.length; i++) {
+                this.addToSelection(nodePaths[i]!);
+            }
+            this.writeSelections();
+        }
+    }
+
+    /**
+     * Callback for when a node was selected. Invokes the appropriate behaviors.
+     * @param nodePath Node path of the row that was selected.
+     */
+    fireSelectNodeEvent(nodePath: string): void {
         if (this.isCheckboxSelection()) {
             const options: PrimeFaces.ajax.Configuration = {
                 source: this.getId(),
@@ -1584,7 +1599,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             };
 
             options.params = [
-                { name: this.id + '_instantSelection', value: nodeKey }
+                { name: this.id + '_instantSelection', value: nodePath }
             ];
 
             const checkboxSelector = this.cfg.nativeElements ? '> tr.p-treetable-selectable-node > td:first-child :checkbox' :
@@ -1592,13 +1607,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             const checkboxes = this.tbody.find(checkboxSelector).addClass('p-state-disabled');
 
             options.oncomplete = (_xhr, _status, args) => {
-                if (args!.descendantRowKeys && args!.descendantRowKeys !== '') {
-                    const rowKeys = (args!.descendantRowKeys as string).split(',');
-                    for (let i = 0; i < rowKeys.length; i++) {
-                        this.addToSelection(rowKeys[i]!);
-                    }
-                    this.writeSelections();
-                }
+                this.addDescendantsToSelection(args);
 
                 checkboxes.removeClass('p-state-disabled');
             };
@@ -1611,19 +1620,19 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
             }
         }
         else {
-            this.fireSelectEvent(nodeKey, 'select');
+            this.fireSelectEvent(nodePath, 'select');
         }
     }
 
     /**
      * Callback for when a node was unselected. Invokes the appropriate behaviors.
-     * @param nodeKey Key of the row that was unselected.
+     * @param nodePath Node path of the row that was unselected.
      */
-    fireUnselectNodeEvent(nodeKey: string): void {
+    fireUnselectNodeEvent(nodePath: string): void {
         if (this.hasBehavior('unselect')) {
             const ext = {
                 params: [
-                    { name: this.id + '_instantUnselection', value: nodeKey }
+                    { name: this.id + '_instantUnselection', value: nodePath }
                 ]
             };
 
@@ -2138,10 +2147,10 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
         this.showRowEditors(row);
 
         if (this.hasBehavior('rowEditInit')) {
-            const rowKey = row.data('rk');
+            const nodePath = row.attr('data-nodepath')!;
 
             const ext = {
-                params: [{ name: this.id + '_rowEditIndex', value: rowKey }]
+                params: [{ name: this.id + '_rowEditIndex', value: nodePath }]
             };
 
             this.callBehavior('rowEditInit', ext);
@@ -2184,14 +2193,14 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
      */
     doRowEditRequest(rowEditor: JQuery, action: "save" | "cancel"): void {
         const row = rowEditor.closest('tr'),
-            rowKey = row.data('rk'),
+            nodePath = row.attr('data-nodepath')!,
             expanded = row.hasClass('p-expanded-row'),
             options: PrimeFaces.ajax.Configuration = {
                 source: this.getId(),
                 process: this.getId(),
                 update: this.getId(),
                 formId: this.getParentFormId(),
-                params: [{ name: this.id + '_rowEditIndex', value: rowKey },
+                params: [{ name: this.id + '_rowEditIndex', value: nodePath },
                     { name: this.id + '_rowEditAction', value: action },
                     { name: this.id + '_encodeFeature', value: true }],
                 onsuccess: (responseXML, status, xhr) => {
@@ -2210,7 +2219,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
                 },
                 oncomplete: (_xhr, _status, args) => {
                     if (args && args.validationFailed) {
-                        this.invalidateRow(rowKey);
+                        this.invalidateRow(nodePath);
                     }
                 }
             };
@@ -2239,20 +2248,20 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
      */
     updateRows(row: JQuery, content: string | HTMLElement | HTMLElement[] | JQuery): void {
         // the descendants of the row, a prefix match alone would also remove the descendants of e.g. "10" for "1"
-        const rowKey = row.attr('data-rk');
+        const nodePath = row.attr('data-nodepath');
         this.tbody.children('tr').filter((_i, el) => {
-            const parentRowKey = $(el).attr('data-prk');
-            return parentRowKey !== undefined && (parentRowKey === rowKey || parentRowKey.indexOf(rowKey + '_') === 0);
+            const parentNodePath = $(el).attr('data-parent-nodepath');
+            return parentNodePath !== undefined && (parentNodePath === nodePath || parentNodePath.indexOf(nodePath + '_') === 0);
         }).remove();
         row.replaceWith(content);
     }
 
     /**
      * Callback for when validation did not succeed. Switches all editors of the given row to the error state.
-     * @param rowKey the rowKey.
+     * @param nodePath Node path of the row.
      */
-    invalidateRow(rowKey: string): void {
-        this.tbody.children('tr').filter('[data-rk="' + rowKey + '"]').addClass('p-component-content p-row-editing p-state-error');
+    invalidateRow(nodePath: string): void {
+        this.tbody.children('tr').filter('[data-nodepath="' + nodePath + '"]').addClass('p-component-content p-row-editing p-state-error');
     }
 
     /**
@@ -2508,7 +2517,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
     doCellEditCancelRequest(cell: JQuery): void {
         const cellEditor = cell.children('.p-cell-editor'),
             cellIndex = cell.index(),
-            cellInfo = cell.closest('tr').data('rk') + ',' + cellIndex;
+            cellInfo = cell.closest('tr').attr('data-nodepath')! + ',' + cellIndex;
 
         this.currentCell = null;
 
@@ -2591,7 +2600,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
      */
     getCellMeta(cell: JQuery): string {
         const cellIndex = cell.index(),
-            cellInfo = cell.closest('tr').data('rk') + ',' + cellIndex;
+            cellInfo = cell.closest('tr').attr('data-nodepath')! + ',' + cellIndex;
         return cellInfo;
     }
 

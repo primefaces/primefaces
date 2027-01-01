@@ -38,6 +38,8 @@ public class TreeDragDropEvent extends AbstractAjaxBehaviorEvent {
 
     private TreeNode[] dragNodes;
 
+    private TreeNode[] droppedNodes;
+
     private TreeNode dropNode;
 
     private int dropIndex;
@@ -60,6 +62,18 @@ public class TreeDragDropEvent extends AbstractAjaxBehaviorEvent {
         this.droppedNodeCopy = droppedNodeCopy;
     }
 
+    public TreeDragDropEvent(UIComponent component, Behavior behavior, TreeNode dragNode, TreeNode droppedNode, TreeNode dropNode,
+            int dropIndex, boolean droppedNodeCopy) {
+        this(component, behavior, dragNode, dropNode, dropIndex, droppedNodeCopy);
+        this.droppedNodes = new TreeNode[] {droppedNode};
+    }
+
+    public TreeDragDropEvent(UIComponent component, Behavior behavior, TreeNode[] dragNodes, TreeNode[] droppedNodes, TreeNode dropNode,
+            int dropIndex, boolean droppedNodeCopy) {
+        this(component, behavior, dragNodes, dropNode, dropIndex, droppedNodeCopy);
+        this.droppedNodes = droppedNodes;
+    }
+
     public TreeNode getDragNode() {
         return dragNode;
     }
@@ -70,6 +84,20 @@ public class TreeDragDropEvent extends AbstractAjaxBehaviorEvent {
 
     public TreeNode[] getDragNodes() {
         return dragNodes;
+    }
+
+    /**
+     * @return the node which was added to the tree: the copy if it was copied, {@link #getDragNode()} otherwise
+     */
+    public TreeNode getDroppedNode() {
+        return droppedNodes == null || droppedNodes.length == 0 ? dragNode : droppedNodes[0];
+    }
+
+    /**
+     * @return the nodes which were added to the tree: the copies if they were copied, {@link #getDragNodes()} otherwise
+     */
+    public TreeNode[] getDroppedNodes() {
+        return droppedNodes == null ? dragNodes : droppedNodes;
     }
 
     public int getDropIndex() {

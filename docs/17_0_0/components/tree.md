@@ -17,18 +17,15 @@ public class TreeBean {
     private TreeNode root;
 
     public TreeBean() {
-        root = new TreeNode("Root", null);
-        TreeNode node0 = new TreeNode("Node 0", root);
-        TreeNode node1 = new TreeNode("Node 1", root);
-        TreeNode node2 = new TreeNode("Node 2", root);
-        TreeNode node00 = new TreeNode("Node 0.0", node0);
-        TreeNode node01 = new TreeNode("Node 0.1", node0);
-        TreeNode node10 = new TreeNode("Node 1.0", node1);
-        TreeNode node11 = new TreeNode("Node 1.1", node1);
-        TreeNode node000 = new TreeNode("Node 0.0.0", node00);
-        TreeNode node001 = new TreeNode("Node 0.0.1", node00);
-        TreeNode node010 = new TreeNode("Node 0.1.0", node01);
-        TreeNode node100 = new TreeNode("Node 1.0.0", node10);
+        root = DefaultTreeNode.builder()
+                .child("Node 0", node0 -> node0
+                        .expanded(true)
+                        .child("Node 0.0")
+                        .child("Node 0.1"))
+                .child("Node 1", node1 -> node1
+                        .child("Node 1.0"))
+                .child("Node 2")
+                .build();
     }
     //getter of root
 }
@@ -49,7 +46,58 @@ type | String | type of the treeNode name, default type name is "default".
 data | Object | Encapsulated data
 children | List<TreeNode> | List of child nodes
 parent | TreeNode | Parent node
+nodeKey | String | Key of the node, unique among its siblings, see [Node keys](#node-keys)
+position | String | Position of the node in the tree, e.g. `0_1` for the second child of the first node. Set by PrimeFaces, read-only for applications
 expanded | Boolean | Flag indicating whether the node is expanded or not
+selected | Boolean | Flag indicating whether the node is selected or not
+selectable | Boolean | Flag indicating whether the node can be selected
+
+The nodes can be created with the constructors of `DefaultTreeNode` or with `DefaultTreeNode.builder()`. If your data
+is a hierarchy already, the builder creates the nodes of all levels with one call:
+
+```java
+root = DefaultTreeNode.<Category>builder()
+        .children(categories, Category::getChildren, (category, node) -> node
+                .nodeKey(String.valueOf(category.getId()))
+                .expanded(category.isOpen()))
+        .build();
+```
+
+## Node Keys
+By default a node is identified by its position in the tree. If the model changes between two requests, e.g. because it
+is loaded from the database again and another user added a node, the position in the browser belongs to a different node
+on the server. Define a key for the nodes to avoid this, either in the page:
+
+```xhtml
+<p:tree value="#{treeBean.root}" var="category" nodeKey="#{category.id}">
+    <p:treeNode>
+        <h:outputText value="#{category.name}"/>
+    </p:treeNode>
+</p:tree>
+```
+
+or in the model with `TreeNode#setNodeKey` or `nodeKey` of the builder. The key in the model wins.
+
+* The key must be unique among the siblings and must not change. It doesn't need to be unique in the whole tree. Nodes
+  with the same key as a sibling are displayed, but can't be selected or expanded.
+* If the first node has a key, all nodes need one, otherwise an exception is thrown.
+* Use the attribute if the tree can be empty and nodes are dropped into it: an empty model doesn't tell that its nodes have
+  keys.
+* The selection is kept when the model is replaced or filled again: `selection` contains the nodes of the new model with
+  the same keys, nodes which don't exist anymore are removed. If nodes of the new model are selected already
+  (`TreeNode#setSelected`), only these are selected. Nodes below a collapsed [lazy node](#lazy-loading) of the new model
+  are removed as well, as they are not loaded; restore the expanded state in your model to keep them.
+* The expanded state is not kept when the model is replaced, as it is part of the nodes: set `expanded` of the new nodes.
+* An action on a node which doesn't exist anymore (e.g. expand, select, drop) fails with a `FacesException` instead of
+  being executed on a different node.
+
+The browser identifies a node by its node path, which is built from the keys or the positions, never from both:
+
+Term | Example | Description
+--- | --- | ---
+`nodeKey` | `12` | Your own key of a node, optional
+`position` | `0_1` | Indexes of the parents and the node. Always set by PrimeFaces
+node path | `5_12` or `0_1` | Keys of the parents and the node if the tree has node keys, otherwise the position. It is rendered as `data-nodepath` and sent by the browser. Characters of a key other than letters, digits and `-` are escaped
 
 ## Dynamic Tree
 Tree is non-dynamic by default and toggling happens on client-side. In order to enable ajax toggling
@@ -74,15 +122,23 @@ node is expanded, tree only loads the children of the particular expanded node a
 for display.
 
 ## Lazy Loading
-As extension to the dynamic tree, we also offer the `LazyDefaultTreeNode` model, which enables lazy loading of child nodes.  
-It takes 2 functions: 
+As extension to the dynamic tree, the child nodes can be loaded when they are needed, with `lazy` of the builder.
+It takes these functions:
 - one to load the child data
-- one to decide if the current data has children or not (leaf)
+- one to decide if the current data has no children (leaf), so that they don't have to be loaded to find out
+- optional: one to configure the created nodes, see [Configure lazy nodes](#configure-lazy-nodes)
+
+The functions are stored in the nodes, so they have to be serializable if the model is, e.g. in a `@ViewScoped` bean. Use
+static methods like in the example, or a serializable bean.
+
+The children of a node are only loaded when it is expanded, also if `dynamic` is `false`. So filtering and exporting a
+TreeTable only consider the nodes loaded so far. If a selected node is expanded in checkbox mode, its loaded children are
+selected as well, unless `propagateSelectionDown="false"` is set.
 
 ```xhtml
-<p:tree value="#{treeBean.root}" var="node">
+<p:tree value="#{treeBean.root}" var="node" nodeKey="#{node.name}" dynamic="true">
     <p:treeNode>
-        <h:outputText value="#{node}"/>
+        <h:outputText value="#{node.name}"/>
     </p:treeNode>
 </p:tree>
 ```
@@ -96,9 +152,10 @@ public class TreeBean implements Serializable {
     @PostConstruct
     public void init() {
         FacesContext context = FacesContext.getCurrentInstance();
-        root = new LazyDefaultTreeNode<>(new FileInfo(context.getExternalContext().getRealPath("/"), true),
-                (fileInfo) -> listFiles(fileInfo),
-                (fileInfo) -> !fileInfo.isDirectory());
+        root = DefaultTreeNode.<FileInfo>builder()
+                .data(new FileInfo(context.getExternalContext().getRealPath("/"), true))
+                .lazy(TreeBean::listFiles, fileInfo -> !fileInfo.isDirectory())
+                .build();
     }
 
     public static List<FileInfo> listFiles(FileInfo parentFolder) {
@@ -144,6 +201,43 @@ Event listeners are also useful when dealing with huge amount of data. The idea 
 such a use case would be providing only the root and child nodes to the tree, use event listeners to
 get the selected node and add new nodes to that particular tree at runtime.
 
+
+### Configure lazy nodes
+The load function only returns the data, PrimeFaces creates the nodes. By default they have the type `default`, are collapsed
+and selectable. Pass a third function to `lazy` to change that. It is called once for each loaded child, with its data and
+the builder of its node:
+
+```java
+root = DefaultTreeNode.<FileInfo>builder()
+        .data(rootFolder)
+        .lazy(TreeBean::listFiles,
+                fileInfo -> !fileInfo.isDirectory(),
+                (fileInfo, node) -> node
+                        .type(fileInfo.isDirectory() ? "folder" : "file")
+                        .selectable(!fileInfo.isDirectory()))
+        .build();
+```
+
+```xhtml
+<p:tree value="#{treeBean.root}" var="node" nodeKey="#{node.name}" dynamic="true">
+    <p:treeNode type="folder" expandedIcon="pi pi-folder-open" collapsedIcon="pi pi-folder">
+        <h:outputText value="#{node.name}"/>
+    </p:treeNode>
+    <p:treeNode type="file" icon="pi pi-file">
+        <h:outputText value="#{node.name}"/>
+    </p:treeNode>
+</p:tree>
+```
+
+Property | Description
+--- | ---
+`type` | Type of the node, to choose its `p:treeNode`
+`expanded` | Renders the node expanded, e.g. to restore the state after the model was created again. Its children are loaded right away.
+`selectable` | Whether the node can be selected
+`selected` | Whether the node is selected, only supported in checkbox mode
+`nodeKey` | Key of the node, if it is not defined by the `nodeKey` attribute of the component
+
+The children can't be set here, they are always loaded by the first function.
 
 ## Multiple TreeNode Types
 It’s a common requirement to display different TreeNode types with a different UI (eg icon).
@@ -271,7 +365,7 @@ public class TreeBean {
     private TreeNode[] selectedNodes;
 
     public TreeBean() {
-        root = new CheckboxTreeNode("Root", null);
+        root = new DefaultTreeNode("Root", null);
         //populate nodes
     }
     //getters and setters
@@ -279,7 +373,11 @@ public class TreeBean {
 ```
 That’s it, now the checkbox based tree looks like below. When the form is submitted with a
 command component like a button, selected nodes will be populated in selectedNodes property of
-TreeBean. As checkbox selection have a special hierarchy, use _CheckboxTreeNode_ instead.
+TreeBean.
+
+In checkbox mode the selection is propagated to the children and the parents, see `propagateSelectionDown` and
+`propagateSelectionUp`. This is done by the component, `DefaultTreeNode` is sufficient. To select a node in Java including
+its children and parents, use `TreeSelection.select(node, true)`; `TreeNode#setSelected` only changes the node itself.
 
 ## Node Caching
 When caching is turned on by default, dynamically loaded nodes will be kept in memory so re-
@@ -334,6 +432,11 @@ public boolean onDrop(TreeDragDropInfo info) {
     // return true if info.getDragNode() or info.getDragNodes() can be dropped on info.getDropNode()
 }
 ```
+
+### Dropped nodes
+
+`TreeDragDropEvent#getDroppedNode()` and `getDroppedNodes()` return the nodes in the target tree. They are the same as the
+drag nodes, unless the nodes were copied.
 
 ## Horizontal Tree
 Default orientation of tree is vertical, setting it to horizontal displays nodes in an horizontal layout.

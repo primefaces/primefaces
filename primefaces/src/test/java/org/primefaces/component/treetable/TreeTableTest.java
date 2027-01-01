@@ -48,10 +48,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class TreeTableTest {
 
     /**
-     * The row key the tree table stands on ends up in the client id of every descendant and puts the node in the
+     * The node path the tree table stands on ends up in the client id of every descendant and puts the node in the
      * request map under the tree table's var, and the same holds for the column a p:columns stands on. The expand,
      * collapse, cell edit, row edit and page ajax requests never reach encodeTbody, which is the only place which
-     * used to reset the row key, so the reset has to happen after encodeEnd, for every request which encoded the
+     * used to reset the node path, so the reset has to happen after encodeEnd, for every request which encoded the
      * tree table.
      */
     @Test
@@ -61,7 +61,7 @@ class TreeTableTest {
         TreeNode<String> root = new DefaultTreeNode<>();
         new DefaultTreeNode<>("one", root);
         new DefaultTreeNode<>("two", root);
-        root.setRowKey(UITree.ROOT_ROW_KEY);
+        root.setPosition(UITree.ROOT_NODE_PATH);
 
         Columns columns = new Columns();
         columns.setId("cols");
@@ -73,9 +73,9 @@ class TreeTableTest {
         treeTable.setVar("node");
         treeTable.setValue(root);
         treeTable.getChildren().add(columns);
-        treeTable.buildRowKeys(root);
+        treeTable.updateNodePositions(root);
 
-        treeTable.setRowKey(root, "1");
+        treeTable.setNodePath(root, "1");
         columns.setRowIndex(1);
 
         Map<String, Object> requestMap = context.getExternalContext().getRequestMap();
@@ -84,7 +84,7 @@ class TreeTableTest {
 
         treeTable.resetIterationState();
 
-        assertNull(treeTable.getRowKey());
+        assertNull(treeTable.getNodePath());
         assertEquals(-1, columns.getRowIndex());
         assertEquals(treeTable.getClientId(context), treeTable.getContainerClientId(context));
         assertFalse(requestMap.containsKey("node"));
@@ -93,7 +93,7 @@ class TreeTableTest {
 
     /**
      * The expand, collapse, cell edit, row edit and page features never reach encodeTbody, which is the only place
-     * which used to reset the row key. They all dispatch from TreeTableRenderer#encodeEnd, so encoding the expand
+     * which used to reset the node path. They all dispatch from TreeTableRenderer#encodeEnd, so encoding the expand
      * feature covers the shape of all five. There is no page level reproducer: these render one fragment and nothing
      * renders after them.
      */
@@ -104,7 +104,7 @@ class TreeTableTest {
         TreeNode<String> root = new DefaultTreeNode<>();
         TreeNode<String> one = new DefaultTreeNode<>("one", root);
         new DefaultTreeNode<>("one-one", one);
-        root.setRowKey(UITree.ROOT_ROW_KEY);
+        root.setPosition(UITree.ROOT_NODE_PATH);
 
         Column column = new Column();
         column.setId("col");
@@ -119,7 +119,7 @@ class TreeTableTest {
         treeTable.setVar("node");
         treeTable.setValue(root);
         treeTable.getChildren().add(column);
-        treeTable.buildRowKeys(root);
+        treeTable.updateNodePositions(root);
         // initFilterBy resolves the global filter through the search expression handler, which the mocks do not have
         treeTable.setFilterByAsMap(new HashMap<>());
 
@@ -129,7 +129,7 @@ class TreeTableTest {
 
         treeTable.encodeEnd(context);
 
-        assertNull(treeTable.getRowKey());
+        assertNull(treeTable.getNodePath());
         assertEquals(treeTable.getClientId(context), treeTable.getContainerClientId(context));
         assertFalse(context.getExternalContext().getRequestMap().containsKey("node"));
     }

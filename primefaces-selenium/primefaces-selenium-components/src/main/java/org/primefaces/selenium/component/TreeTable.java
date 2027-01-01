@@ -59,24 +59,24 @@ public abstract class TreeTable extends AbstractTable<Row> {
     }
 
     /**
-     * Gets the row of the node with the given rowKey.
+     * Gets the row of the node with the given node path.
      *
-     * @param rowKey the rowKey like "0_1"
+     * @param nodePath the node path like "0_1"
      * @return the row
      * @throws NoSuchElementException if the node is not rendered
      */
-    public Row getRow(String rowKey) {
-        return toRow(findElement(By.id(getId() + "_node_" + rowKey)));
+    public Row getRow(String nodePath) {
+        return toRow(findElement(By.id(getId() + "_node_" + nodePath)));
     }
 
     /**
-     * Is the node with the given rowKey rendered (e.g. its parent is expanded)?
+     * Is the node with the given node path rendered (e.g. its parent is expanded)?
      *
-     * @param rowKey the rowKey like "0_1"
+     * @param nodePath the node path like "0_1"
      * @return true if the row exists
      */
-    public boolean hasRow(String rowKey) {
-        return !findElements(By.id(getId() + "_node_" + rowKey)).isEmpty();
+    public boolean hasRow(String nodePath) {
+        return !findElements(By.id(getId() + "_node_" + nodePath)).isEmpty();
     }
 
     public boolean isEmpty() {

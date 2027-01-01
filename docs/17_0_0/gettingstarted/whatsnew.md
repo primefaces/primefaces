@@ -45,6 +45,13 @@ Look into [migration guide](https://primefaces.github.io/primefaces/17_0_0/#/../
     * The first menu item is used as the default command if the SplitButton has no own value, icon or command, see [SplitButton](/components/splitbutton.md?id=first-item-as-default).
 * TreeTable
     * Added `stripedRows` property to display striped rows, like DataTable.
+* Tree, TreeTable
+    * Added `nodeKey` property (or `TreeNode#setNodeKey`): nodes are identified by a key instead of their position. Inputs and actions reach the right node and the selection is kept when the model is loaded again, see [Node keys](/components/tree.md?id=node-keys).
+    * The row key of a node is called node path now, e.g. `data-nodepath` in the browser.
+    * Added `DefaultTreeNode.builder()` to create trees, also from hierarchical data, and with lazy loaded children.
+    * The children of lazy nodes are only loaded when the node is expanded, not anymore by filtering, sorting or exporting.
+    * Checkbox selection works with every `TreeNode`, `CheckboxTreeNode` is not required anymore. `TreeSelection` selects nodes in Java including their children and parents.
+    * `TreeDragDropEvent` returns the nodes in the target tree with `getDroppedNode()` / `getDroppedNodes()`.
 * DataTable, TreeTable, DataView
     * A loading bar is shown at the top and the rows fade while paging, sorting or filtering (DataView: paging and layout change) takes longer than 250 ms. The component gets `p-state-loading` and `aria-busy="true"` while the request runs; paging is ignored until it is done.
 * AutoComplete, SelectOneMenu, SelectOneListbox, SelectManyMenu

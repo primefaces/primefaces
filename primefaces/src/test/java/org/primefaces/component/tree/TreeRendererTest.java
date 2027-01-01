@@ -76,14 +76,14 @@ class TreeRendererTest {
 
         tree.encodeEnd(context);
 
-        assertNull(tree.getRowKey());
+        assertNull(tree.getNodePath());
         assertEquals(tree.getClientId(context), tree.getContainerClientId(context));
         assertFalse(context.getExternalContext().getRequestMap().containsKey("node"));
     }
 
     /**
      * The instant selection branch of decodeSelection stands the tree on the node which was checked, to collect the
-     * row keys below it, and does not reset it, unlike the branch above it. So the decode leaves the tree standing on
+     * node paths below it, and does not reset it, unlike the branch above it. So the decode leaves the tree standing on
      * no node either.
      */
     @Test
@@ -111,14 +111,14 @@ class TreeRendererTest {
         tree.setDynamic(true);
         tree.setPropagateSelectionDown(true);
         tree.setValueExpression(UITree.PropertyKeys.selection.toString(), selectionVE);
-        tree.buildRowKeys(root);
+        tree.updateNodePositions(root);
 
         Map<String, String> params = context.getExternalContext().getRequestParameterMap();
         params.put(tree.getClientId(context) + "_instantSelection", "0");
 
         tree.decode(context);
 
-        assertNull(tree.getRowKey());
+        assertNull(tree.getNodePath());
         assertEquals(tree.getClientId(context), tree.getContainerClientId(context));
         assertFalse(context.getExternalContext().getRequestMap().containsKey("node"));
     }

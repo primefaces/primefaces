@@ -39,9 +39,8 @@ public class CollapseFeature implements TreeTableFeature {
         TreeNode root = tt.getValue();
         String clientId = tt.getClientId(context);
         Map<String, String> params = context.getExternalContext().getRequestParameterMap();
-        String nodeKey = params.get(clientId + "_collapse");
-        tt.setRowKey(root, nodeKey);
-        TreeNode node = tt.getRowNode();
+        String nodePath = params.get(clientId + "_collapse");
+        TreeNode<?> node = tt.setRequiredNodePath(root, nodePath);
         node.setExpanded(false);
     }
 

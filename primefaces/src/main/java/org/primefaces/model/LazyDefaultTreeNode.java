@@ -26,25 +26,19 @@ package org.primefaces.model;
 import org.primefaces.util.Callbacks;
 
 import java.io.Serial;
-import java.util.AbstractList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 /**
  * Lazy version of the {@link DefaultTreeNode}.
- * A lazy version of the {@link CheckboxTreeNode} is still missing.
  *
  * @param <T> T the data type
+ * @deprecated use {@link DefaultTreeNode#builder()} with
+ * {@link DefaultTreeNode.Builder#lazy(Callbacks.SerializableFunction, Callbacks.SerializableFunction)}
  */
+@Deprecated(since = "17.0.0")
 public class LazyDefaultTreeNode<T> extends DefaultTreeNode<T> implements LazyTreeNode {
 
-    @Serial private static final long serialVersionUID = 1L;
-
-    private static final TreeNodeChildren<?> EMPTY_CHILDREN = new EmptyTreeNodeChildren<>();
-
-    private Callbacks.SerializableFunction<T, List<T>> loadFunction;
-    private Callbacks.SerializableFunction<T, Boolean> isLeafFunction;
-    private boolean loaded;
+    @Serial private static final long serialVersionUID = 2L;
 
     // serialization
     public LazyDefaultTreeNode() {
@@ -54,74 +48,14 @@ public class LazyDefaultTreeNode<T> extends DefaultTreeNode<T> implements LazyTr
             Callbacks.SerializableFunction<T, List<T>> loadFunction,
             Callbacks.SerializableFunction<T, Boolean> isLeafFunction) {
         super(data);
-        this.loadFunction = loadFunction;
-        this.isLeafFunction = isLeafFunction;
+        setLazyFunctions(loadFunction, isLeafFunction, null);
     }
 
     @Override
-    @SuppressWarnings("unchecked")
-    public TreeNodeChildren<T> getChildren() {
-        if (isLeaf()) {
-            return (TreeNodeChildren<T>) EMPTY_CHILDREN;
-        }
-
-        lazyLoad();
-
-        return super.getChildren();
-    }
-
-    @Override
-    public int getChildCount() {
-        if (isLeaf()) {
-            return 0;
-        }
-
-        lazyLoad();
-
-        return super.getChildCount();
-    }
-
-    @Override
-    public boolean isLeaf() {
-        return isLeafFunction.apply(getData());
-    }
-
-    @Override
-    public boolean isLoaded() {
-        return loaded;
-    }
-
-    protected void lazyLoad() {
-        if (!loaded) {
-            loaded = true;
-
-            List<T> childData = loadFunction.apply(getData());
-            List<LazyDefaultTreeNode<T>> childNodes = childData
-                    .stream()
-                    .map(f -> new LazyDefaultTreeNode<>(f, loadFunction, isLeafFunction))
-                    .collect(Collectors.toList());
-            super.getChildren().addAll(childNodes);
-        }
-    }
-
-    @Override
-    protected LazyDefaultTreeNodeChildren<T> initChildren() {
-        return new LazyDefaultTreeNodeChildren<>(this);
-    }
-
-    /**
-     * Immutable, empty children of a leaf node.
-     */
-    private static final class EmptyTreeNodeChildren<T> extends AbstractList<TreeNode<T>> implements TreeNodeChildren<T> {
-
-        @Override
-        public TreeNode<T> get(int index) {
-            throw new IndexOutOfBoundsException("Index: " + index + ", Size: 0");
-        }
-
-        @Override
-        public int size() {
-            return 0;
-        }
+    protected DefaultTreeNode<T> createLazyNode(T data) {
+        // the functions are set by the caller
+        LazyDefaultTreeNode<T> node = new LazyDefaultTreeNode<>();
+        node.setData(data);
+        return node;
     }
 }

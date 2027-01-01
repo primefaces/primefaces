@@ -36,7 +36,19 @@ and assign them to your selection model.
 _single_ : Only one at a time can be selected, selection should be a TreeNode reference.
 _multiple_ or _checkbox_ : Multiple nodes can be selected, selection should be a TreeNode[] reference.
 
-As checkbox selection have a special hierarchy, use _CheckboxTreeNode_ in checkbox mode.
+In checkbox mode the selection is propagated to the children and the parents by the component, `DefaultTreeNode` is
+sufficient. See [Tree](/components/tree.md?id=selection) how to select nodes in Java.
+
+## Node Keys
+Set `nodeKey` to identify the nodes by a key instead of their position. Inputs and actions reach the right node and the
+selection is kept, even if the model changes between two requests, see [Tree](/components/tree.md?id=node-keys).
+
+```xhtml
+<p:treeTable value="#{treeBean.root}" var="category" nodeKey="#{category.id}">
+```
+
+The node path, which is rendered as `data-nodepath` and returned by `CellEditEvent#getNodePath`, is built from these keys,
+e.g. `5_12`. Without keys it is the position of the node, e.g. `0_1`.
 
 ## Paginator
 Node hierarchy can be displayed as paged using paginator. Usage is similar to DataTable

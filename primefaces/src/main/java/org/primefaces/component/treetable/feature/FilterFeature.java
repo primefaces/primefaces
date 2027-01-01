@@ -24,6 +24,7 @@
 package org.primefaces.component.treetable.feature;
 
 import org.primefaces.PrimeFaces;
+import org.primefaces.component.api.UITree;
 import org.primefaces.component.treetable.TreeTable;
 import org.primefaces.component.treetable.TreeTableRenderer;
 import org.primefaces.component.treetable.TreeTableState;
@@ -37,6 +38,7 @@ import org.primefaces.util.LocaleUtils;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -88,8 +90,8 @@ public class FilterFeature implements TreeTableFeature {
         if (table.isPaginator()) {
             PrimeFaces.current().ajax().addCallbackParam("totalRecords", table.getRowCount());
         }
-        if (table.getSelectedRowKeysAsString() != null) {
-            PrimeFaces.current().ajax().addCallbackParam("selection", table.getSelectedRowKeysAsString());
+        if (table.getSelectedNodePathsAsString() != null) {
+            PrimeFaces.current().ajax().addCallbackParam("selection", table.getSelectedNodePathsAsString());
         }
 
         context.getApplication().publishEvent(context, PostFilterEvent.class, table);
@@ -114,13 +116,13 @@ public class FilterFeature implements TreeTableFeature {
         }
         else {
             Set<TreeNode<?>> filteredNodes = Collections.newSetFromMap(new IdentityHashMap<>());
-            String oldRowKey = tt.getRowKey();
+            String oldNodePath = tt.getNodePath();
             try {
-                collectFilteredNodes(context, tt, root, root, filterBy, LocaleUtils.getCurrentLocale(context), false, expandMatches,
-                        tt.isFilterPruneDescendants(), filteredNodes);
+                collectFilteredNodes(context, tt, root, root, null, filterBy, LocaleUtils.getCurrentLocale(context), false, expandMatches,
+                        filteredNodes);
             }
             finally {
-                tt.setRowKey(root, oldRowKey);
+                tt.setNodePath(root, oldNodePath);
             }
             tt.setFilteredNodes(filteredNodes);
         }
@@ -132,19 +134,21 @@ public class FilterFeature implements TreeTableFeature {
      *
      * @return whether a descendant of the given node matches
      */
-    protected boolean collectFilteredNodes(FacesContext context, TreeTable tt, TreeNode<?> root, TreeNode<?> node, Map<String, FilterMeta> filterBy,
-            Locale filterLocale, boolean ancestorMatches, boolean expandMatches, boolean pruneDescendants, Set<TreeNode<?>> filteredNodes) {
+    protected boolean collectFilteredNodes(FacesContext context, TreeTable tt, TreeNode<?> root, TreeNode<?> node, String nodePath,
+            Map<String, FilterMeta> filterBy, Locale filterLocale, boolean ancestorMatches, boolean expandMatches,
+            Set<TreeNode<?>> filteredNodes) {
 
         boolean descendantMatches = false;
 
-        int childCount = node.getChildCount();
-        for (int i = 0; i < childCount; i++) {
-            TreeNode<?> childNode = node.getChildren().get(i);
-            boolean matches = isMatching(context, tt, root, childNode, filterBy, filterLocale);
-            boolean childDescendantMatches = collectFilteredNodes(context, tt, root, childNode, filterBy, filterLocale,
-                    ancestorMatches || matches, expandMatches, pruneDescendants, filteredNodes);
+        List<? extends TreeNode<?>> children = UITree.getLoadedChildren(node);
+        for (int i = 0; i < children.size(); i++) {
+            TreeNode<?> childNode = children.get(i);
+            String childNodePath = tt.childNodePath(root, childNode, i, nodePath);
+            boolean matches = isMatching(context, tt, childNode, childNodePath, filterBy, filterLocale);
+            boolean childDescendantMatches = collectFilteredNodes(context, tt, root, childNode, childNodePath, filterBy, filterLocale,
+                    ancestorMatches || matches, expandMatches, filteredNodes);
 
-            if (matches || childDescendantMatches || (ancestorMatches && !pruneDescendants)) {
+            if (matches || childDescendantMatches || (ancestorMatches && !tt.isFilterPruneDescendants())) {
                 filteredNodes.add(childNode);
             }
             if (childDescendantMatches && expandMatches) {
@@ -157,16 +161,15 @@ public class FilterFeature implements TreeTableFeature {
         return descendantMatches;
     }
 
-    protected boolean isMatching(FacesContext context, TreeTable tt, TreeNode<?> root, TreeNode<?> node, Map<String, FilterMeta> filterBy,
-            Locale filterLocale) {
+    protected boolean isMatching(FacesContext context, TreeTable tt, TreeNode<?> node, String nodePath,
+            Map<String, FilterMeta> filterBy, Locale filterLocale) {
 
         ELContext elContext = context.getELContext();
 
         FilterMeta globalFilter = filterBy.get(FilterMeta.GLOBAL_FILTER_KEY);
         boolean hasGlobalFilterFunction = globalFilter != null && globalFilter.getConstraint() instanceof FunctionFilterConstraint;
 
-        String rowKey = node.getRowKey();
-        tt.setRowKey(root, rowKey);
+        tt.setRowNode(node, nodePath);
 
         AtomicBoolean localMatch = new AtomicBoolean(true);
         AtomicBoolean globalMatch = new AtomicBoolean();
@@ -176,7 +179,7 @@ public class FilterFeature implements TreeTableFeature {
         }
 
         tt.forEachColumn(column -> {
-            FilterMeta filter = filterBy.get(column.getColumnKey(tt, rowKey));
+            FilterMeta filter = filterBy.get(column.getColumnKey(tt, nodePath));
             if (filter == null || filter.isGlobalFilter()) {
                 return true;
             }

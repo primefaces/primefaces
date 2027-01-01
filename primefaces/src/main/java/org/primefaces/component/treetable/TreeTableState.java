@@ -26,7 +26,6 @@ package org.primefaces.component.treetable;
 import org.primefaces.component.api.UITableState;
 
 import java.io.Serial;
-import java.util.List;
 
 public class TreeTableState extends UITableState {
 
@@ -35,8 +34,6 @@ public class TreeTableState extends UITableState {
     private int first;
 
     private int rows;
-
-    private List<String> selectedRowKeys;
 
     public int getFirst() {
         return first;
@@ -52,13 +49,5 @@ public class TreeTableState extends UITableState {
 
     public void setRows(int rows) {
         this.rows = rows;
-    }
-
-    public List<String> getSelectedRowKeys() {
-        return selectedRowKeys;
-    }
-
-    public void setSelectedRowKeys(List<String> selectedRowKeys) {
-        this.selectedRowKeys = selectedRowKeys;
     }
 }

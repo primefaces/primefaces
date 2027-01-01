@@ -25457,6 +25457,10 @@
           "type": "boolean",
           "default": "false"
         },
+        "nodeKey": {
+          "description": "Key of a node, which is unique among its siblings and doesn't change when the model is loaded again. Evaluated for each node with var and nodeVar. Alternatively, the key can be set in the model with TreeNode#setNodeKey. Without keys, nodes are identified by their position in the tree.",
+          "type": "String"
+        },
         "nodeVar": {
           "description": "Name of the request-scoped variable that'll be used to refer current treenode using EL.",
           "type": "String"
@@ -25780,6 +25784,10 @@
           "description": "In native mode, treetable uses native checkboxes.",
           "type": "boolean",
           "default": "false"
+        },
+        "nodeKey": {
+          "description": "Key of a node, which is unique among its siblings and doesn't change when the model is loaded again. Evaluated for each node with var and nodeVar. Alternatively, the key can be set in the model with TreeNode#setNodeKey. Without keys, nodes are identified by their position in the tree.",
+          "type": "String"
         },
         "nodeVar": {
           "description": "Name of the request-scoped variable that'll be used to refer current treenode using EL.",

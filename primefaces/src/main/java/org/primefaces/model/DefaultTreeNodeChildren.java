@@ -63,7 +63,7 @@ public class DefaultTreeNodeChildren<T> extends ArrayList<TreeNode<T>> implement
         eraseParent(node);
         boolean result = super.add(node);
         node.setParent(parent);
-        updateRowKeys(parent.getChildCount() - 1, parent);
+        updateNodePositions(parent.getChildCount() - 1, parent);
         return result;
     }
 
@@ -79,7 +79,7 @@ public class DefaultTreeNodeChildren<T> extends ArrayList<TreeNode<T>> implement
         eraseParent(node);
         super.add(index, node);
         node.setParent(parent);
-        updateRowKeys(index, parent);
+        updateNodePositions(index, parent);
     }
 
     @Override
@@ -98,7 +98,7 @@ public class DefaultTreeNodeChildren<T> extends ArrayList<TreeNode<T>> implement
         }
 
         if (changed) {
-            updateRowKeys(size, parent);
+            updateNodePositions(size, parent);
         }
 
         return changed;
@@ -107,6 +107,7 @@ public class DefaultTreeNodeChildren<T> extends ArrayList<TreeNode<T>> implement
     @Override
     public boolean addAll(int index, Collection<? extends TreeNode<T>> collection) {
         Iterator<TreeNode<T>> elements = (new ArrayList<TreeNode<T>>(collection)).iterator();
+        int start = index;
 
         boolean changed = false;
         while (elements.hasNext()) {
@@ -119,7 +120,7 @@ public class DefaultTreeNodeChildren<T> extends ArrayList<TreeNode<T>> implement
         }
 
         if (changed) {
-            updateRowKeys(index, parent);
+            updateNodePositions(start, parent);
         }
 
         return changed;
@@ -141,7 +142,7 @@ public class DefaultTreeNodeChildren<T> extends ArrayList<TreeNode<T>> implement
         TreeNode previous = get(index);
         super.set(index, node);
         node.setParent(parent);
-        updateRowKeys(parent, node, index);
+        updateNodePositions(parent, node, index);
         return previous;
     }
 
@@ -150,7 +151,7 @@ public class DefaultTreeNodeChildren<T> extends ArrayList<TreeNode<T>> implement
         TreeNode node = get(index);
         node.setParent(null);
         super.remove(index);
-        updateRowKeys(index, parent);
+        updateNodePositions(index, parent);
         return node;
     }
 
@@ -167,7 +168,7 @@ public class DefaultTreeNodeChildren<T> extends ArrayList<TreeNode<T>> implement
 
         int index = super.indexOf(node);
         if (super.remove(node)) {
-            updateRowKeys(index, parent);
+            updateNodePositions(index, parent);
             return true;
         }
         else {
@@ -175,31 +176,35 @@ public class DefaultTreeNodeChildren<T> extends ArrayList<TreeNode<T>> implement
         }
     }
 
-    protected void updateRowKeys(TreeNode<?> node) {
+    protected void updateNodePositions(TreeNode<?> node) {
+        // never load the children just to update their positions
+        if (!node.isLoaded()) {
+            return;
+        }
+
         int childCount = node.getChildCount();
         if (childCount > 0) {
             for (int i = 0; i < childCount; i++) {
                 TreeNode childNode = node.getChildren().get(i);
 
-                updateRowKeys(node, childNode, i);
+                updateNodePositions(node, childNode, i);
             }
         }
     }
 
-    protected void updateRowKeys(int index, TreeNode<?> node) {
+    protected void updateNodePositions(int index, TreeNode<?> node) {
         int childCount = node.getChildCount();
         if (childCount > 0) {
             for (int i = index; i < childCount; i++) {
                 TreeNode childNode = node.getChildren().get(i);
-                updateRowKeys(node, childNode, i);
+                updateNodePositions(node, childNode, i);
             }
         }
     }
 
-    protected void updateRowKeys(TreeNode<?> node, TreeNode<?> childNode, int i) {
-        String childRowKey = node.getParent() == null ? String.valueOf(i) : node.getRowKey() + "_" + i;
-        childNode.setRowKey(childRowKey);
-        this.updateRowKeys(childNode);
+    protected void updateNodePositions(TreeNode<?> node, TreeNode<?> childNode, int i) {
+        childNode.setPosition(node.getParent() == null ? String.valueOf(i) : node.getPosition() + "_" + i);
+        this.updateNodePositions(childNode);
     }
 
 }

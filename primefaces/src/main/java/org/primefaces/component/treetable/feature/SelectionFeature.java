@@ -23,15 +23,11 @@
  */
 package org.primefaces.component.treetable.feature;
 
-import org.primefaces.PrimeFaces;
 import org.primefaces.component.treetable.TreeTable;
-import org.primefaces.component.treetable.TreeTableRenderer;
 import org.primefaces.model.TreeNode;
 import org.primefaces.util.ComponentUtils;
 import org.primefaces.util.LangUtils;
-import org.primefaces.util.SharedStringBuilder;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -39,8 +35,6 @@ import jakarta.faces.FacesException;
 import jakarta.faces.context.FacesContext;
 
 public class SelectionFeature implements TreeTableFeature {
-
-    private static final String SB_DECODE_SELECTION = TreeTableRenderer.class.getName() + "#decodeSelection";
 
     @Override
     public void decode(FacesContext context, TreeTable table) {
@@ -58,12 +52,12 @@ public class SelectionFeature implements TreeTableFeature {
 
         //decode selection
         String selectionValue = params.get(table.getClientId(context) + "_selection");
-        String[] selectedRowKeys = LangUtils.isBlank(selectionValue) ? new String[0] : selectionValue.split(",");
-        if (!multiple && selectedRowKeys.length > 1) {
-            selectedRowKeys = new String[] {selectedRowKeys[0]};
+        String[] selectedNodePaths = LangUtils.isBlank(selectionValue) ? new String[0] : selectionValue.split(",");
+        if (!multiple && selectedNodePaths.length > 1) {
+            selectedNodePaths = new String[] {selectedNodePaths[0]};
         }
 
-        List<TreeNode<?>> selectedNodes = table.decodeSelectedNodes(root, selectedRowKeys, table.getSelection());
+        List<TreeNode<?>> selectedNodes = table.decodeSelectedNodes(root, selectedNodePaths, table.getSelection());
         if (multiple) {
             table.setSelection(isArray ? selectedNodes.toArray(new TreeNode[selectedNodes.size()]) : selectedNodes);
         }
@@ -73,24 +67,11 @@ public class SelectionFeature implements TreeTableFeature {
 
         // the descendants are sent back to the client to be added to the selection, so they must only be collected
         // when the selection actually propagates down - like TreeRenderer does for the Tree, see #9925
-        if (table.isCheckboxSelectionMode() && isSelectionRequest(context, clientId) && table.isPropagateSelectionDown()) {
-            String selectedNodeRowKey = params.get(clientId + "_instantSelection");
-            table.setRowKey(root, selectedNodeRowKey);
-            TreeNode selectedNode = table.getRowNode();
-            List<String> descendantRowKeys = new ArrayList<>();
-            table.populateRowKeys(selectedNode, descendantRowKeys);
-
-            StringBuilder builder = SharedStringBuilder.get(context, SB_DECODE_SELECTION);
-            for (int i = 0; i < descendantRowKeys.size(); i++) {
-                if (i > 0) {
-                    builder.append(",");
-                }
-                builder.append(descendantRowKeys.get(i));
-            }
-
-            if (ComponentUtils.isRequestSource(table, context)) {
-                PrimeFaces.current().ajax().addCallbackParam("descendantRowKeys", builder.toString());
-            }
+        if (table.isCheckboxSelectionMode() && isSelectionRequest(context, clientId) && table.isPropagateSelectionDown()
+                && ComponentUtils.isRequestSource(table, context)) {
+            String selectedNodePath = params.get(clientId + "_instantSelection");
+            table.setNodePath(root, selectedNodePath);
+            table.addDescendantsToSelection(table.getRowNode(), true);
         }
     }
 

@@ -90,9 +90,9 @@ public class SortFeature implements TreeTableFeature {
 
         renderer.encodeTbody(context, table, table.getValue(), true);
 
-        String selectedRowKeys = table.getSelectedRowKeysAsString();
-        if (selectedRowKeys != null && ComponentUtils.isRequestSource(table, context)) {
-            PrimeFaces.current().ajax().addCallbackParam("selection", selectedRowKeys);
+        String selectedNodePaths = table.getSelectedNodePathsAsString();
+        if (selectedNodePaths != null && ComponentUtils.isRequestSource(table, context)) {
+            PrimeFaces.current().ajax().addCallbackParam("selection", selectedNodePaths);
         }
 
         if (table.isPaginator() && ComponentUtils.isRequestSource(table, context)) {
@@ -111,10 +111,22 @@ public class SortFeature implements TreeTableFeature {
     }
 
     public void sort(FacesContext context, TreeTable table) {
-        TreeNode root = table.getValue();
+        TreeNode<?> root = table.getValue();
         if (root == null) {
             return;
         }
+
+        sortChildren(context, table, root);
+    }
+
+    /**
+     * Sorts the descendants of the given node.
+     *
+     * @param context the {@link FacesContext}
+     * @param table the {@link TreeTable}
+     * @param node the parent node
+     */
+    public void sortChildren(FacesContext context, TreeTable table, TreeNode<?> node) {
 
         Map<String, SortMeta> sortBy = table.getActiveSortMeta();
         if (sortBy.isEmpty()) {
@@ -124,7 +136,7 @@ public class SortFeature implements TreeTableFeature {
         String var = table.getVar();
         Object varBackup = context.getExternalContext().getRequestMap().get(var);
 
-        sortNode(context, table, root);
+        sortNode(context, table, node);
 
         if (varBackup == null) {
             context.getExternalContext().getRequestMap().remove(var);
@@ -144,7 +156,11 @@ public class SortFeature implements TreeTableFeature {
                 children.set(i, (TreeNode) childrenArray[i]);
             }
             for (int i = 0; i < children.size(); i++) {
-                sortNode(context, table, children.get(i));
+                TreeNode<?> child = children.get(i);
+                // the children of a collapsed node are sorted when they are loaded
+                if (child.isLoaded() || child.isExpanded()) {
+                    sortNode(context, table, child);
+                }
             }
         }
     }

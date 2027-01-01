@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+        <h:form id="form">
+            <p:tree id="tree" value="#{tree012.root}" var="data" selectionMode="checkbox" selection="#{tree012.selection}">
+                <p:treeNode>
+                    <h:outputText value="#{data}" />
+                </p:treeNode>
+            </p:tree>
+
+            <p:tree id="dynamic" value="#{tree012.dynamicRoot}" var="data" dynamic="true" selectionMode="checkbox"
+                selection="#{tree012.dynamicSelection}">
+                <p:treeNode>
+                    <h:outputText value="#{data}" />
+                </p:treeNode>
+            </p:tree>
+
+            <h:outputText id="selection" value="#{tree012.selectionText}" />
+            <h:outputText id="dynamicSelection" value="#{tree012.dynamicSelectionText}" />
+
+            <p:commandButton id="submit" value="Submit" process="@form" update="@form" />
+            <p:commandButton id="reload" value="Reload" process="@form" update="@form" action="#{tree012.reload}" />
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>

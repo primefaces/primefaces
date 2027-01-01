@@ -46,7 +46,6 @@ import org.primefaces.model.ColumnMeta;
 import org.primefaces.model.FilterMeta;
 import org.primefaces.model.SortMeta;
 import org.primefaces.model.TreeNode;
-import org.primefaces.model.TreeNodeChildren;
 import org.primefaces.util.ComponentUtils;
 import org.primefaces.util.LangUtils;
 import org.primefaces.util.MessageFactory;
@@ -137,43 +136,33 @@ public class TreeTable extends TreeTableBaseImpl {
             AjaxBehaviorEvent behaviorEvent = (AjaxBehaviorEvent) event;
 
             if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.expand)) {
-                String nodeKey = params.get(clientId + "_expand");
-                setRowKey(root, nodeKey);
-                TreeNode<?> node = getRowNode();
+                TreeNode<?> node = setRequiredNodePath(root, params.get(clientId + "_expand"));
 
                 wrapperEvent = new NodeExpandEvent(this, behaviorEvent.getBehavior(), node);
                 wrapperEvent.setPhaseId(PhaseId.APPLY_REQUEST_VALUES);
             }
             else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.collapse)) {
-                String nodeKey = params.get(clientId + "_collapse");
-                setRowKey(root, nodeKey);
-                TreeNode<?> node = getRowNode();
+                TreeNode<?> node = setRequiredNodePath(root, params.get(clientId + "_collapse"));
                 node.setExpanded(false);
 
                 wrapperEvent = new NodeCollapseEvent(this, behaviorEvent.getBehavior(), node);
                 wrapperEvent.setPhaseId(PhaseId.APPLY_REQUEST_VALUES);
             }
             else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.select, ClientBehaviorEventKeys.dblselect)) {
-                String nodeKey = params.get(clientId + "_instantSelection");
-                setRowKey(root, nodeKey);
-                TreeNode<?> node = getRowNode();
+                TreeNode<?> node = setRequiredNodePath(root, params.get(clientId + "_instantSelection"));
 
                 wrapperEvent = new NodeSelectEvent(this, behaviorEvent.getBehavior(), node);
                 wrapperEvent.setPhaseId(behaviorEvent.getPhaseId());
             }
             else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.contextMenu)) {
-                String nodeKey = params.get(clientId + "_instantSelection");
-                setRowKey(root, nodeKey);
-                TreeNode<?> node = getRowNode();
+                TreeNode<?> node = setRequiredNodePath(root, params.get(clientId + "_instantSelection"));
 
                 wrapperEvent = new NodeSelectEvent(this, behaviorEvent.getBehavior(), node, true);
                 wrapperEvent.setPhaseId(behaviorEvent.getPhaseId());
             }
 
             else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.unselect)) {
-                String nodeKey = params.get(clientId + "_instantUnselection");
-                setRowKey(root, nodeKey);
-                TreeNode<?> node = getRowNode();
+                TreeNode<?> node = setRequiredNodePath(root, params.get(clientId + "_instantUnselection"));
 
                 wrapperEvent = new NodeUnselectEvent(this, behaviorEvent.getBehavior(), node);
                 wrapperEvent.setPhaseId(behaviorEvent.getPhaseId());
@@ -194,15 +183,14 @@ public class TreeTable extends TreeTableBaseImpl {
             }
             else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.rowEdit,
                     ClientBehaviorEventKeys.rowEditInit, ClientBehaviorEventKeys.rowEditCancel)) {
-                String nodeKey = params.get(clientId + "_rowEditIndex");
-                setRowKey(root, nodeKey);
-                wrapperEvent = new RowEditEvent<>(this, behaviorEvent.getBehavior(), getRowNode());
+                TreeNode<?> node = setRequiredNodePath(root, params.get(clientId + "_rowEditIndex"));
+                wrapperEvent = new RowEditEvent<>(this, behaviorEvent.getBehavior(), node);
                 wrapperEvent.setPhaseId(behaviorEvent.getPhaseId());
             }
             else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.cellEdit,
                     ClientBehaviorEventKeys.cellEditInit, ClientBehaviorEventKeys.cellEditCancel)) {
                 String[] cellInfo = params.get(clientId + "_cellInfo").split(",");
-                String rowKey = cellInfo[0];
+                String nodePath = cellInfo[0];
                 int cellIndex = Integer.parseInt(cellInfo[1]);
                 int i = -1;
                 UIColumn column = null;
@@ -218,7 +206,8 @@ public class TreeTable extends TreeTableBaseImpl {
                     }
                 }
 
-                wrapperEvent = new CellEditEvent<>(this, behaviorEvent.getBehavior(), column, rowKey);
+                setRequiredNodePath(root, nodePath);
+                wrapperEvent = new CellEditEvent<>(this, behaviorEvent.getBehavior(), column, nodePath);
                 wrapperEvent.setPhaseId(behaviorEvent.getPhaseId());
             }
             else if (isAjaxBehaviorEvent(event, ClientBehaviorEventKeys.page)) {
@@ -383,10 +372,7 @@ public class TreeTable extends TreeTableBaseImpl {
      * @return the children of the given node which are displayed, i.e. not hidden by a filter
      */
     public List<TreeNode<?>> getVisibleChildren(TreeNode<?> node) {
-        List<? extends TreeNode<?>> children = node.getChildren();
-        if (children == null) {
-            return Collections.emptyList();
-        }
+        List<? extends TreeNode<?>> children = getLoadedChildren(node);
 
         Set<TreeNode<?>> nodes = getFilteredNodes();
         if (nodes == null) {
@@ -624,26 +610,26 @@ public class TreeTable extends TreeTableBaseImpl {
     }
 
     @Override
-    protected void processNode(FacesContext context, PhaseId phaseId, TreeNode<?> root, TreeNode<?> treeNode, String rowKey) {
+    protected void processNode(FacesContext context, PhaseId phaseId, TreeNode<?> root, TreeNode<?> treeNode, String nodePath) {
         if (!isPaginator() || root != treeNode) {
-            super.processNode(context, phaseId, root, treeNode, rowKey);
+            super.processNode(context, phaseId, root, treeNode, nodePath);
         }
         else {
-            if (treeNode != null && shouldVisitNode(treeNode) && treeNode.getChildCount() > 0) {
+            if (treeNode != null && shouldVisitNode(treeNode) && !getLoadedChildren(treeNode).isEmpty()) {
                 int first = getFirst();
                 int rows = getRows() == 0 ? getRowCount() : getRows();
 
-                processColumnChildren(context, phaseId, root, rowKey);
+                processColumnChildren(context, phaseId, treeNode, nodePath);
 
-                // the page is a slice of the displayed children, the rowKey is built from the index of all children
-                TreeNodeChildren<?> children = root.getChildren();
+                // the page is a slice of the displayed children, the position is the index of all children
+                List<? extends TreeNode<?>> children = getLoadedChildren(root);
                 int last = first + rows;
                 int visibleIndex = 0;
                 for (int i = 0; i < children.size() && visibleIndex < last; i++) {
                     TreeNode<?> child = children.get(i);
                     if (isNodeVisible(child)) {
                         if (visibleIndex >= first) {
-                            processNode(context, phaseId, root, child, childRowKey(rowKey, i));
+                            processNode(context, phaseId, root, child, childNodePath(root, child, i, nodePath));
                         }
                         visibleIndex++;
                     }

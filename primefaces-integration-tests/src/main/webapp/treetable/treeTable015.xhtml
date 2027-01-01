@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+        <h:form id="form">
+            <p:treeTable id="treeTable" value="#{treeTable015.root}" var="category" nodeKey="#{category.id}"
+                selectionMode="checkbox" selection="#{treeTable015.selection}">
+                <p:column headerText="Name" sortBy="#{category.name}">
+                    <p:inputText id="name" value="#{category.name}" />
+                </p:column>
+            </p:treeTable>
+
+            <h:outputText id="selection" value="#{treeTable015.selectionText}" />
+            <h:outputText id="names" value="#{treeTable015.names}" />
+
+            <p:commandButton id="submit" value="Submit" process="@form" update="@form" />
+            <p:commandButton id="insert" value="Insert" process="@this" update="@form" action="#{treeTable015.insert}" />
+            <p:commandButton id="insertOnly" value="Insert without update" process="@this" action="#{treeTable015.insert}" />
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>

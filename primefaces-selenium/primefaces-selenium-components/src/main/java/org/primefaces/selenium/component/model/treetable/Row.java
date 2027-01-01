@@ -68,12 +68,12 @@ public class Row extends org.primefaces.selenium.component.model.datatable.Row {
     }
 
     /**
-     * Gets the rowKey of the node rendered by this row.
+     * Gets the node path of the node rendered by this row.
      *
-     * @return the rowKey like "0_1"
+     * @return the node path: the position like "0_1", or the keys like "5_12" if the tree has node keys
      */
-    public String getRowKey() {
-        return getWebElement().getDomAttribute("data-rk");
+    public String getNodePath() {
+        return getWebElement().getDomAttribute("data-nodepath");
     }
 
     /**

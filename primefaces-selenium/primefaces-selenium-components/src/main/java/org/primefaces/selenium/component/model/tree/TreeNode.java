@@ -40,16 +40,16 @@ public class TreeNode {
 
     private TreeNode parent;
     private Tree tree;
-    private String rowKey;
+    private String nodePath;
 
-    public TreeNode(Tree tree, String rowKey, TreeNode parent) {
+    public TreeNode(Tree tree, String nodePath, TreeNode parent) {
         this.tree = tree;
-        this.rowKey = rowKey;
+        this.nodePath = nodePath;
         this.parent = parent;
     }
 
     public WebElement getWebElement() {
-        return tree.findElement(By.cssSelector(".p-treenode[data-rowkey='" + rowKey + "']"));
+        return tree.findElement(By.cssSelector(".p-treenode[data-nodepath='" + nodePath + "']"));
     }
 
     public Tree getTree() {
@@ -60,8 +60,8 @@ public class TreeNode {
         return parent;
     }
 
-    public String getRowKey() {
-        return rowKey;
+    public String getNodePath() {
+        return nodePath;
     }
 
     public void toggle() {
@@ -115,7 +115,7 @@ public class TreeNode {
         // we need a xpath selector as selenium doesn't support direct child selector like #findElements(">...")
         return getWebElement()
                 .findElements(By.xpath("./ul/li[contains(@class, 'p-treenode')]")).stream()
-                .map(e -> new TreeNode(tree, e.getDomAttribute("data-rowkey"), this))
+                .map(e -> new TreeNode(tree, e.getDomAttribute("data-nodepath"), this))
                 .collect(Collectors.toList());
     }
 

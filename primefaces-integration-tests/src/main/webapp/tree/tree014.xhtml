@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+        <h:form id="form">
+            <p:tree id="tree" value="#{tree014.root}" var="data" dynamic="true" selectionMode="checkbox"
+                selection="#{tree014.selection}" filterBy="#{data}">
+                <p:treeNode>
+                    <h:outputText value="#{data}" />
+                </p:treeNode>
+            </p:tree>
+
+            <p:tree id="static" value="#{tree014.staticRoot}" var="data" selectionMode="checkbox" selection="#{tree014.staticSelection}">
+                <p:treeNode>
+                    <h:outputText value="#{data}" />
+                </p:treeNode>
+            </p:tree>
+
+            <p:tree id="empty" value="#{tree014.emptyRoot}" var="data">
+                <p:treeNode>
+                    <h:outputText value="#{data}" />
+                </p:treeNode>
+            </p:tree>
+
+            <p:treeTable id="treeTable" value="#{tree014.tableRoot}" var="data" selectionMode="checkbox"
+                selection="#{tree014.tableSelection}">
+                <p:column headerText="Name" sortBy="#{data}" filterBy="#{data}" filterMatchMode="startsWith">
+                    <h:outputText value="#{data}" />
+                </p:column>
+            </p:treeTable>
+
+            <h:panelGroup id="info">
+                <h:outputText id="selection" value="#{tree014.selectionText}" />
+                <h:outputText id="loaded" value="#{tree014.loadedText}" />
+            </h:panelGroup>
+
+            <p:commandButton id="submit" value="Submit" process="@form" update="info" />
+            <p:commandButton id="render" value="Render" process="@form" update="@form" />
+            <p:commandButton id="reload" value="Reload" process="@form" update="@form" action="#{tree014.reload}" />
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>

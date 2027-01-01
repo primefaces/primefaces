@@ -115,7 +115,7 @@ export class HorizontalTree<Cfg extends HorizontalTreeCfg = HorizontalTreeCfg> e
     override selectNode(node: JQuery, silent?: boolean): void {
         node.removeClass('p-treenode-unselected').addClass('p-treenode-selected').children('.p-treenode-content').addClass('p-state-highlight');
 
-        this.addToSelection(this.getRowKey(node));
+        this.addToSelection(this.getNodePath(node));
         this.writeSelections();
 
         if (!silent)
@@ -123,11 +123,11 @@ export class HorizontalTree<Cfg extends HorizontalTreeCfg = HorizontalTreeCfg> e
     }
 
     override unselectNode(node: JQuery, silent?: boolean): void {
-        const rowKey = this.getRowKey(node);
+        const nodePath = this.getNodePath(node);
 
         node.removeClass('p-treenode-selected').addClass('p-treenode-unselected').children('.p-treenode-content').removeClass('p-state-highlight');
 
-        this.removeFromSelection(rowKey);
+        this.removeFromSelection(nodePath);
         this.writeSelections();
 
         if (!silent)
@@ -160,11 +160,11 @@ export class HorizontalTree<Cfg extends HorizontalTreeCfg = HorizontalTreeCfg> e
         this.toggleCheckboxState(checkbox, checked);
 
         if (this.cfg.propagateDown) {
-            const skippedRowKeys: string[] = [];
-            this.propagateCheckboxDown(this.getChildNodes(node), checked, skippedRowKeys);
+            const skippedNodePaths: string[] = [];
+            this.propagateCheckboxDown(this.getChildNodes(node), checked, skippedNodePaths);
 
             if (this.cfg.dynamic) {
-                this.removeDescendantsFromSelection(node.data('rowkey'), skippedRowKeys);
+                this.removeDescendantsFromSelection(this.getNodePath(node), skippedNodePaths);
             }
         }
 
@@ -239,14 +239,14 @@ export class HorizontalTree<Cfg extends HorizontalTreeCfg = HorizontalTreeCfg> e
         const box = checkbox.children('.p-checkbox-box'),
             icon = box.children('.p-checkbox-icon'),
             treeNode = checkbox.closest('.p-treenode'),
-            rowKey = this.getRowKey(treeNode);
+            nodePath = this.getNodePath(treeNode);
 
         box.removeClass('p-state-active');
         treeNode.find('> .p-treenode-content').removeClass('p-state-highlight');
         icon.removeClass('p-checkbox-checked-icon').addClass('p-checkbox-indeterminate-icon');
         treeNode.removeClass('p-treenode-selected p-treenode-unselected').addClass('p-treenode-hasselected').attr('aria-checked', 'false').attr('aria-selected', 'false');
 
-        this.removeFromSelection(rowKey);
+        this.removeFromSelection(nodePath);
     }
 
 }

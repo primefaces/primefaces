@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
+    xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+        <h:form id="form">
+            <p:tree id="tree" value="#{tree013.root}" var="data" selectionMode="checkbox" selection="#{tree013.selection}"
+                draggable="true" droppable="true">
+                <p:ajax event="dragdrop" listener="#{tree013.onDrop}" update=":form:dropped" />
+                <p:treeNode>
+                    <h:outputText value="#{data}" />
+                </p:treeNode>
+            </p:tree>
+
+            <h:outputText id="dropped" value="#{tree013.dropped}" />
+            <h:outputText id="selection" value="#{tree013.selectionText}" />
+
+            <p:commandButton id="submit" value="Submit" process="@form" update="selection" />
+            <p:commandButton id="render" value="Render" process="@form" update="@form" />
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>

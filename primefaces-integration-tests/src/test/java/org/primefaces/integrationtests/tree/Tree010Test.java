@@ -45,7 +45,7 @@ class Tree010Test extends AbstractTreeTest {
     @Order(1)
     @DisplayName("Tree: GitHub #14798 horizontal checkbox selection must not propagate to a non-selectable child node")
     void horizontalCheckboxSelectionDoesNotPropagateToUnselectableNode(Page page) {
-        // Arrange - the selenium TreeNode only resolves the children of a vertical tree, so use the rowKeys
+        // Arrange - the selenium TreeNode only resolves the children of a vertical tree, so use the nodePaths
         TreeNode documents = page.horizontalTree.getNode("0");
         TreeNode workDoc = page.horizontalTree.getNode("0_0");
         TreeNode privateDoc = page.horizontalTree.getNode("0_1");

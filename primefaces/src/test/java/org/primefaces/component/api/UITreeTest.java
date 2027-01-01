@@ -89,7 +89,7 @@ class UITreeTest {
     }
 
     @Test
-    void decodeSelectedNodesDropsUnselectableNodeReplacedAtItsRowKey() {
+    void decodeSelectedNodesDropsUnselectableNodeReplacedAtItsNodePath() {
         root.getChildren().remove(unselectable);
         CheckboxTreeNode<String> other = new CheckboxTreeNode<>("other", root);
         other.setSelectable(false);
@@ -112,7 +112,7 @@ class UITreeTest {
      * #15531: an exception thrown by a node event listener must not leave the tree positioned on the event's node.
      */
     @Test
-    void broadcastRestoresRowKeyWhenListenerThrows() {
+    void broadcastRestoresNodePathWhenListenerThrows() {
         UIOutput source = new UIOutput() {
             @Override
             public void broadcast(FacesEvent event) {
@@ -123,6 +123,6 @@ class UITreeTest {
         WrapperEvent event = new WrapperEvent(tree, new ActionEvent(source), "0");
 
         assertThrows(AbortProcessingException.class, () -> tree.broadcast(event));
-        assertNull(tree.getRowKey());
+        assertNull(tree.getNodePath());
     }
 }

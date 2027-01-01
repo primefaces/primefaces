@@ -45,31 +45,31 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TreeTable010Test extends AbstractTreeTableTest {
 
-    /** rowKey of "Primefaces", the parent of the non-selectable node. */
+    /** Node path of "Primefaces", the parent of the non-selectable node. */
     private static final String PARENT = "0_0";
-    /** rowKey of "primefaces.app". */
+    /** Node path of "primefaces.app". */
     private static final String SELECTABLE_CHILD = "0_0_0";
-    /** rowKey of "native.app", which is {@code setSelectable(false)}. */
+    /** Node path of "native.app", which is {@code setSelectable(false)}. */
     private static final String UNSELECTABLE_CHILD = "0_0_1";
-    /** rowKey of "mobile.app". */
+    /** Node path of "mobile.app". */
     private static final String OTHER_SELECTABLE_CHILD = "0_0_2";
-    /** rowKey of "Legacy", the parent of the preselected non-selectable node. */
+    /** Node path of "Legacy", the parent of the preselected non-selectable node. */
     private static final String LEGACY_PARENT = "0_1";
-    /** rowKey of "legacy.app", which is {@code setSelectable(false)} but selected by the model. */
+    /** Node path of "legacy.app", which is {@code setSelectable(false)} but selected by the model. */
     private static final String PRESELECTED_UNSELECTABLE_CHILD = "0_1_0";
-    /** rowKey of "modern.app". */
+    /** Node path of "modern.app". */
     private static final String LEGACY_SELECTABLE_CHILD = "0_1_1";
-    /** rowKey of "Archive", whose only child is non-selectable. */
+    /** Node path of "Archive", whose only child is non-selectable. */
     private static final String ARCHIVE = "1";
-    /** rowKey of "Locked", which is {@code setSelectable(false)}. */
+    /** Node path of "Locked", which is {@code setSelectable(false)}. */
     private static final String ARCHIVE_UNSELECTABLE_CHILD = "1_0";
-    /** rowKey of "old.app", a selectable child of "Locked". */
+    /** Node path of "old.app", a selectable child of "Locked". */
     private static final String ARCHIVE_GRANDCHILD = "1_0_0";
-    /** rowKey of the collapsed "Backup", whose non-rendered "snapshot.app" is non-selectable but selected. */
+    /** Node path of the collapsed "Backup", whose non-rendered "snapshot.app" is non-selectable but selected. */
     private static final String BACKUP = "2";
-    /** rowKey of "Shared", which is {@code setSelectable(false)} but selected by the model. */
+    /** Node path of "Shared", which is {@code setSelectable(false)} but selected by the model. */
     private static final String SHARED = "3";
-    /** rowKey of "shared.app", a selectable child of "Shared", also selected by the model. */
+    /** Node path of "shared.app", a selectable child of "Shared", also selected by the model. */
     private static final String SHARED_CHILD = "3_0";
 
     @Test

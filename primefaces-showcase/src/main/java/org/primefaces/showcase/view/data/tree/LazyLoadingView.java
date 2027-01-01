@@ -23,7 +23,7 @@
  */
 package org.primefaces.showcase.view.data.tree;
 
-import org.primefaces.model.LazyDefaultTreeNode;
+import org.primefaces.model.DefaultTreeNode;
 import org.primefaces.model.TreeNode;
 
 import java.io.File;
@@ -45,9 +45,10 @@ public class LazyLoadingView implements Serializable {
     @PostConstruct
     public void init() {
         FacesContext context = FacesContext.getCurrentInstance();
-        root = new LazyDefaultTreeNode<>(new FileInfo(context.getExternalContext().getRealPath("/"), true),
-                (fileInfo) -> listFiles(fileInfo),
-                (fileInfo) -> !fileInfo.isDirectory());
+        root = DefaultTreeNode.<FileInfo>builder()
+                .data(new FileInfo(context.getExternalContext().getRealPath("/"), true))
+                .lazy(LazyLoadingView::listFiles, fileInfo -> !fileInfo.isDirectory())
+                .build();
     }
 
     public static List<FileInfo> listFiles(FileInfo parentFolder) {

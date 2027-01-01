@@ -26,11 +26,17 @@ package org.primefaces.model;
 import java.io.Serial;
 import java.io.Serializable;
 
+/**
+ * A node which propagates its selection to its children and parents.
+ *
+ * @param <T> the data type
+ * @deprecated use {@link DefaultTreeNode}: the component propagates the selection according to its attributes, and
+ * {@link TreeSelection} does the same in Java
+ */
+@Deprecated(since = "17.0.0")
 public class CheckboxTreeNode<T> extends DefaultTreeNode<T> implements TreeNode<T>, Serializable {
 
     @Serial private static final long serialVersionUID = 1L;
-
-    private boolean partialSelected;
 
     public CheckboxTreeNode() {
         super();
@@ -144,63 +150,5 @@ public class CheckboxTreeNode<T> extends DefaultTreeNode<T> implements TreeNode<
         if (getParent() != null) {
             ((CheckboxTreeNode) getParent()).propagateSelectionUp();
         }
-    }
-
-    @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + ((data == null) ? 0 : data.hashCode());
-        result = prime * result + ((rowKey == null) ? 0 : rowKey.hashCode());
-        return result;
-    }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-
-        CheckboxTreeNode other = (CheckboxTreeNode) obj;
-        if (data == null) {
-            if (other.getData() != null) {
-                return false;
-            }
-        }
-        else if (!data.equals(other.getData())) {
-            return false;
-        }
-
-        if (rowKey == null) {
-            return other.rowKey == null;
-        }
-
-        return rowKey.equals(other.rowKey);
-    }
-
-    @Override
-    public String toString() {
-        if (data != null) {
-            return data.toString();
-        }
-        else {
-            return super.toString();
-        }
-    }
-
-    @Override
-    public boolean isPartialSelected() {
-        return partialSelected;
-    }
-
-    @Override
-    public void setPartialSelected(boolean partialSelected) {
-        this.partialSelected = partialSelected;
     }
 }

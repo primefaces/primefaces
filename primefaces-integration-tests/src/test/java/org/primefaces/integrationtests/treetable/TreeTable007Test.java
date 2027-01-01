@@ -68,10 +68,11 @@ class TreeTable007Test extends AbstractTreeTableTest {
         InputText input = PrimeSelenium.createFragment(InputText.class, cell.getEditorInput());
         input.clear();
         input.sendKeys("Spanish - IT");
+        String nodePath = treeTable.getRow(1).getNodePath();
         cell.saveEdit();
 
         // Assert
-        assertMessage(page.messages, 0, "Cell Changed", "Old: Spanish, New:Spanish - IT");
+        assertMessage(page.messages, 0, "Cell Changed", "Old: Spanish, New:Spanish - IT, Path: " + nodePath);
         PrimeSelenium.guardAjax(treeTable.getRow(1).getCell(3).getWebElement().findElement(By.cssSelector("button"))).click();
         assertMessage(page.messages, 0, "selected document", "Spanish - IT;10kb;Folder");
 

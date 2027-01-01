@@ -54,29 +54,29 @@ public abstract class Tree extends AbstractComponent {
 
     public List<TreeNode> getChildren() {
         return findElements(By.cssSelector(CHILD_SELECTOR)).stream()
-                .map(e -> new TreeNode(this, e.getDomAttribute("data-rowkey"), null))
+                .map(e -> new TreeNode(this, e.getDomAttribute("data-nodepath"), null))
                 .collect(Collectors.toList());
     }
 
     /**
-     * Gets the node with the given rowKey, e.g. to access nodes of a horizontal tree. The parent of the returned node is
+     * Gets the node with the given node path, e.g. to access nodes of a horizontal tree. The parent of the returned node is
      * not resolved.
      *
-     * @param rowKey the rowKey like "0_1"
+     * @param nodePath the node path like "0_1"
      * @return the node
      */
-    public TreeNode getNode(String rowKey) {
-        return new TreeNode(this, rowKey, null);
+    public TreeNode getNode(String nodePath) {
+        return new TreeNode(this, nodePath, null);
     }
 
     /**
-     * Is the node with the given rowKey rendered (e.g. its parent is expanded or the children were loaded)?
+     * Is the node with the given node path rendered (e.g. its parent is expanded or the children were loaded)?
      *
-     * @param rowKey the rowKey like "0_1"
+     * @param nodePath the node path like "0_1"
      * @return true if the node exists
      */
-    public boolean hasNode(String rowKey) {
-        return !findElements(By.cssSelector("." + TREE_NODE_CLASS + "[data-rowkey='" + rowKey + "']")).isEmpty();
+    public boolean hasNode(String nodePath) {
+        return !findElements(By.cssSelector("." + TREE_NODE_CLASS + "[data-nodepath='" + nodePath + "']")).isEmpty();
     }
 
     /**

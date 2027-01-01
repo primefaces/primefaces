@@ -40,9 +40,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TreeTable011Test extends AbstractTreeTableTest {
 
-    /** rowKey of "Primefaces", which has two children. */
+    /** Node path of "Primefaces", which has two children. */
     private static final String PARENT = "0_0";
-    /** rowKey of "primefaces.app". */
+    /** Node path of "primefaces.app". */
     private static final String CHILD = "0_0_0";
 
     @Test
