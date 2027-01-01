@@ -24,11 +24,11 @@
 package org.primefaces.integrationtests.messages;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.model.Msg;
 import org.primefaces.selenium.component.model.Severity;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.Arrays;
 import java.util.List;

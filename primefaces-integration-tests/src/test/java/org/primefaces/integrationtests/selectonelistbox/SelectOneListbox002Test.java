@@ -24,8 +24,8 @@
 package org.primefaces.integrationtests.selectonelistbox;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.SelectOneListbox;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;

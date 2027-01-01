@@ -24,8 +24,8 @@
 package org.primefaces.integrationtests.clock;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.Clock;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.json.JSONObject;
 import org.junit.jupiter.api.DisplayName;

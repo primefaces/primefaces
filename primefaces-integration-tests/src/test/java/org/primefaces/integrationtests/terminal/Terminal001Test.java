@@ -24,8 +24,8 @@
 package org.primefaces.integrationtests.terminal;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.Terminal;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.Arrays;
 import java.util.List;

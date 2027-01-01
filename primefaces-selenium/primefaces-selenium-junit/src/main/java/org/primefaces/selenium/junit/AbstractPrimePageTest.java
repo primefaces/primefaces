@@ -21,12 +21,14 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-package org.primefaces.selenium;
+package org.primefaces.selenium.junit;
 
-import org.primefaces.selenium.internal.junit.BootstrapExtension;
-import org.primefaces.selenium.internal.junit.PageInjectionExtension;
-import org.primefaces.selenium.internal.junit.ScreenshotOnFailureExtension;
-import org.primefaces.selenium.internal.junit.WebDriverExtension;
+import org.primefaces.selenium.AbstractPrimePage;
+import org.primefaces.selenium.PrimeSelenium;
+import org.primefaces.selenium.junit.extensions.BootstrapExtension;
+import org.primefaces.selenium.junit.extensions.PageInjectionExtension;
+import org.primefaces.selenium.junit.extensions.ScreenshotOnFailureExtension;
+import org.primefaces.selenium.junit.extensions.WebDriverExtension;
 import org.primefaces.selenium.spi.WebDriverProvider;
 
 import java.lang.reflect.InvocationTargetException;

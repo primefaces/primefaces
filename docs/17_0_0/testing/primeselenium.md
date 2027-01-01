@@ -1,6 +1,6 @@
 # PrimeSelenium
 
-PrimeSelenium is the browser testing library of PrimeFaces, based on [Selenium](https://www.selenium.dev) and [JUnit](https://junit.org).
+PrimeSelenium is the browser testing library of PrimeFaces, based on [Selenium](https://www.selenium.dev).
 PrimeFaces uses it for its own integration tests, and it is published to Maven Central so you can test your own application with it.
 
 - **Component wrappers**: work with a `DataTable`, `DatePicker` or `SelectOneMenu` instead of the HTML it renders.
@@ -21,9 +21,18 @@ Java 17+ and an installed browser are required.
     <version>${primefaces.version}</version>
     <scope>test</scope>
 </dependency>
+<dependency>
+    <groupId>org.primefaces</groupId>
+    <artifactId>primefaces-selenium-junit</artifactId>
+    <version>${primefaces.version}</version>
+    <scope>test</scope>
+</dependency>
 ```
 
-Selenium and JUnit are included as transitive dependencies.
+Selenium and [JUnit](https://junit.org) are included as transitive dependencies.
+
+`primefaces-selenium-junit` contains `AbstractPrimePageTest`, which starts the browser and injects the pages. Leave it out to use the components with
+another test framework, see [Cucumber](/testing/cucumber.md) for an example.
 
 > `${primefaces.version}` must be the PrimeFaces version of the application under test. The wrappers rely on the rendered HTML, which changes between
 > major versions: e.g. the CSS classes start with `ui-` up to PrimeFaces 16 and with `p-` since 17.
@@ -100,7 +109,7 @@ Extend `AbstractPrimePageTest` and add the page as a parameter of the test metho
 ```java
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 import org.primefaces.selenium.component.model.Severity;
 
 import java.util.List;

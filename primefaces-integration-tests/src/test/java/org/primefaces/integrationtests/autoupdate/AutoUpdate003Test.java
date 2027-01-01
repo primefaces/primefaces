@@ -23,9 +23,9 @@
  */
 package org.primefaces.integrationtests.autoupdate;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.CommandButton;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.Arrays;
 import java.util.List;

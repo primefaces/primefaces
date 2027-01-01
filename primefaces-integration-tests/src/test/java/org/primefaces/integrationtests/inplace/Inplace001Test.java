@@ -24,10 +24,10 @@
 package org.primefaces.integrationtests.inplace;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.Inplace;
 import org.primefaces.selenium.component.InputText;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.json.JSONObject;
 import org.junit.jupiter.api.DisplayName;

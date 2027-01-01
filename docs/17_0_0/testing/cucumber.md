@@ -3,8 +3,8 @@
 With [Cucumber](https://cucumber.io), tests are written as plain text scenarios which can also be read by people who do not write code.
 [PrimeSelenium](/testing/primeselenium.md) drives the browser: it knows the PrimeFaces components and waits for AJAX requests.
 
-PrimeSelenium starts the browser with JUnit Jupiter extensions, which do not run in Cucumber. All it takes to combine both is one small
-[class](#browser).
+The JUnit Jupiter extensions of `primefaces-selenium-junit`, which start the browser, do not run in Cucumber. This module is not needed, all it takes
+to combine both is one small [class](#browser).
 
 This page tests the [Ajax Validation](https://showcase.primefaces.org/ajax/validation.xhtml) page of the showcase: a form with two required fields
 and a Save button.

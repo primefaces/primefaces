@@ -23,10 +23,10 @@
  */
 package org.primefaces.integrationtests.csv;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeExpectedConditions;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.Message;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.junit.jupiter.api.Assertions;
 

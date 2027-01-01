@@ -24,12 +24,12 @@
 package org.primefaces.integrationtests.dragdrop;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.DataView;
 import org.primefaces.selenium.component.Draggable;
 import org.primefaces.selenium.component.Droppable;
 import org.primefaces.selenium.component.Messages;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 import java.util.stream.Collectors;

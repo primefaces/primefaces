@@ -24,8 +24,8 @@
 package org.primefaces.integrationtests.menu;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.Menu;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 

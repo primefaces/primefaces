@@ -23,9 +23,9 @@
  */
 package org.primefaces.integrationtests.tree;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.model.Msg;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.json.JSONObject;
 

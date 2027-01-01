@@ -24,8 +24,8 @@
 package org.primefaces.integrationtests.selectonemenu;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.SelectOneMenu;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 import java.util.logging.Level;

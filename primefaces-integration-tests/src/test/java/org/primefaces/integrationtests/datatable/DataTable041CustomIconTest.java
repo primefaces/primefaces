@@ -24,9 +24,9 @@
 package org.primefaces.integrationtests.datatable;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.DataTable;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;

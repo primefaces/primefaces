@@ -24,11 +24,11 @@
 package org.primefaces.integrationtests.datatable;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.DataTable;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.SelectCheckboxMenu;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;

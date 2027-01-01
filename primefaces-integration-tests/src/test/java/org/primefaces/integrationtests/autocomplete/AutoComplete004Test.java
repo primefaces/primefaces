@@ -24,8 +24,8 @@
 package org.primefaces.integrationtests.autocomplete;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.AutoComplete;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.json.JSONObject;
 import org.junit.jupiter.api.DisplayName;

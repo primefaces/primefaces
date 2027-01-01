@@ -24,9 +24,9 @@
 package org.primefaces.integrationtests.selectmanybutton;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.SelectManyButton;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.Arrays;
 import java.util.Collections;

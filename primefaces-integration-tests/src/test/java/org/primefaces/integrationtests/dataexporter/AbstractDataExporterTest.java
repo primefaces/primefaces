@@ -23,9 +23,9 @@
  */
 package org.primefaces.integrationtests.dataexporter;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeExpectedConditions;
 import org.primefaces.selenium.PrimeSelenium;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.io.BufferedReader;
 import java.io.File;

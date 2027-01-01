@@ -18,15 +18,17 @@ parallel execution.
 
 ## Module Layout
 
-This is an aggregator (`pom` packaging) with two published JARs:
+This is an aggregator (`pom` packaging) with three published JARs:
 
 | Submodule | Artifact | Contents                                                                                                                                                                                              |
 |---|---|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `primefaces-selenium-core` | `primefaces-selenium-core` | Framework engine: JUnit Jupiter extensions, page/fragment factories, WebDriver lifecycle, AJAX/HTTP guards, config, SPI hooks. Depends only on Selenium + JUnit + byte-buddy + org.json. |
+| `primefaces-selenium-core` | `primefaces-selenium-core` | Framework engine: page/fragment factories, WebDriver lifecycle, AJAX/HTTP guards, config, SPI hooks. Depends only on Selenium + byte-buddy + org.json, not on a test framework. |
 | `primefaces-selenium-components` | `primefaces-selenium-components` | Component wrappers (e.g. `DataTable`, `DatePicker`, `SelectOneMenu`, …) under `org.primefaces.selenium.component`. Depends on `-core`.                                                                |
+| `primefaces-selenium-junit` | `primefaces-selenium-junit` | `AbstractPrimePageTest` and the JUnit Jupiter extensions. Depends on `-core` + JUnit. |
 
-`-core` knows nothing about specific components; `-components` knows nothing about the
-deployment/test runner. Keep that dependency direction intact.
+`-core` knows nothing about specific components or JUnit; `-components` knows nothing about the
+deployment/test runner. Keep that dependency direction intact: both are also used with other test
+frameworks (Cucumber, Arquillian Graphene), so JUnit classes belong into `-junit` only.
 
 ## Key Concepts
 
@@ -42,7 +44,7 @@ deployment/test runner. Keep that dependency direction intact.
   `isAjaxified(event)`, `destroy()`). `AbstractInputComponent`, `AbstractTable`,
   `AbstractPageableData`, etc. specialize further.
 
-### Injection / test lifecycle (`AbstractPrimePageTest`)
+### Injection / test lifecycle (`AbstractPrimePageTest`, in `-junit`)
 Tests extend `AbstractPrimePageTest`, which wires four JUnit Jupiter extensions:
 - `BootstrapExtension` — once per JVM, starts the `DeploymentAdapter` (embedded container) and
   registers a shutdown hook.

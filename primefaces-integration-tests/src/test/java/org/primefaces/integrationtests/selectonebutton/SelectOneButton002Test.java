@@ -24,10 +24,10 @@
 package org.primefaces.integrationtests.selectonebutton;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.SelectOneButton;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 

@@ -24,8 +24,8 @@
 package org.primefaces.integrationtests.selectmanymenu;
 
 import org.primefaces.integrationtests.SelectionAssertions;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.SelectManyMenu;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 

@@ -24,9 +24,9 @@
 package org.primefaces.integrationtests.megamenu;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.MegaMenu;
 import org.primefaces.selenium.component.Messages;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.json.JSONObject;
 import org.junit.jupiter.api.DisplayName;

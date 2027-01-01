@@ -24,11 +24,11 @@
 package org.primefaces.integrationtests.tristatemanycheckbox;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.TriStateManyCheckbox;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 

@@ -24,12 +24,12 @@
 package org.primefaces.integrationtests.selectonemenu;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.OutputLabel;
 import org.primefaces.selenium.component.SelectOneMenu;
 import org.primefaces.selenium.component.model.Msg;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 

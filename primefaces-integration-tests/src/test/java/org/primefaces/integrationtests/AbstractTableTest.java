@@ -23,9 +23,9 @@
  */
 package org.primefaces.integrationtests;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.model.datatable.HeaderCell;
 import org.primefaces.selenium.component.model.datatable.SortOrder;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.openqa.selenium.WebElement;
 

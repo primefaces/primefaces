@@ -21,28 +21,45 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-package org.primefaces.selenium.internal.junit;
+package org.primefaces.selenium.junit.extensions;
 
-import org.primefaces.selenium.spi.WebDriverProvider;
+import org.primefaces.selenium.internal.ConfigProvider;
+import org.primefaces.selenium.spi.DeploymentAdapter;
 
-import org.junit.jupiter.api.extension.AfterAllCallback;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
-import org.openqa.selenium.WebDriver;
 
-public class WebDriverExtension implements BeforeAllCallback, AfterAllCallback {
+public class BootstrapExtension implements BeforeAllCallback, AutoCloseable {
+
+    private static final Object SYNCHRONIZER = new Object();
+
+    private static boolean started = false;
 
     @Override
     public void beforeAll(ExtensionContext context) throws Exception {
-        WebDriverProvider.get(true);
+        synchronized (SYNCHRONIZER) {
+            if (!started) {
+                ConfigProvider configProvider = ConfigProvider.getInstance();
+
+                DeploymentAdapter deploymentAdapter = configProvider.getDeploymentAdapter();
+                if (deploymentAdapter != null) {
+                    deploymentAdapter.startup();
+                }
+
+                // The following line registers a callback hook when the root test context is shut down
+                context.getRoot().getStore(ExtensionContext.Namespace.GLOBAL).put(BootstrapExtension.class.getName(), this);
+
+                started = true;
+            }
+        }
     }
 
     @Override
-    public void afterAll(ExtensionContext context) throws Exception {
-        WebDriver webDriver = WebDriverProvider.get();
-        if (webDriver != null) {
-            webDriver.quit();
+    public void close() throws Exception {
+        DeploymentAdapter deploymentAdapter = ConfigProvider.getInstance().getDeploymentAdapter();
+        if (deploymentAdapter != null) {
+            deploymentAdapter.shutdown();
         }
-        WebDriverProvider.set(null);
     }
+
 }

@@ -24,11 +24,11 @@
 package org.primefaces.integrationtests.selectonemenu;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeExpectedConditions;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.SelectOneMenu;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 

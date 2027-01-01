@@ -24,12 +24,12 @@
 package org.primefaces.integrationtests.columntoggler;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.ColumnToggler;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.DataTable;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.model.datatable.Row;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.Arrays;
 

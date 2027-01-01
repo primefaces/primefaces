@@ -23,11 +23,11 @@
  */
 package org.primefaces.integrationtests.fileupload;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeExpectedConditions;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.DataTable;
 import org.primefaces.selenium.component.model.datatable.Row;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.io.File;
 import java.net.URL;

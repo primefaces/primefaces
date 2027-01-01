@@ -23,12 +23,12 @@
  */
 package org.primefaces.integrationtests.confirmdialog;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeExpectedConditions;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.ConfirmDialog;
 import org.primefaces.selenium.component.ConfirmPopup;
 import org.primefaces.selenium.component.ToggleSwitch;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;

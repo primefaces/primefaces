@@ -23,7 +23,7 @@
  */
 package org.primefaces.integrationtests.inputmask;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 public abstract class AbstractInputMaskTest extends AbstractPrimePageTest {
 

@@ -24,10 +24,10 @@
 package org.primefaces.integrationtests.selectoneradio;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.OutputLabel;
 import org.primefaces.selenium.component.SelectOneRadio;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.json.JSONObject;
 import org.junit.jupiter.api.DisplayName;

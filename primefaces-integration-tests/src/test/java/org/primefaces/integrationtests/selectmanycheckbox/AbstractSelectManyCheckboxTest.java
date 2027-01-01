@@ -24,8 +24,8 @@
 package org.primefaces.integrationtests.selectmanycheckbox;
 
 import org.primefaces.integrationtests.SelectionAssertions;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.SelectManyCheckbox;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 

@@ -23,11 +23,11 @@
  */
 package org.primefaces.integrationtests.colorpicker;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeExpectedConditions;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.model.Msg;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 import org.primefaces.util.LangUtils;
 
 import org.openqa.selenium.By;

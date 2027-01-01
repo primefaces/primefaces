@@ -23,9 +23,9 @@
  */
 package org.primefaces.integrationtests.megamenu;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.MegaMenu;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 

@@ -23,10 +23,10 @@
  */
 package org.primefaces.integrationtests.cascadeselect;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.CascadeSelect;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.model.Msg;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 

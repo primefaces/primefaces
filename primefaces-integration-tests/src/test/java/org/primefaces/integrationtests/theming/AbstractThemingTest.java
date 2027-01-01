@@ -23,8 +23,8 @@
  */
 package org.primefaces.integrationtests.theming;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeSelenium;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.Collections;
 import java.util.List;

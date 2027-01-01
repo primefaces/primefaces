@@ -62,6 +62,7 @@ node_modules/
 /primefaces-selenium/target/
 /primefaces-selenium/primefaces-selenium-core/target/
 /primefaces-selenium/primefaces-selenium-components/target/
+/primefaces-selenium/primefaces-selenium-junit/target/
 /primefaces-integration-tests/target/
 /primefaces-coverage/target/
 /primefaces-cdk/target/

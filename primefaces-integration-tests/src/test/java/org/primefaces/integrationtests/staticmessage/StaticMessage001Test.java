@@ -25,8 +25,8 @@ package org.primefaces.integrationtests.staticmessage;
 
 import org.primefaces.component.growl.Growl;
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.StaticMessage;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;

@@ -226,7 +226,7 @@
 
         <dependency>
             <groupId>org.primefaces</groupId>
-            <artifactId>primefaces-selenium-core</artifactId>
+            <artifactId>primefaces-selenium-junit</artifactId>
             <version>${project.version}</version>
             <scope>test</scope>
         </dependency>

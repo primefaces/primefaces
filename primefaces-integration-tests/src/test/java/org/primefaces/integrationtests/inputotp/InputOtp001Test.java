@@ -24,10 +24,10 @@
 package org.primefaces.integrationtests.inputotp;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.InputOtp;
 import org.primefaces.selenium.component.Messages;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 

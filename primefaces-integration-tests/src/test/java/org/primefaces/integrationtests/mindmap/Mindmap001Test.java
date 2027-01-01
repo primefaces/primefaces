@@ -24,9 +24,9 @@
 package org.primefaces.integrationtests.mindmap;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.Mindmap;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 

@@ -24,11 +24,11 @@
 package org.primefaces.integrationtests.texteditor;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.Button;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.TextEditor;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.Keys;

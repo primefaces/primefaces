@@ -23,8 +23,8 @@
  */
 package org.primefaces.integrationtests.core.component;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeSelenium;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import org.json.JSONObject;
 import org.openqa.selenium.WebElement;

@@ -2,8 +2,8 @@
 
 # primefaces-selenium
 
-PrimeFaces testing support based on JUnit5, Selenium and the concept of page objects / fragments. Heavily inspired by Arquillian Graphene.  
-It also supports JUnit5 parallel test execution to speed up tests.
+PrimeFaces testing support based on Selenium and the concept of page objects / fragments. Heavily inspired by Arquillian Graphene.  
+The JUnit integration also supports parallel test execution to speed up tests.
 
 PrimeFaces-Selenium provides a hook-in to either startup a local server, or use a remote address.
 
@@ -15,17 +15,19 @@ You can also manage it by yourself via `webdriver.adapter`.
 ```xml
 <dependency>
     <groupId>org.primefaces</groupId>
-    <artifactId>primefaces-selenium-core</artifactId>
-    <version>15.0.0</version>
+    <artifactId>primefaces-selenium-junit</artifactId>
+    <version>17.0.0</version>
     <scope>test</scope>
 </dependency>
 <dependency>
     <groupId>org.primefaces</groupId>
     <artifactId>primefaces-selenium-components</artifactId>
-    <version>15.0.0</version>
+    <version>17.0.0</version>
     <scope>test</scope>
 </dependency>
 ```
+
+`primefaces-selenium-junit` contains `AbstractPrimePageTest` and the JUnit extensions. It is not needed with other test frameworks.
 
 ## Getting Started
 

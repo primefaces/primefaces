@@ -23,10 +23,10 @@
  */
 package org.primefaces.integrationtests.datepicker;
 
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.PrimeExpectedConditions;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.DatePicker;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;

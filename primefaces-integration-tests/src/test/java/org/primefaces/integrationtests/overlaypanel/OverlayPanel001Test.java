@@ -24,9 +24,9 @@
 package org.primefaces.integrationtests.overlaypanel;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.OverlayPanel;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 
