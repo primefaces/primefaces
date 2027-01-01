@@ -24,7 +24,6 @@
 package org.primefaces.integrationtests.tree;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.Tree;
@@ -63,7 +62,7 @@ class Tree002Test extends AbstractTreeTest {
 
         // Assert
         assertMessage(page.messages, 0, "Selected", "Documents");
-        PrimeSelenium.guardAjax(page.buttonShowSelectedNode).click();
+        page.buttonShowSelectedNode.click();
         assertMessage(page.messages, 0, "Selected node", "Documents");
 
         // Act Pt. 2
@@ -71,7 +70,7 @@ class Tree002Test extends AbstractTreeTest {
 
         // Assert Pt. 2
         assertMessage(page.messages, 0, "Unselected", "Documents");
-        PrimeSelenium.guardAjax(page.buttonShowSelectedNode).click();
+        page.buttonShowSelectedNode.click();
         assertMessage(page.messages, 0, "No node selected!", "");
 
         assertConfiguration(tree.getClientConfiguration());

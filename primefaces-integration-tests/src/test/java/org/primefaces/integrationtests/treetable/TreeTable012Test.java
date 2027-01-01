@@ -56,7 +56,7 @@ class TreeTable012Test extends AbstractTreeTableTest {
         assertEquals(List.of("Downloads"), names(treeTable));
 
         // Act
-        PrimeSelenium.guardAjax(treeTable.getRow(0).getCell(1).getWebElement()).click();
+        treeTable.getRow(0).select();
         page.buttonShowSelectedNode.click();
 
         // Assert

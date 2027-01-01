@@ -64,13 +64,13 @@ class DataTable036Test extends AbstractDataTableTest {
             Supplier<List<ProgrammingLanguage>> fnLangGetter) {
         // Arrange
         PrimeSelenium.goTo(page);
-        PrimeSelenium.guardAjax(page.buttonClearTableState).click();
+        page.buttonClearTableState.click();
         DataTable dataTable = page.dataTable;
         assertNotNull(dataTable);
         PrimeSelenium.waitGui().until(PrimeExpectedConditions.visibleAndAnimationComplete(dataTable));
 
         // Act
-        PrimeSelenium.guardAjax(dataTable.getCell(2, 0).getWebElement()).click();
+        dataTable.getRow(2).select();
 
         // Assert
         assertMessage(page, "ProgrammingLanguage Selected", fnLangGetter.get().get(2).getName());

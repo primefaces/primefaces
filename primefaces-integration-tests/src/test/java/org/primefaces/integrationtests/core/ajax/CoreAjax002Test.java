@@ -147,7 +147,7 @@ class CoreAjax002Test extends AbstractPrimePageTest {
     @DisplayName("Core-AJAX: AjaxBehavior with partial EL oncomplete on wrapped behavior event - https://github.com/primefaces/primefaces/issues/15601")
     void behaviorWithPartialELOncompleteOnWrappedEvent(Page page) {
         assertEquals("", page.output14.getText());
-        PrimeSelenium.guardAjax(page.table14.getCell(1, 0).getWebElement()).click();
+        page.table14.getRow(1).select();
         assertEquals("modified", page.output14.getText());
     }
 

@@ -52,13 +52,13 @@ class DataTable004Test extends AbstractDataTableTest {
         assertNotNull(dataTable);
 
         // Act
-        PrimeSelenium.guardAjax(dataTable.getCell(2, 0).getWebElement()).click();
+        dataTable.getRow(2).select();
 
         // Assert
         assertMessage(page, "ProgrammingLanguage Selected", languages.get(2).getName());
 
         // Act - other row
-        PrimeSelenium.guardAjax(dataTable.getCell(4, 0).getWebElement()).click();
+        dataTable.getRow(4).select();
 
         // Assert
         assertMessage(page, "ProgrammingLanguage Selected", languages.get(4).getName());
@@ -158,7 +158,7 @@ class DataTable004Test extends AbstractDataTableTest {
             if (row % 2 == 0) {
                 assertTrue(PrimeSelenium.hasCssClass(dataTable.getRow(row).getWebElement(), "p-datatable-selectable"));
 
-                PrimeSelenium.guardAjax(dataTable.getCell(row, 0).getWebElement()).click();
+                dataTable.getRow(row).select();
 
                 assertTrue(dataTable.getRow(row).isSelected());
                 assertMessage(page, "ProgrammingLanguage Selected", languages.get(row).getName());

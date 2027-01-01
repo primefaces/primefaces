@@ -24,7 +24,6 @@
 package org.primefaces.integrationtests.treetable;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.TreeTable;
 
@@ -40,17 +39,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class TreeTable015Test extends AbstractTreeTableTest {
 
-    private static void toggleCheckbox(Page page, String nodePath) {
-        WebElement row = page.treeTable.findElement(By.id("form:treeTable_node_" + nodePath));
-        PrimeSelenium.guardAjax(row.findElement(By.cssSelector(".p-checkbox-box"))).click();
-    }
-
     @Test
     @Order(1)
     @DisplayName("TreeTable: nodeKey: the selection is kept after the model was loaded again")
     void keepSelection(Page page) {
         // Arrange
-        toggleCheckbox(page, "20_21");
+        page.treeTable.getRow("20_21").toggleCheckbox();
         page.submit.click();
         assertEquals("B1", page.selection.getText());
 

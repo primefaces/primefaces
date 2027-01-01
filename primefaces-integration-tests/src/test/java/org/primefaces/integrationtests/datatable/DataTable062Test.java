@@ -64,7 +64,7 @@ class DataTable062Test extends AbstractDataTableTest {
         assertRows(dataTable, languages);
 
         // Act
-        PrimeSelenium.guardAjax(page.year).click();
+        page.year.click();
 
         // Assert
         assertEquals(List.of("1990", "1995", "2000", "2012"), getHeaderRows(dataTable));
@@ -78,11 +78,11 @@ class DataTable062Test extends AbstractDataTableTest {
     void headerRowNotRenderedAnymore(Page page) {
         // Arrange
         DataTable dataTable = page.dataTable;
-        PrimeSelenium.guardAjax(page.year).click();
+        page.year.click();
         assertEquals(4, getHeaderRows(dataTable).size());
 
         // Act
-        PrimeSelenium.guardAjax(page.none).click();
+        page.none.click();
         dataTable.sort("Name");
 
         // Assert - the sort event does not contain the headerRow which is not rendered either
@@ -98,11 +98,11 @@ class DataTable062Test extends AbstractDataTableTest {
     void switchBetweenHeaderRows(Page page) {
         // Arrange
         DataTable dataTable = page.dataTable;
-        PrimeSelenium.guardAjax(page.year).click();
+        page.year.click();
         assertEquals(4, getHeaderRows(dataTable).size());
 
         // Act
-        PrimeSelenium.guardAjax(page.type).click();
+        page.type.click();
 
         // Assert - the in-memory sort is stable on the list it sorted by year before
         assertEquals(List.of("COMPILED", "INTERPRETED"), getHeaderRows(dataTable));
@@ -126,15 +126,15 @@ class DataTable062Test extends AbstractDataTableTest {
         assertEquals("", page.lastSortFields.getText());
 
         // Act + Assert
-        PrimeSelenium.guardAjax(page.year).click();
+        page.year.click();
         assertEquals("firstAppeared", page.lastSortFields.getText());
 
-        PrimeSelenium.guardAjax(page.type).click();
+        page.type.click();
         assertEquals("type", page.lastSortFields.getText());
         // the first page of the 75 rows sorted by type has only compiled ones
         assertEquals(List.of("COMPILED"), getHeaderRows(page.lazyDataTable));
 
-        PrimeSelenium.guardAjax(page.none).click();
+        page.none.click();
         assertEquals("", page.lastSortFields.getText());
         assertTrue(getHeaderRows(page.lazyDataTable).isEmpty());
         assertNoJavascriptErrors();
@@ -146,16 +146,16 @@ class DataTable062Test extends AbstractDataTableTest {
     void multiViewState(MultiViewStatePage page) {
         // Arrange
         PrimeSelenium.goTo("datatable/dataTable062MultiViewState.xhtml?mode=year");
-        PrimeSelenium.guardAjax(page.clearTableState).click();
+        page.clearTableState.click();
         page.dataTable.sort("Name");
         assertEquals(List.of("1990", "1995", "2000", "2012"), getHeaderRows(page.dataTable));
         assertRows(getDataRows(page.dataTable), sortByNoLimit(BY_YEAR.thenComparing(BY_NAME)));
 
         // Act + Assert - the headerRows toggled within the same view
-        PrimeSelenium.guardAjax(page.none).click();
+        page.none.click();
         assertTrue(getHeaderRows(page.dataTable).isEmpty());
         assertRows(page.dataTable, sortByNoLimit(BY_NAME));
-        PrimeSelenium.guardAjax(page.type).click();
+        page.type.click();
         assertEquals(List.of("COMPILED", "INTERPRETED"), getHeaderRows(page.dataTable));
         assertRows(getDataRows(page.dataTable), sortByNoLimit(BY_TYPE.thenComparing(BY_NAME)));
 
@@ -173,7 +173,7 @@ class DataTable062Test extends AbstractDataTableTest {
         assertEquals(List.of("COMPILED", "INTERPRETED"), getHeaderRows(page.dataTable));
         assertRows(getDataRows(page.dataTable), sortByNoLimit(BY_TYPE.thenComparing(BY_NAME)));
 
-        PrimeSelenium.guardAjax(page.clearTableState).click();
+        page.clearTableState.click();
         assertNoJavascriptErrors();
     }
 
@@ -185,14 +185,14 @@ class DataTable062Test extends AbstractDataTableTest {
         assertTrue(getHeaderRows(page.elFieldDataTable).isEmpty());
 
         // Act
-        PrimeSelenium.guardAjax(page.groupFieldType).click();
+        page.groupFieldType.click();
 
         // Assert
         assertEquals(List.of("COMPILED", "INTERPRETED"), getHeaderRows(page.elFieldDataTable));
         assertRows(getDataRows(page.elFieldDataTable), sortByNoLimit(BY_TYPE));
 
         // Act - another field for the same headerRow
-        PrimeSelenium.guardAjax(page.groupFieldYear).click();
+        page.groupFieldYear.click();
 
         // Assert
         assertEquals(List.of("1990", "1995", "2000", "2012"), getHeaderRows(page.elFieldDataTable));

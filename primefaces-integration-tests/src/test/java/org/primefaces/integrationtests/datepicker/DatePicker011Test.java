@@ -405,11 +405,11 @@ public class DatePicker011Test extends AbstractDatePickerTest {
             page.outside.click();
         }
         else {
-            PrimeSelenium.guardAjax(page.outsideClean).click();
+            page.outsideClean.click();
         }
 
         // Act - 4th show panel
-        PrimeSelenium.guardAjax(page.outsideClean).click();
+        page.outsideClean.click();
         datePicker.showPanel();
 
         // Assert

@@ -238,7 +238,7 @@ class TreeTable001Test extends AbstractTreeTableTest {
         assertEquals(2, rows.get(1).getLevel());
 
         // Act
-        PrimeSelenium.guardAjax(page.buttonUpdate).click();
+        page.buttonUpdate.click();
 
         // Assert - filter must not be lost after update
         rows = treeTable.getRows();
@@ -278,7 +278,7 @@ class TreeTable001Test extends AbstractTreeTableTest {
         treeTable.sort("Name");
 
         // Act
-        PrimeSelenium.guardAjax(treeTable.getRow(0).getCell(1).getWebElement()).click();
+        treeTable.getRow(0).select();
         page.buttonShowSelectedNode.click();
 
         // Assert
@@ -295,7 +295,7 @@ class TreeTable001Test extends AbstractTreeTableTest {
         treeTable.sort("Name");
 
         // Act
-        PrimeSelenium.guardAjax(treeTable.getRow(0).getCell(1).getWebElement()).click();
+        treeTable.getRow(0).select();
 
         // Assert
         assertMessage(page.messages, 0, "select-event", "Applications");
@@ -311,7 +311,7 @@ class TreeTable001Test extends AbstractTreeTableTest {
         treeTable.sort("Name");
 
         // Act
-        PrimeSelenium.guardAjax(treeTable.getRow(0).getCell(1).getWebElement()).click(); //select
+        treeTable.getRow(0).select(); //select
         treeTable.getRow(0).toggleSelection(); //unselect
 
         // Assert

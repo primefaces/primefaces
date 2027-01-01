@@ -24,7 +24,6 @@
 package org.primefaces.integrationtests.tree;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.Tree;
 
@@ -51,7 +50,7 @@ class Tree008Test extends AbstractTreeTest {
         assertEquals("after=[]", page.after.getText());
 
         // Act
-        PrimeSelenium.guardAjax(page.buttonUpdate).click();
+        page.buttonUpdate.click();
 
         // Assert
         assertEquals("after=[]", page.after.getText());

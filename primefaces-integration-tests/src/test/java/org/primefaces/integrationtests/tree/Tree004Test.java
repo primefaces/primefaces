@@ -24,7 +24,6 @@
 package org.primefaces.integrationtests.tree;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.SelectOneRadio;
@@ -62,28 +61,28 @@ class Tree004Test extends AbstractTreeTest {
         first.select();
 
         // Assert
-        PrimeSelenium.guardAjax(page.buttonShowSelectedNodes).click();
+        page.buttonShowSelectedNodes.click();
         assertMessage(page.messages, 0, "Selected nodes", "Documents");
 
         // Act Pt. 2
         children.get(2).toggleSelection();
 
         // Assert Pt. 2
-        PrimeSelenium.guardAjax(page.buttonShowSelectedNodes).click();
+        page.buttonShowSelectedNodes.click();
         assertMessage(page.messages, 0, "Selected nodes", "Documents,Movies");
 
         // Act Pt. 3
         first.toggleSelection();
 
         // Assert Pt. 3
-        PrimeSelenium.guardAjax(page.buttonShowSelectedNodes).click();
+        page.buttonShowSelectedNodes.click();
         assertMessage(page.messages, 0, "Selected nodes", "Movies");
 
         // Act Pt. 4
         children.get(2).toggleSelection();
 
         // Assert Pt. 4
-        PrimeSelenium.guardAjax(page.buttonShowSelectedNodes).click();
+        page.buttonShowSelectedNodes.click();
         assertMessage(page.messages, 0, "No node selected!", "");
 
         assertConfiguration(tree.getClientConfiguration());
@@ -109,14 +108,14 @@ class Tree004Test extends AbstractTreeTest {
         first.select();
 
         // Assert
-        PrimeSelenium.guardAjax(page.buttonShowSelectedNodes).click();
+        page.buttonShowSelectedNodes.click();
         assertMessage(page.messages, 0, "Selected nodes", "Documents");
 
         // Act Pt. 2
         children.get(2).select();
 
         // Assert Pt. 2
-        PrimeSelenium.guardAjax(page.buttonShowSelectedNodes).click();
+        page.buttonShowSelectedNodes.click();
         assertMessage(page.messages, 0, "Selected nodes", "Movies");
 
         assertConfiguration(tree.getClientConfiguration());

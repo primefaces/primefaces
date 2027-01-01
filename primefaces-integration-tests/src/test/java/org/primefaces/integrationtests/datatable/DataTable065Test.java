@@ -54,7 +54,7 @@ class DataTable065Test extends AbstractDataTableTest {
     void multiSortWithHeaderRow(Page page) {
         // Act
         page.dataTable.sort("Name");
-        PrimeSelenium.guardAjax(page.refresh).click();
+        page.refresh.click();
 
         // Assert - the client gets no sort order entry for the headerRow, which has no column header
         assertEquals(List.of("form:datatable:name"), getSortMetaOrder());
@@ -69,7 +69,7 @@ class DataTable065Test extends AbstractDataTableTest {
     void multiSortByHeaderRowFieldColumn(Page page) {
         // Act
         page.dataTable.sort("First appeared");
-        PrimeSelenium.guardAjax(page.refresh).click();
+        page.refresh.click();
 
         // Assert - the column is not dropped for sharing its field with the headerRow
         assertEquals(List.of("form:datatable:firstAppeared"), getSortMetaOrder());

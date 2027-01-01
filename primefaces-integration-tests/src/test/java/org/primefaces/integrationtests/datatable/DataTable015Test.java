@@ -82,7 +82,7 @@ class DataTable015Test extends AbstractDataTableTest {
     void multiViewStatePage(Page page, OtherPage otherPage) {
         // Arrange
         PrimeSelenium.goTo(page);
-        PrimeSelenium.guardAjax(page.buttonClearTableState).click();
+        page.buttonClearTableState.click();
         DataTable dataTable = page.dataTable;
         assertNotNull(dataTable);
         PrimeSelenium.waitGui().until(PrimeExpectedConditions.visibleAndAnimationComplete(dataTable));

@@ -260,7 +260,7 @@ class DataTable061Test extends AbstractPrimePageTest {
         dataTable.filterMatchMode("Salary", "lt");
 
         // Act
-        PrimeSelenium.executeScript(true, "PF('wgtTable').clearFilters();");
+        dataTable.clearFilters();
 
         // Assert
         HeaderCell salary = cell(dataTable, "Salary");

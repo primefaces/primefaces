@@ -24,7 +24,6 @@
 package org.primefaces.integrationtests.datatable;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.DataTable;
 
@@ -54,7 +53,7 @@ class DataTable058Test extends AbstractDataTableTest {
         assertEquals("afterCols=[]", page.afterCols.getText());
 
         // Act
-        PrimeSelenium.guardAjax(page.buttonUpdate).click();
+        page.buttonUpdate.click();
 
         // Assert
         assertEquals("afterCols=[]", page.afterCols.getText());
@@ -73,7 +72,7 @@ class DataTable058Test extends AbstractDataTableTest {
         assertEquals("afterSub=[]", page.afterSub.getText());
 
         // Act
-        PrimeSelenium.guardAjax(page.buttonUpdate).click();
+        page.buttonUpdate.click();
 
         // Assert
         assertEquals("afterSub=[]", page.afterSub.getText());

@@ -25,7 +25,6 @@ package org.primefaces.integrationtests.timeline;
 
 import org.primefaces.selenium.AbstractPrimePage;
 import org.primefaces.selenium.AbstractPrimePageTest;
-import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.Timeline;
 
@@ -56,7 +55,7 @@ class Timeline004Test extends AbstractPrimePageTest {
         assertEquals("afterGroup=[]", page.afterGroup.getText());
 
         // Act
-        PrimeSelenium.guardAjax(page.buttonUpdate).click();
+        page.buttonUpdate.click();
 
         // Assert
         assertEquals("afterEvent=[]", page.afterEvent.getText());

@@ -28,6 +28,7 @@ import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.Messages;
 import org.primefaces.selenium.component.SelectBooleanCheckbox;
 import org.primefaces.selenium.component.SelectManyCheckbox;
+import org.primefaces.selenium.component.SelectOneListbox;
 import org.primefaces.selenium.component.SelectOneRadio;
 import org.primefaces.selenium.component.Spinner;
 import org.primefaces.selenium.component.ToggleSwitch;
@@ -38,8 +39,6 @@ import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
 public class Csv002Test extends AbstractCsvTest {
@@ -132,14 +131,14 @@ public class Csv002Test extends AbstractCsvTest {
         Assertions.assertEquals("", page.msgSelectOneListbox.getText());
 
         // Act
-        page.selectOneListbox.findElement(By.cssSelector("ul li.p-selectlistbox-item[aria-label=\" \"]")).click();
+        page.selectOneListbox.select("");
 
         // Assert
         Assertions.assertEquals("Select UI-library: Validation Error: Value is required.",
                 page.msgSelectOneListbox.getText());
 
         // Act
-        page.selectOneListbox.findElement(By.cssSelector("ul li.p-selectlistbox-item[aria-label=\"Faces\"]")).click();
+        page.selectOneListbox.select("Faces");
 
         // Assert
         Assertions.assertEquals("", page.msgSelectOneListbox.getText());
@@ -202,7 +201,7 @@ public class Csv002Test extends AbstractCsvTest {
         Messages msgSpinner;
 
         @FindBy(id = "form:selectOneListbox")
-        WebElement selectOneListbox; // TODO: provide PrimeFaces Selenium abstraction for SelectOneListbox
+        SelectOneListbox selectOneListbox;
 
         @FindBy(id = "form:msgSelectOneListbox")
         Messages msgSelectOneListbox;

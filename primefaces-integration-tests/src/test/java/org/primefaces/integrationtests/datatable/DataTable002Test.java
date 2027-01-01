@@ -235,7 +235,7 @@ class DataTable002Test extends AbstractDataTableTest {
         assertNotNull(dataTable);
 
         // Act
-        PrimeSelenium.guardAjax(dataTable.getCell(3, 0).getWebElement()).click();
+        dataTable.getRow(3).select();
 
         // Assert
         assertEquals(1, getMessages().getAllMessages().size());
@@ -260,7 +260,7 @@ class DataTable002Test extends AbstractDataTableTest {
         dataTable.filter("First Appeared", "1998");
 
         // Act
-        PrimeSelenium.guardAjax(dataTable.getCell(3, 0).getWebElement()).click();
+        dataTable.getRow(3).select();
 
         // Assert
         assertEquals(1, getMessages().getAllMessages().size());
@@ -285,7 +285,7 @@ class DataTable002Test extends AbstractDataTableTest {
         dataTable.filter("First Appeared", "1998");
 
         // Act
-        PrimeSelenium.guardAjax(dataTable.getCell(3, 0).getWebElement()).click();
+        dataTable.getRow(3).select();
         getButtonSubmit().click();
 
         // Assert
@@ -322,7 +322,7 @@ class DataTable002Test extends AbstractDataTableTest {
         assertEquals(10, getDataTable().getRows().size());
 
         // Act & Assert - select first row on page 7
-        PrimeSelenium.guardAjax(getDataTable().getCell(0, 0).getWebElement()).click();
+        getDataTable().getRow(0).select();
         assertEquals(1, getMessages().getAllMessages().size());
         assertEquals("ProgrammingLanguage Selected", getMessages().getMessage(0).getSummary());
         String row0ProgLang = getDataTable().getRow(0).getCell(0).getText() + " - " + getDataTable().getCell(0, 1).getText();

@@ -54,7 +54,7 @@ class DataTable041CustomIconTest extends AbstractPrimePageTest {
         WebElement toggler = page.dataTable.getRow(0).getToggler();
         assertTrue(PrimeSelenium.hasCssClass(toggler, "p-datatable-row-toggle-icon"));
         assertEquals("false", toggler.getDomAttribute("aria-expanded"));
-        assertEquals(token(toggler, "--p-icon-plus"), token(toggler, "--_icon"));
+        assertEquals(PrimeSelenium.getCssVariable(toggler, "--p-icon-plus"), PrimeSelenium.getCssVariable(toggler, "--_icon"));
 
         // Act
         page.dataTable.getRow(0).toggle();
@@ -62,11 +62,7 @@ class DataTable041CustomIconTest extends AbstractPrimePageTest {
         // Assert
         toggler = page.dataTable.getRow(0).getToggler();
         assertEquals("true", toggler.getDomAttribute("aria-expanded"));
-        assertEquals(token(toggler, "--p-icon-minus"), token(toggler, "--_icon"));
-    }
-
-    private static String token(WebElement element, String name) {
-        return PrimeSelenium.executeScript("return getComputedStyle(arguments[0]).getPropertyValue(arguments[1]).trim();", element, name);
+        assertEquals(PrimeSelenium.getCssVariable(toggler, "--p-icon-minus"), PrimeSelenium.getCssVariable(toggler, "--_icon"));
     }
 
     public static class Page extends AbstractPrimePage {

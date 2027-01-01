@@ -24,7 +24,6 @@
 package org.primefaces.integrationtests.datatable;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.CommandButton;
 import org.primefaces.selenium.component.DataTable;
 import org.primefaces.selenium.component.model.data.Paginator;
@@ -184,7 +183,7 @@ class DataTable018Test extends AbstractDataTableTest {
 
         // Act
         dataTable.filter("Name", "Java");
-        PrimeSelenium.guardAjax(page.buttonResetTable).click();
+        page.buttonResetTable.click();
 
         // Assert
         selectRowsPerPage = dataTable.getPaginator().getRowsPerPageDropdown();

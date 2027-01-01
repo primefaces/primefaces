@@ -117,7 +117,7 @@ class Tree001Test extends AbstractTreeTest {
         assertTrue(firstOfFirst.getWebElement().isDisplayed());
 
         // Act
-        PrimeSelenium.guardAjax(page.buttonUpdate).click();
+        page.buttonUpdate.click();
 
         // Assert
         children = tree.getChildren();

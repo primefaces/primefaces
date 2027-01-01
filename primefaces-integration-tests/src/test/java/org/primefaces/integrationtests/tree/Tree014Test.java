@@ -68,7 +68,7 @@ class Tree014Test extends AbstractTreeTest {
         // Act: expand
         page.tree.getNode("da").toggle();
         page.staticTree.getNode("sa").toggle();
-        PrimeSelenium.guardAjax(page.treeTable.findElement(By.cssSelector("[data-nodepath='ta'] .p-treetable-toggler"))).click();
+        page.treeTable.getRow("ta").toggle();
 
         // Assert: each child is loaded once, and selected as its parent is
         assertTrue(page.tree.getNode("da_daa").isSelected());

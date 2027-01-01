@@ -25,6 +25,7 @@ package org.primefaces.integrationtests.dialog;
 
 import org.primefaces.selenium.AbstractPrimePage;
 import org.primefaces.selenium.AbstractPrimePageTest;
+import org.primefaces.selenium.PrimeExpectedConditions;
 import org.primefaces.selenium.PrimeSelenium;
 
 import org.junit.jupiter.api.DisplayName;
@@ -183,7 +184,7 @@ class Dialog011Test extends AbstractPrimePageTest {
      * Asserts the received events, after all AJAX requests are done: an additional event would be part of the log.
      */
     private void assertLog(String expected) {
-        PrimeSelenium.waitGui().until(d -> Boolean.TRUE.equals(PrimeSelenium.executeScript("return PrimeFaces.ajax.Queue.isEmpty();")));
+        PrimeSelenium.waitGui().until(PrimeExpectedConditions.ajaxQueueEmpty());
         assertEquals(expected, getWebDriver().findElement(By.id("form:log")).getText());
         assertNoJavascriptErrors();
     }

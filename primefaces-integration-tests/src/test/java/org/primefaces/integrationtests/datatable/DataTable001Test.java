@@ -274,7 +274,7 @@ class DataTable001Test extends AbstractDataTableTest {
 
         // Act
         dataTable.filter("Name", "Java");
-        PrimeSelenium.guardAjax(getButtonResetTable()).click();
+        getButtonResetTable().click();
 
         // Assert
         selectRowsPerPage = getDataTable().getPaginator().getRowsPerPageDropdown();
