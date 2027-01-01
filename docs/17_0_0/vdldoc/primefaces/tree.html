@@ -257,121 +257,127 @@
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">When enabled, the selected multiple nodes can be dragged from a tree to another tree.Default is false.</td>
                         </tr>
-                        <tr id="nodeVar" class="altColor">
+                        <tr id="nodeKey" class="altColor">
+                            <td class="colFirst"><a href="#nodeKey"><code>nodeKey</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
+                                <br>
+                                (<i>must evaluate to </i><code>java.lang.String</code>)
+                    </td><td class="colLast">Key of a node, which is unique among its siblings and doesn't change when the model is loaded again. Evaluated for each node with var and nodeVar. Alternatively, the key can be set in the model with TreeNode#setNodeKey. Without keys, nodes are identified by their position in the tree.</td>
+                        </tr>
+                        <tr id="nodeVar" class="rowColor">
                             <td class="colFirst"><a href="#nodeVar"><code>nodeVar</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Name of the request-scoped variable that'll be used to refer current treenode using EL.</td>
                         </tr>
-                        <tr id="onDrop" class="rowColor">
+                        <tr id="onDrop" class="altColor">
                             <td class="colFirst"><a href="#onDrop"><code>onDrop</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>jakarta.el.MethodExpression</code>)
                     </td><td class="colLast">Method returning whether the dragged node(s) can be dropped on the dropped node.</td>
                         </tr>
-                        <tr id="onNodeClick" class="altColor">
+                        <tr id="onNodeClick" class="rowColor">
                             <td class="colFirst"><a href="#onNodeClick"><code>onNodeClick</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Javascript event to process when a tree node is clicked.</td>
                         </tr>
-                        <tr id="orientation" class="rowColor">
+                        <tr id="orientation" class="altColor">
                             <td class="colFirst"><a href="#orientation"><code>orientation</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Defines the orientation of the tree, valid values are "vertical" and "horizontal".Default is vertical.</td>
                         </tr>
-                        <tr id="propagateSelectionDown" class="altColor">
+                        <tr id="propagateSelectionDown" class="rowColor">
                             <td class="colFirst"><a href="#propagateSelectionDown"><code>propagateSelectionDown</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Defines downwards selection propagation for checkbox mode.Default is true.</td>
                         </tr>
-                        <tr id="propagateSelectionUp" class="rowColor">
+                        <tr id="propagateSelectionUp" class="altColor">
                             <td class="colFirst"><a href="#propagateSelectionUp"><code>propagateSelectionUp</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Defines upwards selection propagation for checkbox mode.Default is true.</td>
                         </tr>
-                        <tr id="ref" class="altColor">
+                        <tr id="ref" class="rowColor">
                             <td class="colFirst"><a href="#ref"><code>ref</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Name of the client side component, e.g. to access it via PF('name').Default is generated ('pf_' + componentClientId).</td>
                         </tr>
-                        <tr id="rendered" class="rowColor">
+                        <tr id="rendered" class="altColor">
                             <td class="colFirst"><a href="#rendered"><code>rendered</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Boolean value to specify the rendering of the component, when set to false component will not be rendered.Default is true.</td>
                         </tr>
-                        <tr id="required" class="altColor">
+                        <tr id="required" class="rowColor">
                             <td class="colFirst"><a href="#required"><code>required</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Marks component as required.Default is false.</td>
                         </tr>
-                        <tr id="requiredMessage" class="rowColor">
+                        <tr id="requiredMessage" class="altColor">
                             <td class="colFirst"><a href="#requiredMessage"><code>requiredMessage</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast"><i>No Description</i></td>
                         </tr>
-                        <tr id="selection" class="altColor">
+                        <tr id="selection" class="rowColor">
                             <td class="colFirst"><a href="#selection"><code>selection</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Object</code>)
                     </td><td class="colLast">TreeNode array to reference the selections.</td>
                         </tr>
-                        <tr id="selectionMode" class="rowColor">
+                        <tr id="selectionMode" class="altColor">
                             <td class="colFirst"><a href="#selectionMode"><code>selectionMode</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Defines the selectionMode, valid values are "single", "multiple" and "checkbox".</td>
                         </tr>
-                        <tr id="showUnselectableCheckbox" class="altColor">
+                        <tr id="showUnselectableCheckbox" class="rowColor">
                             <td class="colFirst"><a href="#showUnselectableCheckbox"><code>showUnselectableCheckbox</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Defines if in checkbox selection mode, a readonly checkbox should be displayed for an unselectable node.Default is false.</td>
                         </tr>
-                        <tr id="skipChildren" class="rowColor">
+                        <tr id="skipChildren" class="altColor">
                             <td class="colFirst"><a href="#skipChildren"><code>skipChildren</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Boolean</code>)
                     </td><td class="colLast">Ignores processing of children during lifecycle, improves performance if table only has output components.Default is false.</td>
                         </tr>
-                        <tr id="style" class="altColor">
+                        <tr id="style" class="rowColor">
                             <td class="colFirst"><a href="#style"><code>style</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Inline style of the component.</td>
                         </tr>
-                        <tr id="styleClass" class="rowColor">
+                        <tr id="styleClass" class="altColor">
                             <td class="colFirst"><a href="#styleClass"><code>styleClass</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Style class of the component.</td>
                         </tr>
-                        <tr id="tabindex" class="altColor">
+                        <tr id="tabindex" class="rowColor">
                             <td class="colFirst"><a href="#tabindex"><code>tabindex</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.Integer</code>)
                     </td><td class="colLast">Position of the element in the tabbing order.Default is 0.</td>
                         </tr>
-                        <tr id="value" class="rowColor">
+                        <tr id="value" class="altColor">
                             <td class="colFirst"><a href="#value"><code>value</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>org.primefaces.model.TreeNode</code>)
                     </td><td class="colLast">Value of the component.</td>
                         </tr>
-                        <tr id="var" class="altColor">
+                        <tr id="var" class="rowColor">
                             <td class="colFirst"><a href="#var"><code>var</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
                     </td><td class="colLast">Name of the request-scoped variable that'll be used to refer each treenode data during rendering.</td>
                         </tr>
-                        <tr id="widgetVar" class="rowColor">
+                        <tr id="widgetVar" class="altColor">
                             <td class="colFirst"><a href="#widgetVar"><code>widgetVar</code></a></td><td class="colOne"><code>false</code></td><td class="colOne"><code>jakarta.el.ValueExpression</code>
                                 <br>
                                 (<i>must evaluate to </i><code>java.lang.String</code>)
