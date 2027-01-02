@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+    <f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+        <h:head/>
+
+        <h:body>
+            <div id="container" style="width: 900px">
+                <h:form id="form">
+                    <p:treeTable id="treeTable" value="#{treeTable001.root}" var="document">
+                        <p:columnGroup type="header">
+                            <p:row>
+                                <p:column colspan="2" headerText="Document"/>
+                                <p:column rowspan="2" headerText="Type"/>
+                                <p:column rowspan="2" headerText="Hidden" visible="false"/>
+                            </p:row>
+                            <p:row>
+                                <p:column headerText="Name"/>
+                                <p:column headerText="Size" width="120"/>
+                            </p:row>
+                        </p:columnGroup>
+
+                        <p:column>
+                            <h:outputText value="#{document.name}"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputText value="#{document.size}"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputText value="#{document.type}"/>
+                        </p:column>
+                        <p:column visible="false">
+                            <h:outputText value="#{document.name}"/>
+                        </p:column>
+                    </p:treeTable>
+                </h:form>
+            </div>
+        </h:body>
+    </f:view>
+</html>

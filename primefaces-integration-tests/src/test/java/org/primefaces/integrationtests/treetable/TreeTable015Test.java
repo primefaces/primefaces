@@ -24,9 +24,8 @@
 package org.primefaces.integrationtests.treetable;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
-
-import java.util.List;
+import org.primefaces.selenium.component.CommandButton;
+import org.primefaces.selenium.component.TreeTable;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
@@ -38,26 +37,70 @@ import org.openqa.selenium.support.FindBy;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class TreeTable015Test extends AbstractPrimePageTest {
+class TreeTable015Test extends AbstractTreeTableTest {
 
     @Test
     @Order(1)
-    @DisplayName("TreeTable: GitHub #14132 column width is honored with a header columnGroup")
-    void columnWidthWithColumnGroup(Page page) {
-        // the hidden column must not get a col, it would shift the widths onto the wrong columns
-        List<WebElement> cols = page.treeTable.findElements(By.cssSelector("table > colgroup > col"));
-        assertEquals(3, cols.size());
+    @DisplayName("TreeTable: nodeKey: the selection is kept after the model was loaded again")
+    void keepSelection(Page page) {
+        // Arrange
+        page.treeTable.getRow("20_21").toggleCheckbox();
+        page.submit.click();
+        assertEquals("B1", page.selection.getText());
 
-        List<WebElement> leafHeaders = page.treeTable.findElements(By.cssSelector("thead > tr:nth-child(2) > th"));
-        int sizeWidth = leafHeaders.get(1).getSize().getWidth();
-        assertTrue(sizeWidth >= 110 && sizeWidth <= 130, "Size column must be about 120px wide, but is " + sizeWidth);
+        // Act
+        page.insert.click();
 
+        // Assert
+        assertEquals("B1", page.selection.getText());
+        assertTrue(page.treeTable.hasRow("30"));
+        assertTrue(page.treeTable.hasRow("20_23"));
+
+        // Act
+        page.treeTable.sort("Name");
+
+        // Assert
+        page.submit.click();
+        assertEquals("B1", page.selection.getText());
+        assertNoJavascriptErrors();
+    }
+
+    @Test
+    @Order(2)
+    @DisplayName("TreeTable: nodeKey: inputs are written to the right nodes after the model was changed in the meantime")
+    void editAfterChange(Page page) {
+        // Arrange
+        page.insertOnly.click();
+        WebElement input = page.treeTable.findElement(By.id("form:treeTable:20_21:name"));
+        input.clear();
+        input.sendKeys("changed");
+
+        // Act
+        page.submit.click();
+
+        // Assert
+        assertEquals("A,B,B2,B3,C,changed", page.names.getText());
         assertNoJavascriptErrors();
     }
 
     public static class Page extends AbstractPrimePage {
         @FindBy(id = "form:treeTable")
-        WebElement treeTable;
+        TreeTable treeTable;
+
+        @FindBy(id = "form:selection")
+        WebElement selection;
+
+        @FindBy(id = "form:names")
+        WebElement names;
+
+        @FindBy(id = "form:submit")
+        CommandButton submit;
+
+        @FindBy(id = "form:insert")
+        CommandButton insert;
+
+        @FindBy(id = "form:insertOnly")
+        CommandButton insertOnly;
 
         @Override
         public String getLocation() {
