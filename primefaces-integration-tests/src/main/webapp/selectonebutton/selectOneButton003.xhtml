@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+    <h:head>
+
+    </h:head>
+
+    <h:body>
+
+        <h:form id="form">
+            <p:selectOneButton id="selectonebutton" label="Drivers" value="#{selectOneButton003.value}">
+                <f:selectItems value="#{selectOneButton003.drivers}" var="driver" itemLabel="#{driver.name}" itemValue="#{driver.id}"/>
+                <p:ajax process="@this"/>
+            </p:selectOneButton>
+
+            <p:selectOneButton id="notunselectable" label="Drivers, not unselectable" value="#{selectOneButton003.value}" unselectable="false">
+                <f:selectItems value="#{selectOneButton003.drivers}" var="driver" itemLabel="#{driver.name}" itemValue="#{driver.id}"/>
+            </p:selectOneButton>
+        </h:form>
+
+    </h:body>
+</f:view>
+
+</html>

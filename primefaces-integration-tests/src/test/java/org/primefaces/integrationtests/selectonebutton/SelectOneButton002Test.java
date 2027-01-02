@@ -77,8 +77,7 @@ class SelectOneButton002Test extends AbstractPrimePageTest {
     @DisplayName("SelectOneButton: layout separated selects and submits, layout and selection survive the update")
     void select(Page page) {
         // Act
-        // the wrapper's select() needs an already selected option
-        page.separated.getOptions().get(1).click();
+        page.separated.select("Option 2");
         page.submit.click();
 
         // Assert
