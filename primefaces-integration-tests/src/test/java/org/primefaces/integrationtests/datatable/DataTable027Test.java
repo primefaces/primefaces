@@ -24,8 +24,12 @@
 package org.primefaces.integrationtests.datatable;
 
 import org.primefaces.selenium.AbstractPrimePage;
+import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.DataTable;
 import org.primefaces.selenium.component.OutputLabel;
+import org.primefaces.selenium.component.model.datatable.Row;
+
+import java.util.List;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Order;
@@ -36,6 +40,7 @@ import org.openqa.selenium.support.FindBy;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @Tag("DataTable-scrolling")
 @Tag("DataTable-lazy")
@@ -57,6 +62,28 @@ class DataTable027Test extends AbstractDataTableTest {
                 dataTable.findElement(
                     By.cssSelector(".p-datatable-scrollable-body > .p-datatable-virtualscroll-wrapper > .p-datatable-virtualscroll-table")),
                 "Datatable virtual scrolling CSS has changed!");
+        assertNoJavascriptErrors();
+    }
+
+    @Test
+    @Order(2)
+    @DisplayName("DataTable: virtual scrolling loads the row that is scrolled to")
+    void scrollToRow(Page page) {
+        // Arrange
+        DataTable dataTable = page.dataTable;
+
+        // Act
+        Row row = dataTable.scrollToRow(50);
+
+        // Assert
+        assertEquals(List.of("51", "Language 51", "1991"), row.getCellTexts());
+        assertTrue(PrimeSelenium.isVisibleInViewport(row.getWebElement()));
+
+        // Act - back to a row that is not loaded anymore
+        row = dataTable.scrollToRow(0);
+
+        // Assert
+        assertEquals(List.of("1", "Language 1", "1991"), row.getCellTexts());
         assertNoJavascriptErrors();
     }
 
