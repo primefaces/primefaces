@@ -32,16 +32,22 @@ body.p-overflow-hidden {
 @media only all {
     th.p-column-p-6,
     td.p-column-p-6,
+    col.p-column-p-6,
     th.p-column-p-5,
     td.p-column-p-5,
+    col.p-column-p-5,
     th.p-column-p-4,
     td.p-column-p-4,
+    col.p-column-p-4,
     th.p-column-p-3,
     td.p-column-p-3,
+    col.p-column-p-3,
     th.p-column-p-2,
     td.p-column-p-2,
+    col.p-column-p-2,
     th.p-column-p-1,
-    td.p-column-p-1 {
+    td.p-column-p-1,
+    col.p-column-p-1 {
         display: none;
     }
 }
@@ -51,12 +57,18 @@ body.p-overflow-hidden {
     td.p-column-p-1 {
         display: table-cell;
     }
+    col.p-column-p-1 {
+        display: table-column;
+    }
 }
 
 @media screen and (min-width: 30em) {
     th.p-column-p-2,
     td.p-column-p-2 {
         display: table-cell;
+    }
+    col.p-column-p-2 {
+        display: table-column;
     }
 }
 
@@ -65,12 +77,18 @@ body.p-overflow-hidden {
     td.p-column-p-3 {
         display: table-cell;
     }
+    col.p-column-p-3 {
+        display: table-column;
+    }
 }
 
 @media screen and (min-width: 50em) {
     th.p-column-p-4,
     td.p-column-p-4 {
         display: table-cell;
+    }
+    col.p-column-p-4 {
+        display: table-column;
     }
 }
 
@@ -79,12 +97,18 @@ body.p-overflow-hidden {
     td.p-column-p-5 {
         display: table-cell;
     }
+    col.p-column-p-5 {
+        display: table-column;
+    }
 }
 
 @media screen and (min-width: 70em) {
     th.p-column-p-6,
     td.p-column-p-6 {
         display: table-cell;
+    }
+    col.p-column-p-6 {
+        display: table-column;
     }
 }
 

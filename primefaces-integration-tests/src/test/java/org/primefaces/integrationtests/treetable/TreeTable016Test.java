@@ -24,7 +24,7 @@
 package org.primefaces.integrationtests.treetable;
 
 import org.primefaces.selenium.AbstractPrimePage;
-import org.primefaces.selenium.AbstractPrimePageTest;
+import org.primefaces.selenium.junit.AbstractPrimePageTest;
 
 import java.util.List;
 
@@ -44,9 +44,14 @@ class TreeTable016Test extends AbstractPrimePageTest {
     @Order(1)
     @DisplayName("TreeTable: GitHub #14132 column width is honored with a header columnGroup")
     void columnWidthWithColumnGroup(Page page) {
-        // the hidden column must not get a col, it would shift the widths onto the wrong columns
+        // the hidden column keeps a p-hidden col, so the widths stay on their own columns when it is shown
         List<WebElement> cols = page.treeTable.findElements(By.cssSelector("table > colgroup > col"));
-        assertEquals(3, cols.size());
+        assertEquals(4, cols.size());
+        assertTrue(cols.get(3).getAttribute("class").contains("p-hidden"));
+
+        // the sticky header table gets a copy of the colgroup, so it lines up with the body
+        List<WebElement> stickyCols = page.treeTable.findElements(By.cssSelector(".p-treetable-sticky table > colgroup > col"));
+        assertEquals(4, stickyCols.size());
 
         List<WebElement> leafHeaders = page.treeTable.findElements(By.cssSelector("thead > tr:nth-child(2) > th"));
         int sizeWidth = leafHeaders.get(1).getSize().getWidth();

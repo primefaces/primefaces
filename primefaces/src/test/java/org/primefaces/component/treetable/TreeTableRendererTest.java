@@ -134,7 +134,7 @@ class TreeTableRendererTest {
     }
 
     @Test
-    void encodeMarkupWithColumnGroupSkipsHiddenColumnsInColgroup() throws Exception {
+    void encodeMarkupWithColumnGroupKeepsHiddenColumnCol() throws Exception {
         CollectingResponseWriter writer = new CollectingResponseWriter();
         FacesContext context = new FacesContextMock(writer);
 
@@ -144,8 +144,116 @@ class TreeTableRendererTest {
 
         new TreeTableRenderer().encodeMarkup(context, treeTable);
 
+        // the invisible Size column keeps a p-hidden col with its width for the ColumnToggler, while the
+        // first-row Type column gets an empty col so its th keeps deciding (no body width fallback either)
         String markup = writer.toString();
-        assertTrue(markup.contains("<colgroup<col</col><col style=\"width:90px\"</col></colgroup>"), markup);
+        assertTrue(markup.contains("<colgroup<col</col><col class=\"p-hidden\" style=\"width:120px\"</col><col</col></colgroup>"), markup);
+    }
+
+    @Test
+    void encodeMarkupWithColumnGroupFirstRowWidthStaysOnHeaderCell() throws Exception {
+        CollectingResponseWriter writer = new CollectingResponseWriter();
+        FacesContext context = new FacesContextMock(writer);
+
+        TreeTable treeTable = groupedTreeTable();
+        ColumnGroup group = (ColumnGroup) treeTable.getChildren().get(0);
+        Row firstRow = (Row) group.getChildren().get(0);
+        ((Column) firstRow.getChildren().get(1)).setWidth("100");
+        ((Column) treeTable.getChildren().get(3)).setWidth("100");
+
+        new TreeTableRenderer().encodeMarkup(context, treeTable);
+
+        String markup = writer.toString();
+        assertTrue(markup.contains("<colgroup<col</col><col style=\"width:120px\"</col><col</col></colgroup>"), markup);
+        assertFalse(markup.contains("<col style=\"width:100px\""), markup);
+    }
+
+    @Test
+    void encodeMarkupWithColumnGroupNonRenderedColumnDoesNotShiftWidths() throws Exception {
+        CollectingResponseWriter writer = new CollectingResponseWriter();
+        FacesContext context = new FacesContextMock(writer);
+
+        TreeTable treeTable = treeTable();
+        ColumnGroup group = new ColumnGroup();
+        group.setType("header");
+        Row firstRow = new Row();
+        Column grouped = column("Group");
+        grouped.setColspan(2);
+        firstRow.getChildren().add(grouped);
+        Row secondRow = new Row();
+        Column name = column("Name");
+        name.setWidth("100");
+        secondRow.getChildren().add(name);
+        Column hidden = column("Hidden");
+        hidden.setWidth("999");
+        hidden.setRendered(false);
+        secondRow.getChildren().add(hidden);
+        Column size = column("Size");
+        size.setWidth("200");
+        secondRow.getChildren().add(size);
+        group.getChildren().add(firstRow);
+        group.getChildren().add(secondRow);
+        treeTable.getChildren().add(group);
+        treeTable.getChildren().add(column("Name"));
+        Column bodyHidden = column("Hidden");
+        bodyHidden.setRendered(false);
+        treeTable.getChildren().add(bodyHidden);
+        treeTable.getChildren().add(column("Size"));
+
+        new TreeTableRenderer().encodeMarkup(context, treeTable);
+
+        String markup = writer.toString();
+        assertTrue(markup.contains("<colgroup<col style=\"width:100px\"</col><col style=\"width:200px\"</col></colgroup>"), markup);
+    }
+
+    @Test
+    void encodeMarkupWithColumnGroupBodyColspanGetsColPerSlot() throws Exception {
+        CollectingResponseWriter writer = new CollectingResponseWriter();
+        FacesContext context = new FacesContextMock(writer);
+
+        TreeTable treeTable = treeTable();
+        ColumnGroup group = new ColumnGroup();
+        group.setType("header");
+        Row firstRow = new Row();
+        for (int i = 0; i < 2; i++) {
+            Column grouped = column("Group" + i);
+            grouped.setColspan(2);
+            firstRow.getChildren().add(grouped);
+        }
+        Row secondRow = new Row();
+        for (String width : new String[] {"100", "200", "150", "80"}) {
+            Column leaf = column("Leaf" + width);
+            leaf.setWidth(width);
+            secondRow.getChildren().add(leaf);
+        }
+        group.getChildren().add(firstRow);
+        group.getChildren().add(secondRow);
+        treeTable.getChildren().add(group);
+        Column merged = column("Merged");
+        merged.setColspan(2);
+        treeTable.getChildren().add(merged);
+        treeTable.getChildren().add(column("Third"));
+        treeTable.getChildren().add(column("Fourth"));
+
+        new TreeTableRenderer().encodeMarkup(context, treeTable);
+
+        String markup = writer.toString();
+        assertTrue(markup.contains("<colgroup<col style=\"width:100px\"</col><col style=\"width:200px\"</col>"
+                + "<col style=\"width:150px\"</col><col style=\"width:80px\"</col></colgroup>"), markup);
+    }
+
+    @Test
+    void encodeMarkupWithColumnGroupResponsivePriorityClassOnCol() throws Exception {
+        CollectingResponseWriter writer = new CollectingResponseWriter();
+        FacesContext context = new FacesContextMock(writer);
+
+        TreeTable treeTable = groupedTreeTable();
+        ((Column) treeTable.getChildren().get(2)).setResponsivePriority(3);
+
+        new TreeTableRenderer().encodeMarkup(context, treeTable);
+
+        String markup = writer.toString();
+        assertTrue(markup.contains("<col class=\"p-column-p-3\" style=\"width:120px\""), markup);
     }
 
     @Test

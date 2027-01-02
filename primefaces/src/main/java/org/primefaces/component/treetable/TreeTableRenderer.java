@@ -355,9 +355,11 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
 
     /*
      * With a header columnGroup the first header row decides the column widths under table-layout: fixed,
-     * so a width set on a leaf column is ignored, see #14132. Repeating the widths in a colgroup makes the
-     * browser honor them again. Only the width attribute is honored, the same one encodeColumnHeader uses.
-     * Columns which are not rendered or not visible get no col, as they drop out of the table grid.
+     * so a width set on a leaf column below it is ignored, see #14132. Repeating those widths in a colgroup
+     * makes the browser honor them again. Only the width attribute is honored, the same one encodeColumnHeader
+     * uses. A column whose header cell is in the first row gets an empty col, as its th already decides the
+     * width (including style, padding and resizableColumns). Non-rendered columns drop out of the grid, while
+     * invisible columns keep a p-hidden col so the ColumnToggler can show them with their width.
      * Scrollable tables are not covered, their header and body are separate tables.
      */
     private void encodeColgroup(FacesContext context, TreeTable component) throws IOException {
@@ -366,18 +368,35 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
             return;
         }
 
-        List<UIColumn> columns = component.getColumns();
-        List<String> headerWidths = collectColumnGroupWidths(group, columns.size());
-        List<String> widths = new ArrayList<>(columns.size());
-        for (int i = 0; i < columns.size(); i++) {
-            UIColumn column = columns.get(i);
+        List<UIColumn> columns = new ArrayList<>();
+        int slotCount = 0;
+        for (UIColumn column : component.getColumns()) {
             if (column instanceof DynamicColumn dynamicColumn) {
                 dynamicColumn.applyModel();
             }
-            if (!column.isRendered() || !isColumnVisible(component, column)) {
-                continue;
+            if (column.isRendered()) {
+                columns.add(column);
+                slotCount += Math.max(1, column.getColspan());
             }
-            widths.add(headerWidths.get(i) != null ? headerWidths.get(i) : column.getWidth());
+        }
+
+        boolean[] firstRowLeaf = new boolean[slotCount];
+        List<String> headerWidths = collectColumnGroupWidths(group, slotCount, firstRowLeaf);
+        List<String> widths = new ArrayList<>(slotCount);
+        List<String> styleClasses = new ArrayList<>(slotCount);
+        int slot = 0;
+        for (UIColumn column : columns) {
+            for (int i = 0; i < Math.max(1, column.getColspan()); i++, slot++) {
+                String width = null;
+                if (!firstRowLeaf[slot]) {
+                    width = headerWidths.get(slot);
+                    if (width == null && i == 0) {
+                        width = column.getWidth();
+                    }
+                }
+                widths.add(width);
+                styleClasses.add(colStyleClass(component, column));
+            }
         }
 
         if (widths.stream().allMatch(width -> width == null)) {
@@ -387,8 +406,11 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
         ResponseWriter writer = context.getResponseWriter();
         writer.startElement("colgroup", null);
         for (int i = 0; i < widths.size(); i++) {
-            String width = widths.get(i);
             writer.startElement("col", null);
+            if (styleClasses.get(i) != null) {
+                writer.writeAttribute("class", styleClasses.get(i), null);
+            }
+            String width = widths.get(i);
             if (width != null) {
                 String unit = endsWithLengthUnit(width) ? Constants.EMPTY_STRING : "px";
                 writer.writeAttribute("style", "width:" + width + unit, null);
@@ -396,6 +418,18 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
             writer.endElement("col");
         }
         writer.endElement("colgroup");
+    }
+
+    private String colStyleClass(TreeTable component, UIColumn column) {
+        String styleClass = null;
+        if (!isColumnVisible(component, column)) {
+            styleClass = TreeTable.HIDDEN_COLUMN_CLASS;
+        }
+        if (column.getResponsivePriority() > 0) {
+            String priorityClass = "p-column-p-" + column.getResponsivePriority();
+            styleClass = styleClass == null ? priorityClass : styleClass + " " + priorityClass;
+        }
+        return styleClass;
     }
 
     private boolean isColumnVisible(TreeTable component, UIColumn column) {
@@ -406,32 +440,34 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
         return column.isVisible();
     }
 
-    private List<String> collectColumnGroupWidths(ColumnGroup group, int columnCount) {
-        List<String> widths = new ArrayList<>(Collections.nCopies(columnCount, null));
-        int[] remainingRowspans = new int[columnCount];
+    private List<String> collectColumnGroupWidths(ColumnGroup group, int slotCount, boolean[] firstRowLeaf) {
+        List<String> widths = new ArrayList<>(Collections.nCopies(slotCount, null));
+        int[] remainingRowspans = new int[slotCount];
+        boolean firstRow = true;
 
         for (UIComponent child : group.getChildren()) {
             if (!child.isRendered() || !(child instanceof Row row)) {
                 continue;
             }
 
-            int columnIndex = 0;
+            int slot = 0;
             for (UIComponent rowChild : row.getChildren()) {
                 if (!rowChild.isRendered()) {
                     continue;
                 }
                 if (rowChild instanceof Column column) {
-                    columnIndex = collectColumnGroupCellWidth(widths, remainingRowspans, columnIndex, column);
+                    slot = collectColumnGroupCellWidth(widths, remainingRowspans, firstRowLeaf, slot, column, firstRow);
                 }
                 else if (rowChild instanceof Columns columns) {
                     for (DynamicColumn dynamicColumn : columns.getDynamicColumns()) {
                         dynamicColumn.applyModel();
-                        columnIndex = collectColumnGroupCellWidth(widths, remainingRowspans, columnIndex, dynamicColumn);
+                        slot = collectColumnGroupCellWidth(widths, remainingRowspans, firstRowLeaf, slot, dynamicColumn, firstRow);
                     }
                 }
             }
+            firstRow = false;
 
-            for (int i = 0; i < columnCount; i++) {
+            for (int i = 0; i < slotCount; i++) {
                 if (remainingRowspans[i] > 0) {
                     remainingRowspans[i]--;
                 }
@@ -441,20 +477,26 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
         return widths;
     }
 
-    private int collectColumnGroupCellWidth(List<String> widths, int[] remainingRowspans, int columnIndex, UIColumn column) {
-        int columnCount = widths.size();
-        while (columnIndex < columnCount && remainingRowspans[columnIndex] > 0) {
-            columnIndex++;
+    private int collectColumnGroupCellWidth(List<String> widths, int[] remainingRowspans, boolean[] firstRowLeaf,
+                                            int slot, UIColumn column, boolean firstRow) {
+        int slotCount = widths.size();
+        while (slot < slotCount && remainingRowspans[slot] > 0) {
+            slot++;
         }
 
-        int colspan = column.getColspan();
-        if (colspan == 1 && columnIndex < columnCount && column.isVisible() && column.getWidth() != null) {
-            widths.set(columnIndex, column.getWidth());
+        int colspan = Math.max(1, column.getColspan());
+        if (colspan == 1 && slot < slotCount) {
+            if (firstRow) {
+                firstRowLeaf[slot] = true;
+            }
+            else if (column.getWidth() != null) {
+                widths.set(slot, column.getWidth());
+            }
         }
-        for (int i = 0; i < colspan && columnIndex + i < columnCount; i++) {
-            remainingRowspans[columnIndex + i] = Math.max(remainingRowspans[columnIndex + i], column.getRowspan());
+        for (int i = 0; i < colspan && slot + i < slotCount; i++) {
+            remainingRowspans[slot + i] = Math.max(remainingRowspans[slot + i], column.getRowspan());
         }
-        return columnIndex + colspan;
+        return slot + colspan;
     }
 
     protected void encodeThead(FacesContext context, TreeTable component) throws IOException {
