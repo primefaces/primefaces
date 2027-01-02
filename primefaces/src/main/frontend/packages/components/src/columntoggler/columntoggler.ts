@@ -497,6 +497,7 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
 
         chkbox.attr('aria-checked', 'true');
         columnHeader.removeClass('p-hidden');
+        this.table.find('colgroup').each((_, colgroup) => $(colgroup).children('col').eq(index - 1).removeClass('p-hidden'));
         $(PrimeFaces.escapeClientId(columnHeader.attr('id') + '_clone')).removeClass('p-hidden');
         tbody.children(rowSelector).children(':nth-child(' + index + ')').removeClass('p-hidden');
         tfoot.children(rowSelector).children(':nth-child(' + index + ')').removeClass('p-hidden');
@@ -558,6 +559,7 @@ export class ColumnToggler<Cfg extends ColumnTogglerCfg = ColumnTogglerCfg> exte
 
         chkbox.attr('aria-checked', 'false');
         columnHeader.addClass('p-hidden');
+        this.table.find('colgroup').each((_, colgroup) => $(colgroup).children('col').eq(index - 1).addClass('p-hidden'));
         $(PrimeFaces.escapeClientId(columnHeader.attr('id') + '_clone')).addClass('p-hidden');
         tbody.children(rowSelector).children(':nth-child(' + index + ')').addClass('p-hidden').removeAttr('tabindex');
         tfoot.children(rowSelector).children(':nth-child(' + index + ')').addClass('p-hidden').removeAttr('tabindex');

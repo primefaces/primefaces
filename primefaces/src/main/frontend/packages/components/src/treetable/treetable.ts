@@ -724,7 +724,7 @@ export class TreeTable<Cfg extends TreeTableCfg = TreeTableCfg> extends PrimeFac
 
         this.stickyContainer = $('<div class="p-treetable p-treetable-sticky p-component"><table></table></div>');
         this.clone = this.thead.clone(false);
-        this.stickyContainer.children('table').append(this.thead);
+        this.stickyContainer.children('table').append(table.children('colgroup').clone(), this.thead);
         table.append(this.clone);
 
         this.stickyContainer.css({
