@@ -1,30 +1,43 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html"
-    xmlns:f="jakarta.faces.core" xmlns:p="primefaces">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
 
-<f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
-    <h:head>
+    <f:view contentType="text/html;charset=UTF-8" encoding="UTF-8">
+        <h:head/>
 
-    </h:head>
+        <h:body>
+            <div id="container" style="width: 900px">
+                <h:form id="form">
+                    <p:treeTable id="treeTable" value="#{treeTable001.root}" var="document">
+                        <p:columnGroup type="header">
+                            <p:row>
+                                <p:column colspan="2" headerText="Document"/>
+                                <p:column rowspan="2" headerText="Type"/>
+                                <p:column rowspan="2" headerText="Hidden" visible="false"/>
+                            </p:row>
+                            <p:row>
+                                <p:column headerText="Name"/>
+                                <p:column headerText="Size" width="120"/>
+                            </p:row>
+                        </p:columnGroup>
 
-    <h:body>
-        <h:form id="form">
-            <p:treeTable id="treeTable" value="#{treeTable015.root}" var="category" nodeKey="#{category.id}"
-                selectionMode="checkbox" selection="#{treeTable015.selection}">
-                <p:column headerText="Name" sortBy="#{category.name}">
-                    <p:inputText id="name" value="#{category.name}" />
-                </p:column>
-            </p:treeTable>
-
-            <h:outputText id="selection" value="#{treeTable015.selectionText}" />
-            <h:outputText id="names" value="#{treeTable015.names}" />
-
-            <p:commandButton id="submit" value="Submit" process="@form" update="@form" />
-            <p:commandButton id="insert" value="Insert" process="@this" update="@form" action="#{treeTable015.insert}" />
-            <p:commandButton id="insertOnly" value="Insert without update" process="@this" action="#{treeTable015.insert}" />
-        </h:form>
-
-    </h:body>
-</f:view>
-
+                        <p:column>
+                            <h:outputText value="#{document.name}"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputText value="#{document.size}"/>
+                        </p:column>
+                        <p:column>
+                            <h:outputText value="#{document.type}"/>
+                        </p:column>
+                        <p:column visible="false">
+                            <h:outputText value="#{document.name}"/>
+                        </p:column>
+                    </p:treeTable>
+                </h:form>
+            </div>
+        </h:body>
+    </f:view>
 </html>

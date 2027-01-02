@@ -47,6 +47,8 @@ import org.primefaces.util.HTML;
 import org.primefaces.util.LangUtils;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -336,6 +338,7 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
             writer.writeAttribute("class", component.getTableClass(), null);
         }
 
+        encodeColgroup(context, component);
         encodeThead(context, component);
         encodeTfoot(context, component);
         encodeTbody(context, component, root, false);
@@ -347,6 +350,111 @@ public class TreeTableRenderer extends DataRenderer<TreeTable> {
         }
 
         encodeFacet(context, component, component.getFooterFacet(), TreeTable.FOOTER_CLASS);
+    }
+
+
+    /*
+     * With a header columnGroup the first header row decides the column widths under table-layout: fixed,
+     * so a width set on a leaf column is ignored, see #14132. Repeating the widths in a colgroup makes the
+     * browser honor them again. Only the width attribute is honored, the same one encodeColumnHeader uses.
+     * Columns which are not rendered or not visible get no col, as they drop out of the table grid.
+     * Scrollable tables are not covered, their header and body are separate tables.
+     */
+    private void encodeColgroup(FacesContext context, TreeTable component) throws IOException {
+        ColumnGroup group = component.getColumnGroup("header");
+        if (group == null || !group.isRendered()) {
+            return;
+        }
+
+        List<UIColumn> columns = component.getColumns();
+        List<String> headerWidths = collectColumnGroupWidths(group, columns.size());
+        List<String> widths = new ArrayList<>(columns.size());
+        for (int i = 0; i < columns.size(); i++) {
+            UIColumn column = columns.get(i);
+            if (column instanceof DynamicColumn dynamicColumn) {
+                dynamicColumn.applyModel();
+            }
+            if (!column.isRendered() || !isColumnVisible(component, column)) {
+                continue;
+            }
+            widths.add(headerWidths.get(i) != null ? headerWidths.get(i) : column.getWidth());
+        }
+
+        if (widths.stream().allMatch(width -> width == null)) {
+            return;
+        }
+
+        ResponseWriter writer = context.getResponseWriter();
+        writer.startElement("colgroup", null);
+        for (int i = 0; i < widths.size(); i++) {
+            String width = widths.get(i);
+            writer.startElement("col", null);
+            if (width != null) {
+                String unit = endsWithLengthUnit(width) ? Constants.EMPTY_STRING : "px";
+                writer.writeAttribute("style", "width:" + width + unit, null);
+            }
+            writer.endElement("col");
+        }
+        writer.endElement("colgroup");
+    }
+
+    private boolean isColumnVisible(TreeTable component, UIColumn column) {
+        ColumnMeta columnMeta = component.getColumnMeta().get(column.getColumnKey());
+        if (columnMeta != null && columnMeta.getVisible() != null) {
+            return columnMeta.getVisible();
+        }
+        return column.isVisible();
+    }
+
+    private List<String> collectColumnGroupWidths(ColumnGroup group, int columnCount) {
+        List<String> widths = new ArrayList<>(Collections.nCopies(columnCount, null));
+        int[] remainingRowspans = new int[columnCount];
+
+        for (UIComponent child : group.getChildren()) {
+            if (!child.isRendered() || !(child instanceof Row row)) {
+                continue;
+            }
+
+            int columnIndex = 0;
+            for (UIComponent rowChild : row.getChildren()) {
+                if (!rowChild.isRendered()) {
+                    continue;
+                }
+                if (rowChild instanceof Column column) {
+                    columnIndex = collectColumnGroupCellWidth(widths, remainingRowspans, columnIndex, column);
+                }
+                else if (rowChild instanceof Columns columns) {
+                    for (DynamicColumn dynamicColumn : columns.getDynamicColumns()) {
+                        dynamicColumn.applyModel();
+                        columnIndex = collectColumnGroupCellWidth(widths, remainingRowspans, columnIndex, dynamicColumn);
+                    }
+                }
+            }
+
+            for (int i = 0; i < columnCount; i++) {
+                if (remainingRowspans[i] > 0) {
+                    remainingRowspans[i]--;
+                }
+            }
+        }
+
+        return widths;
+    }
+
+    private int collectColumnGroupCellWidth(List<String> widths, int[] remainingRowspans, int columnIndex, UIColumn column) {
+        int columnCount = widths.size();
+        while (columnIndex < columnCount && remainingRowspans[columnIndex] > 0) {
+            columnIndex++;
+        }
+
+        int colspan = column.getColspan();
+        if (colspan == 1 && columnIndex < columnCount && column.isVisible() && column.getWidth() != null) {
+            widths.set(columnIndex, column.getWidth());
+        }
+        for (int i = 0; i < colspan && columnIndex + i < columnCount; i++) {
+            remainingRowspans[columnIndex + i] = Math.max(remainingRowspans[columnIndex + i], column.getRowspan());
+        }
+        return columnIndex + colspan;
     }
 
     protected void encodeThead(FacesContext context, TreeTable component) throws IOException {
