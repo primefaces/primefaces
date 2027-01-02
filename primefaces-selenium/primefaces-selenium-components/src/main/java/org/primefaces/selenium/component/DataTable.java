@@ -79,6 +79,9 @@ public abstract class DataTable extends AbstractTable<Row> {
     /**
      * Scrolls a table with {@code virtualScroll="true"} to the given row and loads it when it is not loaded yet.
      * {@link #getRow(int)} counts from the first loaded row, so use the returned row instead.
+     * <p>
+     * With rows of different heights this is best effort: the row may not be loaded or may be outside the visible
+     * part of the table. {@code frozenColumns} is not supported.
      *
      * @param index the index of the row in all rows of the table
      * @return the row
@@ -87,8 +90,10 @@ public abstract class DataTable extends AbstractTable<Row> {
         String widget = getClientComponentScript();
         PrimeSelenium.executeScript(widget + ".scrollBody.scrollTop(arguments[0] * " + widget + ".rowHeight);"
                 + widget + ".loadVirtualScrollRowsInView();", index);
-        PrimeSelenium.waitGui().until(PrimeExpectedConditions.script("return !" + widget + ".virtualScrollActive;"));
-        return toRow(findElement(By.cssSelector("tr[data-ri='" + index + "']")));
+        PrimeSelenium.waitAjax().until(PrimeExpectedConditions.script("return !" + widget + ".virtualScrollActive;"));
+        // a nested table and frozenRows have rows with the same data-ri
+        WebElement scrollTbody = PrimeSelenium.executeScript("return " + widget + ".scrollTbody.get(0);");
+        return toRow(scrollTbody.findElement(By.xpath("./tr[@data-ri='" + index + "']")));
     }
 
     /**
