@@ -23,6 +23,7 @@
  */
 package org.primefaces.selenium.component;
 
+import org.primefaces.selenium.PrimeExpectedConditions;
 import org.primefaces.selenium.PrimeSelenium;
 import org.primefaces.selenium.component.base.AbstractTable;
 import org.primefaces.selenium.component.model.datatable.Cell;
@@ -44,11 +45,13 @@ public abstract class DataTable extends AbstractTable<Row> {
         return getRowsWebElement().stream()
                 .filter(rowElt -> !PrimeSelenium.hasCssClass(rowElt, "p-datatable-empty-message")
                         && !PrimeSelenium.hasCssClass(rowElt, "p-expanded-row-content"))
-                .map(rowElt -> {
-                    List<Cell> cells = rowElt.findElements(By.cssSelector("td, th[role='rowheader']")).stream()
-                            .map(cellElt -> new Cell(cellElt, this)).collect(Collectors.toList());
-                    return new Row(rowElt, cells, this);
-                }).collect(Collectors.toList());
+                .map(this::toRow).collect(Collectors.toList());
+    }
+
+    private Row toRow(WebElement rowElt) {
+        List<Cell> cells = rowElt.findElements(By.cssSelector("td, th[role='rowheader']")).stream()
+                .map(cellElt -> new Cell(cellElt, this)).collect(Collectors.toList());
+        return new Row(rowElt, cells, this);
     }
 
     public WebElement getExpandedRow(int index) {
@@ -71,6 +74,26 @@ public abstract class DataTable extends AbstractTable<Row> {
      */
     public void loadLiveRows() {
         PrimeSelenium.executeScript(true, getClientComponentScript() + ".loadLiveRows();");
+    }
+
+    /**
+     * Scrolls a table with {@code virtualScroll="true"} to the given row and loads it when it is not loaded yet.
+     * {@link #getRow(int)} counts from the first loaded row, so use the returned row instead.
+     * <p>
+     * With rows of different heights this is best effort: the row may not be loaded or may be outside the visible
+     * part of the table. {@code frozenColumns} is not supported.
+     *
+     * @param index the index of the row in all rows of the table
+     * @return the row
+     */
+    public Row scrollToRow(int index) {
+        String widget = getClientComponentScript();
+        PrimeSelenium.executeScript(widget + ".scrollBody.scrollTop(arguments[0] * " + widget + ".rowHeight);"
+                + widget + ".loadVirtualScrollRowsInView();", index);
+        PrimeSelenium.waitAjax().until(PrimeExpectedConditions.script("return !" + widget + ".virtualScrollActive;"));
+        // a nested table and frozenRows have rows with the same data-ri
+        WebElement scrollTbody = PrimeSelenium.executeScript("return " + widget + ".scrollTbody.get(0);");
+        return toRow(scrollTbody.findElement(By.xpath("./tr[@data-ri='" + index + "']")));
     }
 
     /**
