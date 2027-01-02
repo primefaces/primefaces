@@ -58,6 +58,9 @@ public enum MatchMode {
     BETWEEN("between"),
     NOT_BETWEEN("notBetween"),
 
+    EMPTY("empty"),
+    NOT_EMPTY("notEmpty"),
+
     GLOBAL("global");
 
     private final String operator;
@@ -77,6 +80,16 @@ public enum MatchMode {
      */
     public boolean isRange() {
         return this == BETWEEN || this == NOT_BETWEEN;
+    }
+
+    /**
+     * Whether this match mode compares with a filter value. A filter with a match mode that does not ({@link #EMPTY},
+     * {@link #NOT_EMPTY}) is active without a filter value, see {@link FilterMeta#isActive()}.
+     *
+     * @return {@code false} for {@link #EMPTY} and {@link #NOT_EMPTY}
+     */
+    public boolean requiresValue() {
+        return this != EMPTY && this != NOT_EMPTY;
     }
 
     public static MatchMode of(String operator) {
