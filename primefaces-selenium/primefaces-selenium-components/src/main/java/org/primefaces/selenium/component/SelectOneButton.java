@@ -41,15 +41,18 @@ public abstract class SelectOneButton extends AbstractInputComponent {
     @FindBy(css = ".p-button")
     private List<WebElement> options;
 
-    @FindBy(css = ".p-button.p-state-active")
-    private WebElement activeOption;
-
     public List<WebElement> getOptions() {
         return options;
     }
 
+    /**
+     * Gets the option which is selected at the time of the call.
+     *
+     * @return the option or <code>null</code> if no option is selected
+     */
     public WebElement getActiveOption() {
-        return activeOption;
+        List<WebElement> activeOptions = findElements(By.cssSelector(".p-button.p-state-active"));
+        return activeOptions.isEmpty() ? null : activeOptions.get(0);
     }
 
     public List<String> getOptionLabels() {
@@ -59,8 +62,18 @@ public abstract class SelectOneButton extends AbstractInputComponent {
         return result;
     }
 
+    /**
+     * Gets the label of the selected option.
+     *
+     * @return the label or an empty string if no option is selected
+     */
     public String getSelectedLabel() {
-        WebElement label = getActiveOption().findElement(By.className("p-button-text"));
+        WebElement activeOption = getActiveOption();
+        if (activeOption == null) {
+            return "";
+        }
+
+        WebElement label = activeOption.findElement(By.className("p-button-text"));
         if (PrimeSelenium.isElementDisplayed(label)) {
             return label.getText();
         }
@@ -72,11 +85,17 @@ public abstract class SelectOneButton extends AbstractInputComponent {
     }
 
     public boolean isSelected(int index) {
-        return index == getOptions().indexOf(getActiveOption());
+        WebElement activeOption = getActiveOption();
+        return activeOption != null && index == getOptions().indexOf(activeOption);
     }
 
+    /**
+     * Selects the option after the selected one, starting over at the first option after the last one.
+     * Selects the first option if no option is selected.
+     */
     public void selectNext() {
-        int activeIndex = getOptions().indexOf(getActiveOption());
+        WebElement activeOption = getActiveOption();
+        int activeIndex = activeOption == null ? -1 : getOptions().indexOf(activeOption);
         int nextIndex = activeIndex + 1;
 
         if (nextIndex >= getOptions().size()) {
@@ -100,7 +119,7 @@ public abstract class SelectOneButton extends AbstractInputComponent {
     }
 
     public void select(int index) {
-        if (index > getOptions().size()) {
+        if (index >= getOptions().size()) {
             throw new IndexOutOfBoundsException("Index " + index + ", Size " + getOptions().size());
         }
 
@@ -145,7 +164,7 @@ public abstract class SelectOneButton extends AbstractInputComponent {
     }
 
     public void deselect(int index, boolean ignoreDeselectable) {
-        if (index > getOptions().size()) {
+        if (index >= getOptions().size()) {
             throw new IndexOutOfBoundsException("Index " + index + ", Size " + getOptions().size());
         }
 
